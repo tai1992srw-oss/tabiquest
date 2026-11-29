@@ -1,0 +1,139 @@
+{
+ "id": "c1_1",
+ "name": "1-1",
+ "size": [
+  512,
+  768
+ ],
+ "cell": 3,
+ "note": "3px・しきい値100・96色・デザインの色のまま（髪のプリセット・vividHair はかけない）。offset 0。R＝キャラ本人の右＝絵の左。素体は sotai2/debug2/sotai（いまのデバッグ2版の素体）をそのまま使う。肌は素体の体の地 #FCD9C9 にそろえた",
+ "persona": "性格は「元気」。思い立ったらすぐ動く、旅のいいだしっぺ。計画を立てるのが好きで、しおりを作るのも楽しい。予定がくずれても「それも旅！」と笑える明るい子。",
+ "catch": "「行こ行こ！」「次はここ！」",
+ "speech": "genki",
+ "places": [
+  "伏見稲荷大社（京都）",
+  "江の島（神奈川）",
+  "白川郷（岐阜）"
+ ],
+ "unique": {
+  "key": "ikoiko",
+  "name": "行こ行こ！"
+ },
+ "faces": [
+  "normal",
+  "egao",
+  "smile",
+  "close",
+  "wink",
+  "surprise",
+  "trouble",
+  "shy",
+  "angry",
+  "jito",
+  "ikoiko"
+ ],
+ "faceNames": {
+  "normal": "ふだん",
+  "egao": "笑顔",
+  "smile": "にっこり",
+  "close": "目を閉じる",
+  "wink": "ウインク",
+  "surprise": "おどろき",
+  "trouble": "困り",
+  "shy": "照れ",
+  "angry": "むっと",
+  "jito": "ジト目",
+  "ikoiko": "行こ行こ！"
+ },
+ "cheek": {
+  "normal": "cheek_normal",
+  "shy": "cheek_shy",
+  "shyFor": [
+   "shy"
+  ]
+ },
+ "uniquePose": {
+  "img": "pose_unique.png",
+  "name": "両手を広げてジャンプ"
+ },
+ "z_rule": "research/style/重ね順_強さ.md（小さい数から順に重ねる。同じ数は書いた順）",
+ "z": {
+  "hair_back": 1,
+  "head_nokubi": 4,
+  "cheek_normal / cheek_shy": 11,
+  "hair_front": 12,
+  "face_<表情>": 13,
+  "acc_AF（頭の青いリボン、頭の小物）": 14
+ },
+ "wear": {
+  "name": "1-1 の制服（紺のブレザー・白いワイシャツ・青いリボンタイ・チェックのスカート・紺のハイソックス・茶色のローファー）",
+  "parts": {
+   "inner": {
+    "file": "inner",
+    "z": 8,
+    "zTuck": 5.9,
+    "tuckDefault": true,
+    "name": "白いワイシャツ"
+   },
+   "skirt": {
+    "file": "skirt",
+    "z": 6,
+    "name": "チェックのプリーツスカート"
+   },
+   "legwear": {
+    "file": "legwear",
+    "z": 7,
+    "name": "紺のハイソックス・茶色のローファー（くつ下とくつで1まい）"
+   },
+   "outer": {
+    "file": "outer",
+    "z": 9,
+    "name": "紺のブレザー（胴）",
+    "extra": {
+     "up": "torso_extra_up",
+     "front": "torso_extra_front",
+     "back": "torso_extra_back"
+    },
+    "extra_z": 9
+   },
+   "acc_AN": {
+    "file": "acc_AN",
+    "z": 9.1,
+    "name": "青いリボンタイ（首の小物）"
+   }
+  },
+  "arms": {
+   "file": "arm_<角度>_<R|L>",
+   "z": 10,
+   "note": "down は手つき。back も 10（アプリと同じ）。up・front は arm_<角度>_<s>_fore（z 16）にうでを入れてあり、arm_up_<s>.png は空（5-2 と同じ切り方：up は y337 より上がぜんぶ fore、front は y304 から下が fore）"
+  },
+  "hands": {
+   "file": "sotai/hand_<角度>_<s>_<手>",
+   "z": 15,
+   "handOffset": {
+    "up_R": {
+     "dy": -3,
+     "dx": -3
+    },
+    "up_L": {
+     "dy": -2,
+     "dx": 4
+    },
+    "front_R": {
+     "dy": -5,
+     "dx": 0
+    },
+    "front_L": {
+     "dy": -5,
+     "dx": 0
+    }
+   },
+   "note": "up・front のとき、素体の手を handOffset ずらす。長そでなので手はそでの下"
+  },
+  "sotai_cut": {
+   "file": "sotai_cut",
+   "note": "立ちで服を着ているときに sotai/body から消す所。1-1 はブレザーが体より広いので空（0 マス）"
+  },
+  "sotai_arms": "服を着ているときは素体のうでを出さない（長そで）"
+ }
+}
