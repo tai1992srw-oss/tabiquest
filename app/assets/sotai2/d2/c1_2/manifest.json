@@ -1,0 +1,152 @@
+{
+ "id": "c1_2",
+ "name": "1-2",
+ "size": [
+  512,
+  768
+ ],
+ "cell": 3,
+ "note": "メインが作った設定（2026-11-30）。部品・z・手のずらしは research/style/chara1_2（check_c1_2.py・dot3/hand_offset.json・chara.json）のとおり。くつ下とくつは別々の socks・shoes を使う（legwear は使わない）",
+ "persona": "性格は「くいしんぼう」。元気いっぱいで、旅先のご当地の物は全部食べたい。食べ歩きの店を次々に見つけて、おいしい物を食べるとだれよりも幸せそうな顔をする。",
+ "catch": "「おなかすいた！次なに食べる？」",
+ "speech": "genki",
+ "places": [
+  "道頓堀（大阪）",
+  "錦市場（京都）",
+  "博多の屋台（福岡）"
+ ],
+ "unique": {
+  "key": "itadakimasu",
+  "name": "いただきます！"
+ },
+ "faces": [
+  "normal",
+  "egao",
+  "smile",
+  "close",
+  "wink",
+  "surprise",
+  "trouble",
+  "shy",
+  "angry",
+  "jito",
+  "itadakimasu"
+ ],
+ "faceNames": {
+  "normal": "ふだん",
+  "egao": "笑顔",
+  "smile": "にっこり",
+  "close": "目を閉じる",
+  "wink": "ウインク",
+  "surprise": "おどろき",
+  "trouble": "困り",
+  "shy": "照れ",
+  "angry": "むっと",
+  "jito": "ジト目",
+  "itadakimasu": "いただきます！"
+ },
+ "cheek": {
+  "normal": "cheek_normal",
+  "shy": "cheek_shy",
+  "shyFor": [
+   "shy"
+  ]
+ },
+ "uniquePose": {
+  "img": "pose_unique.png",
+  "name": "とくべつなポーズ"
+ },
+ "acc": [
+  {
+   "file": "acc_AP",
+   "z": 14.1,
+   "name": "金のヘアピン"
+  }
+ ],
+ "wear": {
+  "name": "1-2 の服",
+  "parts": {
+   "inner": {
+    "file": "inner",
+    "z": 8,
+    "zTuck": 5.9,
+    "tuckDefault": true,
+    "name": "シャツ",
+    "extra": {
+     "up": "torso_extra_up",
+     "front": "torso_extra_front",
+     "back": "torso_extra_back"
+    },
+    "extra_z": 9
+   },
+   "skirt": {
+    "file": "skirt",
+    "z": 6,
+    "name": "スカート（こしに巻いたカーディガンつき）"
+   },
+   "socks": {
+    "file": "socks",
+    "z": 5,
+    "name": "くつ下"
+   },
+   "shoes": {
+    "file": "shoes",
+    "z": 7,
+    "name": "くつ"
+   },
+   "acc_AN": {
+    "file": "acc_AN",
+    "z": 9.1,
+    "name": "えりもとのリボン"
+   }
+  },
+  "arms": {
+   "file": "arm_<角度>_<R|L>",
+   "z": 10
+  },
+  "hands": {
+   "file": "sotai/hand_<角度>_<s>_<手>",
+   "z": 15,
+   "handOffset": {
+    "up_R": {
+     "dy": -3,
+     "dx": -2
+    },
+    "up_L": {
+     "dy": 0,
+     "dx": 2
+    },
+    "front_R": {
+     "dy": -6,
+     "dx": 1
+    },
+    "front_L": {
+     "dy": -6,
+     "dx": -3
+    },
+    "banzai_R": {
+     "dy": -2,
+     "dx": -3
+    },
+    "banzai_L": {
+     "dy": -2,
+     "dx": 2
+    }
+   }
+  },
+  "banzai": {
+   "inner": {
+    "file": "inner_banzai",
+    "z": 8,
+    "zTuck": 5.9
+   },
+   "arms": {
+    "file": "arm_banzai_<R|L>",
+    "z": 16
+   },
+   "sotai_cut": {
+    "file": "sotai_cut_banzai"
+   }
+  }
+ }
+}
