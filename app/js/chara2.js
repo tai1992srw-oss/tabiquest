@@ -561,7 +561,7 @@ async function loadBig() {
   const J = await (await fetch(BASE15 + 'parts15.json')).json(), IM = {}, files = new Set([J.sotaiBody, ...Object.values(J.wear)]);
   let D2 = null;   // デバッグ2版（?debug2。2026-11-28 くりた「今回の頭身で素体を作る→32番を入れてみる」「3px・しきい値100で進めて」）：32番だけ、新しい頭身の素体の 512×768（3px）の絵で、立ちだけ。色はデザインのまま
   if (DEBUG2 && J.chars.c32n) {   // 組み方は research/style/sotai2/debug2/manifest.json と check_debug2.py の build() のとおり
-    const names = ['sotai/body', 'c32n/sotai_cut', 'c32n/cheek_normal', 'c32n/cheek_shy', 'c32n/hair_back', 'c32n/head_nokubi', 'c32n/hair_front', 'c32n/acc_AF', 'c32n/skirt', 'c32n/legwear', 'c32n/torso', ...D2_FACES.map(e => 'c32n/face_' + e)];
+    const names = ['sotai/body', 'c32n/sotai_cut', 'c32n/cheek_normal', 'c32n/cheek_shy', 'c32n/pose_unique', 'c32n/hair_back', 'c32n/head_nokubi', 'c32n/hair_front', 'c32n/acc_AF', 'c32n/skirt', 'c32n/legwear', 'c32n/torso', ...D2_FACES.map(e => 'c32n/face_' + e)];
     for (const a of ['up', 'front', 'back']) names.push('c32n/torso_extra_' + a);
     for (const s of 'RL') { names.push(`sotai/arm_back_${s}`, `sotai/hand_down_${s}_open`, `c32n/arm_back_${s}`);
       for (const a of ['down', 'up', 'front']) names.push(`sotai/arm_${a}_${s}_upper`, `sotai/arm_${a}_${s}_fore`, `c32n/arm_${a}_${s}`);
@@ -714,7 +714,9 @@ function widenBottom(B, im, n) {
 }
 const bbOf = (B, im) => { if (!im) return null; B.bb = B.bb || new Map(); if (!B.bb.has(im)) B.bb.set(im, bbox(im)); return B.bb.get(im); };
 function composeBig(P, L) {
-  if (P.big.D2 && L.big === 'c32n' && L.pose15 !== UNIQUE_POSE) return composeD2(P, L);   // デバッグ2版の32番（うでのポーズと手も）
+  if (P.big.D2 && L.big === 'c32n') {   // デバッグ2版の32番（うでのポーズと手も）。固有ポーズは 512×768 の新しい1まい絵を3倍で
+    if (L.pose15 !== UNIQUE_POSE) return composeD2(P, L);
+    const u = P.big.D2['c32n/pose_unique']; if (u) { const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(u, 0, 0, 1536, 2304); c.d2 = 3; return c; } }
   { const U = P.big.J.chars[L.big]?.uniquePose, im = U?.img && L.pose15 === UNIQUE_POSE && P.big.IM[U.img];   // そのキャラだけのポーズ：1まい絵だけ
     if (im) { const [w, h] = P.big.J.size, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0); return c; } }
   const B = P.big, J = B.J, C = J.chars[L.big], [W, H] = J.size, o = C.offset || [0, 0], design = L.w15 === 'design' && C.design && !C.wears, fo = design ? [0, 0] : o;
