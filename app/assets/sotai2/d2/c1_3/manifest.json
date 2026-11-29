@@ -1,0 +1,147 @@
+{
+ "id": "c1_3",
+ "name": "1-3",
+ "headOffset": {
+  "dy": 4
+ },
+ "size": [
+  512,
+  768
+ ],
+ "cell": 3,
+ "note": "3px・しきい値100・96色・デザインの色のまま（髪のプリセット・vividHair はかけない）。R＝キャラ本人の右＝絵の左。素体は sotai2/debug2/sotai をそのまま使う。肌は素体の体の地 #FCD9C9 にそろえた。headOffset：後ろ髪・頭・顔・ほお・前髪・頭の小物（acc_AF）を dy マス下へ（コンペの絵に近い首の長さにするため。くりた）。体・服・うで・手・かばん・固有ポーズは動かさない",
+ "persona": "物語みたいな旅にあこがれるロマンチスト。古い町なみや夕方の坂道を見ると、すぐにお話の一場面を想像してしまう。見た景色は、その日のうちに絵日記に描いて残す。",
+ "catch": "「ねえ、ここ物語のワンシーンみたい」",
+ "speech": "futsuu",
+ "places": [
+  "尾道の坂道（広島）",
+  "小樽運河（北海道）",
+  "倉敷美観地区（岡山）"
+ ],
+ "unique": {
+  "key": "waa",
+  "name": "わぁぁ！！"
+ },
+ "faces": [
+  "normal",
+  "egao",
+  "smile",
+  "close",
+  "wink",
+  "surprise",
+  "trouble",
+  "shy",
+  "angry",
+  "jito",
+  "waa"
+ ],
+ "faceNames": {
+  "normal": "ふだん",
+  "egao": "笑顔",
+  "smile": "にっこり",
+  "close": "目を閉じる",
+  "wink": "ウインク",
+  "surprise": "おどろき",
+  "trouble": "困り",
+  "shy": "照れ",
+  "angry": "むっと",
+  "jito": "ジト目",
+  "waa": "わぁぁ！！"
+ },
+ "cheek": {
+  "normal": "cheek_normal",
+  "shy": "cheek_shy",
+  "shyFor": [
+   "shy"
+  ]
+ },
+ "uniquePose": {
+  "img": "pose_unique.png",
+  "name": "スカートを広げてくるっと回る"
+ },
+ "z_rule": "research/style/重ね順_強さ.md（小さい数から順に重ねる。同じ数は書いた順）",
+ "z": {
+  "hair_back": 1,
+  "head_nokubi": 4,
+  "cheek_normal / cheek_shy": 11,
+  "hair_front": 12,
+  "face_<表情>": 13,
+  "acc_AF（頭の白いリボン3つ、頭の小物）": 14
+ },
+ "wear": {
+  "name": "1-3 のセーラー服（白いブラウスのセーラー服・紺のむねのリボン・こしの高い紺のプリーツスカート・紺のハイソックス・黒いローファー）",
+  "parts": {
+   "inner": {
+    "file": "inner",
+    "z": 8,
+    "zTuck": 5.9,
+    "tuckDefault": true,
+    "name": "白いブラウスのセーラー服",
+    "extra": {
+     "up": "torso_extra_up",
+     "front": "torso_extra_front",
+     "back": "torso_extra_back"
+    },
+    "extra_z": 9
+   },
+   "skirt": {
+    "file": "skirt",
+    "z": 6,
+    "name": "こしの高い紺のプリーツスカート"
+   },
+   "socks": {
+    "file": "socks",
+    "z": 5,
+    "name": "紺のハイソックス"
+   },
+   "shoes": {
+    "file": "shoes",
+    "z": 7,
+    "name": "黒いローファー"
+   },
+   "acc_AN": {
+    "file": "acc_AN",
+    "z": 9.1,
+    "name": "紺のむねのリボンとコンパスのブローチ（首の小物）"
+   },
+   "acc_AB": {
+    "file": "acc_AB",
+    "z": 14.1,
+    "name": "ななめがけのかばん（くりた「装飾品として」。いちばん上）"
+   }
+  },
+  "arms": {
+   "file": "arm_<角度>_<R|L>",
+   "z": 10,
+   "note": "down は手つき。back も 10。up・front は arm_<角度>_<s>_fore（z 16）にうでを入れてあり、arm_up_<s>.png は空（5-2 と同じ切り方：up は y337 より上がぜんぶ fore、front は y304 から下が fore）"
+  },
+  "hands": {
+   "file": "sotai/hand_<角度>_<s>_<手>",
+   "z": 15,
+   "handOffset": {
+    "up_R": {
+     "dy": -5,
+     "dx": -3
+    },
+    "up_L": {
+     "dy": -6,
+     "dx": 3
+    },
+    "front_R": {
+     "dy": -3,
+     "dx": 2
+    },
+    "front_L": {
+     "dy": -3,
+     "dx": -2
+    }
+   },
+   "note": "up・front のとき、素体の手を handOffset ずらす。長そでなので手はそでの下"
+  },
+  "sotai_cut": {
+   "file": "sotai_cut",
+   "note": "立ちで服を着ているときに sotai/body から消す所。1-3 はスカートが体より広いので空（0 マス）"
+  },
+  "sotai_arms": "服を着ているときは素体のうでを出さない（長そで）"
+ }
+}
