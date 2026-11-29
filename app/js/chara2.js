@@ -412,7 +412,13 @@ function indexed(P, L, frames) {
   // 色の表は 256 色まで。色が多いとき（髪の色を変えた・キャラ3のように色の多い絵）は、多く使われている色から 256 色をえらび、残りはいちばん近い色にまとめる
   //   （前は、上から見つかった順に 256 色を取っていたので、髪の色ばかりで表が埋まり、肌や服が髪の色に寄って青くなった）
   const n = new Map(); for (let q = 0; q < d.length; q += 4) if (d[q + 3] >= 128) { const k = (d[q] << 16) | (d[q + 1] << 8) | d[q + 2]; n.set(k, (n.get(k) || 0) + 1); }
-  const keys = [...n.keys()].sort((a, b) => n.get(b) - n.get(a)), pal = keys.slice(0, 256).map(k => [k >> 16, (k >> 8) & 255, k & 255]), ids = new Map(keys.slice(0, 256).map((k, i) => [k, i]));
+  //   256色をこえるとき（デバッグ2版の32番は500色くらい）は、多い順だけでなく、表の色とはっきりちがう色を先に入れる（黒目のピンクなど、ドットは少ないが目立つ色が消えないように。2026-11-29 くりた「撮影のところ変わってなくない？」）
+  const dist = (a, b) => 2 * ((a >> 16) - (b >> 16)) ** 2 + 4 * (((a >> 8) & 255) - ((b >> 8) & 255)) ** 2 + 3 * ((a & 255) - (b & 255)) ** 2;
+  const keys0 = [...n.keys()].sort((a, b) => n.get(b) - n.get(a)); let keys = keys0;
+  if (keys0.length > 256) { const pick = [], used = new Set();
+    for (let T = 2400; pick.length < 256 && T >= 1; T >>= 1) for (const k of keys0) { if (pick.length >= 256) break; if (used.has(k)) continue; if (pick.every(p => dist(p, k) >= T)) { pick.push(k); used.add(k); } }
+    keys = [...pick, ...keys0.filter(k => !used.has(k))]; }
+  const pal = keys.slice(0, 256).map(k => [k >> 16, (k >> 8) & 255, k & 255]), ids = new Map(keys.slice(0, 256).map((k, i) => [k, i]));
   for (const k of keys.slice(256)) { const r = k >> 16, g = (k >> 8) & 255, b = k & 255; let best = 0, bd = 1e9; pal.forEach((c, j) => { const e = 2 * (c[0] - r) ** 2 + 4 * (c[1] - g) ** 2 + 3 * (c[2] - b) ** 2; if (e < bd) { bd = e; best = j; } }); ids.set(k, best); }
   const out = new ImageData(fw * frames, fh), o = out.data, N = fw * fh * 4;
   for (let f = 0; f < frames; f++) { const off = (srcs.length > 1 && f >= half ? 1 : 0) * N;
