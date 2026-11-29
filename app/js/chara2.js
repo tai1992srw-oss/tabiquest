@@ -467,9 +467,17 @@ const D2_PRESETS = [['banzai-banzai', 'バンザイ'], ['up.peace-down', 'ピー
 const D2_HOFF = { up_R: [-1, -3], up_L: [-1, 2], front_R: [-6, -2], front_L: [-5, 0], banzai_R: [0, -12], banzai_L: [1, 11] };   // 32番の服のときの手のずらし [dy, dx]（512×768 の目もり）
 // デバッグ2版の32番：512×768 の絵を3倍（1536×2304＝いまの枠の4倍）にして返す。ちょうどの倍数なのでドットはにじまない。drawLook などは絵のはばから倍率を出すので、そのまま使える
 //   うでのポーズ（look.pose15 '<右>[.<手>]-<左>[.<手>]'）と手も、manifest.json のとおりに重ねる。服を1つでも着ていれば32番の服、なにも着ていなければ素体
+const D2_BLINK = [148, 183];   // 目の帯（512×768 の行。ふだんと「目を閉じる」でちがう行を、少し広げた所。案_目だけ閉じるまばたき.png）
+function d2Blink(D, e) {   // いまの顔の目の帯だけを「目を閉じる」の顔に入れかえた絵（顔ごとに1回だけ作る）
+  const k = 'blink_' + e; if (D[k]) return D[k];
+  const f = D['c32n/face_' + e], cl = D['c32n/face_close']; if (!f || !cl || e === 'close' || e === 'smile') return f || cl;   // もう目を閉じている顔（目をとじる・にっこり）はそのまま
+  const c = document.createElement('canvas'); c.width = f.width; c.height = f.height; const x = c.getContext('2d'), [y0, y1] = D2_BLINK;
+  x.drawImage(f, 0, 0); x.clearRect(0, y0, c.width, y1 - y0); x.drawImage(cl, 0, y0, c.width, y1 - y0, 0, y0, c.width, y1 - y0);
+  return (D[k] = c); }
 function composeD2(P, L) {
   const D = P.big.D2, ux = String(L.face || '').startsWith('u:') ? L.face.slice(2) : '', ex = EXPR15[L.face] || {};
-  let e = L.blink ? 'close' : ux || (L.face === 'smile' ? 'egao' : '') || ex.e || ex.m || 'normal'; if (!D['c32n/face_' + e]) e = 'normal';
+  let e = ux || (L.face === 'smile' ? 'egao' : '') || ex.e || ex.m || 'normal'; if (!D['c32n/face_' + e]) e = 'normal';
+  const faceImg = L.blink ? d2Blink(D, e) : D['c32n/face_' + e];   // まばたき：目の帯だけ「目を閉じる」に（口・まゆはいまの顔のまま。2026-11-30 くりた OK）
   const ag = [...(ARMS15(L.pose15) || ['down', 'down'])], hs = handsOfPose(L.pose15), side = {}, ok = ['down', 'up', 'front', 'back', 'banzai'];
   if ((ag[0] === 'banzai') !== (ag[1] === 'banzai')) ag.forEach((a, i) => { if (a === 'banzai') ag[i] = 'up'; });   // バンザイは両うでいっしょのときだけ（胴が両うで用）
   ['R', 'L'].forEach((s, i) => { const a = ok.includes(ag[i]) ? ag[i] : 'down', h = D2_HANDS[a]?.includes(hs[i]) ? hs[i] : (D2_HANDS[a] || [''])[0]; side[s] = [a, h]; });
@@ -497,7 +505,7 @@ function composeD2(P, L) {
     for (const s of 'RL') { const [a, h] = side[s]; if (a === 'up' || a === 'front') top.push([D[`sotai/hand_${a}_${s}_${h}`], D2_HOFF[`${a}_${s}`]]); }
     for (const s of 'RL') { const a = side[s][0]; if (a === 'up' || a === 'front') top.push([D[`c32n/arm_${a}_${s}_fore`]]); }
   }
-  lay.push(D[e === 'shy' || e === 'moji' ? 'c32n/cheek_shy' : 'c32n/cheek_normal'], D['c32n/hair_front'], D['c32n/face_' + e], (L.items15 || []).includes('c5_2_AF') ? D['c32n/acc_AF'] : null);   // ほおは前髪の下（照れ・もじもじは照れのほお）。上げた手は頭の小物（ツインテールのリボン）より前
+  lay.push(D[e === 'shy' || e === 'moji' ? 'c32n/cheek_shy' : 'c32n/cheek_normal'], D['c32n/hair_front'], faceImg, (L.items15 || []).includes('c5_2_AF') ? D['c32n/acc_AF'] : null);   // ほおは前髪の下（照れ・もじもじは照れのほお）。上げた手は頭の小物（ツインテールのリボン）より前
   const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
   for (const im of lay) if (im) x.drawImage(im, 0, 0, 1536, 2304);
   for (const [im, o] of top) if (im) x.drawImage(im, (o ? o[1] : 0) * 3, (o ? o[0] : 0) * 3, 1536, 2304);
