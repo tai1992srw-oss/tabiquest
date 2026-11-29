@@ -465,7 +465,7 @@ function composeD2(P, L) {
     for (const s of 'RL') { const [a, h] = side[s]; if (a === 'up' || a === 'front') top.push([D[`sotai/hand_${a}_${s}_${h}`], D2_HOFF[`${a}_${s}`]]); }
     for (const s of 'RL') { const a = side[s][0]; if (a === 'up' || a === 'front') top.push([D[`c32n/arm_${a}_${s}_fore`]]); }
   }
-  lay.push(D['c32n/hair_front'], D['c32n/face_' + e], (L.items15 || []).includes('c32n_AF') ? D['c32n/acc_AF'] : null);   // 上げた手は頭の小物（ツインテールのリボン）より前
+  lay.push(D[e === 'shy' || e === 'moji' ? 'c32n/cheek_shy' : 'c32n/cheek_normal'], D['c32n/hair_front'], D['c32n/face_' + e], (L.items15 || []).includes('c32n_AF') ? D['c32n/acc_AF'] : null);   // ほおは前髪の下（照れ・もじもじは照れのほお）。上げた手は頭の小物（ツインテールのリボン）より前
   const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
   for (const im of lay) if (im) x.drawImage(im, 0, 0, 1536, 2304);
   for (const [im, o] of top) if (im) x.drawImage(im, (o ? o[1] : 0) * 3, (o ? o[0] : 0) * 3, 1536, 2304);
@@ -561,7 +561,7 @@ async function loadBig() {
   const J = await (await fetch(BASE15 + 'parts15.json')).json(), IM = {}, files = new Set([J.sotaiBody, ...Object.values(J.wear)]);
   let D2 = null;   // デバッグ2版（?debug2。2026-11-28 くりた「今回の頭身で素体を作る→32番を入れてみる」「3px・しきい値100で進めて」）：32番だけ、新しい頭身の素体の 512×768（3px）の絵で、立ちだけ。色はデザインのまま
   if (DEBUG2 && J.chars.c32n) {   // 組み方は research/style/sotai2/debug2/manifest.json と check_debug2.py の build() のとおり
-    const names = ['sotai/body', 'c32n/sotai_cut', 'c32n/hair_back', 'c32n/head_nokubi', 'c32n/hair_front', 'c32n/acc_AF', 'c32n/skirt', 'c32n/legwear', 'c32n/torso', ...D2_FACES.map(e => 'c32n/face_' + e)];
+    const names = ['sotai/body', 'c32n/sotai_cut', 'c32n/cheek_normal', 'c32n/cheek_shy', 'c32n/hair_back', 'c32n/head_nokubi', 'c32n/hair_front', 'c32n/acc_AF', 'c32n/skirt', 'c32n/legwear', 'c32n/torso', ...D2_FACES.map(e => 'c32n/face_' + e)];
     for (const a of ['up', 'front', 'back']) names.push('c32n/torso_extra_' + a);
     for (const s of 'RL') { names.push(`sotai/arm_back_${s}`, `sotai/hand_down_${s}_open`, `c32n/arm_back_${s}`);
       for (const a of ['down', 'up', 'front']) names.push(`sotai/arm_${a}_${s}_upper`, `sotai/arm_${a}_${s}_fore`, `c32n/arm_${a}_${s}`);
