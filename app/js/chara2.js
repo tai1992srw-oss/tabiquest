@@ -440,12 +440,34 @@ export function applyParts(P, ch, st) {
 const BASE15 = 'assets/chara15/';
 const DEBUG2 = typeof location !== 'undefined' && new URLSearchParams(location.search).has('debug2');   // デバッグ2版：新しい頭身の素体のためし（32番だけ）
 const D2_FACES = ['normal', 'smile', 'close', 'wink', 'surprise', 'trouble', 'shy', 'angry', 'jito', 'moji'];
+const D2_HANDS = { down: ['open'], up: ['gu', 'peace', 'wave'], front: ['gu'] };
+const D2_HOFF = { up_R: [-1, -3], up_L: [-1, 2], front_R: [-6, -2], front_L: [-5, 0] };   // 32番の服のときの手のずらし [dy, dx]（512×768 の目もり）
 // デバッグ2版の32番：512×768 の絵を3倍（1536×2304＝いまの枠の4倍）にして返す。ちょうどの倍数なのでドットはにじまない。drawLook などは絵のはばから倍率を出すので、そのまま使える
+//   うでのポーズ（look.pose15 '<右>[.<手>]-<左>[.<手>]'）と手も、manifest.json のとおりに重ねる。服を1つでも着ていれば32番の服、なにも着ていなければ素体
 function composeD2(P, L) {
   const D = P.big.D2, ux = String(L.face || '').startsWith('u:') ? L.face.slice(2) : '', ex = EXPR15[L.face] || {};
-  let e = L.blink ? 'close' : ux || ex.e || ex.m || 'normal'; if (!D.faces[e]) e = 'normal';
+  let e = L.blink ? 'close' : ux || ex.e || ex.m || 'normal'; if (!D['c32n/face_' + e]) e = 'normal';
+  const ag = ARMS15(L.pose15) || ['down', 'down'], hs = handsOfPose(L.pose15), side = {}, ok = ['down', 'up', 'front', 'back'];
+  ['R', 'L'].forEach((s, i) => { const a = ok.includes(ag[i]) ? ag[i] : 'down', h = D2_HANDS[a]?.includes(hs[i]) ? hs[i] : (D2_HANDS[a] || [''])[0]; side[s] = [a, h]; });
+  const wear = L.w15 === 'design' || (L.w15 === 'parts' && Object.values(L.p15 || {}).some(Boolean)), lay = [D['c32n/hair_back']], top = [];
+  if (!wear) {
+    for (const s of 'RL') if (side[s][0] === 'back') lay.push(D[`sotai/arm_back_${s}`]);
+    lay.push(D['sotai/body']);
+    for (const s of 'RL') { const [a, h] = side[s];
+      if (a === 'down') lay.push(D[`sotai/arm_down_${s}_upper`], D[`sotai/arm_down_${s}_fore`], D[`sotai/hand_down_${s}_${h}`]);
+      else if (a !== 'back') { lay.push(D[`sotai/arm_${a}_${s}_upper`]); top.push([D[`sotai/arm_${a}_${s}_fore`]], [D[`sotai/hand_${a}_${s}_${h}`]]); } }
+    lay.push(D['c32n/head_nokubi']);
+  } else {
+    lay.push(side.R[0] === 'down' && side.L[0] === 'down' ? D.bodyCut : D['sotai/body'], D['c32n/head_nokubi'], D['c32n/skirt'], D['c32n/legwear'], D['c32n/torso']);
+    for (const a of new Set([side.R[0], side.L[0]])) if (a !== 'down') lay.push(D['c32n/torso_extra_' + a]);
+    for (const s of 'RL') lay.push(D[`c32n/arm_${side[s][0]}_${s}`]);
+    for (const s of 'RL') { const [a, h] = side[s]; if (a === 'up' || a === 'front') top.push([D[`sotai/hand_${a}_${s}_${h}`], D2_HOFF[`${a}_${s}`]]); }
+    for (const s of 'RL') { const a = side[s][0]; if (a === 'up' || a === 'front') top.push([D[`c32n/arm_${a}_${s}_fore`]]); }
+  }
+  lay.push(D['c32n/hair_front'], D['c32n/face_' + e], (L.items15 || []).includes('c32n_AF') ? D['c32n/acc_AF'] : null);   // 上げた手は頭の小物（ツインテールのリボン）より前
   const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
-  for (const im of [D.hb, D.body, D.head, D.wear, D.hf, D.faces[e], (L.items15 || []).includes('c32n_AF') ? D.acc : null]) if (im) x.drawImage(im, 0, 0, 1536, 2304);
+  for (const im of lay) if (im) x.drawImage(im, 0, 0, 1536, 2304);
+  for (const [im, o] of top) if (im) x.drawImage(im, (o ? o[1] : 0) * 3, (o ? o[0] : 0) * 3, 1536, 2304);
   return c;
 }
 const isBig = (P, id) => !!P.big?.J.chars[id];
@@ -537,11 +559,16 @@ const EXPR15 = { smile: { m: 'smile' }, grin: { e: 'smile', b: 'smile', m: 'smil
 async function loadBig() {
   const J = await (await fetch(BASE15 + 'parts15.json')).json(), IM = {}, files = new Set([J.sotaiBody, ...Object.values(J.wear)]);
   let D2 = null;   // デバッグ2版（?debug2。2026-11-28 くりた「今回の頭身で素体を作る→32番を入れてみる」「3px・しきい値100で進めて」）：32番だけ、新しい頭身の素体の 512×768（3px）の絵で、立ちだけ。色はデザインのまま
-  if (DEBUG2 && J.chars.c32n) {
-    const p = f => image('assets/sotai2/3px/' + f).catch(() => null), faces = {};
-    const [body, hb, head, wear, hf, acc] = await Promise.all(['sotai_body.png', 'c32n/hair_back.png', 'c32n/head_nokubi.png', 'c32n/wear.png', 'c32n/hair_front.png', 'c32n/acc_AF.png'].map(p));
-    await Promise.all(D2_FACES.map(async e => { faces[e] = await p(`c32n/face_${e}.png`); }));
-    D2 = { body, hb, head, wear, hf, acc, faces }; }
+  if (DEBUG2 && J.chars.c32n) {   // 組み方は research/style/sotai2/debug2/manifest.json と check_debug2.py の build() のとおり
+    const names = ['sotai/body', 'c32n/sotai_cut', 'c32n/hair_back', 'c32n/head_nokubi', 'c32n/hair_front', 'c32n/acc_AF', 'c32n/skirt', 'c32n/legwear', 'c32n/torso', ...D2_FACES.map(e => 'c32n/face_' + e)];
+    for (const a of ['up', 'front', 'back']) names.push('c32n/torso_extra_' + a);
+    for (const s of 'RL') { names.push(`sotai/arm_back_${s}`, `sotai/hand_down_${s}_open`, `c32n/arm_back_${s}`);
+      for (const a of ['down', 'up', 'front']) names.push(`sotai/arm_${a}_${s}_upper`, `sotai/arm_${a}_${s}_fore`, `c32n/arm_${a}_${s}`);
+      for (const a of ['up', 'front']) names.push(`c32n/arm_${a}_${s}_fore`);
+      for (const h of D2_HANDS.up) names.push(`sotai/hand_up_${s}_${h}`); names.push(`sotai/hand_front_${s}_gu`); }
+    D2 = {}; await Promise.all(names.map(async n => { D2[n] = await image(`assets/sotai2/d2/${n}.png`).catch(() => null); }));
+    const b = D2['sotai/body'], cut = D2['c32n/sotai_cut'];   // 両うでが立ちで服を着たときの体：sotai_cut の所を消す
+    if (b) { const c = document.createElement('canvas'); c.width = b.width; c.height = b.height; const x = c.getContext('2d'); x.drawImage(b, 0, 0); if (cut) { x.globalCompositeOperation = 'destination-out'; x.drawImage(cut, 0, 0); } D2.bodyCut = c; } }
   const SC = J.shared?.cheek; if (SC) for (const k of Object.keys(SC.kinds)) files.add(SC.path.replace('{kind}', k));
   J.items = J.items || []; for (const it of J.items) for (const k of ['front', 'back']) if (it[k]) files.add(it[k]);   // 小物・装飾品
   const noVivid = new Set([...Object.values(J.chars).filter(C => C.hairNoVivid && C.hairPreset).map(C => C.hairPreset)]);   // デザインの色のままにする髪（chars.<c>.hairNoVivid。32番の白い髪 2026-11-28 くりた「コンペ時の白髪が理想」）
@@ -686,7 +713,7 @@ function widenBottom(B, im, n) {
 }
 const bbOf = (B, im) => { if (!im) return null; B.bb = B.bb || new Map(); if (!B.bb.has(im)) B.bb.set(im, bbox(im)); return B.bb.get(im); };
 function composeBig(P, L) {
-  if (P.big.D2 && L.big === 'c32n' && L.pose15 !== UNIQUE_POSE) return composeD2(P, L);   // デバッグ2版の32番（立ちだけ）
+  if (P.big.D2 && L.big === 'c32n' && L.pose15 !== UNIQUE_POSE) return composeD2(P, L);   // デバッグ2版の32番（うでのポーズと手も）
   { const U = P.big.J.chars[L.big]?.uniquePose, im = U?.img && L.pose15 === UNIQUE_POSE && P.big.IM[U.img];   // そのキャラだけのポーズ：1まい絵だけ
     if (im) { const [w, h] = P.big.J.size, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0); return c; } }
   const B = P.big, J = B.J, C = J.chars[L.big], [W, H] = J.size, o = C.offset || [0, 0], design = L.w15 === 'design' && C.design && !C.wears, fo = design ? [0, 0] : o;
