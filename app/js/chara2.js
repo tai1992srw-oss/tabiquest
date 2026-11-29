@@ -463,7 +463,7 @@ const BASE15 = 'assets/chara15/';
 const DEBUG2 = typeof location !== 'undefined' && new URLSearchParams(location.search).has('debug2');   // デバッグ2版：新しい頭身の素体のためし（32番だけ）
 const D2_FACES = ['normal', 'smile', 'egao', 'close', 'wink', 'surprise', 'trouble', 'shy', 'angry', 'jito', 'moji'];   // egao：目を開いた笑顔（表情えらびの「笑顔」smile。「にっこり」grin は smile の絵）
 const D2_HANDS = { down: ['open'], up: ['gu', 'peace', 'wave'], front: ['gu'], banzai: ['open'] };   // banzai：両うでを肩からまっすぐ上げるバンザイ（2026-11-30 くりた OK。手はパーだけ）
-const D2_PRESETS = [['banzai-banzai', 'バンザイ'], ['up.peace-down', 'ピース'], ['up.wave-down', 'はーい'], ['up.peace-up.peace', '両手でピース'], ['up.wave-up.wave', '両手ではーい'], ['up.peace-front', 'ピース＋むねの前'], ['up.wave-front', 'はーい＋むねの前']];
+const D2_PRESETS = [['up.peace-down', 'ピース'], ['up.wave-down', 'はーい'], ['banzai-banzai', 'バンザイ'], ['front-front', 'わくわく'], ['back-back', 'おすまし'], ['up.peace-front', 'ピース＋むねの前'], ['up-down', 'ガッツポーズ']];   // よく使うポーズを、この順に（2026-11-30 くりた OK。案_ポーズの並び.png、両手でピースはぬく）。ほかは「細かく変える」で作る
 const D2_HOFF = { up_R: [-1, -3], up_L: [-1, 2], front_R: [-6, -2], front_L: [-5, 0], banzai_R: [0, -12], banzai_L: [1, 11] };   // 32番の服のときの手のずらし [dy, dx]（512×768 の目もり）
 // デバッグ2版の32番：512×768 の絵を3倍（1536×2304＝いまの枠の4倍）にして返す。ちょうどの倍数なのでドットはにじまない。drawLook などは絵のはばから倍率を出すので、そのまま使える
 //   うでのポーズ（look.pose15 '<右>[.<手>]-<左>[.<手>]'）と手も、manifest.json のとおりに重ねる。服を1つでも着ていれば32番の服、なにも着ていなければ素体
@@ -474,6 +474,23 @@ function d2Blink(D, e) {   // いまの顔の目の帯だけを「目を閉じ�
   const c = document.createElement('canvas'); c.width = f.width; c.height = f.height; const x = c.getContext('2d'), [y0, y1] = D2_BLINK;
   x.drawImage(f, 0, 0); x.clearRect(0, y0, c.width, y1 - y0); x.drawImage(cl, 0, y0, c.width, y1 - y0, 0, y0, c.width, y1 - y0);
   return (D[k] = c); }
+// デバッグ2版の髪の色（2026-11-30 くりた OK：案_髪の色を変える_2.png）：髪の部品だけ、線（こい色）はそのまま、ほかは明るさで、プリセットの5色＋ハイライトを白へ7割寄せた色の帯に置きかえる
+const HAIR_EXTRA = { '水色': ['#2A4A63', '#3A6283', '#6FA8D6', '#9CCBF0', '#CBE7FF'], 'ミント': ['#22504A', '#2F6B62', '#5FB3A4', '#8ED8C9', '#C4F5EA'], 'ラベンダー': ['#4A3F66', '#5F5283', '#9C8CCB', '#C2B4EC', '#E6DDFF'], 'ミルクティー': ['#5A4234', '#735644', '#B8977E', '#D8BBA2', '#F2DFCC'],
+  'オレンジ': ['#5E2A12', '#7A3818', '#D06A2E', '#F29550', '#FFC48F'], 'ワイン': ['#3A0F1C', '#4E1526', '#82283F', '#A8435C', '#D98096'], 'ネイビー': ['#121A33', '#1A2546', '#2E3F73', '#465C9C', '#7F93CC'], 'グレージュ': ['#47413C', '#5C5550', '#958C84', '#BDB4AB', '#E2DAD2'] };
+function d2Hair(P, D, n, preset) {
+  const pre = P.big.J.hairRaw?.[preset], im = D[n]; if (!pre || !im) return im;
+  const k = n + '|' + preset; if (D._hair?.[k]) return D._hair[k]; D._hair = D._hair || {};
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), u = d.data, lum = i => u[i] * .299 + u[i + 1] * .587 + u[i + 2] * .114, hist = new Uint32Array(256); let cnt = 0;
+  for (let i = 0; i < u.length; i += 4) if (u[i + 3] && lum(i) >= 45) { hist[Math.round(lum(i))]++; cnt++; }
+  if (!cnt) return (D._hair[k] = im);
+  const pct = q => { let a = 0; for (let v = 0; v < 256; v++) { a += hist[v]; if (a >= cnt * q) return v; } return 255; }, lo = pct(.01), hi = pct(.995);
+  const rgb = h => [1, 3, 5].map(j => parseInt(h.slice(j, j + 2), 16)), st = ['shadow2', 'shadow1', 'base', 'light', 'highlight'].map(t => rgb(pre[t])).sort((a, b) => (a[0] * .299 + a[1] * .587 + a[2] * .114) - (b[0] * .299 + b[1] * .587 + b[2] * .114));
+  st.push(st[4].map(v => v + (255 - v) * .7)); const pos = [0, .25, .5, .75, .9, 1];
+  for (let i = 0; i < u.length; i += 4) { if (!u[i + 3]) continue; const L0 = lum(i); if (L0 < 45) continue;
+    const t = Math.min(1, Math.max(0, (L0 - lo) / Math.max(hi - lo, 1))); let j = 0; while (j < 4 && t > pos[j + 1]) j++; const f = (t - pos[j]) / (pos[j + 1] - pos[j]);
+    for (let ch = 0; ch < 3; ch++) u[i + ch] = Math.round(st[j][ch] + (st[j + 1][ch] - st[j][ch]) * f); }
+  x.putImageData(d, 0, 0); return (D._hair[k] = c); }
 function composeD2(P, L) {
   const D = P.big.D2, ux = String(L.face || '').startsWith('u:') ? L.face.slice(2) : '', ex = EXPR15[L.face] || {};
   let e = ux || (L.face === 'smile' ? 'egao' : '') || ex.e || ex.m || 'normal'; if (!D['c32n/face_' + e]) e = 'normal';
@@ -484,7 +501,8 @@ function composeD2(P, L) {
   // 着ている部品（2026-11-30 くりた OK：上・スカート・くつ下・くつを部品ごとに）。5-2 の服の部品（c5_2.uniform.*）を着ているときだけ、その 3px の部品を出す。組み方は sotai2/wear32_kigae/check_kigae.py の build()
   const p = L.w15 === 'parts' ? L.p15 || {} : {}, all = L.w15 === 'design', W = {
     top: all || p.top === 'c5_2.uniform.top', skirt: all || p.bottom === 'c5_2.uniform.bottom', socks: all || p.socks === 'c5_2.uniform.socks', shoes: all || p.shoes === 'c5_2.uniform.shoes' };
-  const lay = [D['c32n/hair_back']], top = [];
+  const hp = L.h15 && L.h15 !== P.big.J.chars.c5_2?.hairPreset ? L.h15 : '', HB = hp ? d2Hair(P, D, 'c32n/hair_back', hp) : D['c32n/hair_back'], HF = hp ? d2Hair(P, D, 'c32n/hair_front', hp) : D['c32n/hair_front'];   // 髪の色（えらんでいないとき・デザインの色のときは、そのまま）
+  const lay = [HB], top = [];
   if (!W.top) for (const s of 'RL') if (side[s][0] === 'back') lay.push(D[`sotai/arm_back_${s}`]);
   const bz = side.R[0] === 'banzai';   // バンザイ：うでと手は、ぜんぶ頭・髪・リボン・顔・小物より上（くりた「うでを前に」）
   lay.push(W.top && bz ? D.bodyCutBanzai : W.top && side.R[0] === 'down' && side.L[0] === 'down' ? D.bodyCut : D['sotai/body']);   // 上を着て両うでが立ちのときは、こしの横のはみ出しを消した体
@@ -505,7 +523,7 @@ function composeD2(P, L) {
     for (const s of 'RL') { const [a, h] = side[s]; if (a === 'up' || a === 'front') top.push([D[`sotai/hand_${a}_${s}_${h}`], D2_HOFF[`${a}_${s}`]]); }
     for (const s of 'RL') { const a = side[s][0]; if (a === 'up' || a === 'front') top.push([D[`c32n/arm_${a}_${s}_fore`]]); }
   }
-  lay.push(D[e === 'shy' || e === 'moji' ? 'c32n/cheek_shy' : 'c32n/cheek_normal'], D['c32n/hair_front'], faceImg, (L.items15 || []).includes('c5_2_AF') ? D['c32n/acc_AF'] : null);   // ほおは前髪の下（照れ・もじもじは照れのほお）。上げた手は頭の小物（ツインテールのリボン）より前
+  lay.push(D[e === 'shy' || e === 'moji' ? 'c32n/cheek_shy' : 'c32n/cheek_normal'], HF, faceImg, (L.items15 || []).includes('c5_2_AF') ? D['c32n/acc_AF'] : null);   // ほおは前髪の下（照れ・もじもじは照れのほお）。上げた手は頭の小物（ツインテールのリボン）より前
   const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
   for (const im of lay) if (im) x.drawImage(im, 0, 0, 1536, 2304);
   for (const [im, o] of top) if (im) x.drawImage(im, (o ? o[1] : 0) * 3, (o ? o[0] : 0) * 3, 1536, 2304);
@@ -588,8 +606,8 @@ export const bigHands = (P, L, side) => { const J = P.big?.J;
   const hs = (J.arms.hands?.[a] || []).filter(h => h === 'gu' || handOk(J, PZ.A, a, side, h)); return hs.length > 1 ? hs.map(h => [h, J.arms.handNames?.[h] || h]) : []; };
 // えらべるポーズ：[番号, 名前]（プリセット。いまの服で着られる物だけ）。はじめは「立ち」（''）
 export const bigPoses = (P, L) => { const J = P.big?.J; if (!J) return []; const out = [];
-  for (const [v, n] of J.arms?.presets || []) { if (v === 'down-down') continue; if (isD2(P, L) || poseOf(P, { ...L, pose15: v })) out.push([v, n]); }
-  if (isD2(P, L)) out.push(...D2_PRESETS);   // デバッグ2版の32番：ピース・はーいの入ったポーズ（2026-11-29 くりた「パーもチョキも実装されてない」）
+  if (isD2(P, L)) out.push(...D2_PRESETS);
+  else for (const [v, n] of J.arms?.presets || []) { if (v === 'down-down') continue; if (poseOf(P, { ...L, pose15: v })) out.push([v, n]); }   // デバッグ2版の32番：ピース・はーいの入ったポーズ（2026-11-29 くりた「パーもチョキも実装されてない」）
   const U = J.chars[L.big]?.uniquePose; if (U?.img && P.big.IM[U.img]) out.push([UNIQUE_POSE, U.name || 'とくべつなポーズ']);   // そのキャラだけのポーズ（1まい絵）
   return out.length ? [['', '立ち'], ...out] : []; };
 // そのキャラだけのポーズ（2026-11-28。31番〜）：chars.<c>.uniquePose ＝ { img, name }。384×576 の1まい絵で、着せかえ・表情・髪の色はなし（絵のまま）。look.pose15 ＝ 'unique' のとき、体・服・頭・顔のかわりに、この1まいだけをかく
@@ -618,6 +636,8 @@ async function loadBig() {
     if (b) { D2.bodyCut = cutBody(D2['c32n/sotai_cut']); D2.bodyCutBanzai = cutBody(D2['c32n/sotai_cut_banzai']); } }
   const SC = J.shared?.cheek; if (SC) for (const k of Object.keys(SC.kinds)) files.add(SC.path.replace('{kind}', k));
   J.items = J.items || []; for (const it of J.items) for (const k of ['front', 'back']) if (it[k]) files.add(it[k]);   // 小物・装飾品
+  for (const [k, v] of Object.entries(HAIR_EXTRA)) if (!J.hairPresets[k]) J.hairPresets[k] = { line: '#211012', shadow2: v[0], shadow1: v[1], base: v[2], light: v[3], highlight: v[4] };   // 足した髪の色（2026-11-30 くりた「色数もっと増やしたい」）
+  J.hairRaw = JSON.parse(JSON.stringify(J.hairPresets));   // あざやかにする前の色（デバッグ2版の髪は、こちらで染める）
   const noVivid = new Set([...Object.values(J.chars).filter(C => C.hairNoVivid && C.hairPreset).map(C => C.hairPreset)]);   // デザインの色のままにする髪（chars.<c>.hairNoVivid。32番の白い髪 2026-11-28 くりた「コンペ時の白髪が理想」）
   for (const k of Object.keys(J.hairPresets || {})) if (!noVivid.has(k)) J.hairPresets[k] = vividHair(J.hairPresets[k]);   // 髪の色を案A（あざやか）に
   J.hairPresets._base = vividHair(J.colors.hair);   // プリセットのない子（キャラ0）の元の色も、案A に

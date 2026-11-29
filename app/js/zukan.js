@@ -175,6 +175,7 @@ export function openViewer({ cardId, preview, onClose, posing = false }) {
   // 下の列：ポーズと表情は、いまの見た目のままの小さな絵。光は記号（光・グロー・明るさを1列に並べる）
   const opt = (attr, v, name, inner, cls = '') => `<button class="opt ${cls}" data-${attr}="${v}" aria-pressed="false"><i aria-hidden="true">${inner}</i>${name}</button>`;
   const orbs = (attr, list) => list.map(([v, n, c]) => opt(attr, v, n, `<b class="orb ${c}"></b>`)).join('');
+  let poseMore = false;   // ポーズの「細かく変える」（右うで・左うで・手）を開いているか（2026-11-30 くりた：よく使うポーズを先に、細かくはたたむ）
   function fillStrip() {
     strip.setAttribute('aria-label', MODES.find(m => m[0] === mode)[1]);
     cam.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
@@ -188,12 +189,13 @@ export function openViewer({ cardId, preview, onClose, posing = false }) {
         // プリセットの欄（名前のついたポーズ）と、細かくいじれる欄（右うで・左うでの角度を、それぞれえらぶ）。2026-11-27 くりた
         const ang = bigArmAngles(P, base), [r, l] = armsOfPose(ph.pose15), [hr, hl] = handsOfPose(ph.pose15), pv = (rr, ll, h1 = '', h2 = '') => poseStr(rr, ll, h1, h2) || undefined;
         const cur = { ...base, pose15: ph.pose15 }, hR = bigHands(P, cur, 'R'), hL = bigHands(P, cur, 'L');   // 手（グー・ピース・はーい）：手をかえられる服と角度のときだけ
-        const uq = list.filter(([v]) => v === UNIQUE_POSE), ls = list.filter(([v]) => v !== UNIQUE_POSE);   // そのキャラだけのポーズは「固有」の欄に（2026-11-28 くりた）
+        const uq = list.filter(([v]) => v === UNIQUE_POSE), ls = list.filter(([v]) => v !== UNIQUE_POSE), open = poseMore || !list.some(([v]) => v === (ph.pose15 || ''));   // プリセットにないポーズのときは、はじめから開く   // そのキャラだけのポーズは「固有」の欄に（2026-11-28 くりた）
         strip.innerHTML = list.length ? `<span class="gl">ポーズ</span>${ls.map(([v, n]) => opt('pose15', v, n, '<canvas></canvas>', 'pose')).join('')}`
           + (uq.length ? `<span class="gl">固有</span>${uq.map(([v, n]) => opt('pose15', v, n, '<canvas></canvas>', 'pose')).join('')}` : '')
-          + (ang.length ? `<span class="gl">右うで</span>${ang.map(([a, n]) => opt('armr', a, n, '<canvas></canvas>', 'pose arm')).join('')}<span class="gl">左うで</span>${ang.map(([a, n]) => opt('arml', a, n, '<canvas></canvas>', 'pose arm')).join('')}` : '')
+          + ((ang.length || hR.length || hL.length) ? opt('more', '1', poseMore ? '細かく ▾' : '細かく ▸', '<b class="orb more">⋯</b>', 'more') : '')
+          + (!open ? '' : (ang.length ? `<span class="gl">右うで</span>${ang.map(([a, n]) => opt('armr', a, n, '<canvas></canvas>', 'pose arm')).join('')}<span class="gl">左うで</span>${ang.map(([a, n]) => opt('arml', a, n, '<canvas></canvas>', 'pose arm')).join('')}` : '')
           + (hR.length ? `<span class="gl">右手</span>${hR.map(([h, n]) => opt('handr', h, n, '<canvas></canvas>', 'pose arm')).join('')}` : '')
-          + (hL.length ? `<span class="gl">左手</span>${hL.map(([h, n]) => opt('handl', h, n, '<canvas></canvas>', 'pose arm')).join('')}` : '')
+          + (hL.length ? `<span class="gl">左手</span>${hL.map(([h, n]) => opt('handl', h, n, '<canvas></canvas>', 'pose arm')).join('')}` : ''))
           : '<span class="gl">この服では、ポーズはまだえらべません</span>';
         strip.querySelectorAll('.opt.pose').forEach(b => { const d = b.dataset, v = d.pose15 !== undefined ? d.pose15 || undefined : d.armr ? pv(d.armr, l, '', hl) : d.arml ? pv(r, d.arml, hr, '') : d.handr ? pv(r, l, d.handr, hl) : pv(r, l, hr, d.handl); drawLook(b.querySelector('canvas'), P, { ...base, pose15: v }, 'bust'); }); marks(); }).catch(() => {});
       return;
@@ -330,6 +332,7 @@ export function openViewer({ cardId, preview, onClose, posing = false }) {
       turnRaf = requestAnimationFrame(step);
     }
     else if (['tilt', 'turn', 'lean', 'wind'].some(q => b.dataset[q] !== undefined)) { const k = ['tilt', 'turn', 'lean', 'wind'].find(q => b.dataset[q] !== undefined); ph[k] = +b.dataset[k]; if (!ph[k]) delete ph[k]; sync(); paint(); }
+    else if (b.dataset.more !== undefined) { poseMore = !poseMore; paint(); }
     else if (b.dataset.pose15 !== undefined) { if (b.dataset.pose15) ph.pose15 = b.dataset.pose15; else delete ph.pose15; sync(); paint(); }
     else if (['armr', 'arml', 'handr', 'handl'].some(k => b.dataset[k] !== undefined)) {   // 細かくいじれる欄：片方のうで・手だけ変える（うでの角度を変えたら、その側の手はグーにもどす）
       const d = b.dataset, [r, l] = armsOfPose(ph.pose15), [hr, hl] = handsOfPose(ph.pose15);

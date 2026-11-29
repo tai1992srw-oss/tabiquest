@@ -785,3 +785,5 @@ body.du-open{overflow:hidden}
 .savepick button small{font:700 11.5px/1.4 var(--sans);opacity:.8}
 .savepick button[data-s=plain]{background:#EFEAF8;color:#2B2A4C}
 .savepick .sp-x{min-height:44px;align-items:center;background:none;color:#2B2A4C;font-weight:700;font-size:14px}
+.cam .orb.more{background:none;width:auto;height:auto;margin:0;transform:translate(-50%,-50%);font-size:20px;font-weight:900;color:rgba(255,253,248,.85)}
+.viewer .cam .opt.pose,.viewer .cam .opt.more{width:auto;min-width:52px}
