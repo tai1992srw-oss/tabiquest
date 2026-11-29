@@ -398,7 +398,8 @@ export function drawLook(cv, P, L, kind = 'body') {
 }
 // ホーム用：色のついたコマの絵（1コマ。fw・fh つき）
 export function frameCanvas(P, L) {
-  const im = compose(P, L), k = im.width / P.J.size[0], c = document.createElement('canvas'); c.width = FRAME[0] * k; c.height = FRAME[1] * k; c.getContext('2d').drawImage(im, OFF[0] * k, OFF[1] * k);
+  const im = compose(P, L), dv = im.d2 || 1, k = im.width / dv / P.J.size[0], c = document.createElement('canvas'); c.width = FRAME[0] * k; c.height = FRAME[1] * k;   // dv：デバッグ2版の32番は3倍の絵なので、もとの 512×768 にもどしてわたす（大きすぎると撮影画面でちぢめたときにドットがとんで、砂あらしのようになる）
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(im, OFF[0] * k, OFF[1] * k, im.width / dv, im.height / dv);
   return Object.assign(c, { fw: c.width, fh: c.height, frames: 1, k });   // 顔が2倍のときは 544×752
 }
 // カード用：色番号の絵（R＝番号、A＝ある・なし）と、その色の表。コマは frames 個ならべる（ポーズは1つなので、どのコマも同じ絵）
@@ -468,7 +469,7 @@ function composeD2(P, L) {
   const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
   for (const im of lay) if (im) x.drawImage(im, 0, 0, 1536, 2304);
   for (const [im, o] of top) if (im) x.drawImage(im, (o ? o[1] : 0) * 3, (o ? o[0] : 0) * 3, 1536, 2304);
-  return c;
+  c.d2 = 3; return c;   // 3倍の絵のしるし（frameCanvas がもとの大きさにもどす）
 }
 const isBig = (P, id) => !!P.big?.J.chars[id];
 export const WEAR15_PARTS = [['top', 'トップス'], ['bottom', 'ボトムス'], ['shoes', 'くつ'], ['socks', 'くつ下'], ['legs', 'タイツ']];   // legs：タイツ（2026-11-28 くりた。新しい部品。体のすぐ上）。socks：くつ下（2026-11-28 くりた「靴と靴下、別にしない？」。足の先まで描いた物。タイツの上・くつの下）
