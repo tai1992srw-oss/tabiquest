@@ -446,7 +446,7 @@ export function applyParts(P, ch, st) {
 //   重ねる順：後ろ髪 → 素体の体 → 頭 → 服（ボトムス → くつ → トップス）→ 前髪 → ほお（全キャラ共通）→ 目 → まゆ → 口
 const BASE15 = 'assets/chara15/';
 const DEBUG2 = typeof location !== 'undefined' && new URLSearchParams(location.search).has('debug2');   // デバッグ2版：新しい頭身の素体のためし（32番だけ）
-const D2_FACES = ['normal', 'smile', 'close', 'wink', 'surprise', 'trouble', 'shy', 'angry', 'jito', 'moji'];
+const D2_FACES = ['normal', 'smile', 'egao', 'close', 'wink', 'surprise', 'trouble', 'shy', 'angry', 'jito', 'moji'];   // egao：目を開いた笑顔（表情えらびの「笑顔」smile。「にっこり」grin は smile の絵）
 const D2_HANDS = { down: ['open'], up: ['gu', 'peace', 'wave'], front: ['gu'] };
 const D2_PRESETS = [['up.peace-down', 'ピース'], ['up.wave-down', 'はーい'], ['up.peace-up.peace', '両手でピース'], ['up.wave-up.wave', '両手ではーい'], ['up.peace-front', 'ピース＋むねの前'], ['up.wave-front', 'はーい＋むねの前']];
 const D2_HOFF = { up_R: [-1, -3], up_L: [-1, 2], front_R: [-6, -2], front_L: [-5, 0] };   // 32番の服のときの手のずらし [dy, dx]（512×768 の目もり）
@@ -454,7 +454,7 @@ const D2_HOFF = { up_R: [-1, -3], up_L: [-1, 2], front_R: [-6, -2], front_L: [-5
 //   うでのポーズ（look.pose15 '<右>[.<手>]-<左>[.<手>]'）と手も、manifest.json のとおりに重ねる。服を1つでも着ていれば32番の服、なにも着ていなければ素体
 function composeD2(P, L) {
   const D = P.big.D2, ux = String(L.face || '').startsWith('u:') ? L.face.slice(2) : '', ex = EXPR15[L.face] || {};
-  let e = L.blink ? 'close' : ux || ex.e || ex.m || 'normal'; if (!D['c32n/face_' + e]) e = 'normal';
+  let e = L.blink ? 'close' : ux || (L.face === 'smile' ? 'egao' : '') || ex.e || ex.m || 'normal'; if (!D['c32n/face_' + e]) e = 'normal';
   const ag = ARMS15(L.pose15) || ['down', 'down'], hs = handsOfPose(L.pose15), side = {}, ok = ['down', 'up', 'front', 'back'];
   ['R', 'L'].forEach((s, i) => { const a = ok.includes(ag[i]) ? ag[i] : 'down', h = D2_HANDS[a]?.includes(hs[i]) ? hs[i] : (D2_HANDS[a] || [''])[0]; side[s] = [a, h]; });
   const wear = L.w15 === 'design' || (L.w15 === 'parts' && Object.values(L.p15 || {}).some(Boolean)), lay = [D['c32n/hair_back']], top = [];
