@@ -448,6 +448,7 @@ const BASE15 = 'assets/chara15/';
 const DEBUG2 = typeof location !== 'undefined' && new URLSearchParams(location.search).has('debug2');   // デバッグ2版：新しい頭身の素体のためし（32番だけ）
 const D2_FACES = ['normal', 'smile', 'close', 'wink', 'surprise', 'trouble', 'shy', 'angry', 'jito', 'moji'];
 const D2_HANDS = { down: ['open'], up: ['gu', 'peace', 'wave'], front: ['gu'] };
+const D2_PRESETS = [['up.peace-down', 'ピース'], ['up.wave-down', 'はーい'], ['up.peace-up.peace', '両手でピース'], ['up.wave-up.wave', '両手ではーい'], ['up.peace-front', 'ピース＋むねの前'], ['up.wave-front', 'はーい＋むねの前']];
 const D2_HOFF = { up_R: [-1, -3], up_L: [-1, 2], front_R: [-6, -2], front_L: [-5, 0] };   // 32番の服のときの手のずらし [dy, dx]（512×768 の目もり）
 // デバッグ2版の32番：512×768 の絵を3倍（1536×2304＝いまの枠の4倍）にして返す。ちょうどの倍数なのでドットはにじまない。drawLook などは絵のはばから倍率を出すので、そのまま使える
 //   うでのポーズ（look.pose15 '<右>[.<手>]-<左>[.<手>]'）と手も、manifest.json のとおりに重ねる。服を1つでも着ていれば32番の服、なにも着ていなければ素体
@@ -547,17 +548,21 @@ function poseOf(P, L) {
   return { r: ag[0], l: ag[1], A, h: { R: handOk(J, A, ag[0], 'R', hr) ? hr : '', L: handOk(J, A, ag[1], 'L', hl) ? hl : '' } };
 }
 // えらべる手：[手, 名前]（その角度で、いまの服で手をかえられるときだけ。はじめのグーもふくむ）
-export const bigHands = (P, L, side) => { const J = P.big?.J, PZ = J?.arms && poseOf(P, L); if (!PZ) return []; const a = side === 'R' ? PZ.r : PZ.l;
+const isD2 = (P, L) => !!(P.big?.D2 && L?.big === 'c32n');   // デバッグ2版の32番：手とポーズは D2_HANDS のとおり（服のデータを見ない）
+export const bigHands = (P, L, side) => { const J = P.big?.J;
+  if (isD2(P, L)) { const a = (ARMS15(L.pose15) || ['down', 'down'])[side === 'R' ? 0 : 1], hs = D2_HANDS[a] || []; return hs.length > 1 ? hs.map(h => [h, J.arms?.handNames?.[h] || h]) : []; }
+  const PZ = J?.arms && poseOf(P, L); if (!PZ) return []; const a = side === 'R' ? PZ.r : PZ.l;
   const hs = (J.arms.hands?.[a] || []).filter(h => h === 'gu' || handOk(J, PZ.A, a, side, h)); return hs.length > 1 ? hs.map(h => [h, J.arms.handNames?.[h] || h]) : []; };
 // えらべるポーズ：[番号, 名前]（プリセット。いまの服で着られる物だけ）。はじめは「立ち」（''）
 export const bigPoses = (P, L) => { const J = P.big?.J; if (!J) return []; const out = [];
-  for (const [v, n] of J.arms?.presets || []) { if (v === 'down-down') continue; if (poseOf(P, { ...L, pose15: v })) out.push([v, n]); }
+  for (const [v, n] of J.arms?.presets || []) { if (v === 'down-down') continue; if (isD2(P, L) || poseOf(P, { ...L, pose15: v })) out.push([v, n]); }
+  if (isD2(P, L)) out.push(...D2_PRESETS);   // デバッグ2版の32番：ピース・はーいの入ったポーズ（2026-11-29 くりた「パーもチョキも実装されてない」）
   const U = J.chars[L.big]?.uniquePose; if (U?.img && P.big.IM[U.img]) out.push([UNIQUE_POSE, U.name || 'とくべつなポーズ']);   // そのキャラだけのポーズ（1まい絵）
   return out.length ? [['', '立ち'], ...out] : []; };
 // そのキャラだけのポーズ（2026-11-28。31番〜）：chars.<c>.uniquePose ＝ { img, name }。384×576 の1まい絵で、着せかえ・表情・髪の色はなし（絵のまま）。look.pose15 ＝ 'unique' のとき、体・服・頭・顔のかわりに、この1まいだけをかく
 export const UNIQUE_POSE = 'unique';
 // うでの角度の一覧（細かくえらぶ欄）：[角度, 名前]。いまの服で着られないときは []
-export const bigArmAngles = (P, L) => { const J = P.big?.J; if (!J?.arms || !poseOf(P, { ...L, pose15: 'up-up' })) return []; return J.arms.angles.map(a => [a, J.arms.names?.[a] || a]); };
+export const bigArmAngles = (P, L) => { const J = P.big?.J; if (!J?.arms || !(isD2(P, L) || poseOf(P, { ...L, pose15: 'up-up' }))) return []; return J.arms.angles.map(a => [a, J.arms.names?.[a] || a]); };
 export const armsOfPose = v => ARMS15(v) || ['down', 'down'];
 // 表情（FACES の id）を、顔の部品ごとの表情（faceParts.exprs）にする。e：目、b：まゆ、m：口（ないときは ふだん）
 const EXPR15 = { smile: { m: 'smile' }, grin: { e: 'smile', b: 'smile', m: 'smile' }, close: { e: 'close', b: 'close', m: 'close' }, wink: { e: 'wink', b: 'wink', m: 'wink' },
