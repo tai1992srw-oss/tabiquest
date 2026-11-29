@@ -472,16 +472,19 @@ function composeD2(P, L) {
   let e = L.blink ? 'close' : ux || (L.face === 'smile' ? 'egao' : '') || ex.e || ex.m || 'normal'; if (!D['c32n/face_' + e]) e = 'normal';
   const ag = ARMS15(L.pose15) || ['down', 'down'], hs = handsOfPose(L.pose15), side = {}, ok = ['down', 'up', 'front', 'back'];
   ['R', 'L'].forEach((s, i) => { const a = ok.includes(ag[i]) ? ag[i] : 'down', h = D2_HANDS[a]?.includes(hs[i]) ? hs[i] : (D2_HANDS[a] || [''])[0]; side[s] = [a, h]; });
-  const wear = L.w15 === 'design' || (L.w15 === 'parts' && Object.values(L.p15 || {}).some(Boolean)), lay = [D['c32n/hair_back']], top = [];
-  if (!wear) {
-    for (const s of 'RL') if (side[s][0] === 'back') lay.push(D[`sotai/arm_back_${s}`]);
-    lay.push(D['sotai/body']);
-    for (const s of 'RL') { const [a, h] = side[s];
-      if (a === 'down') lay.push(D[`sotai/arm_down_${s}_upper`], D[`sotai/arm_down_${s}_fore`], D[`sotai/hand_down_${s}_${h}`]);
-      else if (a !== 'back') { lay.push(D[`sotai/arm_${a}_${s}_upper`]); top.push([D[`sotai/arm_${a}_${s}_fore`]], [D[`sotai/hand_${a}_${s}_${h}`]]); } }
-    lay.push(D['c32n/head_nokubi']);
-  } else {
-    lay.push(side.R[0] === 'down' && side.L[0] === 'down' ? D.bodyCut : D['sotai/body'], D['c32n/head_nokubi'], D['c32n/skirt'], D['c32n/legwear'], D['c32n/torso']);
+  // 着ている部品（2026-11-30 くりた OK：上・スカート・くつ下・くつを部品ごとに）。5-2 の服の部品（c5_2.uniform.*）を着ているときだけ、その 3px の部品を出す。組み方は sotai2/wear32_kigae/check_kigae.py の build()
+  const p = L.w15 === 'parts' ? L.p15 || {} : {}, all = L.w15 === 'design', W = {
+    top: all || p.top === 'c5_2.uniform.top', skirt: all || p.bottom === 'c5_2.uniform.bottom', socks: all || p.socks === 'c5_2.uniform.socks', shoes: all || p.shoes === 'c5_2.uniform.shoes' };
+  const lay = [D['c32n/hair_back']], top = [];
+  if (!W.top) for (const s of 'RL') if (side[s][0] === 'back') lay.push(D[`sotai/arm_back_${s}`]);
+  lay.push(W.top && side.R[0] === 'down' && side.L[0] === 'down' ? D.bodyCut : D['sotai/body']);   // 上を着て両うでが立ちのときは、こしの横のはみ出しを消した体
+  if (W.socks) lay.push(D['c32n/socks']); if (W.shoes) lay.push(D['c32n/shoes']); if (W.skirt) lay.push(D['c32n/skirt']);
+  if (!W.top) for (const s of 'RL') { const [a, h] = side[s];   // 上を着ていないとき：素体のうでと手
+    if (a === 'down') lay.push(D[`sotai/arm_down_${s}_upper`], D[`sotai/arm_down_${s}_fore`], D[`sotai/hand_down_${s}_${h}`]);
+    else if (a !== 'back') { lay.push(D[`sotai/arm_${a}_${s}_upper`]); top.push([D[`sotai/arm_${a}_${s}_fore`]], [D[`sotai/hand_${a}_${s}_${h}`]]); } }
+  lay.push(D['c32n/head_nokubi']);
+  if (W.top) {   // 上（リボンまでの胴）＋その角度の胴のたし＋服のうで。手は handOffset でずらした素体の手、そのあと服のうでの先
+    lay.push(D['c32n/torso']);
     for (const a of new Set([side.R[0], side.L[0]])) if (a !== 'down') lay.push(D['c32n/torso_extra_' + a]);
     for (const s of 'RL') lay.push(D[`c32n/arm_${side[s][0]}_${s}`]);
     for (const s of 'RL') { const [a, h] = side[s]; if (a === 'up' || a === 'front') top.push([D[`sotai/hand_${a}_${s}_${h}`], D2_HOFF[`${a}_${s}`]]); }
@@ -587,7 +590,7 @@ async function loadBig() {
   const J = await (await fetch(BASE15 + 'parts15.json')).json(), IM = {}, files = new Set([J.sotaiBody, ...Object.values(J.wear)]);
   let D2 = null;   // デバッグ2版（?debug2。2026-11-28 くりた「今回の頭身で素体を作る→32番を入れてみる」「3px・しきい値100で進めて」）：32番だけ、新しい頭身の素体の 512×768（3px）の絵で、立ちだけ。色はデザインのまま
   if (DEBUG2 && J.chars.c5_2) {   // 組み方は research/style/sotai2/debug2/manifest.json と check_debug2.py の build() のとおり
-    const names = ['sotai/body', 'c32n/sotai_cut', 'c32n/cheek_normal', 'c32n/cheek_shy', 'c32n/pose_unique', 'c32n/hair_back', 'c32n/head_nokubi', 'c32n/hair_front', 'c32n/acc_AF', 'c32n/skirt', 'c32n/legwear', 'c32n/torso', ...D2_FACES.map(e => 'c32n/face_' + e)];
+    const names = ['sotai/body', 'c32n/sotai_cut', 'c32n/cheek_normal', 'c32n/cheek_shy', 'c32n/pose_unique', 'c32n/hair_back', 'c32n/head_nokubi', 'c32n/hair_front', 'c32n/acc_AF', 'c32n/skirt', 'c32n/socks', 'c32n/shoes', 'c32n/torso', ...D2_FACES.map(e => 'c32n/face_' + e)];
     for (const a of ['up', 'front', 'back']) names.push('c32n/torso_extra_' + a);
     for (const s of 'RL') { names.push(`sotai/arm_back_${s}`, `sotai/hand_down_${s}_open`, `c32n/arm_back_${s}`);
       for (const a of ['down', 'up', 'front']) names.push(`sotai/arm_${a}_${s}_upper`, `sotai/arm_${a}_${s}_fore`, `c32n/arm_${a}_${s}`);
