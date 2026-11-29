@@ -112,6 +112,7 @@ export const firstLook = P => !SMALL ? bigLook(P, P.big.ids[0]) : ({ ...Object.f
 // 見た目をととのえる（前のキャラの見た目や、欠けた項目は、はじめの見た目で埋める）
 // id の切りかえ（2026-11-30 くりた「出席番号はなくす。コンペの番号-その中の番号で呼ぶ」）：前の id で残っている見た目（ホーム・カード・コーデ）を、新しい id に読みかえる
 const RENAME15 = { c31n: 'c5_1', c32n: 'c5_2', c33n: 'c5_3' };
+const BOTSU15 = 'c5_2';   // ボツにして部品ごと消した子（2026-11-30 くりた「部品ごと消す」）の見た目・カードは、この子にかえて出す
 const RENAME15_HAIR = { '31番のデザイン': '5-1のデザイン', '32番のデザイン': '5-2のデザイン', '33番のデザイン': '5-3のデザイン' };
 const ren = s => { const m = String(s).match(/^(c\d+n)(?=$|[._])/); return m && RENAME15[m[1]] ? RENAME15[m[1]] + String(s).slice(m[1].length) : s; };   // 'c31n' 'c31n.uniform.top' 'c31n_AF' → c5_1…
 function renameLook(L) {
@@ -124,7 +125,7 @@ function renameLook(L) {
 }
 export function fixLook(P, L) {
   L = renameLook(L);
-  if (L?.big) return isBig(P, L.big) ? fixBig(P, L) : firstLook(P);   // 1.5倍のキャラ
+  if (L?.big) return isBig(P, L.big) ? fixBig(P, L) : isBig(P, BOTSU15) ? fixBig(P, { ...L, big: BOTSU15, hair15: undefined }) : firstLook(P);   // 1.5倍のキャラ。消した子（ボツ）の見た目は 5-2 に
   if (!SMALL) return firstLook(P);   // 前の版のキャラの見た目は、b版のはじめの見た目（キャラ1b）に
   const d = firstLook(P); if (!L || !P.J.chars[L.rin]) return d;
   const o = { v: { ...HAIR0, ...P.J.chars[L.rin].rel, ...(L.v || {}) } };
@@ -645,6 +646,7 @@ function fixBig(P, L) {
   if (C.wears?.[w]) { const s = B.wears.sets.find(q => q.id === `${L.big}.${w}`); p15 = { ...s.parts }; for (const k of L.off15 || []) delete p15[k]; w = 'parts'; }
   if (w === 'sotai') { w = 'parts'; p15 = {}; }
   if (w === 'design' && !(C.design && !C.wears)) w = '';
+  if (w === 'parts' && Object.values(p15 || {}).some(v => v && !B.wears.parts.some(x => x.id === v))) { const d = bigLook(P, L.big); w = d.w15; p15 = d.p15; }   // 消した子の服を着ていた見た目は、そのキャラのはじめの服に（2026-11-30 ボツの子を部品ごと消した）
   if (w === 'tshirt' || w === 'design') o.w15 = w;
   else if (w === 'parts') { o.w15 = 'parts'; const q = {}; for (const [k] of WEAR15_PARTS) if (B.wears.parts.some(x => x.id === p15?.[k] && x.kind === k)) q[k] = p15[k]; o.p15 = q; }
   else Object.assign(o, bigLook(P, L.big));
