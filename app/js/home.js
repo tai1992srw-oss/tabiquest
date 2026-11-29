@@ -1,14 +1,15 @@
 // ホーム：アプリを開いて最初に出る画面。キャラが主役（2026-11-26、くりたが案B2「景色をぼかす」に決定）
 //   後ろ：きょうの名所のドット絵（近くの名所、なければ日がわり）。時間帯・天気・季節で変わり、ぼかして敷く（白くはしない）
 //   まん中：分身キャラを大きく（1ドット＝2マス。入らない画面では少し小さく）。押すと喜ぶ、ときどき手をふる
-//   キャラは案内役：ふきだしで次にやることを話す。右にお着替え（いちばん大きく）・撮影・図鑑・目標、下に「近くの名所へ」
+//   キャラは案内役：ふきだしで次にやることを話す。右にお着替え（いちばん大きく）・ポーズ・図鑑・目標、下に「近くの名所へ」
+//   ポーズ（2026-11-30 くりた「ホーム画面でポーズ変更できるメニュー」「撮影ボタンはいらない」）：ホームのキャラのうでのポーズ。settings.homePose に覚える（カードには使わない）
 //   ぼかし具合は「ぼかし」ボタンで変えて、この端末に覚えておく（くりたが画面でいじって決めるため）
 //   前のボクセルのマイルーム（模様がえ・写真・家具・ショップ）はやめた。アプリの外 archive/home-room-voxel/ に保管
 import { PLACES, LABEL, seasonOf } from './places.js';
 import { book, mode, settings, saveBook, saveSettings, defaultLook } from './store.js';
 import { openDress } from './dress.js';
 import { engine, clearSnaps, reduceMotion } from './card.js';
-import { loadParts, homeLook, frameCanvas, FACES } from './chara2.js';
+import { loadParts, homeLook, frameCanvas, FACES, drawLook, bigPoses, bigArmAngles, bigHands, armsOfPose, handsOfPose, poseStr } from './chara2.js';
 import { current, distance } from './geo.js';
 import { conditionsAt, renderTime, timeOfDay } from './conditions.js';
 import { esc, toast, icon } from './ui.js';
@@ -47,18 +48,21 @@ const setBlur = v => { try { localStorage.setItem('tabiquest:homeblur', String(v
 let charaImg = null;
 function loadChara() {
   return charaImg || (charaImg = (async () => {
-    const P = await loadParts(), im = frameCanvas(P, homeLook(P)), c = im;   // ふだんの見た目の立ち絵（色つき・1コマ）
+    const P = await loadParts(), L = homePoseLook(P), im = frameCanvas(P, L), c = im;   // ふだんの見た目の立ち絵（色つき・1コマ）
     const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height);
     // 足もと：立ちのコマで、いちばん下のドットの行
     let bot = 0; for (let y = 0; y < im.fh; y++) for (let i = 0; i < im.fw; i++) if (d.data[(y * c.width + i) * 4 + 3]) { bot = y; break; }
     let top = im.fh; for (let y = 0; y < im.fh && top === im.fh; y++) for (let i = 0; i < im.fw; i++) if (d.data[(y * c.width + i) * 4 + 3]) { top = y; break; }
     // 表情ごとの絵は、はじめて使うときに作る（get('grin') など。'blink' ＝ まばたき）
-    const L = homeLook(P), cache = new Map([['|0', c]]);
+    const cache = new Map([['|0', c]]);
     // 表情 f と顔の向き t（−1〜1、1/8 ずつ）の絵。'blink' ＝ まばたき
     const get = (f, t = 0) => { const k = f + '|' + t; if (!cache.has(k)) cache.set(k, frameCanvas(P, { ...(f === 'blink' ? { ...L, blink: 1 } : { ...L, face: f || undefined }), turn: t || undefined })); return cache.get(k); };
     return Object.assign(c, { poses: ['立ち'], top, bot: bot + 1, get });
   })().catch(e => { charaImg = null; throw e; }));
 }
+
+// ホームのキャラの見た目：ふだんの見た目に、ホームでえらんだポーズ（settings.homePose）
+const homePoseLook = P => { const L = homeLook(P); return L.big && settings.homePose ? { ...L, pose15: settings.homePose } : L; };
 
 // view：表示する場所、header：上のポイント表示を新しくする関数。返す関数で、絵の動きを止める
 export function renderHome(view, { header } = {}) {
@@ -82,7 +86,7 @@ export function renderHome(view, { header } = {}) {
       <p class="bubble hh-say" aria-live="polite"></p>
       <div class="hh-menu">
         <button class="big" data-a="dress"><i>${icon('hanger', 30)}</i><span>お着替え</span></button>
-        <button data-a="shoot"><i>${icon('camera', 22)}</i><span>撮影</span></button>
+        <button data-a="pose"><i>${icon('pose', 22)}</i><span>ポーズ</span></button>
         <a href="#/zukan"><i>${icon('book', 22)}</i><span>図鑑</span></a>
         <a href="#/goals"><i>${icon('star', 22)}</i><span>目標</span></a>
         <button data-a="blur"><i>${icon('drop', 22)}</i><span>ぼかし</span></button>
@@ -162,11 +166,28 @@ export function renderHome(view, { header } = {}) {
     const t = e.target.closest('button[data-a]'); if (!t) return;
     const a = t.dataset.a;
     if (a === 'login') { const pts = claimLogin(b, new Date()); if (pts) { toast(`ログインボーナス +${pts}pt`); header?.(); } t.remove(); }
-    else if (a === 'shoot') {   // いちばん新しいカードを、撮影（ポーズ）で開く
-      const c = [...b.cards].sort((x, z) => z.at.localeCompare(x.at))[0];
-      if (!c) { toast('名所に到着すると、カードを撮影できます'); return; }
-      try { sessionStorage.setItem('tabiquest:posing', c.id); } catch (err) {}
-      location.hash = `#/card/${encodeURIComponent(c.id)}`;
+    else if (a === 'pose') {   // ホームのキャラのポーズをえらぶ（後ろのキャラがすぐ変わるように、暗くしないシート）
+      const bx = document.createElement('div'); bx.className = 'hp'; bx.textContent = '読みこみ中…';
+      let more = false;
+      const set = v => { if (v) settings.homePose = v; else delete settings.homePose; saveSettings(); charaImg = null; showChara(); paintPose(); };
+      const paintPose = () => loadParts().then(P => {
+        const base = homeLook(P), cur = settings.homePose || '', list = bigPoses(P, base);
+        if (!list.length) { bx.innerHTML = '<p class="note">いまの服では、ポーズはまだえらべません。</p>'; return; }
+        const ang = bigArmAngles(P, base), [r, l] = armsOfPose(cur), [hr, hl] = handsOfPose(cur), now = { ...base, pose15: cur || undefined }, hR = bigHands(P, now, 'R'), hL = bigHands(P, now, 'L');
+        const chip = (k, v, n, on) => `<button class="hp-chip" data-${k}="${esc(v)}" aria-pressed="${on}">${esc(n)}</button>`;
+        const open = more || !list.some(([v]) => v === cur);   // プリセットにないポーズのときは、はじめから開く
+        bx.innerHTML = `<div class="hp-grid">${list.map(([v, n]) => `<button class="hp-opt" data-pose="${esc(v)}" aria-pressed="${v === cur}"><canvas></canvas><span>${esc(n)}</span></button>`).join('')}</div>`
+          + ((ang.length || hR.length || hL.length) ? `<button class="hp-more" data-more aria-expanded="${open}">${open ? '細かく変える ▾' : '細かく変える ▸'}</button>` : '')
+          + (open ? [['右うで', ang.map(([v, n]) => chip('armr', v, n, v === r))], ['左うで', ang.map(([v, n]) => chip('arml', v, n, v === l))], ['右手', hR.map(([v, n]) => chip('handr', v, n, v === (hr || 'gu')))], ['左手', hL.map(([v, n]) => chip('handl', v, n, v === (hl || 'gu')))]]
+            .filter(([, c]) => c.length).map(([t, c]) => `<div class="hp-row"><span>${t}</span>${c.join('')}</div>`).join('') : '');
+        bx.querySelectorAll('.hp-opt').forEach(o => { try { drawLook(o.querySelector('canvas'), P, { ...base, pose15: o.dataset.pose || undefined }, 'bust'); } catch (err) {} });
+      }).catch(() => { bx.textContent = 'キャラを読みこめませんでした'; });
+      bx.onclick = ev => { const q = ev.target.closest('button'); if (!q) return; const d = q.dataset, cur = settings.homePose || '', [r, l] = armsOfPose(cur), [hr, hl] = handsOfPose(cur);
+        if (d.more !== undefined) { more = !more; paintPose(); }
+        else if (d.pose !== undefined) set(d.pose);
+        else { const rr = d.armr ?? (l === 'banzai' && d.arml ? 'down' : r), ll = d.arml ?? (r === 'banzai' && d.armr ? 'down' : l);   // バンザイは両うでいっしょ：片うでを変えたら、もう片方は下ろす
+          set(poseStr(rr, ll, d.armr !== undefined ? '' : d.handr ?? hr, d.arml !== undefined ? '' : d.handl ?? hl)); } };   // うでの角度を変えたら、その側の手ははじめの手に
+      paintPose(); sheet('ポーズ', bx, null, true); document.querySelector('.hm-pick')?.classList.add('pose');   // キャラが見えるように、低いシート
     }
     else if (a === 'dress') {   // ホームのお着替え＝ふだんの見た目。これから作るカードと、ホームのキャラに使う（前に撮ったカードは変わらない）
       openDress({ look: defaultLook(), title: 'お着替え', note: 'ふだんの見た目。これからのカードにも使います',
