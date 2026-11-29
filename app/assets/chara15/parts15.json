@@ -205,7 +205,7 @@
    "light": "#C49FC8",
    "highlight": "#E4C1E1"
   },
-  "31番のデザイン": {
+  "5-1のデザイン": {
    "line": "#211012",
    "shadow2": "#1E1A1B",
    "shadow1": "#201B1D",
@@ -213,7 +213,7 @@
    "light": "#3E3639",
    "highlight": "#473F42"
   },
-  "32番のデザイン": {
+  "5-2のデザイン": {
    "line": "#211012",
    "shadow2": "#352622",
    "shadow1": "#BEA296",
@@ -221,7 +221,7 @@
    "light": "#F0DACF",
    "highlight": "#FBF4F1"
   },
-  "33番のデザイン": {
+  "5-3のデザイン": {
    "line": "#211012",
    "shadow2": "#231824",
    "shadow1": "#3B2A3D",
@@ -2098,8 +2098,8 @@
     }
    }
   },
-  "c31n": {
-   "name": "31番",
+  "c5_1": {
+   "name": "5-1",
    "number": 31,
    "offset": [
     0,
@@ -2110,30 +2110,30 @@
     136
    ],
    "layers": {
-    "hair_back": "c31n/hair_back.png",
-    "head": "c31n/head.png",
-    "hair_front": "c31n/hair_front.png"
+    "hair_back": "c5_1/hair_back.png",
+    "head": "c5_1/head.png",
+    "hair_front": "c5_1/hair_front.png"
    },
    "items": [
-    "c31n_AF"
+    "c5_1_AF"
    ],
    "design": {
-    "body": "c31n/body_design.png",
-    "wear": "c31n/wear_design.png",
+    "body": "c5_1/body_design.png",
+    "wear": "c5_1/wear_design.png",
     "tucked": false,
     "note": "デザインの服（そのキャラの絵の体ごと）。手首の小物もこの中。offset はかけない"
    },
    "faces": {
-    "normal": "c31n/face.png",
-    "smile": "c31n/face_smile.png",
-    "close": "c31n/face_close.png",
-    "wink": "c31n/face_wink.png",
-    "surprise": "c31n/face_surprise.png",
-    "trouble": "c31n/face_trouble.png",
-    "shy": "c31n/face_shy.png",
-    "angry": "c31n/face_angry.png",
-    "jito": "c31n/face_jito.png",
-    "fufu": "c31n/face_fufu.png"
+    "normal": "c5_1/face.png",
+    "smile": "c5_1/face_smile.png",
+    "close": "c5_1/face_close.png",
+    "wink": "c5_1/face_wink.png",
+    "surprise": "c5_1/face_surprise.png",
+    "trouble": "c5_1/face_trouble.png",
+    "shy": "c5_1/face_shy.png",
+    "angry": "c5_1/face_angry.png",
+    "jito": "c5_1/face_jito.png",
+    "fufu": "c5_1/face_fufu.png"
    },
    "faceNames": {
     "normal": "ふだん",
@@ -2155,7 +2155,7 @@
      "browR",
      "mouth"
     ],
-    "path": "c31n/face_parts/{part}_{expr}.png",
+    "path": "c5_1/face_parts/{part}_{expr}.png",
     "exprs": [
      "normal",
      "smile",
@@ -2175,14 +2175,14 @@
     "note": "ほおは shared.cheek ではなく、このキャラの cheeks を使う（顔の部品のいちばん下）"
    },
    "cheeks": {
-    "normal": "c31n/cheek_normal.png",
-    "shy": "c31n/cheek_shy.png",
+    "normal": "c5_1/cheek_normal.png",
+    "shy": "c5_1/cheek_shy.png",
     "none": null,
     "note": "キャラ固有のほお（ふだん・照れ）。顔と同じ枠・offset は顔と同じ。照れの表情（shy）には shy、ほかは normal がはじめ"
    },
-   "hairPreset": "31番のデザイン",
+   "hairPreset": "5-1のデザイン",
    "uniquePose": {
-    "img": "c31n/pose_unique.png",
+    "img": "c5_1/pose_unique.png",
     "name": "スカートをつまんでごあいさつ"
    },
    "wears": {
@@ -2190,10 +2190,10 @@
      "name": "31番の服",
      "tuckDefault": false,
      "parts": {
-      "top": "c31n/uniform_top.png",
-      "bottom": "c31n/uniform_bottom.png",
-      "shoes": "c31n/uniform_shoes.png",
-      "socks": "c31n/uniform_socks.png"
+      "top": "c5_1/uniform_top.png",
+      "bottom": "c5_1/uniform_bottom.png",
+      "shoes": "c5_1/uniform_shoes.png",
+      "socks": "c5_1/uniform_socks.png"
      },
      "partNames": {
       "top": "ゴシックワンピース（上）",
@@ -2203,28 +2203,28 @@
      },
      "note": "うでのポーズつきの服（research/style/pose_r/SI/c31n、SI/export_app.py）。top＝胴＋立ちのうで、bottom＝立ち姿の絵のドットから、shoes＝デザインの服から。上げるの手は handOffset だけ下げて焼きこみ",
      "arms": {
-      "torso": "c31n/arms/torso.png",
-      "down_R": "c31n/arms/down_R.png",
-      "down_L": "c31n/arms/down_L.png",
-      "up_R": "c31n/arms/up_R.png",
-      "up_R_fore": "c31n/arms/up_R_fore.png",
-      "up_L": "c31n/arms/up_L.png",
-      "up_L_fore": "c31n/arms/up_L_fore.png",
-      "front_R": "c31n/arms/front_R.png",
-      "front_R_fore": "c31n/arms/front_R_fore.png",
-      "front_L": "c31n/arms/front_L.png",
-      "front_L_fore": "c31n/arms/front_L_fore.png",
-      "back_R": "c31n/arms/back_R.png",
-      "back_L": "c31n/arms/back_L.png",
+      "torso": "c5_1/arms/torso.png",
+      "down_R": "c5_1/arms/down_R.png",
+      "down_L": "c5_1/arms/down_L.png",
+      "up_R": "c5_1/arms/up_R.png",
+      "up_R_fore": "c5_1/arms/up_R_fore.png",
+      "up_L": "c5_1/arms/up_L.png",
+      "up_L_fore": "c5_1/arms/up_L_fore.png",
+      "front_R": "c5_1/arms/front_R.png",
+      "front_R_fore": "c5_1/arms/front_R_fore.png",
+      "front_L": "c5_1/arms/front_L.png",
+      "front_L_fore": "c5_1/arms/front_L_fore.png",
+      "back_R": "c5_1/arms/back_R.png",
+      "back_L": "c5_1/arms/back_L.png",
       "wrist": {
-       "up_R": "c31n/arms/up_R_wrist.png",
-       "up_R_fore": "c31n/arms/up_R_fore_wrist.png",
-       "up_L": "c31n/arms/up_L_wrist.png",
-       "up_L_fore": "c31n/arms/up_L_fore_wrist.png",
-       "front_R": "c31n/arms/front_R_wrist.png",
-       "front_R_fore": "c31n/arms/front_R_fore_wrist.png",
-       "front_L": "c31n/arms/front_L_wrist.png",
-       "front_L_fore": "c31n/arms/front_L_fore_wrist.png"
+       "up_R": "c5_1/arms/up_R_wrist.png",
+       "up_R_fore": "c5_1/arms/up_R_fore_wrist.png",
+       "up_L": "c5_1/arms/up_L_wrist.png",
+       "up_L_fore": "c5_1/arms/up_L_fore_wrist.png",
+       "front_R": "c5_1/arms/front_R_wrist.png",
+       "front_R_fore": "c5_1/arms/front_R_fore_wrist.png",
+       "front_L": "c5_1/arms/front_L_wrist.png",
+       "front_L_fore": "c5_1/arms/front_L_fore_wrist.png"
       },
       "handOffset": {
        "up_R": [
@@ -2248,8 +2248,8 @@
     }
    }
   },
-  "c32n": {
-   "name": "32番",
+  "c5_2": {
+   "name": "5-2",
    "number": 32,
    "offset": [
     0,
@@ -2260,30 +2260,30 @@
     133
    ],
    "layers": {
-    "hair_back": "c32n/hair_back.png",
-    "head": "c32n/head.png",
-    "hair_front": "c32n/hair_front.png"
+    "hair_back": "c5_2/hair_back.png",
+    "head": "c5_2/head.png",
+    "hair_front": "c5_2/hair_front.png"
    },
    "items": [
-    "c32n_AF"
+    "c5_2_AF"
    ],
    "design": {
-    "body": "c32n/body_design.png",
-    "wear": "c32n/wear_design.png",
+    "body": "c5_2/body_design.png",
+    "wear": "c5_2/wear_design.png",
     "tucked": false,
     "note": "デザインの服（黒ゴスのワンピース・くつ下・くつ）。手首の小物もこの中。offset はかけない"
    },
    "faces": {
-    "normal": "c32n/face.png",
-    "smile": "c32n/face_smile.png",
-    "close": "c32n/face_close.png",
-    "wink": "c32n/face_wink.png",
-    "surprise": "c32n/face_surprise.png",
-    "trouble": "c32n/face_trouble.png",
-    "shy": "c32n/face_shy.png",
-    "angry": "c32n/face_angry.png",
-    "jito": "c32n/face_jito.png",
-    "moji": "c32n/face_moji.png"
+    "normal": "c5_2/face.png",
+    "smile": "c5_2/face_smile.png",
+    "close": "c5_2/face_close.png",
+    "wink": "c5_2/face_wink.png",
+    "surprise": "c5_2/face_surprise.png",
+    "trouble": "c5_2/face_trouble.png",
+    "shy": "c5_2/face_shy.png",
+    "angry": "c5_2/face_angry.png",
+    "jito": "c5_2/face_jito.png",
+    "moji": "c5_2/face_moji.png"
    },
    "faceNames": {
     "normal": "ふだん",
@@ -2305,7 +2305,7 @@
      "browR",
      "mouth"
     ],
-    "path": "c32n/face_parts/{part}_{expr}.png",
+    "path": "c5_2/face_parts/{part}_{expr}.png",
     "exprs": [
      "normal",
      "smile",
@@ -2325,17 +2325,17 @@
     "note": "ほおは shared.cheek ではなく、このキャラの cheeks を使う（顔の部品のいちばん下）"
    },
    "cheeks": {
-    "normal": "c32n/cheek_normal.png",
-    "shy": "c32n/cheek_shy.png",
+    "normal": "c5_2/cheek_normal.png",
+    "shy": "c5_2/cheek_shy.png",
     "none": null,
     "shyFor": [
      "moji"
     ],
     "note": "キャラ固有のほお（ふだん・照れ）。顔と同じ枠・offset は顔と同じ。照れの表情（shy）と shyFor の表情（もじもじ）には shy、ほかは normal がはじめ"
    },
-   "hairPreset": "32番のデザイン",
+   "hairPreset": "5-2のデザイン",
    "uniquePose": {
-    "img": "c32n/pose_unique.png",
+    "img": "c5_2/pose_unique.png",
     "name": "くまをぎゅっとだきしめる"
    },
    "hairNoVivid": true,
@@ -2345,10 +2345,10 @@
      "name": "32番の服",
      "tuckDefault": false,
      "parts": {
-      "top": "c32n/uniform_top.png",
-      "bottom": "c32n/uniform_bottom.png",
-      "shoes": "c32n/uniform_shoes.png",
-      "socks": "c32n/uniform_socks.png"
+      "top": "c5_2/uniform_top.png",
+      "bottom": "c5_2/uniform_bottom.png",
+      "shoes": "c5_2/uniform_shoes.png",
+      "socks": "c5_2/uniform_socks.png"
      },
      "partNames": {
       "top": "黒ゴスのワンピース（上）",
@@ -2358,28 +2358,28 @@
      },
      "note": "うでのポーズつきの服（research/style/pose_r/SI/c32n、SI/export_app.py）。top＝胴＋立ちのうで、bottom＝立ち姿の絵のドットから、shoes＝デザインの服から。上げるの手は handOffset だけ下げて焼きこみ",
      "arms": {
-      "torso": "c32n/arms/torso.png",
-      "down_R": "c32n/arms/down_R.png",
-      "down_L": "c32n/arms/down_L.png",
-      "up_R": "c32n/arms/up_R.png",
-      "up_R_fore": "c32n/arms/up_R_fore.png",
-      "up_L": "c32n/arms/up_L.png",
-      "up_L_fore": "c32n/arms/up_L_fore.png",
-      "front_R": "c32n/arms/front_R.png",
-      "front_R_fore": "c32n/arms/front_R_fore.png",
-      "front_L": "c32n/arms/front_L.png",
-      "front_L_fore": "c32n/arms/front_L_fore.png",
-      "back_R": "c32n/arms/back_R.png",
-      "back_L": "c32n/arms/back_L.png",
+      "torso": "c5_2/arms/torso.png",
+      "down_R": "c5_2/arms/down_R.png",
+      "down_L": "c5_2/arms/down_L.png",
+      "up_R": "c5_2/arms/up_R.png",
+      "up_R_fore": "c5_2/arms/up_R_fore.png",
+      "up_L": "c5_2/arms/up_L.png",
+      "up_L_fore": "c5_2/arms/up_L_fore.png",
+      "front_R": "c5_2/arms/front_R.png",
+      "front_R_fore": "c5_2/arms/front_R_fore.png",
+      "front_L": "c5_2/arms/front_L.png",
+      "front_L_fore": "c5_2/arms/front_L_fore.png",
+      "back_R": "c5_2/arms/back_R.png",
+      "back_L": "c5_2/arms/back_L.png",
       "wrist": {
-       "up_R": "c32n/arms/up_R_wrist.png",
-       "up_R_fore": "c32n/arms/up_R_fore_wrist.png",
-       "up_L": "c32n/arms/up_L_wrist.png",
-       "up_L_fore": "c32n/arms/up_L_fore_wrist.png",
-       "front_R": "c32n/arms/front_R_wrist.png",
-       "front_R_fore": "c32n/arms/front_R_fore_wrist.png",
-       "front_L": "c32n/arms/front_L_wrist.png",
-       "front_L_fore": "c32n/arms/front_L_fore_wrist.png"
+       "up_R": "c5_2/arms/up_R_wrist.png",
+       "up_R_fore": "c5_2/arms/up_R_fore_wrist.png",
+       "up_L": "c5_2/arms/up_L_wrist.png",
+       "up_L_fore": "c5_2/arms/up_L_fore_wrist.png",
+       "front_R": "c5_2/arms/front_R_wrist.png",
+       "front_R_fore": "c5_2/arms/front_R_fore_wrist.png",
+       "front_L": "c5_2/arms/front_L_wrist.png",
+       "front_L_fore": "c5_2/arms/front_L_fore_wrist.png"
       },
       "sleeveOverHand": true,
       "handOffset": {
@@ -2404,8 +2404,8 @@
     }
    }
   },
-  "c33n": {
-   "name": "33番",
+  "c5_3": {
+   "name": "5-3",
    "number": 33,
    "offset": [
     0,
@@ -2416,31 +2416,31 @@
     135
    ],
    "layers": {
-    "hair_back": "c33n/hair_back.png",
-    "head": "c33n/head.png",
-    "hair_front": "c33n/hair_front.png"
+    "hair_back": "c5_3/hair_back.png",
+    "head": "c5_3/head.png",
+    "hair_front": "c5_3/hair_front.png"
    },
    "items": [
-    "c33n_AF",
-    "c33n_AW"
+    "c5_3_AF",
+    "c5_3_AW"
    ],
    "design": {
-    "body": "c33n/body_design.png",
-    "wear": "c33n/wear_design.png",
+    "body": "c5_3/body_design.png",
+    "wear": "c5_3/wear_design.png",
     "tucked": false,
     "note": "デザインの服（そのキャラの絵の体ごと）。手首の小物もこの中。offset はかけない"
    },
    "faces": {
-    "normal": "c33n/face.png",
-    "smile": "c33n/face_smile.png",
-    "close": "c33n/face_close.png",
-    "wink": "c33n/face_wink.png",
-    "surprise": "c33n/face_surprise.png",
-    "trouble": "c33n/face_trouble.png",
-    "shy": "c33n/face_shy.png",
-    "angry": "c33n/face_angry.png",
-    "jito": "c33n/face_jito.png",
-    "nishishi": "c33n/face_nishishi.png"
+    "normal": "c5_3/face.png",
+    "smile": "c5_3/face_smile.png",
+    "close": "c5_3/face_close.png",
+    "wink": "c5_3/face_wink.png",
+    "surprise": "c5_3/face_surprise.png",
+    "trouble": "c5_3/face_trouble.png",
+    "shy": "c5_3/face_shy.png",
+    "angry": "c5_3/face_angry.png",
+    "jito": "c5_3/face_jito.png",
+    "nishishi": "c5_3/face_nishishi.png"
    },
    "faceNames": {
     "normal": "ふだん",
@@ -2462,7 +2462,7 @@
      "browR",
      "mouth"
     ],
-    "path": "c33n/face_parts/{part}_{expr}.png",
+    "path": "c5_3/face_parts/{part}_{expr}.png",
     "exprs": [
      "normal",
      "smile",
@@ -2482,14 +2482,14 @@
     "note": "ほおは shared.cheek ではなく、このキャラの cheeks を使う（顔の部品のいちばん下）"
    },
    "cheeks": {
-    "normal": "c33n/cheek_normal.png",
-    "shy": "c33n/cheek_shy.png",
+    "normal": "c5_3/cheek_normal.png",
+    "shy": "c5_3/cheek_shy.png",
     "none": null,
     "note": "キャラ固有のほお（ふだん・照れ）。顔と同じ枠・offset は顔と同じ。照れの表情（shy）には shy、ほかは normal がはじめ"
    },
-   "hairPreset": "33番のデザイン",
+   "hairPreset": "5-3のデザイン",
    "uniquePose": {
-    "img": "c33n/pose_unique.png",
+    "img": "c5_3/pose_unique.png",
     "name": "ジャンプでばあっ！"
    },
    "wears": {
@@ -2497,10 +2497,10 @@
      "name": "33番の服",
      "tuckDefault": false,
      "parts": {
-      "top": "c33n/uniform_top.png",
-      "bottom": "c33n/uniform_bottom.png",
-      "shoes": "c33n/uniform_shoes.png",
-      "socks": "c33n/uniform_socks.png"
+      "top": "c5_3/uniform_top.png",
+      "bottom": "c5_3/uniform_bottom.png",
+      "shoes": "c5_3/uniform_shoes.png",
+      "socks": "c5_3/uniform_socks.png"
      },
      "partNames": {
       "top": "黒ゴスのワンピース（上）",
@@ -2510,28 +2510,28 @@
      },
      "note": "うでのポーズつきの服（research/style/pose_r/SI/c33n、SI/export_app.py）。top＝胴＋立ちのうで、bottom＝立ち姿の絵のドットから、shoes＝デザインの服から。上げるの手は handOffset だけ下げて焼きこみ",
      "arms": {
-      "torso": "c33n/arms/torso.png",
-      "down_R": "c33n/arms/down_R.png",
-      "down_L": "c33n/arms/down_L.png",
-      "up_R": "c33n/arms/up_R.png",
-      "up_R_fore": "c33n/arms/up_R_fore.png",
-      "up_L": "c33n/arms/up_L.png",
-      "up_L_fore": "c33n/arms/up_L_fore.png",
-      "front_R": "c33n/arms/front_R.png",
-      "front_R_fore": "c33n/arms/front_R_fore.png",
-      "front_L": "c33n/arms/front_L.png",
-      "front_L_fore": "c33n/arms/front_L_fore.png",
-      "back_R": "c33n/arms/back_R.png",
-      "back_L": "c33n/arms/back_L.png",
+      "torso": "c5_3/arms/torso.png",
+      "down_R": "c5_3/arms/down_R.png",
+      "down_L": "c5_3/arms/down_L.png",
+      "up_R": "c5_3/arms/up_R.png",
+      "up_R_fore": "c5_3/arms/up_R_fore.png",
+      "up_L": "c5_3/arms/up_L.png",
+      "up_L_fore": "c5_3/arms/up_L_fore.png",
+      "front_R": "c5_3/arms/front_R.png",
+      "front_R_fore": "c5_3/arms/front_R_fore.png",
+      "front_L": "c5_3/arms/front_L.png",
+      "front_L_fore": "c5_3/arms/front_L_fore.png",
+      "back_R": "c5_3/arms/back_R.png",
+      "back_L": "c5_3/arms/back_L.png",
       "wrist": {
-       "up_R": "c33n/arms/up_R_wrist.png",
-       "up_R_fore": "c33n/arms/up_R_fore_wrist.png",
-       "up_L": "c33n/arms/up_L_wrist.png",
-       "up_L_fore": "c33n/arms/up_L_fore_wrist.png",
-       "front_R": "c33n/arms/front_R_wrist.png",
-       "front_R_fore": "c33n/arms/front_R_fore_wrist.png",
-       "front_L": "c33n/arms/front_L_wrist.png",
-       "front_L_fore": "c33n/arms/front_L_fore_wrist.png"
+       "up_R": "c5_3/arms/up_R_wrist.png",
+       "up_R_fore": "c5_3/arms/up_R_fore_wrist.png",
+       "up_L": "c5_3/arms/up_L_wrist.png",
+       "up_L_fore": "c5_3/arms/up_L_fore_wrist.png",
+       "front_R": "c5_3/arms/front_R_wrist.png",
+       "front_R_fore": "c5_3/arms/front_R_fore_wrist.png",
+       "front_L": "c5_3/arms/front_L_wrist.png",
+       "front_L_fore": "c5_3/arms/front_L_fore_wrist.png"
       },
       "handOffset": {
        "up_R": [
@@ -3174,36 +3174,36 @@
    "note": "そのキャラの頭に合わせて描いた髪かざり。headOf の offset で頭といっしょに動かす。顔より下（前髪の上）"
   },
   {
-   "id": "c31n_AF",
+   "id": "c5_1_AF",
    "name": "黒レースのミニハット",
-   "front": "c31n/acc_AF.png",
+   "front": "c5_1/acc_AF.png",
    "back": null,
    "head": true,
-   "headOf": "c31n",
+   "headOf": "c5_1",
    "note": "そのキャラの頭に合わせて描いた髪かざり。headOf の offset で頭といっしょに動かす。顔より下（前髪の上）"
   },
   {
-   "id": "c32n_AF",
+   "id": "c5_2_AF",
    "name": "黒いリボンと十字のピン",
-   "front": "c32n/acc_AF.png",
+   "front": "c5_2/acc_AF.png",
    "back": null,
    "head": true,
-   "headOf": "c32n",
+   "headOf": "c5_2",
    "note": "そのキャラの頭に合わせて描いた髪かざり。headOf の offset で頭といっしょに動かす。顔より下（前髪の上）"
   },
   {
-   "id": "c33n_AF",
+   "id": "c5_3_AF",
    "name": "コウモリの羽のヘアピン",
-   "front": "c33n/acc_AF.png",
+   "front": "c5_3/acc_AF.png",
    "back": null,
    "head": true,
-   "headOf": "c33n",
+   "headOf": "c5_3",
    "note": "そのキャラの頭に合わせて描いた髪かざり。headOf の offset で頭といっしょに動かす。顔より下（前髪の上）"
   },
   {
-   "id": "c33n_AW",
+   "id": "c5_3_AW",
    "name": "紫のシュシュ",
-   "front": "c33n/acc_AW.png",
+   "front": "c5_3/acc_AW.png",
    "back": null,
    "head": false,
    "standOnly": true,

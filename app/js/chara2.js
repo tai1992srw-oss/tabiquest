@@ -105,11 +105,25 @@ export function loadParts() {
 // キャラのプリセット：そのキャラの部品とバランスを、ひとそろい（色は元の色、髪の調整は 0）。名前は、ならび順に「キャラ1」「キャラ2」…
 export const charaLook = (P, id) => isBig(P, id) ? bigLook(P, id) : ({ ...Object.fromEntries(SLOTS.map(([k]) => [k, k === 'cheek' && !P.J.chars[id].pieces.cheekL ? '' : id])), v: presetOf(P, id) });
 // 同じ番号の作り直し（c0n など）は「（新）」をつける
-export const charaName = (P, id) => isBig(P, id) ? (P.big.J.chars[id].number != null ? `${P.big.J.chars[id].number}番${id.endsWith('n') && P.big.ids.some(c => c !== id && P.big.J.chars[c].number === P.big.J.chars[id].number) ? '（新）' : ''}` : P.big.J.chars[id].name) : `キャラ${P.ids.indexOf(id) + 1}`;
+// 新しい id（c5_2 など）は「5-2」の名前のまま（2026-11-30 出席番号をなくした）
+export const charaName = (P, id) => isBig(P, id) ? (/^c\d+_\d+$/.test(id) ? P.big.J.chars[id].name || id : P.big.J.chars[id].number != null ? `${P.big.J.chars[id].number}番${id.endsWith('n') && P.big.ids.some(c => c !== id && P.big.J.chars[c].number === P.big.J.chars[id].number) ? '（新）' : ''}` : P.big.J.chars[id].name) : `キャラ${P.ids.indexOf(id) + 1}`;
 // はじめの見た目：最初の子（1つめの id）の部品とバランス
 export const firstLook = P => !SMALL ? bigLook(P, P.big.ids[0]) : ({ ...Object.fromEntries(SLOTS.map(([k]) => [k, P.ids[0]])), v: presetOf(P, P.ids[0]) });
 // 見た目をととのえる（前のキャラの見た目や、欠けた項目は、はじめの見た目で埋める）
+// id の切りかえ（2026-11-30 くりた「出席番号はなくす。コンペの番号-その中の番号で呼ぶ」）：前の id で残っている見た目（ホーム・カード・コーデ）を、新しい id に読みかえる
+const RENAME15 = { c31n: 'c5_1', c32n: 'c5_2', c33n: 'c5_3' };
+const RENAME15_HAIR = { '31番のデザイン': '5-1のデザイン', '32番のデザイン': '5-2のデザイン', '33番のデザイン': '5-3のデザイン' };
+const ren = s => { const m = String(s).match(/^(c\d+n)(?=$|[._])/); return m && RENAME15[m[1]] ? RENAME15[m[1]] + String(s).slice(m[1].length) : s; };   // 'c31n' 'c31n.uniform.top' 'c31n_AF' → c5_1…
+function renameLook(L) {
+  if (!L || typeof L !== 'object') return L; const o = { ...L };
+  for (const k of ['big', 'hair15']) if (o[k]) o[k] = ren(o[k]);
+  if (RENAME15_HAIR[o.h15]) o.h15 = RENAME15_HAIR[o.h15];
+  if (o.p15) o.p15 = Object.fromEntries(Object.entries(o.p15).map(([k, v]) => [k, v ? ren(v) : v]));
+  if (Array.isArray(o.items15)) o.items15 = o.items15.map(ren);
+  return o;
+}
 export function fixLook(P, L) {
+  L = renameLook(L);
   if (L?.big) return isBig(P, L.big) ? fixBig(P, L) : firstLook(P);   // 1.5倍のキャラ
   if (!SMALL) return firstLook(P);   // 前の版のキャラの見た目は、b版のはじめの見た目（キャラ1b）に
   const d = firstLook(P); if (!L || !P.J.chars[L.rin]) return d;
@@ -472,7 +486,7 @@ function composeD2(P, L) {
     for (const s of 'RL') { const [a, h] = side[s]; if (a === 'up' || a === 'front') top.push([D[`sotai/hand_${a}_${s}_${h}`], D2_HOFF[`${a}_${s}`]]); }
     for (const s of 'RL') { const a = side[s][0]; if (a === 'up' || a === 'front') top.push([D[`c32n/arm_${a}_${s}_fore`]]); }
   }
-  lay.push(D[e === 'shy' || e === 'moji' ? 'c32n/cheek_shy' : 'c32n/cheek_normal'], D['c32n/hair_front'], D['c32n/face_' + e], (L.items15 || []).includes('c32n_AF') ? D['c32n/acc_AF'] : null);   // ほおは前髪の下（照れ・もじもじは照れのほお）。上げた手は頭の小物（ツインテールのリボン）より前
+  lay.push(D[e === 'shy' || e === 'moji' ? 'c32n/cheek_shy' : 'c32n/cheek_normal'], D['c32n/hair_front'], D['c32n/face_' + e], (L.items15 || []).includes('c5_2_AF') ? D['c32n/acc_AF'] : null);   // ほおは前髪の下（照れ・もじもじは照れのほお）。上げた手は頭の小物（ツインテールのリボン）より前
   const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
   for (const im of lay) if (im) x.drawImage(im, 0, 0, 1536, 2304);
   for (const [im, o] of top) if (im) x.drawImage(im, (o ? o[1] : 0) * 3, (o ? o[0] : 0) * 3, 1536, 2304);
@@ -548,7 +562,7 @@ function poseOf(P, L) {
   return { r: ag[0], l: ag[1], A, h: { R: handOk(J, A, ag[0], 'R', hr) ? hr : '', L: handOk(J, A, ag[1], 'L', hl) ? hl : '' } };
 }
 // えらべる手：[手, 名前]（その角度で、いまの服で手をかえられるときだけ。はじめのグーもふくむ）
-const isD2 = (P, L) => !!(P.big?.D2 && L?.big === 'c32n');   // デバッグ2版の32番：手とポーズは D2_HANDS のとおり（服のデータを見ない）
+const isD2 = (P, L) => !!(P.big?.D2 && L?.big === 'c5_2');   // デバッグ2版の32番：手とポーズは D2_HANDS のとおり（服のデータを見ない）
 export const bigHands = (P, L, side) => { const J = P.big?.J;
   if (isD2(P, L)) { const a = (ARMS15(L.pose15) || ['down', 'down'])[side === 'R' ? 0 : 1], hs = D2_HANDS[a] || []; return hs.length > 1 ? hs.map(h => [h, J.arms?.handNames?.[h] || h]) : []; }
   const PZ = J?.arms && poseOf(P, L); if (!PZ) return []; const a = side === 'R' ? PZ.r : PZ.l;
@@ -571,7 +585,7 @@ const EXPR15 = { smile: { m: 'smile' }, grin: { e: 'smile', b: 'smile', m: 'smil
 async function loadBig() {
   const J = await (await fetch(BASE15 + 'parts15.json')).json(), IM = {}, files = new Set([J.sotaiBody, ...Object.values(J.wear)]);
   let D2 = null;   // デバッグ2版（?debug2。2026-11-28 くりた「今回の頭身で素体を作る→32番を入れてみる」「3px・しきい値100で進めて」）：32番だけ、新しい頭身の素体の 512×768（3px）の絵で、立ちだけ。色はデザインのまま
-  if (DEBUG2 && J.chars.c32n) {   // 組み方は research/style/sotai2/debug2/manifest.json と check_debug2.py の build() のとおり
+  if (DEBUG2 && J.chars.c5_2) {   // 組み方は research/style/sotai2/debug2/manifest.json と check_debug2.py の build() のとおり
     const names = ['sotai/body', 'c32n/sotai_cut', 'c32n/cheek_normal', 'c32n/cheek_shy', 'c32n/pose_unique', 'c32n/hair_back', 'c32n/head_nokubi', 'c32n/hair_front', 'c32n/acc_AF', 'c32n/skirt', 'c32n/legwear', 'c32n/torso', ...D2_FACES.map(e => 'c32n/face_' + e)];
     for (const a of ['up', 'front', 'back']) names.push('c32n/torso_extra_' + a);
     for (const s of 'RL') { names.push(`sotai/arm_back_${s}`, `sotai/hand_down_${s}_open`, `c32n/arm_back_${s}`);
@@ -725,7 +739,7 @@ function widenBottom(B, im, n) {
 }
 const bbOf = (B, im) => { if (!im) return null; B.bb = B.bb || new Map(); if (!B.bb.has(im)) B.bb.set(im, bbox(im)); return B.bb.get(im); };
 function composeBig(P, L) {
-  if (P.big.D2 && L.big === 'c32n') {   // デバッグ2版の32番（うでのポーズと手も）。固有ポーズは 512×768 の新しい1まい絵を3倍で
+  if (P.big.D2 && L.big === 'c5_2') {   // デバッグ2版の32番（うでのポーズと手も）。固有ポーズは 512×768 の新しい1まい絵を3倍で
     if (L.pose15 !== UNIQUE_POSE) return composeD2(P, L);
     const u = P.big.D2['c32n/pose_unique']; if (u) { const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(u, 0, 0, 1536, 2304); c.d2 = 3; return c; } }
   { const U = P.big.J.chars[L.big]?.uniquePose, im = U?.img && L.pose15 === UNIQUE_POSE && P.big.IM[U.img];   // そのキャラだけのポーズ：1まい絵だけ
