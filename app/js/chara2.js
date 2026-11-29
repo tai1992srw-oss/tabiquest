@@ -462,28 +462,35 @@ export function applyParts(P, ch, st) {
 const BASE15 = 'assets/chara15/';
 const DEBUG2 = typeof location !== 'undefined' && new URLSearchParams(location.search).has('debug2');   // デバッグ2版：新しい頭身の素体のためし（32番だけ）
 const D2_FACES = ['normal', 'smile', 'egao', 'close', 'wink', 'surprise', 'trouble', 'shy', 'angry', 'jito', 'moji'];   // egao：目を開いた笑顔（表情えらびの「笑顔」smile。「にっこり」grin は smile の絵）
-const D2_HANDS = { down: ['open'], up: ['gu', 'peace', 'wave'], front: ['gu'] };
-const D2_PRESETS = [['up.peace-down', 'ピース'], ['up.wave-down', 'はーい'], ['up.peace-up.peace', '両手でピース'], ['up.wave-up.wave', '両手ではーい'], ['up.peace-front', 'ピース＋むねの前'], ['up.wave-front', 'はーい＋むねの前']];
-const D2_HOFF = { up_R: [-1, -3], up_L: [-1, 2], front_R: [-6, -2], front_L: [-5, 0] };   // 32番の服のときの手のずらし [dy, dx]（512×768 の目もり）
+const D2_HANDS = { down: ['open'], up: ['gu', 'peace', 'wave'], front: ['gu'], banzai: ['open'] };   // banzai：両うでを肩からまっすぐ上げるバンザイ（2026-11-30 くりた OK。手はパーだけ）
+const D2_PRESETS = [['banzai-banzai', 'バンザイ'], ['up.peace-down', 'ピース'], ['up.wave-down', 'はーい'], ['up.peace-up.peace', '両手でピース'], ['up.wave-up.wave', '両手ではーい'], ['up.peace-front', 'ピース＋むねの前'], ['up.wave-front', 'はーい＋むねの前']];
+const D2_HOFF = { up_R: [-1, -3], up_L: [-1, 2], front_R: [-6, -2], front_L: [-5, 0], banzai_R: [0, -12], banzai_L: [1, 11] };   // 32番の服のときの手のずらし [dy, dx]（512×768 の目もり）
 // デバッグ2版の32番：512×768 の絵を3倍（1536×2304＝いまの枠の4倍）にして返す。ちょうどの倍数なのでドットはにじまない。drawLook などは絵のはばから倍率を出すので、そのまま使える
 //   うでのポーズ（look.pose15 '<右>[.<手>]-<左>[.<手>]'）と手も、manifest.json のとおりに重ねる。服を1つでも着ていれば32番の服、なにも着ていなければ素体
 function composeD2(P, L) {
   const D = P.big.D2, ux = String(L.face || '').startsWith('u:') ? L.face.slice(2) : '', ex = EXPR15[L.face] || {};
   let e = L.blink ? 'close' : ux || (L.face === 'smile' ? 'egao' : '') || ex.e || ex.m || 'normal'; if (!D['c32n/face_' + e]) e = 'normal';
-  const ag = ARMS15(L.pose15) || ['down', 'down'], hs = handsOfPose(L.pose15), side = {}, ok = ['down', 'up', 'front', 'back'];
+  const ag = [...(ARMS15(L.pose15) || ['down', 'down'])], hs = handsOfPose(L.pose15), side = {}, ok = ['down', 'up', 'front', 'back', 'banzai'];
+  if ((ag[0] === 'banzai') !== (ag[1] === 'banzai')) ag.forEach((a, i) => { if (a === 'banzai') ag[i] = 'up'; });   // バンザイは両うでいっしょのときだけ（胴が両うで用）
   ['R', 'L'].forEach((s, i) => { const a = ok.includes(ag[i]) ? ag[i] : 'down', h = D2_HANDS[a]?.includes(hs[i]) ? hs[i] : (D2_HANDS[a] || [''])[0]; side[s] = [a, h]; });
   // 着ている部品（2026-11-30 くりた OK：上・スカート・くつ下・くつを部品ごとに）。5-2 の服の部品（c5_2.uniform.*）を着ているときだけ、その 3px の部品を出す。組み方は sotai2/wear32_kigae/check_kigae.py の build()
   const p = L.w15 === 'parts' ? L.p15 || {} : {}, all = L.w15 === 'design', W = {
     top: all || p.top === 'c5_2.uniform.top', skirt: all || p.bottom === 'c5_2.uniform.bottom', socks: all || p.socks === 'c5_2.uniform.socks', shoes: all || p.shoes === 'c5_2.uniform.shoes' };
   const lay = [D['c32n/hair_back']], top = [];
   if (!W.top) for (const s of 'RL') if (side[s][0] === 'back') lay.push(D[`sotai/arm_back_${s}`]);
-  lay.push(W.top && side.R[0] === 'down' && side.L[0] === 'down' ? D.bodyCut : D['sotai/body']);   // 上を着て両うでが立ちのときは、こしの横のはみ出しを消した体
+  const bz = side.R[0] === 'banzai';   // バンザイ：うでと手は、ぜんぶ頭・髪・リボン・顔・小物より上（くりた「うでを前に」）
+  lay.push(W.top && bz ? D.bodyCutBanzai : W.top && side.R[0] === 'down' && side.L[0] === 'down' ? D.bodyCut : D['sotai/body']);   // 上を着て両うでが立ちのときは、こしの横のはみ出しを消した体
   if (W.socks) lay.push(D['c32n/socks']); if (W.shoes) lay.push(D['c32n/shoes']); if (W.skirt) lay.push(D['c32n/skirt']);
   if (!W.top) for (const s of 'RL') { const [a, h] = side[s];   // 上を着ていないとき：素体のうでと手
-    if (a === 'down') lay.push(D[`sotai/arm_down_${s}_upper`], D[`sotai/arm_down_${s}_fore`], D[`sotai/hand_down_${s}_${h}`]);
+    if (a === 'banzai') top.push([D[`sotai/arm_banzai_${s}_upper`]], [D[`sotai/arm_banzai_${s}_fore`]], [D[`sotai/hand_banzai_${s}_${h}`]]);
+    else if (a === 'down') lay.push(D[`sotai/arm_down_${s}_upper`], D[`sotai/arm_down_${s}_fore`], D[`sotai/hand_down_${s}_${h}`]);
     else if (a !== 'back') { lay.push(D[`sotai/arm_${a}_${s}_upper`]); top.push([D[`sotai/arm_${a}_${s}_fore`]], [D[`sotai/hand_${a}_${s}_${h}`]]); } }
   lay.push(D['c32n/head_nokubi']);
-  if (W.top) {   // 上（リボンまでの胴）＋その角度の胴のたし＋服のうで。手は handOffset でずらした素体の手、そのあと服のうでの先
+  if (W.top && bz) {   // バンザイの服：胴は torso_banzai。手（handOffset でずらす）→ そでつきのうで の順に、頭より上
+    lay.push(D['c32n/torso_banzai']);
+    for (const s of 'RL') top.push([D[`sotai/hand_banzai_${s}_${side[s][1]}`], D2_HOFF['banzai_' + s]]);
+    for (const s of 'RL') top.push([D['c32n/arm_banzai_' + s]]);
+  } else if (W.top) {   // 上（リボンまでの胴）＋その角度の胴のたし＋服のうで。手は handOffset でずらした素体の手、そのあと服のうでの先
     lay.push(D['c32n/torso']);
     for (const a of new Set([side.R[0], side.L[0]])) if (a !== 'down') lay.push(D['c32n/torso_extra_' + a]);
     for (const s of 'RL') lay.push(D[`c32n/arm_${side[s][0]}_${s}`]);
@@ -590,15 +597,17 @@ async function loadBig() {
   const J = await (await fetch(BASE15 + 'parts15.json')).json(), IM = {}, files = new Set([J.sotaiBody, ...Object.values(J.wear)]);
   let D2 = null;   // デバッグ2版（?debug2。2026-11-28 くりた「今回の頭身で素体を作る→32番を入れてみる」「3px・しきい値100で進めて」）：32番だけ、新しい頭身の素体の 512×768（3px）の絵で、立ちだけ。色はデザインのまま
   if (DEBUG2 && J.chars.c5_2) {   // 組み方は research/style/sotai2/debug2/manifest.json と check_debug2.py の build() のとおり
-    const names = ['sotai/body', 'c32n/sotai_cut', 'c32n/cheek_normal', 'c32n/cheek_shy', 'c32n/pose_unique', 'c32n/hair_back', 'c32n/head_nokubi', 'c32n/hair_front', 'c32n/acc_AF', 'c32n/skirt', 'c32n/socks', 'c32n/shoes', 'c32n/torso', ...D2_FACES.map(e => 'c32n/face_' + e)];
+    const names = ['sotai/body', 'c32n/sotai_cut', 'c32n/cheek_normal', 'c32n/cheek_shy', 'c32n/pose_unique', 'c32n/hair_back', 'c32n/head_nokubi', 'c32n/hair_front', 'c32n/acc_AF', 'c32n/skirt', 'c32n/socks', 'c32n/shoes', 'c32n/torso', 'c32n/torso_banzai', 'c32n/sotai_cut_banzai', ...D2_FACES.map(e => 'c32n/face_' + e)];
     for (const a of ['up', 'front', 'back']) names.push('c32n/torso_extra_' + a);
     for (const s of 'RL') { names.push(`sotai/arm_back_${s}`, `sotai/hand_down_${s}_open`, `c32n/arm_back_${s}`);
       for (const a of ['down', 'up', 'front']) names.push(`sotai/arm_${a}_${s}_upper`, `sotai/arm_${a}_${s}_fore`, `c32n/arm_${a}_${s}`);
       for (const a of ['up', 'front']) names.push(`c32n/arm_${a}_${s}_fore`);
+      names.push(`sotai/arm_banzai_${s}_upper`, `sotai/arm_banzai_${s}_fore`, `sotai/hand_banzai_${s}_open`, `c32n/arm_banzai_${s}`);
       for (const h of D2_HANDS.up) names.push(`sotai/hand_up_${s}_${h}`); names.push(`sotai/hand_front_${s}_gu`); }
     D2 = {}; await Promise.all(names.map(async n => { D2[n] = await image(`assets/sotai2/d2/${n}.png`).catch(() => null); }));
-    const b = D2['sotai/body'], cut = D2['c32n/sotai_cut'];   // 両うでが立ちで服を着たときの体：sotai_cut の所を消す
-    if (b) { const c = document.createElement('canvas'); c.width = b.width; c.height = b.height; const x = c.getContext('2d'); x.drawImage(b, 0, 0); if (cut) { x.globalCompositeOperation = 'destination-out'; x.drawImage(cut, 0, 0); } D2.bodyCut = c; } }
+    const b = D2['sotai/body'];   // 服を着たときの体：両うでが立ち＝sotai_cut、バンザイ＝sotai_cut_banzai の所を消す
+    const cutBody = cut => { const c = document.createElement('canvas'); c.width = b.width; c.height = b.height; const x = c.getContext('2d'); x.drawImage(b, 0, 0); if (cut) { x.globalCompositeOperation = 'destination-out'; x.drawImage(cut, 0, 0); } return c; };
+    if (b) { D2.bodyCut = cutBody(D2['c32n/sotai_cut']); D2.bodyCutBanzai = cutBody(D2['c32n/sotai_cut_banzai']); } }
   const SC = J.shared?.cheek; if (SC) for (const k of Object.keys(SC.kinds)) files.add(SC.path.replace('{kind}', k));
   J.items = J.items || []; for (const it of J.items) for (const k of ['front', 'back']) if (it[k]) files.add(it[k]);   // 小物・装飾品
   const noVivid = new Set([...Object.values(J.chars).filter(C => C.hairNoVivid && C.hairPreset).map(C => C.hairPreset)]);   // デザインの色のままにする髪（chars.<c>.hairNoVivid。32番の白い髪 2026-11-28 くりた「コンペ時の白髪が理想」）
