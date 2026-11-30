@@ -1,0 +1,142 @@
+{
+ "id": "c2_3",
+ "name": "2-3",
+ "headOffset": {
+  "dy": 4
+ },
+ "size": [
+  512,
+  768
+ ],
+ "cell": 3,
+ "note": "2026-12-01 ショートカット女子コンペ2回目の B から作った新しい 2-3（スキル tabiquest-chara-flow、research/style/chara2_3_2B/）。3px・しきい値100・96色。R＝キャラ本人の右＝絵の左。素体は sotai2/debug2/sotai をそのまま使う。頭の肌は素体の体の地 #FCD9C9 にそろえた。headOffset：後ろ髪・頭・ほお・前髪・顔を dy マス下へ（工程7の名前をかくした選び）。体・服・うで・固有ポーズは動かさない",
+ "persona": "性格は「ふらっと路地をさがすクールな子」。落ちついていてあまりはしゃがないけど、知らない坂道や路地を見つけると、ふらっと入っていく。見つけた景色に、だまってみんなを連れて行くのが好き。笑うと急に人なつこい顔になる。",
+ "catch": "「こっちの道、行ってみるか」「悪くない。いい所、見つけた」",
+ "speech": "cool",
+ "places": [
+  "千光寺公園（尾道）（広島）",
+  "谷中銀座商店街（東京）",
+  "門司港レトロ（福岡）"
+ ],
+ "unique": {
+  "key": "mitsuketa",
+  "name": "いい所、見つけた"
+ },
+ "faces": [
+  "normal",
+  "egao",
+  "smile",
+  "close",
+  "wink",
+  "surprise",
+  "trouble",
+  "shy",
+  "angry",
+  "jito",
+  "mitsuketa"
+ ],
+ "faceNames": {
+  "normal": "ふだん",
+  "egao": "笑顔",
+  "smile": "にっこり",
+  "close": "目を閉じる",
+  "wink": "ウインク",
+  "surprise": "おどろき",
+  "trouble": "困り",
+  "shy": "照れ",
+  "angry": "むっとする",
+  "jito": "ジト目",
+  "mitsuketa": "いい所、見つけた"
+ },
+ "skin": {
+  "default": "#FBCDB0",
+  "base": "#FCD9C9",
+  "note": "この子の基本の肌の色（固有ポーズの肌の地のいちばん多い色。くりた 2026-11-30「このキャラの基本は固有ポーズの色」）。確かめ：肌を #8D5A3C にして色が変わらない肌 0"
+ },
+ "cheek": {
+  "normal": "cheek_normal",
+  "shy": "cheek_shy",
+  "shyFor": [
+   "shy"
+  ]
+ },
+ "uniquePose": {
+  "img": "pose_unique.png",
+  "name": "パーカーのポケットに手を入れて、首をかしげてにっこり"
+ },
+ "z_rule": "research/style/重ね順_強さ.md（小さい数から順に重ねる。同じ数は入れた順）",
+ "z": {
+  "hair_back": 1,
+  "head_nokubi": 4,
+  "cheek_normal / cheek_shy": 11,
+  "hair_front": 12,
+  "face_<表情>": 13
+ },
+ "wear": {
+  "name": "2-3 の服（緑のパーカー・ベージュのパンツ・緑のスニーカー）",
+  "parts": {
+   "pants": {
+    "file": "pants",
+    "z": 6,
+    "name": "ベージュのパンツ（すそ折り返し）"
+   },
+   "shoes": {
+    "file": "shoes",
+    "z": 7,
+    "name": "緑のスニーカー"
+   },
+   "outer": {
+    "file": "outer",
+    "z": 8,
+    "name": "緑のパーカー（胴。上着1まい）",
+    "note": "上着1まいなので胴は 8（重ね順_強さ.md）。パンツの外に出して着る",
+    "extra": {
+     "up": "torso_extra_up",
+     "front": "torso_extra_front",
+     "back": "torso_extra_back"
+    },
+    "extra_z": 9
+   }
+  },
+  "arms": {
+   "file": "arm_<角度>_<R|L>",
+   "z": 10,
+   "note": "服のうでは、そでの布とリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）にもわかれている（up は y337 より上・front は y304 から下が fore）"
+  },
+  "sotaiArms": true,
+  "sotaiArmsZ": {
+   "down": 7.9,
+   "upper": 7.9,
+   "fore": 15,
+   "banzai": 15,
+   "back": 2
+  },
+  "sotaiArmCut": {
+   "file": "sotai_arm_cut_<角度>",
+   "note": "服を着ているときだけ、素体のうで（arm_<角度>_<s>_upper・_fore・arm_back_<s>）からこの絵の不透明な所を消す（そでの外・そでと胴のすき間・胴やパンツの上に出る所）。手（hand_*）は消さない。角度は down・up・front・back・banzai"
+  },
+  "hands": {
+   "file": "sotai/hand_<角度>_<s>_<手>",
+   "note": "手は素体の手のまま（立ちは hand_down_<s>_open、上げる・むねの前はえらんだ手、バンザイは open）。服の handOffset はなし"
+  },
+  "sotai_cut": {
+   "file": "sotai_cut",
+   "note": "立ちで服を着ているとき sotai/body から消す所"
+  },
+  "banzai": {
+   "note": "立ちの胴（outer と同じ絵の outer_banzai）＋広げたうで",
+   "outer": {
+    "file": "outer_banzai",
+    "z": 8
+   },
+   "arms": {
+    "file": "arm_banzai_<R|L>",
+    "z": 16
+   },
+   "sotai_cut": {
+    "file": "sotai_cut_banzai"
+   }
+  }
+ },
+ "note2": "胴は上着1まい（outer）だけ。inner はない（1-2 と同じ形）。くつ下・小物はない"
+}
