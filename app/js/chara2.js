@@ -480,7 +480,6 @@ const D2C = {
   c5_3: { dir: 'c5_3', manifest: true, hairBehind: 210, replace: true, cutAll: true, wear: { top: 'c5_3.uniform.top', bottom: 'c5_3.uniform.bottom', socks: 'c5_3.uniform.socks', shoes: 'c5_3.uniform.shoes' } },   // 5-3 を作り直した物（2026-11-30）。前の 33番（c5_3）は、デバッグ2版ではこれに入れかえる
   c3_3: { dir: 'c3_3', manifest: true, cutAll: true, wear: { top: 'c3_3.uniform.top', bottom: 'c3_3.uniform.bottom' } },   // 3-3（ビキニのギャル、2026-11-30）。くつ下・くつなし（はだし）。前髪はいつも前（hairBehind なし）
   c3_2: { dir: 'c3_2', manifest: true, hairBehind: 210, wear: { top: 'c3_2.uniform.top', bottom: 'c3_2.uniform.bottom' } },   // 3-2（ビキニのギャル、2026-11-30）。そでのない水着（wear.bareArms）：服を着ていても素体のうでと手
-  c3_1: { dir: 'c3_1', manifest: true, hairBehind: 210, cutAll: true, wear: { top: 'c3_1.uniform.top', bottom: 'c3_1.uniform.bottom', shoes: 'c3_1.uniform.shoes' } },   // 3-1（ビキニのギャル、2026-11-30）。くつ下なし（はだしにビーチサンダル）
 };
 const d2Of = (P, id) => P.big?.D2?.cfg?.[id] || null;
 // 子ごとの素体（sotaiDir）の体を、上の服の sotai_cut で消した物（はじめて使うときに作って、D にしまう）
