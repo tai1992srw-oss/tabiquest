@@ -498,6 +498,7 @@ function d2Band(n, c) {   // まばたきの目の帯：ふだんと「目を閉
 //   肌の点を「えらんだ色 × その点の色 ÷ もとの肌の地 #FCD9C9」で寄せる（影の段はそのまま。線は肌らしい色に入らないので変わらない）
 //   素体の体・うで・手と、頭（head_nokubi）＝肌らしい色（R>170・R−B 12〜110・G>120）。服の部品と表情＝その子の肌の色の表とぴったり同じ点だけ（服のベージュ・口の中を変えない）
 //   ほお・髪・小物・固有ポーズ・胴の足し・くつ下・くつは変えない。見本：research/style/chara3_3/tools/skin_preview.py
+const D2_SKIN_DEFAULT = '#FBD9BF';   // みんなの肌の色（2026-12-01 くりた「素体も…肌色#fbd9bfに変えておこう」）。部品の肌は #FCD9C9 で作ってあるので、しくみでこの色に寄せる。その子の skin.default・お着替えの肌の色があれば、そちら
 const D2_SKIN_BASE = [0xFC, 0xD9, 0xC9], skinLike3 = (r, g, b) => r > 170 && r - b > 12 && r - b < 110 && g > 120;
 const D2_SKIN_EXACT = /^(inner|inner_bust|outer|inner_banzai|outer_banzai|torso|torso_banzai|pants|skirt|arm_(down|up|front|back|banzai)_[RL](_fore)?|face_\w+)$/;
 function d2SkinD(P, G, hex) {
@@ -550,7 +551,7 @@ function d2Hair(P, D, n, preset) {
 // 重ね順の強さ（z）の表。大きいほど手前。小数は「となりの物のすぐ下・すぐ上にもぐる」ときだけ（−0.1・＋0.1）。服の部品は wear の z・zTuck で上書きできるようにする（1-1 から）
 const D2Z = { hairBack: 1, armBack: 2, body: 3, head: 4, socks: 5, bottom: 6, shoes: 7, inner: 8, outer: 9, arm: 10, cheek: 11, hairFront: 12, face: 13, headItem: 14, hand: 15, fore: 16 };
 function composeD2(P, L) {
-  const G = d2Of(P, L.big), D = d2SkinD(P, G, L.colors?.skin || G.skinDefault), dir = G.dir, ux = String(L.face || '').startsWith('u:') ? L.face.slice(2) : '', ex = EXPR15[L.face] || {};
+  const G = d2Of(P, L.big), D = d2SkinD(P, G, L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT), dir = G.dir, ux = String(L.face || '').startsWith('u:') ? L.face.slice(2) : '', ex = EXPR15[L.face] || {};
   let e = ux || (L.face === 'smile' ? 'egao' : '') || ex.e || ex.m || 'normal'; if (!D[`${dir}/face_${e}`]) e = 'normal';
   const faceImg = L.blink ? d2Blink(D, G, e) : D[`${dir}/face_${e}`];   // まばたき：目の帯だけ「目を閉じる」に（口・まゆはいまの顔のまま。2026-11-30 くりた OK）
   const ag = [...(ARMS15(L.pose15) || ['down', 'down'])], hs = handsOfPose(L.pose15), side = {}, ok = ['down', 'up', 'front', 'back', 'banzai'];
@@ -593,7 +594,7 @@ function composeD2(P, L) {
     if (!T.sotaiArms) for (const s of 'RL') { const [a, h] = side[s], o = T.hoff[`${a}_${s}`]; if (bz || a === 'up' || a === 'front') put(D2Z.hand, D[`${SD}/hand_${a}_${s}_${h}`], o); }   // sotaiArms の子は、手も素体のうでといっしょに上で出した   // 手は、その服の handOffset でずらした素体の手（そでの下）
     for (const s of 'RL') { const a = side[s][0]; if (bz) put(T.zBzArm ?? D2Z.fore, D[`${td}/arm_banzai_${s}`]); else { put(a === 'up' || a === 'front' ? zUp(D2Z.arm) : D2Z.arm, D[`${td}/arm_${a}_${s}`]); if (a === 'up' || a === 'front') put(D2Z.fore, D[`${td}/arm_${a}_${s}_fore`]); } } }   // bareArms（そでのない水着）は、服のうで・胴の足し・手のずらしがない
   }
-  const chk = D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')], skHex = L.colors?.skin || G.skinDefault;
+  const chk = D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')], skHex = L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT;
   put(D2Z.cheek, L.cheekSkin !== false && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') && skHex.toUpperCase() !== '#FCD9C9' ? d2Tint(D, chk, skHex) : chk); put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおも肌と同じ割合で色をかえる（2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」→「この案で入れる」。cheekSkin: false で前のピンクのまま）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
   if (G.af ? G.af(L) : (L.items15 || []).includes(`${L.big}_AF`)) put(D2Z.headItem, D[`${dir}/acc_AF`]);
   if (G.zAB != null && !(G.abStandOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) put(G.zAB, D[`${dir}/acc_AB`]);   // standOnly（5-3 の手首のシュシュ）：両うでが立ちのときだけ
