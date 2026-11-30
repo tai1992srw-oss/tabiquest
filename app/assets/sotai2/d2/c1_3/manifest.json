@@ -134,6 +134,14 @@
     "front_L": {
      "dy": -3,
      "dx": -2
+    },
+    "banzai_R": {
+     "dy": 1,
+     "dx": -3
+    },
+    "banzai_L": {
+     "dy": 2,
+     "dx": 2
     }
    },
    "note": "up・front のとき、素体の手を handOffset ずらす。長そでなので手はそでの下"
@@ -142,6 +150,36 @@
    "file": "sotai_cut",
    "note": "立ちで服を着ているときに sotai/body から消す所。1-3 はスカートが体より広いので空（0 マス）"
   },
-  "sotai_arms": "服を着ているときは素体のうでを出さない（長そで）"
+  "sotai_arms": "服を着ているときは素体のうでを出さない（長そで）",
+  "banzai": {
+   "note": "服でバンザイのとき（2026-11-30）。胴は立ちと同じ inner のまま（バンザイ専用の胴は使わない。くりた「ためしで」）。うでは肩とわきの下まで広げた arm_banzai（z 16）を上にのせる。むねのリボン acc_AN は立ちと同じ（9.1）",
+   "inner": {
+    "file": "inner",
+    "z": 8,
+    "zTuck": 5.9
+   },
+   "arms": {
+    "file": "arm_banzai_<R|L>",
+    "z": 16
+   },
+   "hands": {
+    "file": "sotai/hand_banzai_<s>_open",
+    "z": 15,
+    "handOffset": {
+     "banzai_R": {
+      "dy": 1,
+      "dx": -3
+     },
+     "banzai_L": {
+      "dy": 2,
+      "dx": 2
+     }
+    }
+   },
+   "sotai_cut": {
+    "file": "sotai_cut_banzai",
+    "note": "バンザイで服を着ているとき、sotai_cut のかわりに体から消す所"
+   }
+  }
  }
 }
