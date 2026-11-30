@@ -474,7 +474,7 @@ const D2C = {
   c1_1: { dir: 'c1_1', manifest: true, wear: { top: 'c1_1.uniform.top', bottom: 'c1_1.uniform.bottom', shoes: 'c1_1.uniform.shoes' } },
   c1_2: { dir: 'c1_2', manifest: true, wear: { top: 'c1_2.uniform.top', bottom: 'c1_2.uniform.bottom', socks: 'c1_2.uniform.socks', shoes: 'c1_2.uniform.shoes' } },
   c1_3: { dir: 'c1_3', manifest: true, wear: { top: 'c1_3.uniform.top', bottom: 'c1_3.uniform.bottom', socks: 'c1_3.uniform.socks', shoes: 'c1_3.uniform.shoes' } },
-  c2_1: { dir: 'c2_1', manifest: true, wear: { top: 'c2_1.uniform.top', bottom: 'c2_1.uniform.bottom', socks: 'c2_1.uniform.socks', shoes: 'c2_1.uniform.shoes' } },
+  c2_1: { dir: 'c2_1', manifest: true, hairBehind: 210, wear: { top: 'c2_1.uniform.top', bottom: 'c2_1.uniform.bottom', socks: 'c2_1.uniform.socks', shoes: 'c2_1.uniform.shoes' } },
 };
 const d2Of = (P, id) => P.big?.D2?.cfg?.[id] || null;
 function d2Band(n, c) {   // まばたきの目の帯：ふだんと「目を閉じる」でちがう行のうち、いちばん多い行から、2マス以上ちがう行が続く所（まゆはふくめない）。上下に1行ずつ広げる
@@ -522,6 +522,9 @@ function composeD2(P, L) {
   // 重ね順は「強さ」z（小さい数から順に重ねる。research/style/重ね順_強さ.md、2026-11-30 くりた）。同じ数は入れた順
   const Z = [], put = (z, im, o) => { if (im) Z.push([z, Z.length, im, o]); };
   put(D2Z.hairBack, HB);
+  let HFT = HF; if (G.hairBehind && HF && !(side.R[0] === 'down' && side.L[0] === 'down')) {   // 2-1：立ち以外は、あごより下の前髪を体の後ろに（2026-11-30 くりた）
+    const cut = (y0, y1) => { const c = document.createElement('canvas'); c.width = HF.width; c.height = HF.height; const x = c.getContext('2d'); x.beginPath(); x.rect(0, y0, c.width, y1 - y0); x.clip(); x.drawImage(HF, 0, 0); return c; };
+    HFT = cut(0, G.hairBehind); put(D2Z.hairBack + .1, cut(G.hairBehind, HF.height)); }
   if (!T) for (const s of 'RL') if (side[s][0] === 'back') put(D2Z.armBack, D[`sotai/arm_back_${s}`]);
   put(D2Z.body, T && bz ? D[`${T.dir}/bodyCutBanzai`] : T && side.R[0] === 'down' && side.L[0] === 'down' ? D[`${T.dir}/bodyCut`] : D['sotai/body']);   // 上を着て両うでが立ちのときは、こしの横のはみ出しを消した体
   if (So) put(So.zSocks ?? D2Z.socks, D[`${So.dir}/socks`]);
@@ -542,7 +545,7 @@ function composeD2(P, L) {
     for (const s of 'RL') { const [a, h] = side[s], o = T.hoff[`${a}_${s}`]; if (bz || a === 'up' || a === 'front') put(D2Z.hand, D[`sotai/hand_${a}_${s}_${h}`], o); }   // 手は、その服の handOffset でずらした素体の手（そでの下）
     for (const s of 'RL') { const a = side[s][0]; if (bz) put(T.zBzArm ?? D2Z.fore, D[`${td}/arm_banzai_${s}`]); else { put(D2Z.arm, D[`${td}/arm_${a}_${s}`]); if (a === 'up' || a === 'front') put(D2Z.fore, D[`${td}/arm_${a}_${s}_fore`]); } }
   }
-  put(D2Z.cheek, D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')]); put(D2Z.hairFront, HF); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
+  put(D2Z.cheek, D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')]); put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
   if (G.af ? G.af(L) : (L.items15 || []).includes(`${L.big}_AF`)) put(D2Z.headItem, D[`${dir}/acc_AF`]);
   if (G.zAB != null) put(G.zAB, D[`${dir}/acc_AB`]);
   for (const q of G.acc || []) put(q.z, D[`${dir}/${q.file}`]);   // その子の小物（いつも付けている）   // かばん（1-3。装飾品として、服を着ていなくても付ける）   // 上げた手は頭の小物（ツインテールのリボン）より前
