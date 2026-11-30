@@ -65,7 +65,7 @@ export const HAIR_VALS = [
 ];
 export const COLORS = { hair: { name: '髪の色', list: ['#a8643c', '#6b4226', '#2b2224', '#e6c070', '#f4e2a8', '#b8a898', '#f09ab8', '#e2667a', '#c8ccd8', '#8a6ce0', '#3b5fb8', '#5fb8c8', '#6fbf8a'] },
   eye: { name: '目の色', list: ['#3a6fd8', '#5fb8e8', '#2f8c5a', '#8a4cbc', '#c23a52', '#e08a2a', '#d4a22a', '#7a4a2a', '#e2667a', '#3ed6c4', '#6a7088'] },
-  skin: { name: '肌の色', list: ['#ffe6d2', '#fbd9bf', '#f1c4a0', '#e4b088', '#d9a074', '#c08458', '#a86c48', '#8a5638', '#6b4330'] } };
+  skin: { name: '肌の色', list: ['#ffe6d2', '#fbd9bf', '#f1c4a0', '#e4b088', '#d9a074'] } };   // 濃い方の4つ（#c08458・#a86c48・#8a5638・#6b4330）はやめた（2026-12-01 くりた「そこまでいくと粗がでます」「４つ減らそう」）
 const HAIR0 = { hairS: 0, hairDy: 0, hairDx: 0 };
 // 輪郭のプリセット（顔のバランス）に替える。髪の調整は、そのまま残す
 export const presetOf = (P, rin, v = {}) => ({ ...P.J.chars[rin].rel, ...Object.fromEntries(Object.keys(HAIR0).map(k => [k, v[k] ?? 0])) });
@@ -517,6 +517,12 @@ function d2SkinD(P, G, hex) {
     if (!soft && !D2_SKIN_EXACT.test(n)) return im; const r = rec(im, !soft); C.set(k, r); return r; },
     set(t, k, v) { C.set(k, v); return true; } });
 }
+function d2Tint(D, im, hex) {   // 絵ぜんたいの色を「えらんだ肌の色 ÷ もとの肌の地 #FCD9C9」の割合でかける（ほおのためし）
+  const TC = D._tint || (D._tint = new Map()), k = hex + '|' + (im.src || im.width + 'x' + im.height + (im._id || (im._id = Math.random()))); if (TC.has(k)) return TC.get(k);
+  const to = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), q = d.data; for (let i = 0; i < q.length; i += 4) if (q[i + 3]) for (let j = 0; j < 3; j++) q[i + j] = Math.min(255, Math.round(q[i + j] * to[j] / D2_SKIN_BASE[j]));
+  x.putImageData(d, 0, 0); TC.set(k, c); return c;
+}
 const d2px = im => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; };
 function d2Blink(D, G, e) {   // いまの顔の目の帯だけを「目を閉じる」の顔に入れかえた絵（顔ごとに1回だけ作る）
   const k = G.dir + '/blink_' + e; if (D[k]) return D[k];
@@ -587,7 +593,8 @@ function composeD2(P, L) {
     if (!T.sotaiArms) for (const s of 'RL') { const [a, h] = side[s], o = T.hoff[`${a}_${s}`]; if (bz || a === 'up' || a === 'front') put(D2Z.hand, D[`${SD}/hand_${a}_${s}_${h}`], o); }   // sotaiArms の子は、手も素体のうでといっしょに上で出した   // 手は、その服の handOffset でずらした素体の手（そでの下）
     for (const s of 'RL') { const a = side[s][0]; if (bz) put(T.zBzArm ?? D2Z.fore, D[`${td}/arm_banzai_${s}`]); else { put(a === 'up' || a === 'front' ? zUp(D2Z.arm) : D2Z.arm, D[`${td}/arm_${a}_${s}`]); if (a === 'up' || a === 'front') put(D2Z.fore, D[`${td}/arm_${a}_${s}_fore`]); } } }   // bareArms（そでのない水着）は、服のうで・胴の足し・手のずらしがない
   }
-  put(D2Z.cheek, D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')]); put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
+  const chk = D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')], skHex = L.colors?.skin || G.skinDefault;
+  put(D2Z.cheek, L.cheekSkin && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') ? d2Tint(D, chk, skHex) : chk); put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // cheekSkin（ためし。2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
   if (G.af ? G.af(L) : (L.items15 || []).includes(`${L.big}_AF`)) put(D2Z.headItem, D[`${dir}/acc_AF`]);
   if (G.zAB != null && !(G.abStandOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) put(G.zAB, D[`${dir}/acc_AB`]);   // standOnly（5-3 の手首のシュシュ）：両うでが立ちのときだけ
   for (const q of G.acc || []) if (!(q.standOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) put(q.z, D[`${dir}/${q.file}`]);   // standOnly（3-3 の手首のブレスレット）：両うでが立ちのときだけ   // その子の小物（いつも付けている）   // かばん（1-3。装飾品として、服を着ていなくても付ける）   // 上げた手は頭の小物（ツインテールのリボン）より前
