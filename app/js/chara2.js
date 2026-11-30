@@ -561,14 +561,17 @@ function composeD2(P, L) {
   const p = L.w15 === 'parts' ? L.p15 || {} : L.w15 === 'design' ? G.wear : {}, own = k => { const v = p[k]; if (!v) return null; const c = String(v).split('.')[0], H = d2Of(P, c); return H && H.wear[k] === v ? H : null; };
   const T = own('top'), Bt = own('bottom'), So = own('socks'), Sh = own('shoes');
   let bz = side.R[0] === 'banzai'; if (bz && T && !T.banzai && !T.bareArms) { side.R[0] = side.L[0] = 'up'; side.R[1] = side.L[1] = 'gu'; bz = false; }   // バンザイの服がない上着は、両手を上げるに
-  const hp = L.h15 && L.h15 !== P.big.J.chars[L.big]?.hairPreset ? L.h15 : '', HB = hp ? d2Hair(P, D, `${dir}/hair_back`, hp) : D[`${dir}/hair_back`], HF = hp ? d2Hair(P, D, `${dir}/hair_front`, hp) : D[`${dir}/hair_front`];   // 髪の色（えらんでいないとき・デザインの色のときは、そのまま）
+  const HG = (L.hair15 && L.hair15 !== L.big && d2Of(P, L.hair15)) || G, hd = HG.dir, hdy = (G.headOffset?.dy || 0) - (HG.headOffset?.dy || 0), hdx = (G.headOffset?.dx || 0) - (HG.headOffset?.dx || 0);   // 髪型（hair15）：ほかの子の髪をかぶる（2026-12-01 くりた「髪型変更機能なくなってるね」）。頭のずらし（headOffset）のちがいの分だけ動かす
+  const hsh = im => { if (!im || (!hdy && !hdx)) return im; const k = `${hd}|${dir}|hsh|${im._k || (im._k = Math.random())}`; if (D[k]) return D[k]; const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, hdx, hdy); return D[k] = c; };
+  const hp = L.h15 && L.h15 !== P.big.J.chars[HG === G ? L.big : L.hair15]?.hairPreset ? L.h15 : '', HB = hsh(hp ? d2Hair(P, D, `${hd}/hair_back`, hp) : D[`${hd}/hair_back`]), HF = hsh(hp ? d2Hair(P, D, `${hd}/hair_front`, hp) : D[`${hd}/hair_front`]);   // 髪の色（えらんでいないとき・デザインの色のときは、そのまま）
   // 重ね順は「強さ」z（小さい数から順に重ねる。research/style/重ね順_強さ.md、2026-11-30 くりた）。同じ数は入れた順
   const Z = [], put = (z, im, o) => { if (im) Z.push([z, Z.length, im, o]); }, SD = G.sotaiDir || 'sotai';   // SD：素体の体・うで・手のフォルダ（manifest の wear.sotaiDir。いまは使う子なし。肌の色は d2SkinD）
   put(D2Z.hairBack, HB);
   const OH = !!L.armOverHair, zUp = z => OH ? D2Z.hairFront + .1 : z;   // armOverHair（ためし。2026-12-01 くりた「長い髪の子でその見た目だけみてみたい」）：上げたうでをまるごと髪の上にして、前髪は切らない
-  let HFT = HF; if (!OH && G.hairBehind && HF && !['R', 'L'].every(s => ['down', 'back'].includes(side[s][0]))) {   // 2-1：上げる・むねの前・バンザイのときは、あごより下の前髪を体の後ろに（2026-11-30 くりた。立ちと後ろ手は前のまま）
+  const hB = HG.hairBehind ? HG.hairBehind + hdy : 0;   // 前髪を切る高さは、髪の持ち主の物
+  let HFT = HF; if (!OH && hB && HF && !['R', 'L'].every(s => ['down', 'back'].includes(side[s][0]))) {   // 2-1：上げる・むねの前・バンザイのときは、あごより下の前髪を体の後ろに（2026-11-30 くりた。立ちと後ろ手は前のまま）
     const cut = (y0, y1) => { const c = document.createElement('canvas'); c.width = HF.width; c.height = HF.height; const x = c.getContext('2d'); x.beginPath(); x.rect(0, y0, c.width, y1 - y0); x.clip(); x.drawImage(HF, 0, 0); return c; };
-    HFT = cut(0, G.hairBehind); put(D2Z.hairBack + .1, cut(G.hairBehind, HF.height)); }
+    HFT = cut(0, hB); put(D2Z.hairBack + .1, cut(hB, HF.height)); }
   const SA = !T || T.bareArms || T.sotaiArms, AZ = T?.sotaiArms ? T.sotaiArmsZ || {} : {};   // 素体のうでを出すか（服なし・そでなしの水着・sotaiArms＝服のうでの下に素体のうで。1-1 v2 など）。AZ：sotaiArms の子の素体のうでの z（manifest の wear.sotaiArmsZ）
   const ac = (n, a) => { const im = D[`${SD}/${n}`]; if (!im || !T?.sotaiArms || !T.armCut) return im; const cut = D[`${T.dir}/${T.armCut.replace('<角度>', a)}`]; if (!cut) return im; const k = `${T.dir}|armcut|${SD}/${n}`; if (D[k]) return D[k];   // sotaiArmCut：服を着ているとき、素体のうで（手はのぞく）から、服の目じるしの所を消す
     const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'destination-out'; x.drawImage(cut, 0, 0); return D[k] = c; };

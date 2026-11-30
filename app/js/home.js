@@ -9,7 +9,7 @@ import { PLACES, LABEL, seasonOf } from './places.js';
 import { book, mode, settings, saveBook, saveSettings, defaultLook } from './store.js';
 import { openDress } from './dress.js';
 import { engine, clearSnaps, reduceMotion } from './card.js';
-import { loadParts, homeLook, frameCanvas, FACES, drawLook, bigPoses, bigArmAngles, bigHands, armsOfPose, handsOfPose, poseStr } from './chara2.js';
+import { loadParts, homeLook, frameCanvas, FACES, facesOf, drawLook, bigPoses, bigArmAngles, bigHands, armsOfPose, handsOfPose, poseStr } from './chara2.js';
 import { current, distance } from './geo.js';
 import { conditionsAt, renderTime, timeOfDay } from './conditions.js';
 import { esc, toast, icon } from './ui.js';
@@ -49,7 +49,8 @@ let charaImg = null;
 function loadChara() {
   return charaImg || (charaImg = (async () => {
     const P = await loadParts(), L = homePoseLook(P), im = frameCanvas(P, L), c = im;   // ふだんの見た目の立ち絵（色つき・1コマ）
-    const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height);
+    const ref = L.pose15 ? frameCanvas(P, { ...L, pose15: undefined }) : c;   // 大きさと足もとは、立ちの絵で決める（バンザイで手が上に出ても、キャラの大きさと位置を変えない。2026-12-01 くりた「バンザイしたときに位置ズレるの嫌だ」）
+    const d = ref.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, ref.width, ref.height);
     // 足もと：立ちのコマで、いちばん下のドットの行
     let bot = 0; for (let y = 0; y < im.fh; y++) for (let i = 0; i < im.fw; i++) if (d.data[(y * c.width + i) * 4 + 3]) { bot = y; break; }
     let top = im.fh; for (let y = 0; y < im.fh && top === im.fh; y++) for (let i = 0; i < im.fw; i++) if (d.data[(y * c.width + i) * 4 + 3]) { top = y; break; }
@@ -63,6 +64,7 @@ function loadChara() {
 
 // ホームのキャラの見た目：ふだんの見た目に、ホームでえらんだポーズ（settings.homePose）
 const homePoseLook = P => { const L = homeLook(P); return L.big && settings.homePose ? { ...L, pose15: settings.homePose } : L; };
+const homeFace = () => settings.homeFace || '';   // ホームでえらんだ表情（2026-12-01 くりた「ホームに表情変更も入れて欲しい」）。'' ＝ ふだん
 
 // view：表示する場所、header：上のポイント表示を新しくする関数。返す関数で、絵の動きを止める
 export function renderHome(view, { header } = {}) {
@@ -87,6 +89,7 @@ export function renderHome(view, { header } = {}) {
       <div class="hh-menu">
         <button class="big" data-a="dress"><i>${icon('hanger', 30)}</i><span>お着替え</span></button>
         <button data-a="pose"><i>${icon('pose', 22)}</i><span>ポーズ</span></button>
+        <button data-a="face"><i>${icon('face', 22)}</i><span>表情</span></button>
         <a href="#/zukan"><i>${icon('book', 22)}</i><span>図鑑</span></a>
         <a href="#/goals"><i>${icon('star', 22)}</i><span>目標</span></a>
         <button data-a="blur"><i>${icon('drop', 22)}</i><span>ぼかし</span></button>
@@ -139,7 +142,7 @@ export function renderHome(view, { header } = {}) {
     const rm = reduceMotion();
     if (t > nextMood && t > joyUntil) { mood = MOODS[Math.floor(Math.random() * MOODS.length)]; moodUntil = t + 2200; nextMood = t + 8000 + Math.random() * 9000; }
     if (!rm && t > nextBlink) { blinkUntil = t + 140; nextBlink = t + 2600 + Math.random() * 3200; if (Math.random() < .2) nextBlink = t + 320; }   // ときどき2回つづけて
-    const base = t < joyUntil ? face : t < moodUntil ? mood : '';
+    const base = t < joyUntil ? face : homeFace() ? homeFace() : t < moodUntil ? mood : '';   // 表情をえらんでいるときは、ときどきの気分の顔は出さない
     const f = t < blinkUntil && !['close', 'grin', 'shy'].includes(base) ? 'blink' : base;
     if (LOOK_AROUND && !rm && t > nextLook) { lookTo = Math.random() < .5 ? -1 : 1; lookBack = t + 2200 + Math.random() * 1800; nextLook = t + 11000 + Math.random() * 9000; }
     if (lookBack && t > lookBack) { lookTo = 0; lookBack = 0; }
@@ -188,6 +191,16 @@ export function renderHome(view, { header } = {}) {
         else { const rr = d.armr ?? (l === 'banzai' && d.arml ? 'down' : r), ll = d.arml ?? (r === 'banzai' && d.armr ? 'down' : l);   // バンザイは両うでいっしょ：片うでを変えたら、もう片方は下ろす
           set(poseStr(rr, ll, d.armr !== undefined ? '' : d.handr ?? hr, d.arml !== undefined ? '' : d.handl ?? hl)); } };   // うでの角度を変えたら、その側の手ははじめの手に
       paintPose(); sheet('ポーズ', bx, null, true); document.querySelector('.hm-pick')?.classList.add('pose');   // キャラが見えるように、低いシート
+    }
+    else if (a === 'face') {   // ホームのキャラの表情をえらぶ（ポーズと同じ、暗くしないシート）
+      const bx = document.createElement('div'); bx.className = 'hp'; bx.textContent = '読みこみ中…';
+      const paintFace = () => loadParts().then(P => {
+        const base = homePoseLook(P), cur = homeFace(), list = facesOf(P, base);
+        bx.innerHTML = `<div class="hp-grid">${list.map(([v, n]) => `<button class="hp-opt" data-face="${esc(v)}" aria-pressed="${v === cur}"><canvas></canvas><span>${esc(n)}</span></button>`).join('')}</div>`;
+        bx.querySelectorAll('.hp-opt').forEach(o => { try { drawLook(o.querySelector('canvas'), P, { ...base, face: o.dataset.face || undefined }, 'face'); } catch (err) {} });
+      }).catch(() => { bx.textContent = 'キャラを読みこめませんでした'; });
+      bx.onclick = ev => { const q = ev.target.closest('button[data-face]'); if (!q) return; const v = q.dataset.face; if (v) settings.homeFace = v; else delete settings.homeFace; saveSettings(); joyUntil = 0; moodUntil = 0; if (C) { cv.dataset.p = ''; } paintFace(); };
+      paintFace(); sheet('表情', bx, null, true); document.querySelector('.hm-pick')?.classList.add('pose');
     }
     else if (a === 'dress') {   // ホームのお着替え＝ふだんの見た目。これから作るカードと、ホームのキャラに使う（前に撮ったカードは変わらない）
       openDress({ look: defaultLook(), title: 'お着替え', note: 'ふだんの見た目。これからのカードにも使います',
