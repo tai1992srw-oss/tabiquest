@@ -2,14 +2,14 @@
  "id": "c2_2",
  "name": "2-2",
  "headOffset": {
-  "dy": 2
+  "dy": 4
  },
  "size": [
   512,
   768
  ],
  "cell": 3,
- "note": "3px・しきい値100・96色・デザインの色のまま（髪のプリセット・vividHair はかけない）。R＝キャラ本人の右＝絵の左。素体は sotai2/debug2/sotai をそのまま使う。肌は素体の体の地 #FCD9C9 にそろえた。headOffset：後ろ髪・頭・顔・ほお・前髪・頭の小物（acc_AF）を dy マス下へ（コンペの絵に近い首の長さにするため。くりた）。体・服・うで・手・くつ（お守りつき）・固有ポーズは動かさない。2-2 の dy は 2（2-1 と同じ素体・同じ立ちえりなので 2-1 と同じ。上着の胴は、2マス下げた頭がある所を切りぬいてある＝tools/chin_cut.py）",
+ "note": "2026-12-01 ショートカット女子コンペの 1C（アッシュグレーのハンサムショート・ライン入りジップパーカー）から作った新しい 2-2（前の 2-2 の入れかえ。スキル tabiquest-chara-flow、research/style/chara2_2_1C/）。3px・しきい値100・96色。R＝キャラ本人の右＝絵の左。素体は sotai2/debug2/sotai をそのまま使う",
  "persona": "性格は「負けずぎらいの勝負好き」。なんでも勝負にしたくなって、石段を見ると段数をかぞえながらかけ上がる。負けるとすごくくやしがるけど、勝った子にはいちばんに「すごいじゃん！」と言える。",
  "catch": "「よーい…ドン！」「勝負だよ！」",
  "speech": "boku",
@@ -44,9 +44,14 @@
   "surprise": "おどろき",
   "trouble": "困り",
   "shy": "照れ",
-  "angry": "むっと",
+  "angry": "むっとする",
   "jito": "ジト目",
   "shoubu": "勝負だよ！"
+ },
+ "skin": {
+  "default": "#FBCBAE",
+  "base": "#FCD9C9",
+  "note": "この子の基本の肌の色（固有ポーズの肌の地のいちばん多い色。くりた 2026-11-30「このキャラの基本は固有ポーズの色」）。確かめ：肌を #8D5A3C にして色が変わらない肌 0（research/style/chara1_2_v2/tools/skin_check.py）"
  },
  "cheek": {
   "normal": "cheek_normal",
@@ -57,92 +62,85 @@
  },
  "uniquePose": {
   "img": "pose_unique.png",
-  "name": "スタートの合図を待つ、前かがみのかまえ"
+  "name": "片手をポケットに入れて、ピース"
  },
- "z_rule": "research/style/重ね順_強さ.md（小さい数から順に重ねる。同じ数は書いた順）",
+ "z_rule": "research/style/重ね順_強さ.md（小さい数から順に重ねる。同じ数は入れた順）",
  "z": {
   "hair_back": 1,
   "head_nokubi": 4,
   "cheek_normal / cheek_shy": 11,
   "hair_front": 12,
-  "face_<表情>": 13,
-  "acc_AF（ポニーテールの黄色のシュシュ、頭の小物）": 14
+  "face_<表情>": 13
  },
  "wear": {
-  "name": "2-2 のジャージ（ターコイズのジャージの上着・ターコイズのジャージのパンツ・白い短いくつ下・白とこい紺とターコイズのランニングシューズ）",
+  "name": "2-2 の私服（ライン入りのジップパーカーと白いTシャツ・黒いベルトとこいグレーのショートパンツ・白いくつ下・スニーカー）",
   "parts": {
-   "inner": {
-    "file": "inner",
-    "z": 8,
-    "name": "ターコイズのジャージの上着（ゼッケンつき）",
-    "note": "上着1まい（アウターのない服は胴を 8。重ね順_強さ.md）。パンツの外に出して着る",
+   "pants": {
+    "file": "pants",
+    "z": 6,
+    "name": "こいグレーのショートパンツと黒いベルト"
+   },
+   "socks": {
+    "file": "socks",
+    "z": 5,
+    "name": "白いくつ下（こいグレーの2本線）"
+   },
+   "shoes": {
+    "file": "shoes",
+    "z": 7,
+    "name": "クリーム色とこいグレーのスニーカー"
+   },
+   "outer": {
+    "file": "outer",
+    "z": 9,
+    "name": "ジップパーカーと白いTシャツ（胴。1つの部品）",
     "extra": {
      "up": "torso_extra_up",
      "front": "torso_extra_front",
      "back": "torso_extra_back"
     },
-    "extra_z": 9,
-    "banzai": "inner",
-    "banzai_note": "2-2 はバンザイでも胴は立ちの胴（inner）のまま。バンザイのうで（arm_banzai_<s>、z 10）を肩とわきの下まで広げて上にのせる（くりた「バンザイとても良いです」「これでいいじゃん」「A」2026-11-30）。inner_banzai.png は使わない（前のやり方の物を残してあるだけ）"
-   },
-   "pants": {
-    "file": "pants",
-    "z": 6,
-    "name": "ターコイズのジャージのパンツ"
-   },
-   "socks": {
-    "file": "socks",
-    "z": 5,
-    "name": "白い短いくつ下"
-   },
-   "shoes": {
-    "file": "shoes",
-    "z": 7,
-    "name": "白とこい紺とターコイズのランニングシューズ（絵の左のくつのくつひもに、赤いお守りつき）",
-    "note": "お守りはくつの部品に入れてある（くりた「おまもりは靴で」2026-11-30）。くつをぬぐと、お守りも出ない"
+    "extra_z": 9
    }
   },
   "arms": {
    "file": "arm_<角度>_<R|L>",
    "z": 10,
-   "note": "down は手つき。back も 10。banzai は arm_banzai_<s>（10）。up・front は arm_<角度>_<s>_fore（z 16）にうでを入れてあり、arm_up_<s>.png は空（5-2 と同じ切り方：up は y337 より上がぜんぶ fore、front は y304 から下が fore）"
+   "note": "服のうでは、そでの布とカフスだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）にもわかれている（up は y337 より上・front は y304 から下が fore）"
+  },
+  "sotaiArms": true,
+  "sotaiArmsZ": {
+   "down": 7.9,
+   "upper": 7.9,
+   "fore": 15,
+   "banzai": 15,
+   "back": 2
+  },
+  "sotaiArmCut": {
+   "file": "sotai_arm_cut_<角度>",
+   "note": "服を着ているときだけ、素体のうで（arm_<角度>_<s>_upper・_fore・arm_back_<s>）からこの絵の不透明な所を消す（そでの外・そでと胴のすき間・胴やスカートの上に出る所）。手（hand_*）は消さない。角度は down・up・front・back・banzai"
   },
   "hands": {
    "file": "sotai/hand_<角度>_<s>_<手>",
-   "z": 15,
-   "handOffset": {
-    "up_R": {
-     "dy": 2,
-     "dx": -4
-    },
-    "up_L": {
-     "dy": 2,
-     "dx": 5
-    },
-    "front_R": {
-     "dy": 5,
-     "dx": 2
-    },
-    "front_L": {
-     "dy": 4,
-     "dx": -2
-    },
-    "banzai_R": {
-     "dy": 1,
-     "dx": -10
-    },
-    "banzai_L": {
-     "dy": 0,
-     "dx": 10
-    }
-   },
-   "note": "up・front・banzai のとき、素体の手を handOffset ずらす。長そでなので手はそでの下"
+   "note": "手は素体の手のまま（立ちは hand_down_<s>_open、上げる・むねの前はえらんだ手、バンザイは open）。服の handOffset はなし"
   },
   "sotai_cut": {
    "file": "sotai_cut",
-   "banzai": "sotai_cut_banzai",
-   "note": "服を着ているときに sotai/body から消す所。2-2 の立ちは 14 マス、バンザイは 32 マス"
+   "note": "立ちで服を着ているとき sotai/body から消す所（パーカーの胴が広いので空）"
   },
-  "sotai_arms": "服を着ているときは素体のうでを出さない（長そで）"
- }
+  "banzai": {
+   "note": "立ちの胴（outer と同じ絵の outer_banzai）＋広げたうで。わきの体は sotai_cut_banzai で消す",
+   "outer": {
+    "file": "outer_banzai",
+    "z": 9
+   },
+   "arms": {
+    "file": "arm_banzai_<R|L>",
+    "z": 16
+   },
+   "sotai_cut": {
+    "file": "sotai_cut_banzai"
+   }
+  }
+ },
+ "note2": "胴はパーカーとTシャツを1つの部品にした（くりた 2026-12-01「トップスを分けない」）。inner はない。小物（頭・首）はない"
 }
