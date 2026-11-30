@@ -82,7 +82,8 @@
      "back": "torso_extra_back"
     },
     "extra_z": 9,
-    "banzai": "inner_banzai"
+    "banzai": "inner",
+    "banzai_note": "2-2 はバンザイでも胴は立ちの胴（inner）のまま。バンザイのうで（arm_banzai_<s>、z 10）を肩とわきの下まで広げて上にのせる（くりた「バンザイとても良いです」「これでいいじゃん」「A」2026-11-30）。inner_banzai.png は使わない（前のやり方の物を残してあるだけ）"
    },
    "pants": {
     "file": "pants",
