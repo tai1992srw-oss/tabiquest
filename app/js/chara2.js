@@ -475,6 +475,7 @@ const D2C = {
   c1_2: { dir: 'c1_2', manifest: true, wear: { top: 'c1_2.uniform.top', bottom: 'c1_2.uniform.bottom', socks: 'c1_2.uniform.socks', shoes: 'c1_2.uniform.shoes' } },
   c1_3: { dir: 'c1_3', manifest: true, wear: { top: 'c1_3.uniform.top', bottom: 'c1_3.uniform.bottom', socks: 'c1_3.uniform.socks', shoes: 'c1_3.uniform.shoes' } },
   c2_1: { dir: 'c2_1', manifest: true, hairBehind: 210, wear: { top: 'c2_1.uniform.top', bottom: 'c2_1.uniform.bottom', socks: 'c2_1.uniform.socks', shoes: 'c2_1.uniform.shoes' } },
+  c2_2: { dir: 'c2_2', manifest: true, hairBehind: 215, wear: { top: 'c2_2.uniform.top', bottom: 'c2_2.uniform.bottom', socks: 'c2_2.uniform.socks', shoes: 'c2_2.uniform.shoes' } },
 };
 const d2Of = (P, id) => P.big?.D2?.cfg?.[id] || null;
 function d2Band(n, c) {   // まばたきの目の帯：ふだんと「目を閉じる」でちがう行のうち、いちばん多い行から、2マス以上ちがう行が続く所（まゆはふくめない）。上下に1行ずつ広げる
