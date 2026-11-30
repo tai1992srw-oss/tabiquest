@@ -473,7 +473,7 @@ const D2C = {
   c5_2: { dir: 'c32n', faces: D2_FACES, hoff: D2_HOFF, blink: [148, 183], banzai: true, wear: { top: 'c5_2.uniform.top', bottom: 'c5_2.uniform.bottom', socks: 'c5_2.uniform.socks', shoes: 'c5_2.uniform.shoes' } },
   c1_1: { dir: 'c1_1', manifest: true, hairBehind: 210, wear: { top: 'c1_1.uniform.top', bottom: 'c1_1.uniform.bottom', socks: 'c1_1.uniform.socks', shoes: 'c1_1.uniform.shoes' } },   // 1-1 v2（2026-12-01 作り直し）：服のうでの下に素体のうで（sotaiArms）
   c1_2: { dir: 'c1_2', manifest: true, wear: { top: 'c1_2.uniform.top', bottom: 'c1_2.uniform.bottom', socks: 'c1_2.uniform.socks', shoes: 'c1_2.uniform.shoes' } },
-  c1_3: { dir: 'c1_3', manifest: true, wear: { top: 'c1_3.uniform.top', bottom: 'c1_3.uniform.bottom', socks: 'c1_3.uniform.socks', shoes: 'c1_3.uniform.shoes' } },
+  c1_3: { dir: 'c1_3', manifest: true, hairBehind: 203, wear: { top: 'c1_3.uniform.top', bottom: 'c1_3.uniform.bottom', socks: 'c1_3.uniform.socks', shoes: 'c1_3.uniform.shoes' } },   // 1-3（2026-12-01 主人公コンペ3回戦のポニーテールの子 F に入れかえ）：服のうでの下に素体のうで（sotaiArms）
   c2_1: { dir: 'c2_1', manifest: true, hairBehind: 210, wear: { top: 'c2_1.uniform.top', bottom: 'c2_1.uniform.bottom', socks: 'c2_1.uniform.socks', shoes: 'c2_1.uniform.shoes' } },
   c2_2: { dir: 'c2_2', manifest: true, hairBehind: 215, wear: { top: 'c2_2.uniform.top', bottom: 'c2_2.uniform.bottom', socks: 'c2_2.uniform.socks', shoes: 'c2_2.uniform.shoes' } },
   c5_1: { dir: 'c5_1', manifest: true, hairBehind: 213, replace: true, cutAll: true, wear: { top: 'c5_1.uniform.top', bottom: 'c5_1.uniform.bottom', socks: 'c5_1.uniform.socks', shoes: 'c5_1.uniform.shoes' } },   // 5-1 を作り直した物（2026-11-30）。前の 4px の 5-1（parts15.json の c5_1）は、デバッグ2版ではこれに入れかえる。cutAll：sotai_cut（足もとの脚のはし）を、うでのポーズによらず消す
