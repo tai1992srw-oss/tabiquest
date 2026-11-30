@@ -1,5 +1,5 @@
 // 渋谷スクランブル交差点（2026-11-27）：ハチ公広場から、渋谷スクランブル交差点を地上の高さで見る。絵は Codex（昼・夜・雪の3枚。夜と雪は昼の絵と同じ位置。実物の写真を形の見本にした）
 // 動き・季節：夕暮れに窓と画面が灯る、夜はネオンの絵
-// 動き（2026-12-01）：信号に合わせてバス・タクシー・車が交差点を横切る（大きな動き。奥の列は左から右、手前の列は右から左＝左側通行）、信号の色の切りかえ、大きな画面の色が変わる、鳩が飛ぶ、木の葉のゆれ
+// 動き（2026-12-01）：信号の色の切りかえ、大きな画面の色が変わる、鳩が飛ぶ、木の葉のゆれ（横切る車は、くりたの判断でやめた）
 import { buildDot } from './dotscene.js';
-export const build = () => buildDot({ base: 'assets/scramble/', ground: { base: 1.02, top: 0.8, hz: 0.52, s: 2, x: 0.24 }, leaves: true, signal: { cycle: 300, go: [0, 190] }, gulls: [30, 58], sway: true, movers: [{ sprites: ['bus_side', 'taxi_side', 'car_side'], from: [-30, 204], to: [260, 204], s: [.85, .85], dur: 120, gap: 150, go: true, bob: true }, { sprites: ['car_side', 'taxi_side', 'bus_side'], from: [-30, 204], to: [260, 204], s: [.85, .85], dur: 120, gap: 150, t0: 75, go: true, bob: true }, { sprites: ['taxi_side', 'bus_side', 'car_side'], from: [262, 230], to: [-34, 230], s: [1.1, 1.1], dur: 100, gap: 150, t0: 40, go: true, bob: true, z: 2.1 }, { sprites: ['car_side', 'car_side', 'taxi_side'], from: [262, 230], to: [-34, 230], s: [1.1, 1.1], dur: 100, gap: 150, t0: 115, go: true, bob: true, z: 2.1 }] });
+export const build = () => buildDot({ base: 'assets/scramble/', ground: { base: 1.02, top: 0.8, hz: 0.52, s: 2, x: 0.24 }, leaves: true, signal: { cycle: 300, go: [0, 190] }, gulls: [30, 58], sway: true });
