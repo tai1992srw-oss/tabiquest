@@ -522,7 +522,7 @@ function composeD2(P, L) {
   // 重ね順は「強さ」z（小さい数から順に重ねる。research/style/重ね順_強さ.md、2026-11-30 くりた）。同じ数は入れた順
   const Z = [], put = (z, im, o) => { if (im) Z.push([z, Z.length, im, o]); };
   put(D2Z.hairBack, HB);
-  let HFT = HF; if (G.hairBehind && HF && !(side.R[0] === 'down' && side.L[0] === 'down')) {   // 2-1：立ち以外は、あごより下の前髪を体の後ろに（2026-11-30 くりた）
+  let HFT = HF; if (G.hairBehind && HF && !['R', 'L'].every(s => ['down', 'back'].includes(side[s][0]))) {   // 2-1：上げる・むねの前・バンザイのときは、あごより下の前髪を体の後ろに（2026-11-30 くりた。立ちと後ろ手は前のまま）
     const cut = (y0, y1) => { const c = document.createElement('canvas'); c.width = HF.width; c.height = HF.height; const x = c.getContext('2d'); x.beginPath(); x.rect(0, y0, c.width, y1 - y0); x.clip(); x.drawImage(HF, 0, 0); return c; };
     HFT = cut(0, G.hairBehind); put(D2Z.hairBack + .1, cut(G.hairBehind, HF.height)); }
   if (!T) for (const s of 'RL') if (side[s][0] === 'back') put(D2Z.armBack, D[`sotai/arm_back_${s}`]);
