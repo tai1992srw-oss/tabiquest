@@ -2,14 +2,14 @@
  "id": "c1_1",
  "name": "1-1",
  "headOffset": {
-  "dy": 2
+  "dy": 4
  },
  "size": [
   512,
   768
  ],
  "cell": 3,
- "note": "2026-11-30 作り直し v2（スキル tabiquest-chara-flow、research/style/chara1_1_v2/）。3px・しきい値100・96色。R＝キャラ本人の右＝絵の左。素体は sotai2/debug2/sotai をそのまま使う。頭の肌は素体の体の地 #FCD9C9 にそろえた。headOffset：後ろ髪・頭・ほお・前髪・顔・頭の小物（acc_AF）を 2マス下へ（名前をかくした選び）。服の部品に肌は入れない（素体に服を着せる。うでは wear.sotaiArms）。",
+ "note": "2026-12-01 主人公コンペ3回戦の案 C（スキル tabiquest-chara-flow、research/style/chara1_1_C/）。番号は仮で 1-1（前の 1-1 の入れかえ）。3px・しきい値100・96色。R＝キャラ本人の右＝絵の左。素体は sotai2/debug2/sotai をそのまま使う。頭の肌は素体の体の地 #FCD9C9 にそろえた。headOffset：後ろ髪・頭・ほお・前髪・顔・頭の小物（acc_AF）を 2マス下へ（名前をかくした選び）。服の部品に肌は入れない（素体に服を着せる。うでは wear.sotaiArms）。",
  "persona": "性格は「元気」。思い立ったらすぐ動く、旅のいいだしっぺ。計画を立てるのが好きで、しおりを作るのも楽しい。予定がくずれても「それも旅！」と笑える明るい子。",
  "catch": "「行こ行こ！」「次はここ！」",
  "speech": "genki",
@@ -49,9 +49,9 @@
   "ikoiko": "行こ行こ！"
  },
  "skin": {
-  "default": "#FDD7C4",
+  "default": "#FCCEAF",
   "base": "#FCD9C9",
-  "note": "この子の基本の肌の色（固有ポーズの肌の地のいちばん多い色。くりた 2026-11-30「このキャラの基本は固有ポーズの色」）。確かめ：肌を #8D5A3C にして色が変わらない肌 0（research/style/chara1_1_v2/tools/skin_check.py）"
+  "note": "この子の基本の肌の色（固有ポーズの肌の地のいちばん多い色。くりた 2026-11-30「このキャラの基本は固有ポーズの色」）。確かめ：肌を #8D5A3C にして色が変わらない肌 0（research/style/chara1_1_C/tools/skin_check.py）"
  },
  "cheek": {
   "normal": "cheek_normal",
@@ -62,7 +62,7 @@
  },
  "uniquePose": {
   "img": "pose_unique.png",
-  "name": "両手を広げてジャンプ"
+  "name": "両手をむねの前で組んでほほえむ"
  },
  "z_rule": "research/style/重ね順_強さ.md（小さい数から順に重ねる。同じ数は入れた順）",
  "z": {
@@ -71,37 +71,37 @@
   "cheek_normal / cheek_shy": 11,
   "hair_front": 12,
   "face_<表情>": 13,
-  "acc_AF（頭の青いリボン、頭の小物）": 14
+  "acc_AF（金のヘアピンと白い小花、頭の小物）": 14
  },
  "wear": {
-  "name": "1-1 の制服（紺のブレザー・白いワイシャツ・青いリボンタイ・チェックのスカート・紺のハイソックス・茶色のローファー）",
+  "name": "1-1 の制服（クリーム色のブレザー・白いシャツ・えんじ色のリボン・えんじ色のプリーツスカート・こげ茶のハイソックス・こげ茶のローファー）",
   "parts": {
    "inner": {
     "file": "inner",
     "z": 8,
     "zTuck": 5.9,
     "tuckDefault": true,
-    "name": "白いワイシャツ"
+    "name": "白いシャツ"
    },
    "skirt": {
     "file": "skirt",
     "z": 6,
-    "name": "チェックのプリーツスカート"
+    "name": "えんじ色のプリーツスカート"
    },
    "socks": {
     "file": "socks",
     "z": 5,
-    "name": "紺のハイソックス"
+    "name": "こげ茶のハイソックス"
    },
    "shoes": {
     "file": "shoes",
     "z": 7,
-    "name": "茶色のローファー"
+    "name": "こげ茶のローファー"
    },
    "outer": {
     "file": "outer",
     "z": 9,
-    "name": "紺のブレザー（胴）",
+    "name": "クリーム色のブレザー（胴）",
     "extra": {
      "up": "torso_extra_up",
      "front": "torso_extra_front",
@@ -112,7 +112,7 @@
    "acc_AN": {
     "file": "acc_AN",
     "z": 9.1,
-    "name": "青いリボンタイ（首の小物）"
+    "name": "えんじ色のリボン（首の小物）"
    }
   },
   "arms": {
