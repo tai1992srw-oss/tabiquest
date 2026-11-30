@@ -1,0 +1,123 @@
+{
+ "note": "髪型カタログ（2026-12-01）。research/style/hair_1_1/work/publish.py で書き出す。絵は 1-1 の頭の場所（headOffset 0）。番号と名前は research/style/hair_1_1/髪型の番号.md",
+ "cats": [
+  [
+   "S",
+   "ショート"
+  ],
+  [
+   "B",
+   "ボブ"
+  ],
+  [
+   "M",
+   "ミディアム"
+  ],
+  [
+   "L",
+   "ロング"
+  ],
+  [
+   "T",
+   "テール"
+  ],
+  [
+   "A",
+   "アレンジ"
+  ]
+ ],
+ "hairs": [
+  {
+   "id": "h_S01",
+   "no": "S-01",
+   "name": "編みこみショート",
+   "cat": "S",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front"
+   ]
+  },
+  {
+   "id": "h_B01",
+   "no": "B-01",
+   "name": "アホ毛ボブ",
+   "cat": "B",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_M01",
+   "no": "M-01",
+   "name": "外はねミディアム",
+   "cat": "M",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L01",
+   "no": "L-01",
+   "name": "ぱっつんロング",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_T01",
+   "no": "T-01",
+   "name": "ハイポニー",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T02",
+   "no": "T-02",
+   "name": "ゆるふわサイドテール",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T03",
+   "no": "T-03",
+   "name": "ゆるツイン",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_A01",
+   "no": "A-01",
+   "name": "リボンハーフアップ",
+   "cat": "A",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_A02",
+   "no": "A-02",
+   "name": "おさげ三つ編み",
+   "cat": "A",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front"
+   ]
+  },
+  {
+   "id": "h_A03",
+   "no": "A-03",
+   "name": "お団子ツイン",
+   "cat": "A",
+   "hairBehind": 206
+  }
+ ]
+}

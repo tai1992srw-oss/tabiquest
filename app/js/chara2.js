@@ -483,6 +483,7 @@ const D2C = {
   c3_2: { dir: 'c3_2', manifest: true, hairBehind: 210, wear: { top: 'c3_2.uniform.top', bottom: 'c3_2.uniform.bottom' } },   // 3-2（ビキニのギャル、2026-11-30）。そでのない水着（wear.bareArms）：服を着ていても素体のうでと手
 };
 const d2Of = (P, id) => P.big?.D2?.cfg?.[id] || null;
+const d2HairOf = (P, id) => d2Of(P, id) || P.big?.D2?.hairs?.[id] || null;   // 髪型：キャラの髪か、髪型カタログ（hair/catalog.json）の髪
 // 子ごとの素体（sotaiDir）の体を、上の服の sotai_cut で消した物（はじめて使うときに作って、D にしまう）
 function d2Body(D, SD, cutDir, bz) {
   const b = D[`${SD}/body`]; if (!cutDir || !b) return b; const k = `${SD}|${cutDir}|${bz ? 'bz' : ''}`; if (D[k]) return D[k];
@@ -559,19 +560,35 @@ function d2Blink(D, G, e) {   // いまの顔の目の帯だけを「目を閉�
 const HAIR_EXTRA = { '水色': ['#2A4A63', '#3A6283', '#6FA8D6', '#9CCBF0', '#CBE7FF'], 'ミント': ['#22504A', '#2F6B62', '#5FB3A4', '#8ED8C9', '#C4F5EA'], 'ラベンダー': ['#4A3F66', '#5F5283', '#9C8CCB', '#C2B4EC', '#E6DDFF'], 'ミルクティー': ['#5A4234', '#735644', '#B8977E', '#D8BBA2', '#F2DFCC'],
   'オレンジ': ['#5E2A12', '#7A3818', '#D06A2E', '#F29550', '#FFC48F'], 'ワイン': ['#3A0F1C', '#4E1526', '#82283F', '#A8435C', '#D98096'], 'ネイビー': ['#121A33', '#1A2546', '#2E3F73', '#465C9C', '#7F93CC'], 'グレージュ': ['#47413C', '#5C5550', '#958C84', '#BDB4AB', '#E2DAD2'] };
 function d2Hair(P, D, n, preset) {
-  const pre = P.big.J.hairRaw?.[preset], im = D[n]; if (!pre || !im) return im;
-  const k = n + '|' + preset; if (D._hair?.[k]) return D._hair[k]; D._hair = D._hair || {};
+  const pre = P.big.J.hairRaw?.[preset]; if (!pre) return D[n];
+  const rgb = h => [1, 3, 5].map(j => parseInt(h.slice(j, j + 2), 16)); return d2HairPal(D, n, ['shadow2', 'shadow1', 'base', 'light', 'highlight'].map(t => rgb(pre[t])), preset); }
+// 髪型カタログの髪の色（2026-12-01 くりた「案A その子の色」）：髪の色をえらんでいないときは、かぶる子の自分の髪（前髪・後ろ髪）の色にそろえる。
+//   その子の髪のドットを明るさの順にならべ、4%・25%・50%・75%・96% の所の色を、プリセットの5色のかわりに使う
+function d2OwnPal(D, dir) {
+  const k = dir + '|ownPal'; D._hair = D._hair || {}; if (D._hair[k]) return D._hair[k]; const px = [];
+  for (const f of ['hair_front', 'hair_back']) { const im = D[`${dir}/${f}`]; if (!im) continue; const q = d2px(im); for (let i = 0; i < q.length; i += 4) { if (!q[i + 3]) continue; const L0 = q[i] * .299 + q[i + 1] * .587 + q[i + 2] * .114; if (L0 >= 45) px.push([L0, q[i], q[i + 1], q[i + 2]]); } }
+  if (px.length < 50) return (D._hair[k] = null); px.sort((a, b) => a[0] - b[0]);
+  return (D._hair[k] = [.04, .25, .5, .75, .96].map(t => { const i = Math.min(px.length - 1, Math.floor(px.length * t)), w = px.slice(Math.max(0, i - 20), i + 21), m = j => w.map(p => p[j]).sort((a, b) => a - b)[w.length >> 1]; return [m(1), m(2), m(3)]; })); }
+function d2HairPal(D, n, cols, tag) {
+  const im = D[n]; if (!im || !cols) return im;
+  const k = n + '|' + tag; D._hair = D._hair || {}; if (D._hair[k]) return D._hair[k];
   const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
   const d = x.getImageData(0, 0, c.width, c.height), u = d.data, lum = i => u[i] * .299 + u[i + 1] * .587 + u[i + 2] * .114, hist = new Uint32Array(256); let cnt = 0;
   for (let i = 0; i < u.length; i += 4) if (u[i + 3] && lum(i) >= 45) { hist[Math.round(lum(i))]++; cnt++; }
   if (!cnt) return (D._hair[k] = im);
+  const dir = n.slice(0, n.lastIndexOf('/'));
+  if (dir.startsWith('hair/')) for (const o of ['hair_front', 'hair_back']) { const m = D[`${dir}/${o}`]; if (!m || `${dir}/${o}` === n) continue; const q = d2px(m); for (let i = 0; i < q.length; i += 4) { if (!q[i + 3]) continue; const v = q[i] * .299 + q[i + 1] * .587 + q[i + 2] * .114; if (v >= 45) { hist[Math.round(v)]++; cnt++; } } }   // 髪型カタログの髪：明るさのはば（lo・hi）は前髪と後ろ髪あわせて測る（ポニーテールだけの後ろ髪が、前髪より明るくなった。5-3 の T-01）
   const pct = q => { let a = 0; for (let v = 0; v < 256; v++) { a += hist[v]; if (a >= cnt * q) return v; } return 255; }, lo = pct(.01), hi = pct(.995);
-  const rgb = h => [1, 3, 5].map(j => parseInt(h.slice(j, j + 2), 16)), st = ['shadow2', 'shadow1', 'base', 'light', 'highlight'].map(t => rgb(pre[t])).sort((a, b) => (a[0] * .299 + a[1] * .587 + a[2] * .114) - (b[0] * .299 + b[1] * .587 + b[2] * .114));
+  const st = cols.map(v => [...v]).sort((a, b) => (a[0] * .299 + a[1] * .587 + a[2] * .114) - (b[0] * .299 + b[1] * .587 + b[2] * .114));
   st.push(st[4].map(v => v + (255 - v) * .7)); const pos = [0, .25, .5, .75, .9, 1];
   for (let i = 0; i < u.length; i += 4) { if (!u[i + 3]) continue; const L0 = lum(i); if (L0 < 45) continue;
     const t = Math.min(1, Math.max(0, (L0 - lo) / Math.max(hi - lo, 1))); let j = 0; while (j < 4 && t > pos[j + 1]) j++; const f = (t - pos[j]) / (pos[j + 1] - pos[j]);
     for (let ch = 0; ch < 3; ch++) u[i + ch] = Math.round(st[j][ch] + (st[j + 1][ch] - st[j][ch]) * f); }
   x.putImageData(d, 0, 0); return (D._hair[k] = c); }
+// 結ぶ物（シュシュ・リボン・ピン。髪型カタログの tie_front・tie_back）を、色をかえた髪の上にのせる（結ぶ物の色はかえない）
+function d2Tie(D, im, tie, key) {
+  if (!im || !tie) return im || tie; const k = key + '|tie'; D._hair = D._hair || {}; if (D._hair[k]) return D._hair[k];
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.drawImage(tie, 0, 0); return (D._hair[k] = c); }
 // 重ね順の強さ（z）の表。大きいほど手前。小数は「となりの物のすぐ下・すぐ上にもぐる」ときだけ（−0.1・＋0.1）。服の部品は wear の z・zTuck で上書きできるようにする（1-1 から）
 const D2_SLOT = { AF: ['頭', true], AP: ['頭', true], AN: ['首', false], AB: ['体', false], AW: ['手首', false] };   // 小物の付ける場所（ファイル名 acc_<code>）：[一覧の名前, 頭に付く（頭のずらしで動かす）]
 const D2Z = { hairBack: 1, armBack: 2, body: 3, head: 4, socks: 5, bottom: 6, shoes: 7, inner: 8, outer: 9, arm: 10, cheek: 11, hairFront: 12, face: 13, headItem: 14, hand: 15, fore: 16 };
@@ -586,9 +603,11 @@ function composeD2(P, L) {
   const p = L.w15 === 'parts' ? L.p15 || {} : L.w15 === 'design' ? G.wear : {}, own = k => { const v = p[k]; if (!v) return null; const c = String(v).split('.')[0], H = d2Of(P, c); return H && H.wear[k] === v ? H : null; };
   const T = own('top'), Bt = own('bottom'), So = own('socks'), Sh = own('shoes');
   let bz = side.R[0] === 'banzai'; if (bz && T && !T.banzai && !T.bareArms) { side.R[0] = side.L[0] = 'up'; side.R[1] = side.L[1] = 'gu'; bz = false; }   // バンザイの服がない上着は、両手を上げるに
-  const HG = (L.hair15 && L.hair15 !== L.big && d2Of(P, L.hair15)) || G, hd = HG.dir, hdy = (G.headOffset?.dy || 0) - (HG.headOffset?.dy || 0), hdx = (G.headOffset?.dx || 0) - (HG.headOffset?.dx || 0);   // 髪型（hair15）：ほかの子の髪をかぶる（2026-12-01 くりた「髪型変更機能なくなってるね」）。頭のずらし（headOffset）のちがいの分だけ動かす
+  const HG = (L.hair15 && L.hair15 !== L.big && d2HairOf(P, L.hair15)) || G, hd = HG.dir, hdy = (G.headOffset?.dy || 0) - (HG.headOffset?.dy || 0), hdx = (G.headOffset?.dx || 0) - (HG.headOffset?.dx || 0);   // 髪型（hair15）：ほかの子の髪をかぶる（2026-12-01 くりた「髪型変更機能なくなってるね」）。頭のずらし（headOffset）のちがいの分だけ動かす
   const hsh = im => { if (!im || (!hdy && !hdx)) return im; const k = `${hd}|${dir}|hsh|${im._k || (im._k = Math.random())}`; if (D[k]) return D[k]; const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, hdx, hdy); return D[k] = c; };
-  const hp = L.h15 && L.h15 !== P.big.J.chars[HG === G ? L.big : L.hair15]?.hairPreset ? L.h15 : '', HB = hsh(hp ? d2Hair(P, D, `${hd}/hair_back`, hp) : D[`${hd}/hair_back`]), HF = hsh(hp ? d2Hair(P, D, `${hd}/hair_front`, hp) : D[`${hd}/hair_front`]);   // 髪の色（えらんでいないとき・デザインの色のときは、そのまま）
+  const hp = L.h15 && L.h15 !== P.big.J.chars[HG === G ? L.big : L.hair15]?.hairPreset ? L.h15 : '', hOwn = !hp && HG.catalog ? d2OwnPal(D, dir) : null;   // 髪型カタログの髪で、色をえらんでいないとき：かぶる子の髪の色（案A）
+  const hcol = f => hp ? d2Hair(P, D, `${hd}/${f}`, hp) : hOwn ? d2HairPal(D, `${hd}/${f}`, hOwn, 'own:' + dir) : D[`${hd}/${f}`];
+  const HB = hsh(d2Tie(D, hcol('hair_back'), D[`${hd}/tie_back`], `${hd}/hair_back|${hp || 'own:' + dir}`)), HF = hsh(d2Tie(D, hcol('hair_front'), D[`${hd}/tie_front`], `${hd}/hair_front|${hp || 'own:' + dir}`));   // 髪の色（えらんでいないとき・デザインの色のときは、そのまま）。結ぶ物は色をかえずに上にのせる   // 髪の色（えらんでいないとき・デザインの色のときは、そのまま）
   // 重ね順は「強さ」z（小さい数から順に重ねる。research/style/重ね順_強さ.md、2026-11-30 くりた）。同じ数は入れた順
   const Z = [], put = (z, im, o) => { if (im) Z.push([z, Z.length, im, o]); }, SD = G.sotaiDir || 'sotai';   // SD：素体の体・うで・手のフォルダ（manifest の wear.sotaiDir。いまは使う子なし。肌の色は d2SkinD）
   put(D2Z.hairBack, HB);
@@ -664,6 +683,9 @@ export function bigPickWear(P, L, kind, v) {
 }
 // 髪型の一覧：みんなの髪（[キャラ, 名前]）と、髪の色のプリセット
 export const bigHairStyles = P => P.big.ids.map(c => [c, P.big.J.chars[c].name + 'の髪']);
+// 髪型カタログ（2026-12-01）：カテゴリ [字, 名前]（髪型のあるカテゴリだけ）と、カテゴリの中の髪型 [id, 番号, 名前]
+export const bigHairCats = P => { const H = Object.values(P.big?.D2?.hairs || {}); return (P.big?.D2?.hairCats || []).filter(([k]) => H.some(h => h.cat === k)); };
+export const bigHairCatalog = (P, cat) => Object.values(P.big?.D2?.hairs || {}).filter(h => h.cat === cat).map(h => [h.id, h.no, h.name]);
 export const bigItems = P => P.big.J.items.filter(it => oldItem(P.big.J, it.id) === undefined).map(it => [it.id, it.name || it.id, it.slot || '']);   // 差し替えた前の子のふだんの小物は出さない
 export const itemsOn15 = (P, L) => Array.isArray(L?.items15) ? L.items15 : (P.big?.J.chars[L?.big]?.items || []);   // いま付いている小物（items15 がないときは、その子のふだんの小物）
 export function toggleItem15(P, L, id) { const s = new Set(itemsOn15(P, L)), I = P.big.J.items, it = I.find(q => q.id === id); if (s.has(id)) s.delete(id); else { if (it?.overFace) for (const q of I) if (q.overFace) s.delete(q.id); if (it?.d2) for (const q of I) if (q.d2 && q.slot === it.slot && q.d2.file === it.d2.file) s.delete(q.id); s.add(id); } if (s.size) L.items15 = [...s]; else L.items15 = []; }   // [] ＝ ぜんぶはずした（ふだんの装飾品も付けない）。メガネ（overFace）は1つだけ：ほかのをかけたら、前のは外す
@@ -753,7 +775,9 @@ async function loadBig() {
       if (!G.bareArms) for (const s of 'RL') { for (const a of ['down', 'up', 'front', 'back']) add(`arm_${a}_${s}`); for (const a of ['up', 'front']) add(`arm_${a}_${s}_fore`); }
       cfg[id] = G;
     }
-    D2 = { cfg }; await Promise.all([...names].map(async n => { D2[n] = await image(`assets/sotai2/d2/${n}.png`).catch(() => null); }));
+    const HCat = await fetch('assets/sotai2/d2/hair/catalog.json').then(r => r.ok ? r.json() : null).catch(() => null), hairs = {};   // 髪型カタログ（2026-12-01 くりた「髪型全部つくろう」）：キャラから切りはなした髪型。1-1 の頭の場所（headOffset 0）で作ってある
+    for (const h of HCat?.hairs || []) { const d = `hair/${h.id}`; hairs[h.id] = { ...h, dir: d, headOffset: { dy: 0 }, catalog: true }; for (const n of ['hair_front', 'hair_back', ...(h.ties || [])]) names.add(`${d}/${n}`); }
+    D2 = { cfg, hairs, hairCats: HCat?.cats || [] }; await Promise.all([...names].map(async n => { D2[n] = await image(`assets/sotai2/d2/${n}.png`).catch(() => null); }));
     const b = D2['sotai/body'];   // 服を着たときの体：両うでが立ち＝sotai_cut、バンザイ＝sotai_cut_banzai の所を消す
     const cutBody = cut => { const c = document.createElement('canvas'); c.width = b.width; c.height = b.height; const x = c.getContext('2d'); x.drawImage(b, 0, 0); if (cut) { x.globalCompositeOperation = 'destination-out'; x.drawImage(cut, 0, 0); } return c; };
     for (const G of Object.values(cfg)) { const d = G.dir, ho = G.headOffset;
@@ -819,7 +843,7 @@ function fixBig(P, L) {
   if (L.p15) { const q = { ...L.p15 }; for (const k of Object.keys(q)) { const [c] = String(q[k]).split('.'), n = REPLACED15[c]; if (oldWearHidden(P.big.J, c)) q[k] = `${n}.${Object.keys(P.big.J.chars[n].wears)[0]}.${k}`; } L = { ...L, p15: q }; }   // 前の子の服 → 新しい子の服
   if (Array.isArray(L.items15)) L = { ...L, items15: [...new Set(L.items15.map(q => { const r = oldItem(P.big.J, q); return r === undefined ? q : r; }).filter(Boolean))] };
   const B = P.big, C = B.J.chars[L.big], o = { big: L.big };
-  if (isBig(P, L.hair15) && L.hair15 !== L.big) o.hair15 = L.hair15;
+  if ((isBig(P, L.hair15) || P.big.D2?.hairs?.[L.hair15]) && L.hair15 !== L.big) o.hair15 = L.hair15;   // 髪型カタログの髪（h_B01 など）も
   if (B.J.hairPresets[L.h15]) o.h15 = L.h15;
   if (/^#[0-9a-f]{6}$/i.test(L.colors?.skin || '')) o.colors = { skin: L.colors.skin };   // 肌の色
   if (/^#[0-9a-f]{6}$/i.test(L.colors?.brow || '')) o.colors = { ...(o.colors || {}), brow: L.colors.brow };   // まゆの色
