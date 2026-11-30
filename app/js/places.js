@@ -351,6 +351,76 @@ const DOT = [
     item: { id: 'shibuya-scramble-omiyage', name: 'ハチ公のキーホルダー（仮）' },
     alt: 'ハチ公広場に分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。砂の道の先に青島の赤い鳥居、両わきに鬼の洗濯板
+    id: 'miyazaki-002', kind: 'dot', no: '045-02', name: '青島神社', pref: '宮崎県', city: '宮崎市',
+    lat: 31.804667, lng: 131.474861, radius: 400, categories: ['神社・寺', '自然・絶景'],
+    scene: 'aoshima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「鬼の洗濯板」とよばれる岩に囲まれた小さな島の神社',
+    welcome: 'ようこそ、青島神社へ！',
+    item: { id: 'miyazaki-002-omiyage', name: '青島のビロウ樹のしおり（仮）' },
+    alt: '青島の鳥居の前の砂の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。堀切峠の展望所から、日南海岸と国道220号・道の駅フェニックスを見下ろす
+    id: 'miyazaki-010', kind: 'dot', no: '045-10', name: '堀切峠（道の駅フェニックス）', pref: '宮崎県', city: '宮崎市',
+    lat: 31.77682, lng: 131.48216, radius: 300, categories: ['自然・絶景'],
+    scene: 'horikiri', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「鬼の洗濯板」の海岸とフェニックスの並木を見下ろす峠',
+    welcome: 'ようこそ、堀切峠（道の駅フェニックス）へ！',
+    item: { id: 'miyazaki-010-omiyage', name: 'フェニックスのキーホルダー（仮）' },
+    alt: '堀切峠の展望所に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。宮崎の飲み屋街ニシタチの細い通り。看板とちょうちんが並ぶ
+    id: 'miyazaki-025', kind: 'dot', no: '045-25', name: 'ニシタチ（西橘通り）', pref: '宮崎県', city: '宮崎市',
+    lat: 31.91463, lng: 131.42166, radius: 300, categories: ['食・市場', '夜景'],
+    scene: 'nishitachi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '宮崎の飲み屋街。チキン南蛮や地鶏の炭火焼き',
+    welcome: 'ようこそ、ニシタチ（西橘通り）へ！',
+    item: { id: 'miyazaki-025-omiyage', name: '地鶏の炭火焼きのストラップ（仮）' },
+    alt: 'ニシタチの飲み屋街の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。海べの柱のような岩の上に立つ大御神社を、下の岩場から見上げる
+    id: 'miyazaki-024', kind: 'dot', no: '045-24', name: '大御神社', pref: '宮崎県', city: '日向市',
+    lat: 32.411, lng: 131.64942, radius: 300, categories: ['神社・寺', '自然・絶景'],
+    scene: 'omijinja', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '日向灘に面した岩の上の神社',
+    welcome: 'ようこそ、大御神社へ！',
+    item: { id: 'miyazaki-024-omiyage', name: '大御神社のさざれ石のお守り（仮）' },
+    alt: '大御神社の下の岩場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。馬ヶ背の展望台から、70mのがけにはさまれた谷と海を見下ろす
+    id: 'miyazaki-017', kind: 'dot', no: '045-17', name: '馬ヶ背', pref: '宮崎県', city: '日向市',
+    lat: 32.42539, lng: 131.68425, radius: 300, categories: ['自然・絶景'],
+    scene: 'umagase', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '柱のような岩の断崖が海に切れ落ちる岬',
+    welcome: 'ようこそ、馬ヶ背へ！',
+    item: { id: 'miyazaki-017-omiyage', name: '馬ヶ背の柱状岩のキーホルダー（仮）' },
+    alt: '馬ヶ背の展望台に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。高千穂峡の遊歩道から、真名井の滝と柱のような岩の谷を見る
+    id: 'miyazaki-001', kind: 'dot', no: '045-01', name: '高千穂峡', pref: '宮崎県', city: '高千穂町',
+    lat: 32.700833, lng: 131.300556, radius: 400, categories: ['自然・絶景'],
+    scene: 'takachiho', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '柱のような岩の峡谷に落ちる真名井の滝。貸しボート',
+    welcome: 'ようこそ、高千穂峡へ！',
+    item: { id: 'miyazaki-001-omiyage', name: '真名井の滝のしおり（仮）' },
+    alt: '高千穂峡の遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。天岩戸神社の天安河原。積み石の並ぶ大きな洞くつと、手前の岩戸川
+    id: 'miyazaki-007', kind: 'dot', no: '045-07', name: '天岩戸神社', pref: '宮崎県', city: '高千穂町',
+    lat: 32.73444, lng: 131.35056, radius: 300, categories: ['神社・寺', '自然・絶景'],
+    scene: 'amanoiwato', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '天照大神がこもった岩戸をまつる神社。川ぞいに天安河原',
+    welcome: 'ようこそ、天岩戸神社へ！',
+    item: { id: 'miyazaki-007-omiyage', name: '天安河原の石のお守り（仮）' },
+    alt: '天安河原の川べりの道に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ

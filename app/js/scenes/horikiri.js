@@ -1,0 +1,4 @@
+// 堀切峠（道の駅フェニックス）（2026-12-01）：堀切峠の展望所から、日南海岸と国道220号・道の駅フェニックスを見下ろす。絵は Codex（昼・夜・雪の3枚。夜と雪は昼の絵と同じ位置。実物の写真を形の見本にした）
+// 動き・季節：国道220号を車が走る（手前の道を横切る車と、奥のカーブを遠ざかる・近づく車）。鬼の洗濯板に寄せる波・海のきらめき・フェニックスのゆれ・とんび。花は夏だけ咲く
+import { buildDot } from './dotscene.js';
+export const build = () => buildDot({ base: 'assets/horikiri/', ground: { base: 1.02, top: 0.82, hz: 0.5, s: 2, x: 0.24 }, gulls: [50], sway: true, swayAll: true, clouds: true, movers: [{ sprites: ['car_side', 'taxi_side', 'bus_side'], from: [-24, 228], to: [214, 182], s: [.42, .36], dur: 200, gap: 300, t0: 0 }, { sprites: ['car_side', 'taxi_side', 'bus_side'], from: [214, 180], to: [-24, 226], s: [.42, .36], dur: 200, gap: 340, t0: 150 }, { sprites: ['car_rear'], from: [206, 178], to: [190, 128], s: [.3, .08], persp: true, dur: 170, gap: 250, t0: 60 }, { sprites: ['taxi_front'], from: [206, 178], to: [190, 128], s: [.3, .08], persp: true, toward: true, dur: 170, gap: 290, t0: 200 }] });

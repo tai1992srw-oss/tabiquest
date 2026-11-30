@@ -47,6 +47,13 @@ import * as sunshineaq from './scenes/sunshineaq.js';
 import * as shibuyasky from './scenes/shibuyasky.js';
 import * as omotesando from './scenes/omotesando.js';
 import * as scramble from './scenes/scramble.js';
+import * as aoshima from './scenes/aoshima.js';
+import * as horikiri from './scenes/horikiri.js';
+import * as nishitachi from './scenes/nishitachi.js';
+import * as omijinja from './scenes/omijinja.js';
+import * as umagase from './scenes/umagase.js';
+import * as takachiho from './scenes/takachiho.js';
+import * as amanoiwato from './scenes/amanoiwato.js';
 import * as kamakura from './scenes/kamakura.js';
 import * as photo from './scenes/photo.js';
 
@@ -84,6 +91,13 @@ engine.register('sunshineaq', sunshineaq.build);
 engine.register('shibuyasky', shibuyasky.build);
 engine.register('omotesando', omotesando.build);
 engine.register('scramble', scramble.build);
+engine.register('aoshima', aoshima.build);
+engine.register('horikiri', horikiri.build);
+engine.register('nishitachi', nishitachi.build);
+engine.register('omijinja', omijinja.build);
+engine.register('umagase', umagase.build);
+engine.register('takachiho', takachiho.build);
+engine.register('amanoiwato', amanoiwato.build);
 engine.register('kamakura', kamakura.build);
 for (const p of PLACES) if (p.kind === 'photo') engine.register(p.scene, () => photo.build(p));
 // 絵のない名所は、写真の名所のしくみに空の絵を渡して使う
