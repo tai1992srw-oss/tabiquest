@@ -130,7 +130,7 @@ export async function buildDot(cfg) {
       // 季節の色：昼の絵は kinds、夜・雪の絵は kinds_night・kinds_snow（花だけ。make_place.py が昼の絵の同じ場所から決める）
       const kv = v === 'day' ? kinds : v === 'nightw' ? null : D['kinds_' + v], pv = D.pal[pkey];
       const lum3 = c => c[0] * .3 + c[1] * .59 + c[2] * .11;
-      const seasonV = c => { const k = kv[pv.indexOf(c)]; if (!k) return c; const d = season(c, k, st.season); if (v === 'day') return d; const r = lum3(c) / Math.max(1, lum3(d)); return d.map(x => Math.min(255, x * r)); };   // 夜・雪は明るさを元の絵のままにする
+      const seasonV = c => { const k = kv[pv.indexOf(c)]; if (!k) return c; const d = season(c, k, st.season); if (v === 'day' || d === c) return d; const r = lum3(c) / Math.max(1, lum3(d)) * .6; return d.map(x => Math.min(255, x * r)); };   // 夜・雪：咲かない季節の花は、元の絵より少し暗い枯れ色に
       const sc = c => tint(kv ? seasonV(c) : c, g);
       setPal(scn, palTex(D.pal[pkey], sc)); setPal(front, palTex(D.pal[pkey], sc));
       // 空
