@@ -563,12 +563,30 @@ function d2Hair(P, D, n, preset) {
   const pre = P.big.J.hairRaw?.[preset]; if (!pre) return D[n];
   const rgb = h => [1, 3, 5].map(j => parseInt(h.slice(j, j + 2), 16)); return d2HairPal(D, n, ['shadow2', 'shadow1', 'base', 'light', 'highlight'].map(t => rgb(pre[t])), preset); }
 // 髪型カタログの髪の色（2026-12-01 くりた「案A その子の色」）：髪の色をえらんでいないときは、かぶる子の自分の髪（前髪・後ろ髪）の色にそろえる。
-//   その子の髪のドットを明るさの順にならべ、4%・25%・50%・75%・96% の所の色を、プリセットの5色のかわりに使う
-function d2OwnPal(D, dir) {
-  const k = dir + '|ownPal'; D._hair = D._hair || {}; if (D._hair[k]) return D._hair[k]; const px = [];
-  for (const f of ['hair_front', 'hair_back']) { const im = D[`${dir}/${f}`]; if (!im) continue; const q = d2px(im); for (let i = 0; i < q.length; i += 4) { if (!q[i + 3]) continue; const L0 = q[i] * .299 + q[i + 1] * .587 + q[i + 2] * .114; if (L0 >= 45) px.push([L0, q[i], q[i + 1], q[i + 2]]); } }
-  if (px.length < 50) return (D._hair[k] = null); px.sort((a, b) => a[0] - b[0]);
-  return (D._hair[k] = [.04, .25, .5, .75, .96].map(t => { const i = Math.min(px.length - 1, Math.floor(px.length * t)), w = px.slice(Math.max(0, i - 20), i + 21), m = j => w.map(p => p[j]).sort((a, b) => a - b)[w.length >> 1]; return [m(1), m(2), m(3)]; })); }
+//   2つめ（2026-12-01 くりた「線が薄くなってぼやけた」）：1つめは、その子の髪の明るさの順の5色にぬりかえていて、いちばんこい色が明るく、髪の中のこい線（明るさ 45〜90）がうすくなった。
+//   → Lab で、もとのドットの明るさの差をのこして、明るさの中ほどと色みだけその子の髪に寄せる（ためし：research/style/hair_1_1/work/iro2.py）
+//     明るさ L' ＝ その子の L の中央値 ＋（L − 髪型の L の中央値）× s（s ＝ 10%〜90% のはばの比、0.85〜1.25）。色み a・b ＝ その子の髪を L で12に分けた所ごとの中央値を L' でなかだち。明るさ 45 より下（線）はかえない
+const d2lab = (r, g, b) => { const f = v => { v /= 255; return v > .04045 ? ((v + .055) / 1.055) ** 2.4 : v / 12.92; }, R = f(r), G = f(g), B = f(b), h = t => t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+  const x = h((.4124 * R + .3576 * G + .1805 * B) / .95047), y = h(.2126 * R + .7152 * G + .0722 * B), z = h((.0193 * R + .1192 * G + .9505 * B) / 1.08883); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
+const d2rgb = (L, A, Bb) => { const fy = (L + 16) / 116, fx = fy + A / 500, fz = fy - Bb / 200, g = t => t ** 3 > .008856 ? t ** 3 : (t - 16 / 116) / 7.787, X = g(fx) * .95047, Y = g(fy), Z = g(fz) * 1.08883;
+  const c = v => { v = v > .0031308 ? 1.055 * Math.max(v, 0) ** (1 / 2.4) - .055 : 12.92 * v; return Math.max(0, Math.min(255, Math.round(v * 255))); };
+  return [c(3.2406 * X - 1.5372 * Y - .4986 * Z), c(-.9689 * X + 1.8758 * Y + .0415 * Z), c(.0557 * X - .2040 * Y + 1.0570 * Z)]; };
+function d2HairStats(D, dir) {   // その髪（前髪・後ろ髪）の Lab：L の中央値・10%・90%・L で12に分けた所ごとの [L, a, b] の中央値
+  const k = dir + '|labStats'; D._hair = D._hair || {}; if (k in D._hair) return D._hair[k]; const px = [];
+  for (const f of ['hair_front', 'hair_back']) { const im = D[`${dir}/${f}`]; if (!im) continue; const q = d2px(im); for (let i = 0; i < q.length; i += 4) { if (!q[i + 3] || q[i] * .299 + q[i + 1] * .587 + q[i + 2] * .114 < 45) continue; px.push(d2lab(q[i], q[i + 1], q[i + 2])); } }
+  if (px.length < 50) return (D._hair[k] = null); px.sort((a, b) => a[0] - b[0]); const n = px.length, at = t => px[Math.min(n - 1, Math.floor(n * t))][0], med = (a, j) => a.map(p => p[j]).sort((x, y) => x - y)[a.length >> 1];
+  const bins = []; for (let i = 0; i < 12; i++) { const s = px.slice(Math.floor(i * n / 12), Math.max(Math.floor((i + 1) * n / 12), Math.floor(i * n / 12) + 1)); bins.push([med(s, 0), med(s, 1), med(s, 2)]); }
+  return (D._hair[k] = { med: at(.5), p10: at(.1), p90: at(.9), bins }); }
+function d2HairLike(D, n, src, dst, tag) {   // 髪の絵 n（統計 src）を、その子の髪（統計 dst）の色に寄せる
+  const im = D[n]; if (!im || !src || !dst) return im; const k = n + '|' + tag; D._hair = D._hair || {}; if (D._hair[k]) return D._hair[k];
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), u = d.data, s = Math.min(1.25, Math.max(.85, (dst.p90 - dst.p10) / Math.max(src.p90 - src.p10, 1))), B = dst.bins;
+  const lerp = (L, j) => { if (L <= B[0][0]) return B[0][j]; for (let i = 1; i < B.length; i++) if (L <= B[i][0]) { const t = (L - B[i - 1][0]) / Math.max(B[i][0] - B[i - 1][0], 1e-6); return B[i - 1][j] + (B[i][j] - B[i - 1][j]) * t; } return B[B.length - 1][j]; };
+  const memo = new Map();
+  for (let i = 0; i < u.length; i += 4) { if (!u[i + 3] || u[i] * .299 + u[i + 1] * .587 + u[i + 2] * .114 < 45) continue; const key = (u[i] << 16) | (u[i + 1] << 8) | u[i + 2]; let o = memo.get(key);
+    if (!o) { const L = Math.max(4, Math.min(99, dst.med + (d2lab(u[i], u[i + 1], u[i + 2])[0] - src.med) * s)); o = d2rgb(L, lerp(L, 1), lerp(L, 2)); memo.set(key, o); }
+    u[i] = o[0]; u[i + 1] = o[1]; u[i + 2] = o[2]; }
+  x.putImageData(d, 0, 0); return (D._hair[k] = c); }
 function d2HairPal(D, n, cols, tag) {
   const im = D[n]; if (!im || !cols) return im;
   const k = n + '|' + tag; D._hair = D._hair || {}; if (D._hair[k]) return D._hair[k];
@@ -605,9 +623,9 @@ function composeD2(P, L) {
   let bz = side.R[0] === 'banzai'; if (bz && T && !T.banzai && !T.bareArms) { side.R[0] = side.L[0] = 'up'; side.R[1] = side.L[1] = 'gu'; bz = false; }   // バンザイの服がない上着は、両手を上げるに
   const HG = (L.hair15 && L.hair15 !== L.big && d2HairOf(P, L.hair15)) || G, hd = HG.dir, hdy = (G.headOffset?.dy || 0) - (HG.headOffset?.dy || 0), hdx = (G.headOffset?.dx || 0) - (HG.headOffset?.dx || 0);   // 髪型（hair15）：ほかの子の髪をかぶる（2026-12-01 くりた「髪型変更機能なくなってるね」）。頭のずらし（headOffset）のちがいの分だけ動かす
   const hsh = im => { if (!im || (!hdy && !hdx)) return im; const k = `${hd}|${dir}|hsh|${im._k || (im._k = Math.random())}`; if (D[k]) return D[k]; const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, hdx, hdy); return D[k] = c; };
-  const hp = L.h15 && L.h15 !== P.big.J.chars[HG === G ? L.big : L.hair15]?.hairPreset ? L.h15 : '', hOwn = !hp && HG.catalog ? d2OwnPal(D, dir) : null;   // 髪型カタログの髪で、色をえらんでいないとき：かぶる子の髪の色（案A）
-  const hcol = f => hp ? d2Hair(P, D, `${hd}/${f}`, hp) : hOwn ? d2HairPal(D, `${hd}/${f}`, hOwn, 'own:' + dir) : D[`${hd}/${f}`];
-  const HB = hsh(d2Tie(D, hcol('hair_back'), D[`${hd}/tie_back`], `${hd}/hair_back|${hp || 'own:' + dir}`)), HF = hsh(d2Tie(D, hcol('hair_front'), D[`${hd}/tie_front`], `${hd}/hair_front|${hp || 'own:' + dir}`));   // 髪の色（えらんでいないとき・デザインの色のときは、そのまま）。結ぶ物は色をかえずに上にのせる   // 髪の色（えらんでいないとき・デザインの色のときは、そのまま）
+  const hp = L.h15 && L.h15 !== P.big.J.chars[HG === G ? L.big : L.hair15]?.hairPreset ? L.h15 : '', hOwn = !hp && HG.catalog ? d2HairStats(D, dir) : null;   // 髪型カタログの髪で、色をえらんでいないとき：かぶる子の髪の色（案A）
+  const hcol = f => hp ? d2Hair(P, D, `${hd}/${f}`, hp) : hOwn ? d2HairLike(D, `${hd}/${f}`, d2HairStats(D, hd), hOwn, 'own2:' + dir) : D[`${hd}/${f}`];
+  const HB = hsh(d2Tie(D, hcol('hair_back'), D[`${hd}/tie_back`], `${hd}/hair_back|${hp || 'own2:' + dir}`)), HF = hsh(d2Tie(D, hcol('hair_front'), D[`${hd}/tie_front`], `${hd}/hair_front|${hp || 'own2:' + dir}`));   // 髪の色（えらんでいないとき・デザインの色のときは、そのまま）。結ぶ物は色をかえずに上にのせる   // 髪の色（えらんでいないとき・デザインの色のときは、そのまま）
   // 重ね順は「強さ」z（小さい数から順に重ねる。research/style/重ね順_強さ.md、2026-11-30 くりた）。同じ数は入れた順
   const Z = [], put = (z, im, o) => { if (im) Z.push([z, Z.length, im, o]); }, SD = G.sotaiDir || 'sotai';   // SD：素体の体・うで・手のフォルダ（manifest の wear.sotaiDir。いまは使う子なし。肌の色は d2SkinD）
   put(D2Z.hairBack, HB);
