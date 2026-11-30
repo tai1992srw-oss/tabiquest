@@ -566,7 +566,7 @@ function composeD2(P, L) {
   const cutK = T && bz ? 'bodyCutBanzai' : T && (T.cutAll || side.R[0] === 'down' && side.L[0] === 'down') ? 'bodyCut' : '';
   put(D2Z.body, SD === 'sotai' ? (cutK ? D[`${T.dir}/${cutK}`] : D['sotai/body']) : d2Body(D, SD, cutK && T.dir, cutK === 'bodyCutBanzai'));   // 上を着て両うでが立ちのときは、こしの横のはみ出しを消した体
   if (So) put(So.zSocks ?? D2Z.socks, D[`${So.dir}/socks`]);
-  if (Bt) put(Bt.zBottom ?? D2Z.bottom, D[`${Bt.dir}/${Bt.bottomFile || 'skirt'}`]);   // スカート（2-1 はパンツ pants）
+  if (Bt) put(Bt.zBottom ?? D2Z.bottom, D[`${Bt.dir}/${Bt.bottomFile || 'skirt'}`]); if (Bt?.bottomBack) put(Bt.bottomBack.z, D[`${Bt.dir}/${Bt.bottomBack.file}`]);   // ボトムスの2まいめ（5-3 の背中のリボン、z 0.9＝いちばんうしろ）   // スカート（2-1 はパンツ pants）
   if (Sh) put(Sh.zShoes ?? D2Z.shoes, D[`${Sh.dir}/${Sh.shoesFile || 'shoes'}`]);
   if (!T || T.bareArms) for (const s of 'RL') { const [a, h] = side[s];   // 上を着ていないとき：素体のうでと手。立ちはうで（10）、上げる・むねの前の二のうでは頭のすぐ下（3.9）、ひじから先と手は顔より上
     if (a === 'banzai') { const zb = T?.bareArmsZ?.banzai ?? D2Z.hand; put(zb, D[`${SD}/arm_banzai_${s}_upper`]); put(zb, D[`${SD}/arm_banzai_${s}_fore`]); put(zb, D[`${SD}/hand_banzai_${s}_${h}`]); }   // bareArmsZ（3-2）：そでのない水着のバンザイのうでは胴の下 7.9
@@ -694,7 +694,7 @@ async function loadBig() {
       if (G.manifest) {   // 1-1 など：manifest.json（表情・ほお・手のずらし・服の z）
         const M = await fetch(`assets/sotai2/d2/${G.dir}/manifest.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (!M) continue;
         const W = M.wear?.parts || {}, ho = M.wear?.hands?.handOffset || {};
-        Object.assign(G, { banzai: !!(M.wear?.banzai || W.inner?.banzai), zBzArm: M.wear?.banzai ? M.wear.banzai.arms?.z ?? D2Z.fore : M.wear?.arms?.z ?? D2Z.fore, bottomFile: W.pants ? 'pants' : 'skirt', bzInner: typeof W.inner?.banzai === 'string' ? W.inner.banzai : M.wear?.banzai?.inner?.file || (M.wear?.bareArms ? 'inner' : 'inner_banzai'), bareArms: !!M.wear?.bareArms, skinDefault: M.skin?.default, sotaiDir: M.wear?.sotaiDir, bareArmsZ: M.wear?.bareArmsZ, zBottom: (W.pants || W.skirt)?.z, faces: M.faces, faceNames: M.faceNames, unique: M.unique, name: M.name, uniqueName: M.uniquePose?.name, shyFor: M.cheek?.shyFor, af: () => true, split: !!W.inner, hasOuter: !!W.outer, zAB: W.acc_AB?.z, abStandOnly: !!W.acc_AB?.standOnly, acc: M.acc || [], headOffset: M.headOffset, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, tuckDefault: !!W.inner?.tuckDefault,
+        Object.assign(G, { banzai: !!(M.wear?.banzai || W.inner?.banzai), zBzArm: M.wear?.banzai ? M.wear.banzai.arms?.z ?? D2Z.fore : M.wear?.arms?.z ?? D2Z.fore, bottomFile: W.pants ? 'pants' : 'skirt', bzInner: typeof W.inner?.banzai === 'string' ? W.inner.banzai : M.wear?.banzai?.inner?.file || (M.wear?.bareArms ? 'inner' : 'inner_banzai'), bareArms: !!M.wear?.bareArms, skinDefault: M.skin?.default, sotaiDir: M.wear?.sotaiDir, bareArmsZ: M.wear?.bareArmsZ, zBottom: (W.pants || W.skirt)?.z, bottomBack: (W.pants || W.skirt)?.back, faces: M.faces, faceNames: M.faceNames, unique: M.unique, name: M.name, uniqueName: M.uniquePose?.name, shyFor: M.cheek?.shyFor, af: () => true, split: !!W.inner, hasOuter: !!W.outer, zAB: W.acc_AB?.z, abStandOnly: !!W.acc_AB?.standOnly, acc: M.acc || [], headOffset: M.headOffset, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, tuckDefault: !!W.inner?.tuckDefault,
           zOuter: W.outer?.z ?? D2Z.outer, zExtra: W.outer?.extra_z ?? W.inner?.extra_z, zAN: W.acc_AN?.z, zShoes: W.legwear?.z ?? W.shoes?.z, zSocks: W.socks?.z, shoesFile: W.legwear ? 'legwear' : 'shoes', hoff: Object.fromEntries(Object.entries(ho).map(([k, v]) => [k, [v.dy, v.dx]])), wearName: M.wear?.name,
           partNames: { top: W.outer ? `${W.outer.name}・${W.inner?.name || ''}` : W.inner?.name, bottom: (W.skirt || W.pants)?.name, socks: W.socks?.name, shoes: (W.legwear || W.shoes)?.name } });
       }
@@ -702,7 +702,7 @@ async function loadBig() {
       if (G.sotaiDir) for (const n of [...names].filter(n => n.startsWith('sotai/'))) names.add(G.sotaiDir + n.slice(5));   // その子の素体の写し（3-2）
       ['sotai_cut', 'cheek_normal', 'cheek_shy', 'pose_unique', 'hair_back', 'head_nokubi', 'hair_front', 'acc_AF', G.bottomFile || 'skirt', ...G.faces.map(e => 'face_' + e)].forEach(add);
       if (G.split) ['inner', ...(G.hasOuter ? ['outer'] : []), ...(G.zAN != null ? ['acc_AN'] : [])].forEach(add); else add('torso');   // アウターのない服（1-3）は、インナーだけ
-      if (G.zAB != null) add('acc_AB'); for (const q of G.acc || []) add(q.file);   // その子の小物（1-2 の金のヘアピン acc_AP など。manifest の acc）   // かばん（装飾品。いつも付けている）
+      if (G.bottomBack) add(G.bottomBack.file); if (G.zAB != null) add('acc_AB'); for (const q of G.acc || []) add(q.file);   // その子の小物（1-2 の金のヘアピン acc_AP など。manifest の acc）   // かばん（装飾品。いつも付けている）
       if (G.wear.socks) add('socks'); if (G.wear.shoes) add(G.shoesFile || 'shoes');   // くつのない子（3-3 ははだし）は読まない
       if (G.banzai) [G.split ? G.bzInner || 'inner_banzai' : 'torso_banzai', ...(G.split && G.hasOuter ? ['outer_banzai'] : []), 'sotai_cut_banzai', 'arm_banzai_R', 'arm_banzai_L'].forEach(add);   // バンザイの胴：1-1 などはインナー・アウターに分かれている
       if (!G.bareArms) for (const a of ['up', 'front', 'back']) add('torso_extra_' + a);
