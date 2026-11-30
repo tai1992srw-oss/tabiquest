@@ -1,23 +1,26 @@
 {
  "id": "c1_2",
  "name": "1-2",
+ "headOffset": {
+  "dy": 0
+ },
  "size": [
   512,
   768
  ],
  "cell": 3,
- "note": "メインが作った設定（2026-11-30）。部品・z・手のずらしは research/style/chara1_2（check_c1_2.py・dot3/hand_offset.json・chara.json）のとおり。くつ下とくつは別々の socks・shoes を使う（legwear は使わない）",
- "persona": "性格は「くいしんぼう」。元気いっぱいで、旅先のご当地の物は全部食べたい。食べ歩きの店を次々に見つけて、おいしい物を食べるとだれよりも幸せそうな顔をする。",
- "catch": "「おなかすいた！次なに食べる？」",
+ "note": "2026-12-01 主人公コンペ3回戦の H から作った新しい 1-2（スキル tabiquest-chara-flow、research/style/chara1_2_v2/）。3px・しきい値100・96色。R＝キャラ本人の右＝絵の左。素体は sotai2/debug2/sotai をそのまま使う。頭の肌は素体の体の地 #FCD9C9 にそろえた。headOffset：後ろ髪・頭・ほお・前髪・顔・頭の小物（acc_AF）を 0マス下へ（名前をかくした選び）。服の部品に肌は入れない（素体に服を着せる。うでは wear.sotaiArms）。",
+ "persona": "性格は「まっすぐな班長」。明るくてまっすぐな、学園の主人公みたいな子。旅ではいつのまにか班長になって、はぐれそうな子に声をかけながら、みんなを名所へ引っぱっていく。こまったことがあっても「だいじょうぶ、なんとかなる！」と先頭に立つ。",
+ "catch": "「みんな、こっちだよ！」「えいえい、おー！」",
  "speech": "genki",
  "places": [
-  "道頓堀（大阪）",
-  "錦市場（京都）",
-  "博多の屋台（福岡）"
+  "清水寺（京都）",
+  "東大寺（奈良）",
+  "日光東照宮（栃木）"
  ],
  "unique": {
-  "key": "itadakimasu",
-  "name": "いただきます！"
+  "key": "eieio",
+  "name": "えいえい、おー！"
  },
  "faces": [
   "normal",
@@ -30,7 +33,7 @@
   "shy",
   "angry",
   "jito",
-  "itadakimasu"
+  "eieio"
  ],
  "faceNames": {
   "normal": "ふだん",
@@ -41,37 +44,58 @@
   "surprise": "おどろき",
   "trouble": "困り",
   "shy": "照れ",
-  "angry": "むっと",
+  "angry": "むっとする",
   "jito": "ジト目",
-  "itadakimasu": "いただきます！"
+  "eieio": "えいえい、おー！"
+ },
+ "skin": {
+  "default": "#FACEB4",
+  "base": "#FCD9C9",
+  "note": "この子の基本の肌の色（固有ポーズの肌の地のいちばん多い色。くりた 2026-11-30「このキャラの基本は固有ポーズの色」）。確かめ：肌を #8D5A3C にして色が変わらない肌 0（research/style/chara1_2_v2/tools/skin_check.py）"
  },
  "cheek": {
   "normal": "cheek_normal",
   "shy": "cheek_shy",
   "shyFor": [
-   "shy"
+   "shy",
+   "eieio"
   ]
  },
  "uniquePose": {
   "img": "pose_unique.png",
-  "name": "えっへん！"
+  "name": "くるっと回って、ほおに手をそえる"
  },
- "acc": [
-  {
-   "file": "acc_AP",
-   "z": 14.1,
-   "name": "金のヘアピン"
-  }
- ],
+ "z_rule": "research/style/重ね順_強さ.md（小さい数から順に重ねる。同じ数は入れた順）",
+ "z": {
+  "hair_back": 1,
+  "head_nokubi": 4,
+  "cheek_normal / cheek_shy": 11,
+  "hair_front": 12,
+  "face_<表情>": 13,
+  "acc_AF（ハーフアップのえんじ色のリボン、頭の小物）": 14
+ },
  "wear": {
-  "name": "1-2 の服",
+  "name": "1-2 の制服（紺のブレザー・白いワイシャツ・えんじ色に白い線のリボン・紺のプリーツスカート・紺のハイソックス・こげ茶のローファー）",
   "parts": {
-   "inner": {
-    "file": "inner",
-    "z": 8,
-    "zTuck": 5.9,
-    "tuckDefault": true,
-    "name": "シャツ",
+   "skirt": {
+    "file": "skirt",
+    "z": 6,
+    "name": "紺のプリーツスカート"
+   },
+   "socks": {
+    "file": "socks",
+    "z": 5,
+    "name": "紺のハイソックス"
+   },
+   "shoes": {
+    "file": "shoes",
+    "z": 7,
+    "name": "こげ茶のローファー"
+   },
+   "outer": {
+    "file": "outer",
+    "z": 9,
+    "name": "紺のブレザーとワイシャツ（胴。1つの部品）",
     "extra": {
      "up": "torso_extra_up",
      "front": "torso_extra_front",
@@ -79,66 +103,42 @@
     },
     "extra_z": 9
    },
-   "skirt": {
-    "file": "skirt",
-    "z": 6,
-    "name": "スカート（こしに巻いたカーディガンつき）"
-   },
-   "socks": {
-    "file": "socks",
-    "z": 5,
-    "name": "くつ下"
-   },
-   "shoes": {
-    "file": "shoes",
-    "z": 7,
-    "name": "くつ"
-   },
    "acc_AN": {
     "file": "acc_AN",
     "z": 9.1,
-    "name": "えりもとのリボン"
+    "name": "えんじ色に白い線のむねのリボン（首の小物）"
    }
   },
   "arms": {
    "file": "arm_<角度>_<R|L>",
-   "z": 10
+   "z": 10,
+   "note": "服のうでは、そでの布とカフスだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）にもわかれている（up は y337 より上・front は y304 から下が fore）"
+  },
+  "sotaiArms": true,
+  "sotaiArmsZ": {
+   "down": 7.9,
+   "upper": 7.9,
+   "fore": 15,
+   "banzai": 15,
+   "back": 2
+  },
+  "sotaiArmCut": {
+   "file": "sotai_arm_cut_<角度>",
+   "note": "服を着ているときだけ、素体のうで（arm_<角度>_<s>_upper・_fore・arm_back_<s>）からこの絵の不透明な所を消す（そでの外・そでと胴のすき間・胴やスカートの上に出る所）。手（hand_*）は消さない。角度は down・up・front・back・banzai"
   },
   "hands": {
    "file": "sotai/hand_<角度>_<s>_<手>",
-   "z": 15,
-   "handOffset": {
-    "up_R": {
-     "dy": -3,
-     "dx": -2
-    },
-    "up_L": {
-     "dy": 0,
-     "dx": 2
-    },
-    "front_R": {
-     "dy": -6,
-     "dx": 1
-    },
-    "front_L": {
-     "dy": -6,
-     "dx": -3
-    },
-    "banzai_R": {
-     "dy": -2,
-     "dx": -3
-    },
-    "banzai_L": {
-     "dy": -2,
-     "dx": 2
-    }
-   }
+   "note": "手は素体の手のまま（立ちは hand_down_<s>_open、上げる・むねの前はえらんだ手、バンザイは open）。服の handOffset はなし"
+  },
+  "sotai_cut": {
+   "file": "sotai_cut",
+   "note": "立ちで服を着ているとき sotai/body から消す所（ブレザーの胴が広いので空に近い）"
   },
   "banzai": {
-   "inner": {
-    "file": "inner_banzai",
-    "z": 8,
-    "zTuck": 5.9
+   "note": "立ちの胴（outer と同じ絵の outer_banzai）＋広げたうで。わきの体は sotai_cut_banzai で消す",
+   "outer": {
+    "file": "outer_banzai",
+    "z": 9
    },
    "arms": {
     "file": "arm_banzai_<R|L>",
@@ -148,5 +148,6 @@
     "file": "sotai_cut_banzai"
    }
   }
- }
+ },
+ "note2": "胴はシャツとブレザーを1つの部品にした（くりた 2026-12-01「ワイシャツとブレザー別でつくってくれたのがたぶんミスで、首のあたりガタガタ」）。inner はない"
 }
