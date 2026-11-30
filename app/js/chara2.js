@@ -65,7 +65,7 @@ export const HAIR_VALS = [
 ];
 export const COLORS = { hair: { name: '髪の色', list: ['#a8643c', '#6b4226', '#2b2224', '#e6c070', '#f4e2a8', '#b8a898', '#f09ab8', '#e2667a', '#c8ccd8', '#8a6ce0', '#3b5fb8', '#5fb8c8', '#6fbf8a'] },
   eye: { name: '目の色', list: ['#3a6fd8', '#5fb8e8', '#2f8c5a', '#8a4cbc', '#c23a52', '#e08a2a', '#d4a22a', '#7a4a2a', '#e2667a', '#3ed6c4', '#6a7088'] },
-  skin: { name: '肌の色', list: ['#ffe6d2', '#fbd9bf', '#f1c4a0', '#e4b088', '#d9a074'] },
+  skin: { name: '肌の色', list: ['#ffe6d2', '#fde0c8', '#fbd9bf', '#f6ceb0', '#f1c4a0', '#eaba94', '#e4b088', '#dea87e', '#d9a074'] },   // 2026-12-01 くりた「一番薄いの一番濃いのはこのまま、間にもう一段階ずつ」（間は、となりの2色のまん中）
   brow: { name: 'まゆの色', list: ['#3a2418', '#5a3524', '#7a4a2c', '#a8643c', '#c99a5a', '#e0bf7a', '#9a8a80', '#d0607a', '#6a4a8a', '#3b4a7a'] } };   // まゆの色（2026-12-01 くりた「眉毛の色も変えれる機能欲しい」）   // 濃い方の4つ（#c08458・#a86c48・#8a5638・#6b4330）はやめた（2026-12-01 くりた「そこまでいくと粗がでます」「４つ減らそう」）
 const HAIR0 = { hairS: 0, hairDy: 0, hairDx: 0 };
 // 輪郭のプリセット（顔のバランス）に替える。髪の調整は、そのまま残す
@@ -528,6 +528,17 @@ function d2Tint(D, im, hex) {   // 絵ぜんたいの色を「えらんだ肌の
 const d2px = im => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; };
 // まゆの色（look.colors.brow）：顔の部品の中の、線の色 #211012 のかたまりのうち、目の帯（G.blink）より上にある物（＝まゆ）だけを、えらんだ色にする。
 //   まゆは、どの子もドットのあとに #211012 の1色でぬってある（スキルの工程5）。まつげ・目の線は目の帯にかかるので変えない
+// まゆ・目を、前髪の上に出すか下に置くか（2026-12-01 くりた「眉と目、それぞれ髪より上に出すか下に置くか設定できるようにしたい」）
+//   顔の絵を、まばたきの帯（G.blink＝目の上と下の行）で3つに切る：上＝まゆ、帯＝目、下＝鼻・口。鼻・口はいつも顔の z（13）
+//   look.browZ15・eyeZ15：'over'＝髪の上（いままで）、'under'＝髪の下（ほおの上）。ないときは、その子の決め（D2C の browUnder・eyeUnder）→ 上
+export const zOf15 = (P, L, k) => { const G = d2Of(P, L.big), n = k.replace('Z15', ''); return L[k] || (G?.[`${n}Under`] ? 'under' : 'over'); };
+function d2FaceZ(D, G, L, im, put) {
+  const zo = n => L[`${n}Z15`] || (G[`${n}Under`] ? 'under' : 'over'), zb = zo('brow'), ze = zo('eye');
+  if (!im || !G.blink || (zb === 'over' && ze === 'over')) return put(D2Z.face, im);
+  const band = (y0, y1) => { const k = `fz|${y0}|${y1}|${im._k || (im._k = Math.random())}`; if (D[k]) return D[k]; const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.beginPath(); x.rect(0, y0, c.width, y1 - y0); x.clip(); x.drawImage(im, 0, 0); return D[k] = c; };
+  const [b0, b1] = G.blink, zz = v => v === 'under' ? D2Z.hairFront - .05 : D2Z.face;
+  put(zz(zb), band(0, b0)); put(zz(ze), band(b0, b1)); put(D2Z.face, band(b1, im.height));
+}
 function d2Brow(D, G, im, hex) {
   if (!im || !/^#[0-9a-f]{6}$/i.test(hex || '') || !G.blink) return im;
   const k = `brow|${hex}|${G.dir}|${im._k || (im._k = Math.random())}`; if (D[k]) return D[k];
@@ -612,7 +623,7 @@ function composeD2(P, L) {
     for (const s of 'RL') { const a = side[s][0]; if (bz) put(T.zBzArm ?? D2Z.fore, D[`${td}/arm_banzai_${s}`]); else { put(a === 'up' || a === 'front' ? zUp(D2Z.arm) : D2Z.arm, D[`${td}/arm_${a}_${s}`]); if (a === 'up' || a === 'front') put(D2Z.fore, D[`${td}/arm_${a}_${s}_fore`]); } } }   // bareArms（そでのない水着）は、服のうで・胴の足し・手のずらしがない
   }
   const chk = D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')], skHex = L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT;
-  put(D2Z.cheek, L.cheekSkin !== false && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') && skHex.toUpperCase() !== '#FCD9C9' ? d2Tint(D, chk, skHex) : chk); put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおも肌と同じ割合で色をかえる（2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」→「この案で入れる」。cheekSkin: false で前のピンクのまま）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
+  put(D2Z.cheek, L.cheekSkin !== false && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') && skHex.toUpperCase() !== '#FCD9C9' ? d2Tint(D, chk, skHex) : chk); put(D2Z.hairFront, HFT); d2FaceZ(D, G, L, faceImg, put);   // ほおも肌と同じ割合で色をかえる（2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」→「この案で入れる」。cheekSkin: false で前のピンクのまま）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
   for (const it of itemsOn15(P, L).map(q => P.big.J.items.find(x => x.id === q)).filter(q => q?.d2)) {   // 小物（look.items15。ないときはその子のふだんの小物）
     const q = it.d2, OG = d2Of(P, q.owner); if (!OG || (q.standOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) continue;   // standOnly（手首の小物）：両うでが立ちのときだけ
     let im = D[`${OG.dir}/${q.file}`]; const dy = q.head ? (G.headOffset?.dy || 0) - (OG.headOffset?.dy || 0) : 0, dx = q.head ? (G.headOffset?.dx || 0) - (OG.headOffset?.dx || 0) : 0;
@@ -812,6 +823,7 @@ function fixBig(P, L) {
   if (B.J.hairPresets[L.h15]) o.h15 = L.h15;
   if (/^#[0-9a-f]{6}$/i.test(L.colors?.skin || '')) o.colors = { skin: L.colors.skin };   // 肌の色
   if (/^#[0-9a-f]{6}$/i.test(L.colors?.brow || '')) o.colors = { ...(o.colors || {}), brow: L.colors.brow };   // まゆの色
+  for (const k of ['browZ15', 'eyeZ15']) if (L[k] === 'over' || L[k] === 'under') o[k] = L[k];   // まゆ・目を髪の上に出すか下に置くか
   // 前の形（w15 にそのキャラの服の名前・off15＝ぬいでいる部分）は、部分の組み合わせに直す
   let w = L.w15, p15 = L.p15;
   if (w === 'tshirt' && B.wears.sets.some(q => q.id === TSHIRT_SET)) { w = 'parts'; p15 = { ...B.wears.sets.find(q => q.id === TSHIRT_SET).parts }; }   // 前の1枚の Tシャツは、分けた Tシャツに
