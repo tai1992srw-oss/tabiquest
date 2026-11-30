@@ -477,7 +477,7 @@ const D2C = {
   c2_1: { dir: 'c2_1', manifest: true, hairBehind: 210, wear: { top: 'c2_1.uniform.top', bottom: 'c2_1.uniform.bottom', socks: 'c2_1.uniform.socks', shoes: 'c2_1.uniform.shoes' } },
   c2_2: { dir: 'c2_2', manifest: true, hairBehind: 215, wear: { top: 'c2_2.uniform.top', bottom: 'c2_2.uniform.bottom', socks: 'c2_2.uniform.socks', shoes: 'c2_2.uniform.shoes' } },
   c5_1: { dir: 'c5_1', manifest: true, hairBehind: 213, replace: true, cutAll: true, wear: { top: 'c5_1.uniform.top', bottom: 'c5_1.uniform.bottom', socks: 'c5_1.uniform.socks', shoes: 'c5_1.uniform.shoes' } },   // 5-1 を作り直した物（2026-11-30）。前の 4px の 5-1（parts15.json の c5_1）は、デバッグ2版ではこれに入れかえる。cutAll：sotai_cut（足もとの脚のはし）を、うでのポーズによらず消す
-  c5_3: { dir: 'c5_3', manifest: true, hairBehind: 210, replace: true, cutAll: true, wear: { top: 'c5_3.uniform.top', bottom: 'c5_3.uniform.bottom', socks: 'c5_3.uniform.socks', shoes: 'c5_3.uniform.shoes' } },   // 5-3 を作り直した物（2026-11-30）。前の 33番（c5_3）は、デバッグ2版ではこれに入れかえる
+  c5_3: { dir: 'c5_3', manifest: true, hairBehind: 216, replace: true, wear: { top: 'c5_3.uniform.top', bottom: 'c5_3.uniform.bottom', socks: 'c5_3.uniform.socks', shoes: 'c5_3.uniform.shoes' } },   // 5-3 を作り直した物（2026-11-30）。前の 33番（c5_3）は、デバッグ2版ではこれに入れかえる
   c3_3: { dir: 'c3_3', manifest: true, cutAll: true, wear: { top: 'c3_3.uniform.top', bottom: 'c3_3.uniform.bottom' } },   // 3-3（ビキニのギャル、2026-11-30）。くつ下・くつなし（はだし）。前髪はいつも前（hairBehind なし）
   c3_2: { dir: 'c3_2', manifest: true, hairBehind: 210, wear: { top: 'c3_2.uniform.top', bottom: 'c3_2.uniform.bottom' } },   // 3-2（ビキニのギャル、2026-11-30）。そでのない水着（wear.bareArms）：服を着ていても素体のうでと手
 };
@@ -558,7 +558,8 @@ function composeD2(P, L) {
   // 重ね順は「強さ」z（小さい数から順に重ねる。research/style/重ね順_強さ.md、2026-11-30 くりた）。同じ数は入れた順
   const Z = [], put = (z, im, o) => { if (im) Z.push([z, Z.length, im, o]); }, SD = G.sotaiDir || 'sotai';   // SD：素体の体・うで・手のフォルダ（manifest の wear.sotaiDir。いまは使う子なし。肌の色は d2SkinD）
   put(D2Z.hairBack, HB);
-  let HFT = HF; if (G.hairBehind && HF && !['R', 'L'].every(s => ['down', 'back'].includes(side[s][0]))) {   // 2-1：上げる・むねの前・バンザイのときは、あごより下の前髪を体の後ろに（2026-11-30 くりた。立ちと後ろ手は前のまま）
+  const OH = !!L.armOverHair, zUp = z => OH ? D2Z.hairFront + .1 : z;   // armOverHair（ためし。2026-12-01 くりた「長い髪の子でその見た目だけみてみたい」）：上げたうでをまるごと髪の上にして、前髪は切らない
+  let HFT = HF; if (!OH && G.hairBehind && HF && !['R', 'L'].every(s => ['down', 'back'].includes(side[s][0]))) {   // 2-1：上げる・むねの前・バンザイのときは、あごより下の前髪を体の後ろに（2026-11-30 くりた。立ちと後ろ手は前のまま）
     const cut = (y0, y1) => { const c = document.createElement('canvas'); c.width = HF.width; c.height = HF.height; const x = c.getContext('2d'); x.beginPath(); x.rect(0, y0, c.width, y1 - y0); x.clip(); x.drawImage(HF, 0, 0); return c; };
     HFT = cut(0, G.hairBehind); put(D2Z.hairBack + .1, cut(G.hairBehind, HF.height)); }
   const SA = !T || T.bareArms || T.sotaiArms, AZ = T?.sotaiArms ? T.sotaiArmsZ || {} : {};   // 素体のうでを出すか（服なし・そでなしの水着・sotaiArms＝服のうでの下に素体のうで。1-1 v2 など）。AZ：sotaiArms の子の素体のうでの z（manifest の wear.sotaiArmsZ）
@@ -573,7 +574,7 @@ function composeD2(P, L) {
   if (SA) for (const s of 'RL') { const [a, h] = side[s];   // 上を着ていないとき：素体のうでと手。立ちはうで（10）、上げる・むねの前の二のうでは頭のすぐ下（3.9）、ひじから先と手は顔より上
     if (a === 'banzai') { const zb = AZ.banzai ?? T?.bareArmsZ?.banzai ?? D2Z.hand; put(zb, ac(`arm_banzai_${s}_upper`, 'banzai')); put(zb, ac(`arm_banzai_${s}_fore`, 'banzai')); put(zb, D[`${SD}/hand_banzai_${s}_${h}`]); }   // bareArmsZ（3-2）：そでのない水着のバンザイのうでは胴の下 7.9
     else if (a === 'down') { const zd = AZ.down ?? D2Z.arm; put(zd, ac(`arm_down_${s}_upper`, 'down')); put(zd, ac(`arm_down_${s}_fore`, 'down')); put(zd, D[`${SD}/hand_down_${s}_${h}`]); }
-    else if (a !== 'back') { put(AZ.upper ?? D2Z.head - .1, ac(`arm_${a}_${s}_upper`, a)); put(AZ.fore ?? D2Z.hand, ac(`arm_${a}_${s}_fore`, a)); put(AZ.fore ?? D2Z.hand, D[`${SD}/hand_${a}_${s}_${h}`]); } }
+    else if (a !== 'back') { put(zUp(AZ.upper ?? D2Z.head - .1), ac(`arm_${a}_${s}_upper`, a)); put(AZ.fore ?? D2Z.hand, ac(`arm_${a}_${s}_fore`, a)); put(AZ.fore ?? D2Z.hand, D[`${SD}/hand_${a}_${s}_${h}`]); } }
   put(D2Z.head, D[`${dir}/head_nokubi`]);
   if (T) { const td = T.dir, tuck = T.zTuck != null && (L.w15 === 'design' ? T.tuckDefault : !!L.tuck15);   // 上の服。インナー・アウターに分かれた子（1-1）は、それぞれの z（シャツを入れるときは zTuck）
     if (bz && T.split) { put(tuck ? T.zTuck : T.zInner, D[`${td}/${T.bzInner || 'inner_banzai'}`]); put(T.zOuter, D[`${td}/outer_banzai`]); if (T.zAN != null) put(T.zAN, D[`${td}/acc_AN`]); }   // バンザイの胴（インナー・アウター。リボンタイは立ちと同じ物）
@@ -584,7 +585,7 @@ function composeD2(P, L) {
     if (!T.bareArms) { const ext = [...new Set([side.R[0], side.L[0]])]; if (T.manifest) ext.sort();   // 胴の足しの順：1-1 などは名前の順（check_c1_1.py）、5-2 は右・左の順（いままでどおり）
     if (!bz) for (const a of ext) if (a !== 'down') put(T.zExtra ?? D2Z.outer, D[`${td}/torso_extra_${a}`]);
     if (!T.sotaiArms) for (const s of 'RL') { const [a, h] = side[s], o = T.hoff[`${a}_${s}`]; if (bz || a === 'up' || a === 'front') put(D2Z.hand, D[`${SD}/hand_${a}_${s}_${h}`], o); }   // sotaiArms の子は、手も素体のうでといっしょに上で出した   // 手は、その服の handOffset でずらした素体の手（そでの下）
-    for (const s of 'RL') { const a = side[s][0]; if (bz) put(T.zBzArm ?? D2Z.fore, D[`${td}/arm_banzai_${s}`]); else { put(D2Z.arm, D[`${td}/arm_${a}_${s}`]); if (a === 'up' || a === 'front') put(D2Z.fore, D[`${td}/arm_${a}_${s}_fore`]); } } }   // bareArms（そでのない水着）は、服のうで・胴の足し・手のずらしがない
+    for (const s of 'RL') { const a = side[s][0]; if (bz) put(T.zBzArm ?? D2Z.fore, D[`${td}/arm_banzai_${s}`]); else { put(a === 'up' || a === 'front' ? zUp(D2Z.arm) : D2Z.arm, D[`${td}/arm_${a}_${s}`]); if (a === 'up' || a === 'front') put(D2Z.fore, D[`${td}/arm_${a}_${s}_fore`]); } } }   // bareArms（そでのない水着）は、服のうで・胴の足し・手のずらしがない
   }
   put(D2Z.cheek, D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')]); put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
   if (G.af ? G.af(L) : (L.items15 || []).includes(`${L.big}_AF`)) put(D2Z.headItem, D[`${dir}/acc_AF`]);
