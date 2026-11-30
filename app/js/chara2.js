@@ -478,6 +478,7 @@ const D2C = {
   c2_2: { dir: 'c2_2', manifest: true, hairBehind: 215, wear: { top: 'c2_2.uniform.top', bottom: 'c2_2.uniform.bottom', socks: 'c2_2.uniform.socks', shoes: 'c2_2.uniform.shoes' } },
   c5_1: { dir: 'c5_1', manifest: true, hairBehind: 213, replace: true, cutAll: true, wear: { top: 'c5_1.uniform.top', bottom: 'c5_1.uniform.bottom', socks: 'c5_1.uniform.socks', shoes: 'c5_1.uniform.shoes' } },   // 5-1 を作り直した物（2026-11-30）。前の 4px の 5-1（parts15.json の c5_1）は、デバッグ2版ではこれに入れかえる。cutAll：sotai_cut（足もとの脚のはし）を、うでのポーズによらず消す
   c5_3: { dir: 'c5_3', manifest: true, hairBehind: 210, replace: true, cutAll: true, wear: { top: 'c5_3.uniform.top', bottom: 'c5_3.uniform.bottom', socks: 'c5_3.uniform.socks', shoes: 'c5_3.uniform.shoes' } },   // 5-3 を作り直した物（2026-11-30）。前の 33番（c5_3）は、デバッグ2版ではこれに入れかえる
+  c3_3: { dir: 'c3_3', manifest: true, cutAll: true, wear: { top: 'c3_3.uniform.top', bottom: 'c3_3.uniform.bottom' } },   // 3-3（ビキニのギャル、2026-11-30）。くつ下・くつなし（はだし）。前髪はいつも前（hairBehind なし）
 };
 const d2Of = (P, id) => P.big?.D2?.cfg?.[id] || null;
 function d2Band(n, c) {   // まばたきの目の帯：ふだんと「目を閉じる」でちがう行のうち、いちばん多い行から、2マス以上ちがう行が続く所（まゆはふくめない）。上下に1行ずつ広げる
@@ -551,7 +552,7 @@ function composeD2(P, L) {
   put(D2Z.cheek, D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')]); put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
   if (G.af ? G.af(L) : (L.items15 || []).includes(`${L.big}_AF`)) put(D2Z.headItem, D[`${dir}/acc_AF`]);
   if (G.zAB != null && !(G.abStandOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) put(G.zAB, D[`${dir}/acc_AB`]);   // standOnly（5-3 の手首のシュシュ）：両うでが立ちのときだけ
-  for (const q of G.acc || []) put(q.z, D[`${dir}/${q.file}`]);   // その子の小物（いつも付けている）   // かばん（1-3。装飾品として、服を着ていなくても付ける）   // 上げた手は頭の小物（ツインテールのリボン）より前
+  for (const q of G.acc || []) if (!(q.standOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) put(q.z, D[`${dir}/${q.file}`]);   // standOnly（3-3 の手首のブレスレット）：両うでが立ちのときだけ   // その子の小物（いつも付けている）   // かばん（1-3。装飾品として、服を着ていなくても付ける）   // 上げた手は頭の小物（ツインテールのリボン）より前
   const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
   for (const [, , im, o] of Z.sort((a, b) => a[0] - b[0] || a[1] - b[1])) x.drawImage(im, (o ? o[1] : 0) * 3, (o ? o[0] : 0) * 3, 1536, 2304);
   c.d2 = 3; return c;   // 3倍の絵のしるし（frameCanvas がもとの大きさにもどす）
@@ -667,7 +668,7 @@ async function loadBig() {
       ['sotai_cut', 'cheek_normal', 'cheek_shy', 'pose_unique', 'hair_back', 'head_nokubi', 'hair_front', 'acc_AF', G.bottomFile || 'skirt', ...G.faces.map(e => 'face_' + e)].forEach(add);
       if (G.split) ['inner', ...(G.hasOuter ? ['outer'] : []), ...(G.zAN != null ? ['acc_AN'] : [])].forEach(add); else add('torso');   // アウターのない服（1-3）は、インナーだけ
       if (G.zAB != null) add('acc_AB'); for (const q of G.acc || []) add(q.file);   // その子の小物（1-2 の金のヘアピン acc_AP など。manifest の acc）   // かばん（装飾品。いつも付けている）
-      if (G.wear.socks) add('socks'); add(G.shoesFile || 'shoes');
+      if (G.wear.socks) add('socks'); if (G.wear.shoes) add(G.shoesFile || 'shoes');   // くつのない子（3-3 ははだし）は読まない
       if (G.banzai) [G.split ? G.bzInner || 'inner_banzai' : 'torso_banzai', ...(G.split && G.hasOuter ? ['outer_banzai'] : []), 'sotai_cut_banzai', 'arm_banzai_R', 'arm_banzai_L'].forEach(add);   // バンザイの胴：1-1 などはインナー・アウターに分かれている
       for (const a of ['up', 'front', 'back']) add('torso_extra_' + a);
       for (const s of 'RL') { for (const a of ['down', 'up', 'front', 'back']) add(`arm_${a}_${s}`); for (const a of ['up', 'front']) add(`arm_${a}_${s}_fore`); }
