@@ -110,8 +110,8 @@ export function placeChara(ch, cx, feet, s, H, drop, r = 0, st) {
   u.uC.value.set(px, py); u.uCS.value.set(ch.CW, ch.CH * (1 + e)); u.uFoot.value.set(cx, Math.round(H - feet)); u.uS.value = s; u.uR.value = r;
   u.uK.value.set(L.k[0], L.k[1]); u.uFade.value = L.fade; u.uMul.value = L.op;
   ch.shadow.visible = feet < H;
-  // 光の当て方（撮影で選ぶ。photo.rim：0＝無光、1＝半逆光、2＝逆光、3＝順光）。光は影と反対の側・上から。色は時間帯と天気で変える。キャラを回したら、光の向きも絵の中で回す
-  const cu = ch.chara.material.uniforms, mode = st?.photo?.rim | 0; cu.uMode.value = mode; cu.uRim.value = 0;
+  // 光の当て方（撮影で選ぶ。photo.rim：0＝無光、1＝半逆光、2＝逆光、3＝順光、4＝半順光）。光は影と反対の側・上から。色は時間帯と天気で変える。キャラを回したら、光の向きも絵の中で回す
+  const cu = ch.chara.material.uniforms, mode = st?.photo?.rim | 0; cu.uMode.value = mode; cu.uRim.value = 0; ch.useLight?.(mode);
   if (mode) {
     const lx = -(Math.sign(L.k[0]) || 1) * Math.max(.6, Math.abs(L.k[0]) * 1.2), ly = .7, n = Math.hypot(lx, ly), c = Math.cos(r), sn = Math.sin(r);
     cu.uRimDir.value.set((c * lx + sn * ly) / n, -(-sn * lx + c * ly) / n);

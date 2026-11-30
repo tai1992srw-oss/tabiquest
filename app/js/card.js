@@ -50,26 +50,32 @@ export function makeLayer(scene, z, frag, w, h) {
 // poseIds：コマごとのポーズ番号（保存ずみのカードの photo.pose は前の13ポーズの番号。なくなった番号は立ち＝0コマ目にする）
 export function makeChara(scene, size, shadowColor, shadowOpacity, frames = 1, blink = 0, poseIds = null) {
   const [CW, CH] = size;
-  // 光の当て方（uMode：0＝無光、1＝半逆光、2＝逆光、3＝順光。uRim＝強さ、uRimDir＝光の来る向き、uRimCol＝光の色）
+  // 光の当て方（uMode：0＝無光、1＝半逆光、2＝逆光、3＝順光、4＝半順光。uRim＝強さ、uRimDir＝光の来る向き、uRimCol＝光の色）
   //   半逆光：光の来る側のふちを光の色に、体は少し陰に。逆光：体を陰にして、ぐるりのふちから光がもれる。順光：光の側を明るく、反対側のふちを少し陰に
   //   uLightOnly＝1 のときは「光の分だけ」を描く（グロー用。Engine.present がこれをぼかして重ねる）
-  const chara = makeLayer(scene, 4, `uniform float uPose,uFrames,uRim,uMode,uLightOnly; uniform vec2 uRimDir; uniform vec3 uRimCol;
+  const chara = makeLayer(scene, 4, `uniform float uPose,uFrames,uRim,uMode,uLightOnly; uniform vec2 uRimDir; uniform vec3 uRimCol; uniform sampler2D tOpen;
     float al(vec2 q){ q=floor(q+.5); if(q.x<0.||q.y<0.||q.x>=uSize.x||q.y>=uSize.y) return 0.; return step(.5,texture2D(tIdx,(vec2(q.x+uPose*uSize.x,q.y)+.5)/vec2(uSize.x*uFrames,uSize.y)*vec2(1.,-1.)+vec2(0.,1.)).a); }
+    vec2 op(vec2 q){ if(q.x<0.||q.y<0.||q.x>uSize.x-1.||q.y>uSize.y-1.) return vec2(1.); return texture2D(tOpen,(vec2(q.x+uPose*uSize.x,q.y)+.5)/vec2(uSize.x*uFrames,uSize.y)*vec2(1.,-1.)+vec2(0.,1.)).rg; }   // ふちの近さ（R＝細い光用・G＝ぼんやりした光用。openMap）
     void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; vec2 s=px; if(s.y<uSize.y*.62) s.y-=uOff.y;
     vec4 t=texture2D(tIdx,(vec2(s.x+uPose*uSize.x,s.y)+.5)/vec2(uSize.x*uFrames,uSize.y)*vec2(1.,-1.)+vec2(0.,1.)); if(t.a<.5||s.y<0.||hidden(px)) discard; vec3 c=pal(t.r), L=vec3(0.);
     if(uMode>.5){ float w=ceil(uSize.y/120.), e=0., soft=0.;
-      if(uMode<1.5||uMode>2.5){ for(int i=1;i<=4;i++){ float d=float(i); if(d<=w) e=max(e,1.-al(s+uRimDir*d)); } soft=1.-al(s+uRimDir*(w*2.5)); }
-      else { for(int i=0;i<5;i++){ float a=3.1416+float(i)*.7854; vec2 d=vec2(cos(a),sin(a)); float wt=i==0||i==4?.75:1.; e=max(e,(1.-al(s+d*w))*wt); soft=max(soft,(1.-al(s+d*(w*2.)))*wt); } }   // 逆光：上と横のふちだけ（下向きのふち＝あごの下・わきの下は光らせない）
+      // 2026-11-30 くりた：前は1か所だけ見て「ある・なし」で光らせていたので、髪のすき間などの形が三角に写り、ふちもガタガタだった。
+      //   いまは openMap（小さなすき間をうめた形を、ぼかした物）を、光の向きの左右にも少しずらして平均して見る
+      vec2 far2=op(s-uRimDir*(w*1.6));
+      if(uMode<1.5||uMode>2.5){ for(int i=-1;i<=1;i++){ float t=float(i)*.35, cs=cos(t), sn=sin(t); vec2 v=vec2(uRimDir.x*cs-uRimDir.y*sn,uRimDir.x*sn+uRimDir.y*cs); e+=op(s+v*(w*.6)).r/3.; soft+=op(s+v*(w*1.6)).g/3.; }
+        e=clamp(e*2.4,0.,1.); soft=clamp(soft*2.,0.,1.); }
+      else { for(int i=0;i<5;i++){ float a=3.1416+float(i)*.7854; vec2 d=vec2(cos(a),sin(a)); float wt=i==0||i==4?.75:1.; e=max(e,clamp(op(s+d*(w*.6)).r*2.4,0.,1.)*wt); soft=max(soft,clamp(op(s+d*(w*1.4)).g*2.,0.,1.)*wt); } }   // 逆光：上と横のふちだけ（下向きのふち＝あごの下・わきの下は光らせない）
       // 光は「塗る」のではなく、元の色に当てる：明るさは元の色に光の色を掛けて足し（色みと模様が残る）、ごく弱くスクリーンで重ねる
       float k=0., sc=0., shade=1.;
       if(uMode<1.5){ k=e*.95+soft*.26; sc=e*.16; shade=.86; }
       else if(uMode<2.5){ k=e*.6+soft*.1; sc=e*.1; shade=.7; }
-      else { float far=1.-al(s-uRimDir*(w*2.)); k=.07+soft*.3; sc=soft*.06; shade=1.-.12*far*(1.-soft); }
+      else if(uMode<3.5){ float far=clamp(far2.g*2.,0.,1.); k=.07+soft*.3; sc=soft*.06; shade=1.-.12*far*(1.-soft); }
+      else { float far=clamp(far2.g*2.,0.,1.); k=.05+e*.45+soft*.3; sc=e*.08+soft*.04; shade=1.-.08*far*(1.-soft); }   // 半順光（4）：順光より光の側のふちを明るく、半逆光ほど体を陰にしない
       k*=uRim; sc*=uRim; vec3 base=c*mix(vec3(1.),mix(vec3(shade),vec3(shade,shade*1.01,shade*1.1),step(shade,.99)),uRim);
       vec3 lit=base+c*uRimCol*k; c=1.-(1.-lit)*(1.-uRimCol*sc); c=min(c,vec3(1.));
       L=((c-base)*.8+uRimCol*sc*.6)*(uMode>1.5&&uMode<2.5?.6:1.); }
     gl_FragColor=vec4(uLightOnly>.5?L:c,1.); }`, CW, CH);
-  Object.assign(chara.material.uniforms, { uPose: { value: 0 }, uFrames: { value: frames }, uRim: { value: 0 }, uMode: { value: 0 }, uLightOnly: { value: 0 }, uRimDir: { value: new THREE.Vector2(-.8, -.6) }, uRimCol: { value: new THREE.Vector3(1, .98, .92) } }); chara.material.needsUpdate = true;
+  Object.assign(chara.material.uniforms, { uPose: { value: 0 }, uFrames: { value: frames }, uRim: { value: 0 }, uMode: { value: 0 }, uLightOnly: { value: 0 }, uRimDir: { value: new THREE.Vector2(-.8, -.6) }, uRimCol: { value: new THREE.Vector3(1, .98, .92) }, tOpen: { value: null } }); chara.material.needsUpdate = true;
   const poses = blink ? blink : frames;
   const blinkNow = f => { const q = f % 52; return q < 2 || (f % 156 >= 104 && q >= 5 && q < 7); };   // 約4秒に1回、ときどき2回つづけて
   const setPose = (i, f = 0, rm = true) => {
@@ -87,9 +93,55 @@ export function makeChara(scene, size, shadowColor, shadowOpacity, frames = 1, b
     if (!lods.length) return; let best = lods[0];
     for (const l of lods) if (Math.abs(Math.log(l.s / s)) < Math.abs(Math.log(best.s / s))) best = l;
     if (best === cur) return; cur = best;
-    chara.material.uniforms.tIdx.value = best.tex; chara.material.uniforms.uSize.value.set(best.size[0], best.size[1]);
+    chara.material.uniforms.tIdx.value = best.tex; chara.material.uniforms.uSize.value.set(best.size[0], best.size[1]); setOpen();
   };
-  return { chara, shadow, CW, CH, shadowOpacity, setPose, frames, setLods, pickLod };
+  // 光を使うときだけ、いまの絵のふちの近さ（openMap）を作って渡す（光なしのカードでは作らない）
+  let wantOpen = false;
+  const setOpen = () => { const t = chara.material.uniforms.tIdx.value, sz = chara.material.uniforms.uSize.value; if (!wantOpen || !t) return; chara.material.uniforms.tOpen.value = openTex(t, sz.x, sz.y, frames); };
+  const useLight = on => { wantOpen = !!on; setOpen(); };
+  return { chara, shadow, CW, CH, shadowOpacity, setPose, frames, setLods, pickLod, useLight };
+}
+// 光の計算用の「ふちの近さ」の絵（2026-11-30 くりた「光の当て方直したい」）。コマごとに：
+//   ①絵のある所を、半径 r より小さいすき間（毛束のあいだ・うでと体のあいだ）と、外につながらない穴をうめた形にする
+//   ②その外がわ（＝1）をぼかす。R＝少しだけ（細い光用）、G＝大きく（ぼんやりした光用）。r とぼかしの大きさは、絵の高さ÷120（いままでの w）にそろえる
+const OPEN = new WeakMap();
+function openTex(tex, fw, fh, frames) {
+  const key = `${fw}x${fh}x${frames}`, hit = OPEN.get(tex); if (hit?.key === key) return hit.t;
+  const img = tex.image; if (!img?.width) return null;
+  const W = fw * frames, cv = document.createElement('canvas'); cv.width = W; cv.height = fh; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+  const src = g.getImageData(0, 0, W, fh).data, out = g.createImageData(W, fh), o = out.data, w = Math.ceil(fh / 120), r = Math.max(2, Math.round(w * .86));
+  const M = Math.ceil(w * 1.3 * 3) + r + 2, PW = fw + 2 * M, PH = fh + 2 * M, N = PW * PH;
+  const edt = (inside) => {   // 「inside の点」までのきょりの2乗（Felzenszwalb）
+    const INF = 1e12, d = new Float64Array(N), f = new Float64Array(Math.max(PW, PH)), z = new Float64Array(Math.max(PW, PH) + 1), v = new Int32Array(Math.max(PW, PH)), dd = new Float64Array(Math.max(PW, PH));
+    for (let q = 0; q < N; q++) d[q] = inside[q] ? 0 : INF;
+    const line = (n, get, set) => { for (let q = 0; q < n; q++) f[q] = get(q); let k = 0; v[0] = 0; z[0] = -INF; z[1] = INF;
+      for (let q = 1; q < n; q++) { let s; while ((s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k])) <= z[k]) k--; k++; v[k] = q; z[k] = s; z[k + 1] = INF; }
+      k = 0; for (let q = 0; q < n; q++) { while (z[k + 1] < q) k++; dd[q] = (q - v[k]) ** 2 + f[v[k]]; } for (let q = 0; q < n; q++) set(q, dd[q]); };
+    for (let x = 0; x < PW; x++) line(PH, y => d[y * PW + x], (y, val) => { d[y * PW + x] = val; });
+    for (let y = 0; y < PH; y++) line(PW, x => d[y * PW + x], (x, val) => { d[y * PW + x] = val; });
+    return d; };
+  const blur = (a, sg) => {   // ぼかし（はこ3回でガウスに近く）
+    const b = Math.max(1, Math.round((Math.sqrt(4 * sg * sg + 1) - 1) / 2)), t = new Float32Array(N), n = 2 * b + 1;
+    for (let it = 0; it < 3; it++) {
+      for (let y = 0; y < PH; y++) { let acc = 0; const row = y * PW; for (let x = -b; x <= b; x++) acc += a[row + Math.min(PW - 1, Math.max(0, x))];
+        for (let x = 0; x < PW; x++) { t[row + x] = acc / n; acc += a[row + Math.min(PW - 1, x + b + 1)] - a[row + Math.max(0, x - b)]; } }
+      for (let x = 0; x < PW; x++) { let acc = 0; for (let y = -b; y <= b; y++) acc += t[Math.min(PH - 1, Math.max(0, y)) * PW + x];
+        for (let y = 0; y < PH; y++) { a[y * PW + x] = acc / n; acc += t[Math.min(PH - 1, y + b + 1) * PW + x] - t[Math.max(0, y - b) * PW + x]; } } }
+    return a; };
+  for (let fr = 0; fr < frames; fr++) {
+    const A = new Uint8Array(N); for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) A[(y + M) * PW + x + M] = src[(y * W + fr * fw + x) * 4 + 3] >= 128 ? 1 : 0;
+    const d1 = edt(A), dil = new Uint8Array(N); for (let q = 0; q < N; q++) dil[q] = d1[q] <= r * r ? 1 : 0;
+    const bg = new Uint8Array(N); for (let q = 0; q < N; q++) bg[q] = dil[q] ? 0 : 1;
+    const d2 = edt(bg), cl = new Uint8Array(N); for (let q = 0; q < N; q++) cl[q] = (d2[q] > r * r || A[q]) ? 1 : 0;
+    const seen = new Uint8Array(N), st = [0]; seen[0] = 1;   // 外（ふちから）につながっていない穴もうめる
+    while (st.length) { const q = st.pop(), x = q % PW, y = (q - x) / PW; for (const nq of [x > 0 ? q - 1 : -1, x < PW - 1 ? q + 1 : -1, y > 0 ? q - PW : -1, y < PH - 1 ? q + PW : -1]) if (nq >= 0 && !seen[nq] && !cl[nq]) { seen[nq] = 1; st.push(nq); } }
+    const o1 = new Float32Array(N), o2 = new Float32Array(N); for (let q = 0; q < N; q++) o1[q] = o2[q] = seen[q] ? 1 : 0;
+    blur(o1, w * .45); blur(o2, w * 1.3);
+    for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) { const q = (y + M) * PW + x + M, t = (y * W + fr * fw + x) * 4; o[t] = Math.round(o1[q] * 255); o[t + 1] = Math.round(o2[q] * 255); o[t + 3] = 255; }
+  }
+  g.putImageData(out, 0, 0);
+  const t = new THREE.CanvasTexture(cv); t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.flipY = tex.flipY; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  hit?.t.dispose(); OPEN.set(tex, { key, t }); return t;
 }
 // 影：キャラの形（いまのポーズ・大きさ・角度）を、光の向きに合わせて地面へ落とす。背景と同じ粗さのドットで描く
 //   地面の点 p から、光をさかのぼって「キャラのどの点の影か」を求め、そこがキャラなら影にする（1マスの中を何か所か見て、細い所が抜けないように）
