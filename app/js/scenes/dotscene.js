@@ -14,12 +14,12 @@ import { loadParts, applyParts } from '../chara2.js';
 import { TIME, TIME_GRAY, WEATHER, tint, both, mix, kindOf, season, gradeChara, charaPlace, placeChara } from './look.js';
 const THREE = window.THREE;
 
-// 海のマス（B＝128）：空の差分を使うとき、空を上下に反転して映す（uRefl＝水面の行。0なら映さない）
+// 海のマス（B＝128。寄せる波の印12のマスも海）：空の差分を使うとき、空を上下に反転して映す（uRefl＝水面の行。0なら映さない）
 // 夕焼け（uReflE＝水面の行）：波の暗い所はすみれ色、明るい所は空の色（オレンジを暗くすると、にごった緑に見えるため）
 const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSway; uniform vec2 uSkyOff;
   void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; if(hidden(px)) discard; vec2 s=px-uOff; vec4 t=smp(s); if(t.a<.5) discard;
   vec3 c=pal(t.r); float fl=floor(t.g*255.+.5), ph=hash(s);
-  if((uRefl>.5 || uReflE>.5) && abs(t.b*255.-128.)<2.){ vec2 q=vec2(px.x-uSkyOff.x+floor(sin(px.y*1.7+uF*.3)*2.), 2.*max(uRefl,uReflE)-px.y);
+  if((uRefl>.5 || uReflE>.5) && (abs(t.b*255.-128.)<2. || (fl>11.5 && fl<12.5))){ vec2 q=vec2(px.x-uSkyOff.x+floor(sin(px.y*1.7+uF*.3)*2.), 2.*max(uRefl,uReflE)-px.y);
     vec4 k=texture2D(tSky,clamp((q+.5)/uSize,0.,1.)*vec2(1.,-1.)+vec2(0.,1.)); vec3 r=texture2D(tSkyPal,vec2((floor(k.r*255.+.5)+.5)/256.,.5)).rgb;
     c=uReflE>.5 ? mix(vec3(.227,.173,.408), r*1.04, clamp((lum(c)-.2)*1.9,0.,1.)) : r*(.72+.9*(lum(c)-.45)); }
   if(fl>.5 && fl<1.5 && uStretch>.5){ float q=mod(ph*14.+uF,14.); if(q<2.) c=mix(c,uNight>.25&&uNight<.75?vec3(1.,.82,.5):vec3(1.),uNight>.75?.35:.7); else if(q<4.) c*=.9; }
@@ -35,7 +35,7 @@ const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSw
     c=mix(c,sc*(.55+.6*lum(c)),.6); if(mod(s.y+floor(uF/2.),3.)<1.) c*=.93; if(mod(s.x+s.y*.5-uF*1.2+id*17.,48.)<3.) c=mix(c,vec3(1.),.4); }
   if(fl>10.5 && fl<11.5 && uSway>.5){ float dx=floor(sin(s.y*.21+s.x*.07-uF*.23)*sin(s.x*.11+uF*.07)*1.6+.5); vec4 t2=smp(s+vec2(dx,0.)); if(abs(t2.g*255.-11.)<.5) c=pal(t2.r); }
   if(fl>11.5 && fl<12.5){ float cv=sin(s.x*.11)*.05+sin(s.x*.29+1.7)*.025, w=fract(t.b*3.-uF/150.+cv), a=smoothstep(0.,.04,w)*(1.-smoothstep(.04,.14,w));
-    a*=step(.35,hash(vec2(floor(s.x/2.),floor(t.b*40.)+floor(uF/7.)))); c=mix(c,vec3(.95,.98,1.)*(uNight>.75?.5:1.),a*.85); }
+    a*=step(.35,hash(vec2(floor(s.x/2.),floor(t.b*40.)+floor(uF/7.)))); c=mix(c,vec3(.95,.98,1.)*(uNight>.75?.5:1.),a*(uNight>.25&&uNight<.75?.35:.85)); }
   if(fl>12.5 && fl<13.5){ float w=fract((s.y-uF*.7)/8.+hash(vec2(s.x,3.))*4.); c=w<.3?mix(c,vec3(1.)*(uNight>.75?.6:1.),.45):c*.93; }
   if(fl>13.5 && fl<14.5){ float an=t.b*6.2832; vec2 d=vec2(cos(an),sin(an)); float al=dot(s,d), ac=dot(s,vec2(-d.y,d.x)); float w=fract((al-uF*.35)/10.+hash(vec2(floor(ac/2.),5.))*3.);
     if(w<.22) c=mix(c,vec3(.96,.99,1.)*(uNight>.75?.55:1.),lum(c)>.45?.55:.25); }
@@ -127,7 +127,11 @@ export async function buildDot(cfg) {
       scn.material.uniforms.tIdx.value = tex[v === 'day' ? 'scene' : 'scene_' + v];
       front.material.uniforms.tIdx.value = tex[v === 'day' ? 'front' : 'front_' + v];
       const g = v === 'night' || v === 'nightw' ? (gray ? both({ mul: [.85, .86, .92], add: [0, 0, 0], desat: .25 }, w) : w) : v === 'snow' ? both(t, WEATHER.cloudy) : tw;
-      const sc = c => tint(v === 'day' ? season(c, kinds[D.pal.main.indexOf(c)], st.season) : c, g);
+      // 季節の色：昼の絵は kinds、夜・雪の絵は kinds_night・kinds_snow（花だけ。make_place.py が昼の絵の同じ場所から決める）
+      const kv = v === 'day' ? kinds : v === 'nightw' ? null : D['kinds_' + v], pv = D.pal[pkey];
+      const lum3 = c => c[0] * .3 + c[1] * .59 + c[2] * .11;
+      const seasonV = c => { const k = kv[pv.indexOf(c)]; if (!k) return c; const d = season(c, k, st.season); if (v === 'day') return d; const r = lum3(c) / Math.max(1, lum3(d)); return d.map(x => Math.min(255, x * r)); };   // 夜・雪は明るさを元の絵のままにする
+      const sc = c => tint(kv ? seasonV(c) : c, g);
       setPal(scn, palTex(D.pal[pkey], sc)); setPal(front, palTex(D.pal[pkey], sc));
       // 空
       const sn = skyOf(st), sname = D.skies?.[sn];
