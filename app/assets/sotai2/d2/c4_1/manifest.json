@@ -1,0 +1,148 @@
+{
+ "id": "c4_1",
+ "name": "4-1",
+ "headOffset": {
+  "dy": 4
+ },
+ "size": [
+  512,
+  768
+ ],
+ "cell": 3,
+ "note": "2026-12-01 内気女子コンペ1回目の H（内1H）から作った新しい 4-1（4-の組＝内気女子。スキル tabiquest-chara-flow、research/style/chara4_1/）。3px・しきい値100・96色。R＝キャラ本人の右＝絵の左。素体は sotai2/debug2/sotai をそのまま使う。頭の肌は素体の体の地 #FCD9C9 にそろえた。",
+ "persona": "性格は「湯けむりの、ほっとひと息係」。口数が少なく、知らない人の前では一歩うしろに立つ人見知り。でも、寒そうな子や疲れた子にはすぐ気づいて、だまってあたたかい飲み物を手わたす。温泉街の湯けむりと、夕方の灯りを見るのが好き。",
+ "catch": "「…ほっ」「…あったかいね」",
+ "speech": "mukuchi",
+ "places": [
+  "銀山温泉（山形）",
+  "草津温泉（湯畑）（群馬）",
+  "城崎温泉（兵庫）"
+ ],
+ "unique": {
+  "key": "hotto",
+  "name": "ほっ…"
+ },
+ "faces": [
+  "normal",
+  "egao",
+  "smile",
+  "close",
+  "wink",
+  "surprise",
+  "trouble",
+  "shy",
+  "angry",
+  "jito",
+  "hotto"
+ ],
+ "faceNames": {
+  "normal": "ふだん",
+  "egao": "笑顔",
+  "smile": "にっこり",
+  "close": "目を閉じる",
+  "wink": "ウインク",
+  "surprise": "おどろき",
+  "trouble": "困り",
+  "shy": "照れ",
+  "angry": "むっとする",
+  "jito": "ジト目",
+  "hotto": "ほっ…"
+ },
+ "skin": {
+  "default": "#FBCCAF",
+  "base": "#FCD9C9",
+  "note": "この子の基本の肌の色（固有ポーズの肌の地のいちばん多い色。くりた 2026-11-30「このキャラの基本は固有ポーズの色」）。確かめ：服の部品の色で、肌の色の表とぴったり同じ点は 0。服のうでの部品の肌に近い色の点（R−G≥25・G−B≥12）は wear/fix_all.py の Z でとなりの服の色にぬった。固有ポーズの1まい絵の肌はアプリで変わらない（どの子も同じしくみ）"
+ },
+ "cheek": {
+  "normal": "cheek_normal",
+  "shy": "cheek_shy",
+  "shyFor": [
+   "shy",
+   "hotto"
+  ]
+ },
+ "uniquePose": {
+  "img": "pose_unique.png",
+  "name": "あたたかいカップを両手で持って、ほっとほほえむ"
+ },
+ "z_rule": "research/style/重ね順_強さ.md（小さい数から順に重ねる。同じ数は入れた順）",
+ "z": {
+  "hair_back": 1,
+  "head_nokubi": 4,
+  "cheek_normal / cheek_shy": 11,
+  "hair_front": 12,
+  "face_<表情>": 13,
+  "acc_AF（金の×のヘアピン、頭の小物）": 14
+ },
+ "wear": {
+  "name": "4-1 の私服（白いゆったりしたセーター・スレートブルーのプリーツスカート・白いショートソックス・オフホワイトのスニーカー）",
+  "parts": {
+   "skirt": {
+    "file": "skirt",
+    "z": 6,
+    "name": "スレートブルーのプリーツスカート"
+   },
+   "socks": {
+    "file": "socks",
+    "z": 5,
+    "name": "白いリブのショートソックス"
+   },
+   "shoes": {
+    "file": "shoes",
+    "z": 7,
+    "name": "オフホワイトのスニーカー"
+   },
+   "outer": {
+    "file": "outer",
+    "z": 9,
+    "name": "白いゆったりしたセーター（胴）",
+    "extra": {
+     "up": "torso_extra_up",
+     "front": "torso_extra_front",
+     "back": "torso_extra_back"
+    },
+    "extra_z": 9
+   }
+  },
+  "arms": {
+   "file": "arm_<角度>_<R|L>",
+   "z": 10,
+   "note": "服のうでは、そでの布とカフスだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）にもわかれている（up は y337 より上・front は y304 から下が fore）"
+  },
+  "sotaiArms": true,
+  "sotaiArmsZ": {
+   "down": 7.9,
+   "upper": 7.9,
+   "fore": 15,
+   "banzai": 15,
+   "back": 2
+  },
+  "sotaiArmCut": {
+   "file": "sotai_arm_cut_<角度>",
+   "note": "服を着ているときだけ、素体のうで（arm_<角度>_<s>_upper・_fore・arm_back_<s>）からこの絵の不透明な所を消す（そでの外・そでと胴のすき間・胴やスカートの上に出る所）。手（hand_*）は消さない。角度は down・up・front・back・banzai"
+  },
+  "hands": {
+   "file": "sotai/hand_<角度>_<s>_<手>",
+   "note": "手は素体の手のまま（立ちは hand_down_<s>_open、上げる・むねの前はえらんだ手、バンザイは open）。服の handOffset はなし"
+  },
+  "sotai_cut": {
+   "file": "sotai_cut",
+   "note": "立ちで服を着ているとき sotai/body から消す所"
+  },
+  "banzai": {
+   "note": "立ちの胴（outer と同じ絵の outer_banzai）＋広げたうで。わきの体は sotai_cut_banzai で消す",
+   "outer": {
+    "file": "outer_banzai",
+    "z": 9
+   },
+   "arms": {
+    "file": "arm_banzai_<R|L>",
+    "z": 16
+   },
+   "sotai_cut": {
+    "file": "sotai_cut_banzai"
+   }
+  }
+ },
+ "note2": "トップスはセーター1まい（outer 1つ。inner なし）"
+}
