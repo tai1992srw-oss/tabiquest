@@ -200,6 +200,12 @@ export function makeParticles(scene, splash) {
       const age = (f * .5 + i * 2.3) % 55, x = Math.round(sx + Math.sin(age / 7 + i * 1.7) * (1 + age / 9) + age * .18), y = Math.round(sy - age * 1.15), r = age < 8 ? 1 : age < 22 ? 2 : 3;
       pctx.fillStyle = `rgba(206,208,214,${(.8 * (1 - age / 55)).toFixed(2)})`; pctx.fillRect(x, y, r, r);
     }
+    // 水そうの泡（2026-12-01、サンシャイン水族館）：下から上へまっすぐ上がって、水面（上の行）で消える小さな粒
+    if (o.bubbles) { const [x0, x1, ya, yb, yz] = o.bubbles; for (let i = 0; i < 22; i++) {
+      const bx = x0 + P[i + 160][2] * (x1 - x0), top = ya + (yb - ya) * (bx - x0) / (x1 - x0), span = yz - top, sp = .35 + P[i + 160][0] / W * .4;
+      const y = Math.round(yz - ((f * sp + P[i + 160][1]) % span)), x = Math.round(bx + Math.sin(f / 6 + i) * .8);
+      pctx.fillStyle = 'rgba(236,250,255,.75)'; pctx.fillRect(x, y, 1, 1); if (i % 5 === 0) { pctx.fillRect(x + 1, y - 1, 1, 1); pctx.fillStyle = 'rgba(236,250,255,.4)'; pctx.fillRect(x, y - 1, 1, 1); }
+    } }
     pTex.needsUpdate = true;
   }
   return { mesh, draw };

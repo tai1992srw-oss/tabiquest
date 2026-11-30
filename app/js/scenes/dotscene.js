@@ -4,6 +4,8 @@
 //   差分：昼の絵・夜の絵・雪の絵（どれも同じ位置）と、空（朝・夕暮れ・夜・曇り・冬）を組み合わせる
 //   印（景色の G）：1＝海のきらめき 2＝街灯の灯り 3＝窓（夜にまたたく） 4＝イルミネーションの電球（夜にまたたく） 5＝観覧車の輪（夜に色が回る。B＝角度） 6＝提灯（夕暮れ・夜に灯る） 7＝ライトアップする建物（夕暮れに灯る。夜は夜の絵）
 //                  8＝信号の赤（車の青のあいだは消える） 9＝信号の青（車の青のあいだ灯る） 10＝大きな画面（色がときどき変わる。B＝画面の番号） 11＝葉（風でゆれる。冬と雪の日はゆれない）
+//                  （12〜16 は宮崎の名所のセッションが使う：寄せる波・滝・川・看板・ちょうちん）
+//                  17＝水そうの光のゆらめき 18＝木もれ日の影（風でゆれる） 19＝街（雲の影が流れる・夜は窓がまたたく）
 //   景色の B＝64：動く物（movers の clip）が見えてよいマス（水そうの中など）
 import { loadTextures, palTex, setPal, makeLayer, makeChara, makeParticles, charaLods } from '../card.js';
 import { loadParts, applyParts } from '../chara2.js';
@@ -28,8 +30,12 @@ const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSw
   if(fl>7.5 && fl<8.5 && uGo>.5) c*=.32;
   if(fl>8.5 && fl<9.5 && uGo>.5) c=mix(c,vec3(.3,1.,.82),.85);
   if(fl>9.5 && fl<10.5){ float id=floor(t.b*255.+.5), k=mod(id*3.+floor(uF/60.+id*.37),5.); vec3 sc=k<1.?vec3(.35,.75,1.):k<2.?vec3(1.,.45,.7):k<3.?vec3(.45,1.,.6):k<4.?vec3(1.,.85,.35):vec3(.75,.55,1.);
-    c=mix(c,sc*(.55+.6*lum(c)),.6); if(mod(s.y+floor(uF/2.),3.)<1.) c*=.93; }
+    c=mix(c,sc*(.55+.6*lum(c)),.6); if(mod(s.y+floor(uF/2.),3.)<1.) c*=.93; if(mod(s.x+s.y*.5-uF*1.2+id*17.,48.)<3.) c=mix(c,vec3(1.),.4); }
   if(fl>10.5 && fl<11.5 && uSway>.5){ float dx=floor(sin(s.y*.21+s.x*.07-uF*.23)*sin(s.x*.11+uF*.07)*1.6+.5); vec4 t2=smp(s+vec2(dx,0.)); if(abs(t2.g*255.-11.)<.5) c=pal(t2.r); }
+  if(fl>16.5 && fl<17.5){ float w=sin(s.x*.18+s.y*.07-uF*.15)+sin(s.x*.07-s.y*.21-uF*.09); c*=1.+.09*w; if(w>1.55) c=mix(c,vec3(.85,.97,1.),.35); }
+  if(fl>17.5 && fl<18.5 && uSway>.5){ float dx=floor(sin(s.y*.37+s.x*.05-uF*.31)*sin(s.x*.13+uF*.09)*1.8+.5); vec4 t2=smp(s+vec2(dx,0.)); if(abs(t2.g*255.-18.)<.5) c=pal(t2.r); }
+  if(fl>18.5 && fl<19.5){ if(uNight<.25 && uStretch>.5){ float b=sin((s.x+s.y*.5)*.045-uF*.012)+.6*sin((s.x-s.y*.3)*.09-uF*.02); if(b>.9) c*=.8; }
+    if(uNight>.75 && fract(ph*7.)<.15 && mod(ph*50.+uF,50.)<4.) c*=.45; }
   if(uWet>.5 && s.y>uSize.y*.72 && lum(c)<.62 && mod(ph*26.+uF*.5,26.)<1.) c=mix(c,vec3(.78,.82,.92),.4);
   gl_FragColor=vec4(c,1.); }`;
 
@@ -52,7 +58,7 @@ const PLANE = `void main(){ float x=floor(vUv.x*uSize.x); float b=mod(uF,12.); i
 
 // cfg：{ base, ground（キャラの地面：look.js の charaPlace）, gulls（カモメの高さの列。なければ出さない）, boat（船が通るなら true）,
 //        boatDir（舟の向きを決める：1＝右へ、-1＝左へ）, boatDay（true なら夜・雨・雪の日は舟を出さない）,
-//        steam（湯気を出す場所 [[x,y],...]）, smoke（お線香のけむりを出す場所 [[x,y],...]）, par（層ごとのずれの大きさ [空,景色,キャラ]）,
+//        steam（湯気を出す場所 [[x,y],...]）, smoke（お線香のけむりを出す場所 [[x,y],...]）, bubbles（水そうの泡 [左, 右, 左の上の行, 右の上の行, 下の行]）, par（層ごとのずれの大きさ [空,景色,キャラ]）,
 //        movers（動く物の列 [{ sprites:[名前...], from:[x,y], to:[x,y]（足もと＝下のまん中。景色のマス）, s:[はじめの大きさ,おわりの大きさ], dur:通るコマ数, gap:次が出るまでのコマ数, t0:ずらし,
 //                   persp:true（遠近。from＝手前、to＝奥）, toward:true（奥から手前へ）, bob:true（車体が小さくゆれる）, go:true（信号が車の青のときだけ走りだす）, clip:true（B＝64 のマスだけ）, day:true（夜・雨・雪は出ない）, z:層 }]）,
 //        signal（信号 { cycle:1回りのコマ数, go:[車の青のはじめ,おわり] }）, sway（葉のゆれ）, clouds（雲がゆっくりゆれる）, planes（夜の飛行機の灯りの高さ [y0,y1]） }
@@ -135,6 +141,7 @@ export async function buildDot(cfg) {
       self.leaves = st.season === 'autumn' && st.weather !== 'snow' && cfg.leaves;
       self.steam = cfg.steam && st.weather !== 'rain' ? cfg.steam : null;
       self.smoke = cfg.smoke && st.weather !== 'rain' ? cfg.smoke : null;
+      self.bubbles = cfg.bubbles || null;
       for (const m of movers) m.meshes.forEach((me, i) => setPal(me, palTex(D.pal['sp_' + m.sprites[i]], c => tint(c, tw))));
       for (const m of [scn, front]) m.material.uniforms.uSway.value = cfg.sway && st.season !== 'winter' && st.weather !== 'snow' && v === 'day' ? 1 : 0;
       self.night = night; self.planeOK = st.weather !== 'rain' && st.weather !== 'snow';
@@ -191,7 +198,7 @@ export async function buildDot(cfg) {
       ch.chara.material.uniforms.uOff.value.set(0, rm ? 0 : (Math.floor(f / 9) & 1));
       if (newF) {
         scn.material.uniforms.uF.value = front.material.uniforms.uF.value = rm ? 0 : f;
-        parts.draw(f, st.weather, { leaves: self.leaves && !rm, steam: !rm && self.steam, smoke: !rm && self.smoke });
+        parts.draw(f, st.weather, { leaves: self.leaves && !rm, steam: !rm && self.steam, smoke: !rm && self.smoke, bubbles: !rm && self.bubbles });
       }
     },
   };
