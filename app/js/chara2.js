@@ -759,7 +759,8 @@ async function loadBig() {
     //   はじめはその子の小物をぜんぶ付ける（chars.<c>.items）。ほかの子の小物も付けられる（頭の小物は、頭のずらしのちがいの分だけ動かす）
     const old = J.items || [], d2items = [];
     for (const [id, G] of Object.entries(cfg)) {
-      const add = (file, z, x = {}) => { const code = (String(file).match(/^acc_([A-Z]+)$/) || [])[1], sl = x.standOnly ? D2_SLOT.AW : D2_SLOT[code];   // 立ちだけの小物（standOnly）は手首の物（5-3 のシュシュは acc_AB） if (!sl || !D2[`${G.dir}/${file}`]) return; const iid = `${id}_${code}`; if (d2items.some(q => q.id === iid)) return;
+      // 立ちだけの小物（standOnly）は手首の物（5-3 のシュシュは acc_AB）
+      const add = (file, z, x = {}) => { const code = (String(file).match(/^acc_([A-Z]+)$/) || [])[1], sl = x.standOnly ? D2_SLOT.AW : D2_SLOT[code]; if (!sl || !D2[`${G.dir}/${file}`]) return; const iid = `${id}_${code}`; if (d2items.some(q => q.id === iid)) return;
         d2items.push({ id: iid, name: x.name || old.find(q => q.id === iid)?.name || `${J.chars[id]?.name || G.name || id}の${sl[0]}の小物`, slot: sl[0], ...(x.standOnly ? { standOnly: true } : {}), d2: { owner: id, file, z, head: sl[1], standOnly: !!x.standOnly } }); };
       add('acc_AF', D2Z.headItem); if (G.zAB != null) add('acc_AB', G.zAB, { standOnly: G.abStandOnly, name: G.abName }); for (const q of G.acc || []) add(q.file, q.z, q);
     }
