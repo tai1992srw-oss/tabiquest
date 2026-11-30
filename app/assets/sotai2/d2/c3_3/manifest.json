@@ -48,6 +48,11 @@
   "jito": "ジト目",
   "nn": "ん〜♪"
  },
+ "skin": {
+  "default": "#FCC4A0",
+  "base": "#FCD9C9",
+  "note": "この子の基本の肌の色（固有ポーズの肌の地の色。くりた 2026-11-30「このキャラの基本は固有ポーズの色」「みんなは変えない」）。肌のドットを「この色 × その色 ÷ base」で寄せる（1.5倍版の skin15 と同じ）。見本 research/style/chara3_3/tools/skin_preview.py・checks/11_肌の色_見本.png"
+ },
  "cheek": {
   "normal": "cheek_normal",
   "shy": "cheek_shy",

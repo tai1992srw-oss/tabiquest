@@ -494,6 +494,31 @@ function d2Band(n, c) {   // まばたきの目の帯：ふだんと「目を閉
   const A = g(n), B = g(c), cnt = new Array(h).fill(0); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (A[i] !== B[i] || A[i + 1] !== B[i + 1] || A[i + 2] !== B[i + 2] || A[i + 3] !== B[i + 3]) cnt[y]++; }
   let pk = 0; for (let y = 1; y < h; y++) if (cnt[y] > cnt[pk]) pk = y; let y0 = pk, y1 = pk; while (y0 > 0 && cnt[y0 - 1] >= 2) y0--; while (y1 < h - 1 && cnt[y1 + 1] >= 2) y1++;
   return [y0 - 1, y1 + 2]; }
+// 肌の色（3px のデバッグ2版。2026-11-30 くりた「そもそも肌の色を変える機能が欲しい」「このキャラの基本は固有ポーズの色」）
+//   色：お着替えでえらんだ色（look.colors.skin）→ その子の基本の肌（manifest の skin.default）。どちらもない子は今のまま
+//   肌の点を「えらんだ色 × その点の色 ÷ もとの肌の地 #FCD9C9」で寄せる（影の段はそのまま。線は肌らしい色に入らないので変わらない）
+//   素体の体・うで・手と、頭（head_nokubi）＝肌らしい色（R>170・R−B 12〜110・G>120）。服の部品と表情＝その子の肌の色の表とぴったり同じ点だけ（服のベージュ・口の中を変えない）
+//   ほお・髪・小物・固有ポーズ・胴の足し・くつ下・くつは変えない。見本：research/style/chara3_3/tools/skin_preview.py
+const D2_SKIN_BASE = [0xFC, 0xD9, 0xC9], skinLike3 = (r, g, b) => r > 170 && r - b > 12 && r - b < 110 && g > 120;
+const D2_SKIN_EXACT = /^(inner|outer|inner_banzai|outer_banzai|torso|torso_banzai|pants|skirt|arm_(down|up|front|back|banzai)_[RL](_fore)?|face_\w+)$/;
+function d2SkinD(P, G, hex) {
+  const D = P.big.D2; if (!/^#[0-9a-f]{6}$/i.test(hex || '') || hex.toUpperCase() === '#FCD9C9') return D;
+  const to = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), SK = D._skin || (D._skin = new Map()), key = `${hex}|${G.dir}`, C = SK.get(key) || new Map(); SK.set(key, C);
+  const tab = () => {   // 肌の色の表：素体（sotai/）の体・うで・手ぜんぶと、その子の頭の、肌らしい色
+    if (G._skinTab) return G._skinTab; const t = new Set();
+    for (const [k, im] of Object.entries(D)) if (im && (k.startsWith('sotai/') || k === `${G.dir}/head_nokubi`) && im.width) { const q = d2px(im); for (let i = 0; i < q.length; i += 4) if (q[i + 3] > 0 && skinLike3(q[i], q[i + 1], q[i + 2])) t.add((q[i] << 16) | (q[i + 1] << 8) | q[i + 2]); }
+    return G._skinTab = t; };
+  const rec = (im, exact) => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height), q = d.data, T = exact ? tab() : null;
+    for (let i = 0; i < q.length; i += 4) { if (!q[i + 3]) continue; const r = q[i], g = q[i + 1], b = q[i + 2]; if (exact ? !T.has((r << 16) | (g << 8) | b) : !skinLike3(r, g, b)) continue;
+      q[i] = Math.min(255, Math.round(r * to[0] / D2_SKIN_BASE[0])); q[i + 1] = Math.min(255, Math.round(g * to[1] / D2_SKIN_BASE[1])); q[i + 2] = Math.min(255, Math.round(b * to[2] / D2_SKIN_BASE[2])); }
+    x.putImageData(d, 0, 0); return c; };
+  return new Proxy(D, { get(t, k) {
+    if (typeof k !== 'string') return t[k]; if (C.has(k)) return C.get(k); const im = t[k]; if (!im || !im.width) return im;
+    const n = k.slice(k.lastIndexOf('/') + 1), soft = k.startsWith('sotai/') || /\/sotai\//.test(k) || n === 'head_nokubi' || n === 'bodyCut' || n === 'bodyCutBanzai';
+    if (!soft && !D2_SKIN_EXACT.test(n)) return im; const r = rec(im, !soft); C.set(k, r); return r; },
+    set(t, k, v) { C.set(k, v); return true; } });
+}
+const d2px = im => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; };
 function d2Blink(D, G, e) {   // いまの顔の目の帯だけを「目を閉じる」の顔に入れかえた絵（顔ごとに1回だけ作る）
   const k = G.dir + '/blink_' + e; if (D[k]) return D[k];
   const f = D[G.dir + '/face_' + e], cl = D[G.dir + '/face_close']; if (!f || !cl || e === 'close' || e === 'smile') return f || cl;   // もう目を閉じている顔（目をとじる・にっこり）はそのまま
@@ -520,7 +545,7 @@ function d2Hair(P, D, n, preset) {
 // 重ね順の強さ（z）の表。大きいほど手前。小数は「となりの物のすぐ下・すぐ上にもぐる」ときだけ（−0.1・＋0.1）。服の部品は wear の z・zTuck で上書きできるようにする（1-1 から）
 const D2Z = { hairBack: 1, armBack: 2, body: 3, head: 4, socks: 5, bottom: 6, shoes: 7, inner: 8, outer: 9, arm: 10, cheek: 11, hairFront: 12, face: 13, headItem: 14, hand: 15, fore: 16 };
 function composeD2(P, L) {
-  const D = P.big.D2, G = d2Of(P, L.big), dir = G.dir, ux = String(L.face || '').startsWith('u:') ? L.face.slice(2) : '', ex = EXPR15[L.face] || {};
+  const G = d2Of(P, L.big), D = d2SkinD(P, G, L.colors?.skin || G.skinDefault), dir = G.dir, ux = String(L.face || '').startsWith('u:') ? L.face.slice(2) : '', ex = EXPR15[L.face] || {};
   let e = ux || (L.face === 'smile' ? 'egao' : '') || ex.e || ex.m || 'normal'; if (!D[`${dir}/face_${e}`]) e = 'normal';
   const faceImg = L.blink ? d2Blink(D, G, e) : D[`${dir}/face_${e}`];   // まばたき：目の帯だけ「目を閉じる」に（口・まゆはいまの顔のまま。2026-11-30 くりた OK）
   const ag = [...(ARMS15(L.pose15) || ['down', 'down'])], hs = handsOfPose(L.pose15), side = {}, ok = ['down', 'up', 'front', 'back', 'banzai'];
@@ -669,7 +694,7 @@ async function loadBig() {
       if (G.manifest) {   // 1-1 など：manifest.json（表情・ほお・手のずらし・服の z）
         const M = await fetch(`assets/sotai2/d2/${G.dir}/manifest.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (!M) continue;
         const W = M.wear?.parts || {}, ho = M.wear?.hands?.handOffset || {};
-        Object.assign(G, { banzai: !!(M.wear?.banzai || W.inner?.banzai), zBzArm: M.wear?.banzai ? M.wear.banzai.arms?.z ?? D2Z.fore : M.wear?.arms?.z ?? D2Z.fore, bottomFile: W.pants ? 'pants' : 'skirt', bzInner: typeof W.inner?.banzai === 'string' ? W.inner.banzai : M.wear?.banzai?.inner?.file || (M.wear?.bareArms ? 'inner' : 'inner_banzai'), bareArms: !!M.wear?.bareArms, sotaiDir: M.wear?.sotaiDir, bareArmsZ: M.wear?.bareArmsZ, zBottom: (W.pants || W.skirt)?.z, faces: M.faces, faceNames: M.faceNames, unique: M.unique, name: M.name, uniqueName: M.uniquePose?.name, shyFor: M.cheek?.shyFor, af: () => true, split: !!W.inner, hasOuter: !!W.outer, zAB: W.acc_AB?.z, abStandOnly: !!W.acc_AB?.standOnly, acc: M.acc || [], headOffset: M.headOffset, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, tuckDefault: !!W.inner?.tuckDefault,
+        Object.assign(G, { banzai: !!(M.wear?.banzai || W.inner?.banzai), zBzArm: M.wear?.banzai ? M.wear.banzai.arms?.z ?? D2Z.fore : M.wear?.arms?.z ?? D2Z.fore, bottomFile: W.pants ? 'pants' : 'skirt', bzInner: typeof W.inner?.banzai === 'string' ? W.inner.banzai : M.wear?.banzai?.inner?.file || (M.wear?.bareArms ? 'inner' : 'inner_banzai'), bareArms: !!M.wear?.bareArms, skinDefault: M.skin?.default, sotaiDir: M.wear?.sotaiDir, bareArmsZ: M.wear?.bareArmsZ, zBottom: (W.pants || W.skirt)?.z, faces: M.faces, faceNames: M.faceNames, unique: M.unique, name: M.name, uniqueName: M.uniquePose?.name, shyFor: M.cheek?.shyFor, af: () => true, split: !!W.inner, hasOuter: !!W.outer, zAB: W.acc_AB?.z, abStandOnly: !!W.acc_AB?.standOnly, acc: M.acc || [], headOffset: M.headOffset, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, tuckDefault: !!W.inner?.tuckDefault,
           zOuter: W.outer?.z ?? D2Z.outer, zExtra: W.outer?.extra_z ?? W.inner?.extra_z, zAN: W.acc_AN?.z, zShoes: W.legwear?.z ?? W.shoes?.z, zSocks: W.socks?.z, shoesFile: W.legwear ? 'legwear' : 'shoes', hoff: Object.fromEntries(Object.entries(ho).map(([k, v]) => [k, [v.dy, v.dx]])), wearName: M.wear?.name,
           partNames: { top: W.outer ? `${W.outer.name}・${W.inner?.name || ''}` : W.inner?.name, bottom: (W.skirt || W.pants)?.name, socks: W.socks?.name, shoes: (W.legwear || W.shoes)?.name } });
       }
