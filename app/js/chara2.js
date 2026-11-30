@@ -594,7 +594,7 @@ function composeD2(P, L) {
     for (const s of 'RL') { const a = side[s][0]; if (bz) put(T.zBzArm ?? D2Z.fore, D[`${td}/arm_banzai_${s}`]); else { put(a === 'up' || a === 'front' ? zUp(D2Z.arm) : D2Z.arm, D[`${td}/arm_${a}_${s}`]); if (a === 'up' || a === 'front') put(D2Z.fore, D[`${td}/arm_${a}_${s}_fore`]); } } }   // bareArms（そでのない水着）は、服のうで・胴の足し・手のずらしがない
   }
   const chk = D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')], skHex = L.colors?.skin || G.skinDefault;
-  put(D2Z.cheek, L.cheekSkin && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') ? d2Tint(D, chk, skHex) : chk); put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // cheekSkin（ためし。2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
+  put(D2Z.cheek, L.cheekSkin !== false && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') && skHex.toUpperCase() !== '#FCD9C9' ? d2Tint(D, chk, skHex) : chk); put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおも肌と同じ割合で色をかえる（2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」→「この案で入れる」。cheekSkin: false で前のピンクのまま）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
   if (G.af ? G.af(L) : (L.items15 || []).includes(`${L.big}_AF`)) put(D2Z.headItem, D[`${dir}/acc_AF`]);
   if (G.zAB != null && !(G.abStandOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) put(G.zAB, D[`${dir}/acc_AB`]);   // standOnly（5-3 の手首のシュシュ）：両うでが立ちのときだけ
   for (const q of G.acc || []) if (!(q.standOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) put(q.z, D[`${dir}/${q.file}`]);   // standOnly（3-3 の手首のブレスレット）：両うでが立ちのときだけ   // その子の小物（いつも付けている）   // かばん（1-3。装飾品として、服を着ていなくても付ける）   // 上げた手は頭の小物（ツインテールのリボン）より前
