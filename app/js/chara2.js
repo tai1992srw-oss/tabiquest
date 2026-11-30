@@ -499,7 +499,7 @@ function d2Band(n, c) {   // まばたきの目の帯：ふだんと「目を閉
 //   素体の体・うで・手と、頭（head_nokubi）＝肌らしい色（R>170・R−B 12〜110・G>120）。服の部品と表情＝その子の肌の色の表とぴったり同じ点だけ（服のベージュ・口の中を変えない）
 //   ほお・髪・小物・固有ポーズ・胴の足し・くつ下・くつは変えない。見本：research/style/chara3_3/tools/skin_preview.py
 const D2_SKIN_BASE = [0xFC, 0xD9, 0xC9], skinLike3 = (r, g, b) => r > 170 && r - b > 12 && r - b < 110 && g > 120;
-const D2_SKIN_EXACT = /^(inner|outer|inner_banzai|outer_banzai|torso|torso_banzai|pants|skirt|arm_(down|up|front|back|banzai)_[RL](_fore)?|face_\w+)$/;
+const D2_SKIN_EXACT = /^(inner|inner_bust|outer|inner_banzai|outer_banzai|torso|torso_banzai|pants|skirt|arm_(down|up|front|back|banzai)_[RL](_fore)?|face_\w+)$/;
 function d2SkinD(P, G, hex) {
   const D = P.big.D2; if (!/^#[0-9a-f]{6}$/i.test(hex || '') || hex.toUpperCase() === '#FCD9C9') return D;
   const to = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), SK = D._skin || (D._skin = new Map()), key = `${hex}|${G.dir}`, C = SK.get(key) || new Map(); SK.set(key, C);
@@ -556,7 +556,7 @@ function composeD2(P, L) {
   let bz = side.R[0] === 'banzai'; if (bz && T && !T.banzai && !T.bareArms) { side.R[0] = side.L[0] = 'up'; side.R[1] = side.L[1] = 'gu'; bz = false; }   // バンザイの服がない上着は、両手を上げるに
   const hp = L.h15 && L.h15 !== P.big.J.chars[L.big]?.hairPreset ? L.h15 : '', HB = hp ? d2Hair(P, D, `${dir}/hair_back`, hp) : D[`${dir}/hair_back`], HF = hp ? d2Hair(P, D, `${dir}/hair_front`, hp) : D[`${dir}/hair_front`];   // 髪の色（えらんでいないとき・デザインの色のときは、そのまま）
   // 重ね順は「強さ」z（小さい数から順に重ねる。research/style/重ね順_強さ.md、2026-11-30 くりた）。同じ数は入れた順
-  const Z = [], put = (z, im, o) => { if (im) Z.push([z, Z.length, im, o]); }, SD = G.sotaiDir || 'sotai';   // SD：素体の体・うで・手のフォルダ（3-2 は肌の色を合わせた写し c3_2/sotai）
+  const Z = [], put = (z, im, o) => { if (im) Z.push([z, Z.length, im, o]); }, SD = G.sotaiDir || 'sotai';   // SD：素体の体・うで・手のフォルダ（manifest の wear.sotaiDir。いまは使う子なし。肌の色は d2SkinD）
   put(D2Z.hairBack, HB);
   let HFT = HF; if (G.hairBehind && HF && !['R', 'L'].every(s => ['down', 'back'].includes(side[s][0]))) {   // 2-1：上げる・むねの前・バンザイのときは、あごより下の前髪を体の後ろに（2026-11-30 くりた。立ちと後ろ手は前のまま）
     const cut = (y0, y1) => { const c = document.createElement('canvas'); c.width = HF.width; c.height = HF.height; const x = c.getContext('2d'); x.beginPath(); x.rect(0, y0, c.width, y1 - y0); x.clip(); x.drawImage(HF, 0, 0); return c; };
