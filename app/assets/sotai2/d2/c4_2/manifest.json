@@ -1,0 +1,159 @@
+{
+ "id": "c4_2",
+ "name": "4-2",
+ "headOffset": {
+  "dy": 4
+ },
+ "size": [
+  512,
+  768
+ ],
+ "cell": 3,
+ "note": "2026-12-01 内気女子コンペの 内2A から作った新しい 4-2（スキル tabiquest-chara-flow、research/style/chara4_2/）。3px・しきい値100・96色。R＝キャラ本人の右＝絵の左。素体は sotai2/debug2/sotai をそのまま使う",
+ "persona": "性格は「本好きの人見知り」。ふだんは小さな声でおとなしいけれど、好きな本の話になると、めがねのふちに手をそえて、ていねい語の早口で止まらなくなる。旅は「本で読んだ景色を、自分の目で見に行く」ためのもの。話しすぎたと気づくと、まっ赤になってうつむく。",
+ "catch": "「あ、あの…ここ、本に出てきた場所なんですよ」「…この本、おすすめです」",
+ "speech": "monoshiri",
+ "places": [
+  "角川武蔵野ミュージアム（埼玉）",
+  "称名寺（金沢文庫）（神奈川）",
+  "東京国立博物館（東京）"
+ ],
+ "unique": {
+  "key": "osusume",
+  "name": "…これ、おすすめです"
+ },
+ "faces": [
+  "normal",
+  "egao",
+  "smile",
+  "close",
+  "wink",
+  "surprise",
+  "trouble",
+  "shy",
+  "angry",
+  "jito",
+  "osusume"
+ ],
+ "faceNames": {
+  "normal": "ふだん",
+  "egao": "笑顔",
+  "smile": "にっこり",
+  "close": "目を閉じる",
+  "wink": "ウインク",
+  "surprise": "おどろき",
+  "trouble": "困り",
+  "shy": "照れ",
+  "angry": "むっとする",
+  "jito": "ジト目",
+  "osusume": "…これ、おすすめです"
+ },
+ "skin": {
+  "default": "#FBCBAA",
+  "base": "#FCD9C9",
+  "note": "この子の基本の肌の色（固有ポーズの肌の地のいちばん多い色。くりた 2026-11-30「このキャラの基本は固有ポーズの色」）。確かめ：肌を #8D5A3C にして色が変わらない肌 0（research/style/chara1_2_v2/tools/skin_check.py）"
+ },
+ "cheek": {
+  "normal": "cheek_normal",
+  "shy": "cheek_shy",
+  "shyFor": [
+   "shy",
+   "osusume"
+  ]
+ },
+ "uniquePose": {
+  "img": "pose_unique.png",
+  "name": "めがねのふちに手をそえて、はにかむ"
+ },
+ "acc": [
+  {
+   "file": "acc_AG",
+   "z": 11.97,
+   "name": "大きめの丸いめがね",
+   "head": true,
+   "note": "めがねは頭の小物（工程2のレビュー）。目とまゆを前髪の下（11.95。D2C の eyeUnder・browUnder）にして、目 → めがね 11.97 → 前髪 12 の順（名前をかくした選び）。頭といっしょに headOffset の分だけ下げる"
+  }
+ ],
+ "z_rule": "research/style/重ね順_強さ.md（小さい数から順に重ねる。同じ数は入れた順）",
+ "z": {
+  "hair_back": 1,
+  "head_nokubi": 4,
+  "cheek_normal / cheek_shy": 11,
+  "hair_front": 12,
+  "face_<表情>": 13,
+  "acc_AF（クリーム色の小花とヘアピン、頭の小物）": 14,
+  "acc_AG（大きめの丸いめがね、頭の小物）": 11.97,
+  "eyeUnder・browUnder": "目とまゆは 11.95（前髪の下・めがねの下）"
+ },
+ "wear": {
+  "name": "4-2 の服（ベージュのケーブル編みのカーディガン・白いフリルの立ちえりのブラウス・えんじ色の細いリボン・ベージュのプリーツスカート・クリーム色のくつ下・ローファー）",
+  "parts": {
+   "skirt": {
+    "file": "skirt",
+    "z": 6,
+    "name": "ベージュのプリーツスカート"
+   },
+   "socks": {
+    "file": "socks",
+    "z": 5,
+    "name": "クリーム色のくつ下"
+   },
+   "shoes": {
+    "file": "shoes",
+    "z": 7,
+    "name": "ローファー（金の金具）"
+   },
+   "outer": {
+    "file": "outer",
+    "z": 9,
+    "name": "カーディガンとブラウスとリボン（胴。1つの部品）",
+    "extra": {
+     "up": "torso_extra_up",
+     "front": "torso_extra_front",
+     "back": "torso_extra_back"
+    },
+    "extra_z": 9
+   }
+  },
+  "arms": {
+   "file": "arm_<角度>_<R|L>",
+   "z": 10,
+   "note": "服のうでは、そでの布とカフスだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）にもわかれている（up は y337 より上・front は y304 から下が fore）"
+  },
+  "sotaiArms": true,
+  "sotaiArmsZ": {
+   "down": 7.9,
+   "upper": 7.9,
+   "fore": 15,
+   "banzai": 15,
+   "back": 2
+  },
+  "sotaiArmCut": {
+   "file": "sotai_arm_cut_<角度>",
+   "note": "服を着ているときだけ、素体のうで（arm_<角度>_<s>_upper・_fore・arm_back_<s>）からこの絵の不透明な所を消す（そでの外・そでと胴のすき間・胴やスカートの上に出る所）。手（hand_*）は消さない。角度は down・up・front・back・banzai"
+  },
+  "hands": {
+   "file": "sotai/hand_<角度>_<s>_<手>",
+   "note": "手は素体の手のまま（立ちは hand_down_<s>_open、上げる・むねの前はえらんだ手、バンザイは open）。服の handOffset はなし"
+  },
+  "sotai_cut": {
+   "file": "sotai_cut",
+   "note": "立ちで服を着ているとき sotai/body から消す所（ブレザーの胴が広いので空に近い）"
+  },
+  "banzai": {
+   "note": "立ちの胴（outer と同じ絵の outer_banzai）＋広げたうで。わきの体は sotai_cut_banzai で消す",
+   "outer": {
+    "file": "outer_banzai",
+    "z": 9
+   },
+   "arms": {
+    "file": "arm_banzai_<R|L>",
+    "z": 16
+   },
+   "sotai_cut": {
+    "file": "sotai_cut_banzai"
+   }
+  }
+ },
+ "note2": "胴はカーディガン・ブラウス・リボンを1つの部品にした（くりた 2026-12-01「トップスを分けるのやめましょう」）。inner・acc_AN はない"
+}

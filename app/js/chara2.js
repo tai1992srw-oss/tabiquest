@@ -480,6 +480,7 @@ const D2C = {
   c2_3: { dir: 'c2_3', manifest: true, hairBehind: 210, cutAll: true, wear: { top: 'c2_3.uniform.top', bottom: 'c2_3.uniform.bottom', shoes: 'c2_3.uniform.shoes' } },   // 2-3（2026-12-01 ショートカット女子コンペ 2B。新しく足した子）：胴は outer 1つ（パーカー。inner なし）・パンツ pants・くつ下と小物なし
   c5_1: { dir: 'c5_1', manifest: true, hairBehind: 213, replace: true, cutAll: true, wear: { top: 'c5_1.uniform.top', bottom: 'c5_1.uniform.bottom', socks: 'c5_1.uniform.socks', shoes: 'c5_1.uniform.shoes' } },   // 5-1 を作り直した物（2026-11-30）。前の 4px の 5-1（parts15.json の c5_1）は、デバッグ2版ではこれに入れかえる。cutAll：sotai_cut（足もとの脚のはし）を、うでのポーズによらず消す
   c5_3: { dir: 'c5_3', manifest: true, hairBehind: 216, replace: true, wear: { top: 'c5_3.uniform.top', bottom: 'c5_3.uniform.bottom', socks: 'c5_3.uniform.socks', shoes: 'c5_3.uniform.shoes' } },   // 5-3 を作り直した物（2026-11-30）。前の 33番（c5_3）は、デバッグ2版ではこれに入れかえる
+  c4_2: { dir: 'c4_2', manifest: true, hairBehind: 210, eyeUnder: true, browUnder: true, wear: { top: 'c4_2.uniform.top', bottom: 'c4_2.uniform.bottom', socks: 'c4_2.uniform.socks', shoes: 'c4_2.uniform.shoes' } },   // 4-2（2026-12-01 内気女子コンペ 内2A。新しく足した子）：胴は outer 1つ（カーディガン＋ブラウス＋リボン。inner なし）・めがね acc_AG（11.97。小物の「顔」）・目とまゆは前髪の下
   c3_3: { dir: 'c3_3', manifest: true, wear: { top: 'c3_3.uniform.top', bottom: 'c3_3.uniform.bottom' } },   // 3-3（ビキニのギャル、2026-11-30）。くつ下・くつなし（はだし）。前髪はいつも前（hairBehind なし）
   c3_2: { dir: 'c3_2', manifest: true, hairBehind: 210, wear: { top: 'c3_2.uniform.top', bottom: 'c3_2.uniform.bottom' } },   // 3-2（ビキニのギャル、2026-11-30）。そでのない水着（wear.bareArms）：服を着ていても素体のうでと手
 };
@@ -609,7 +610,7 @@ function d2Tie(D, im, tie, key) {
   if (!im || !tie) return im || tie; const k = key + '|tie'; D._hair = D._hair || {}; if (D._hair[k]) return D._hair[k];
   const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.drawImage(tie, 0, 0); return (D._hair[k] = c); }
 // 重ね順の強さ（z）の表。大きいほど手前。小数は「となりの物のすぐ下・すぐ上にもぐる」ときだけ（−0.1・＋0.1）。服の部品は wear の z・zTuck で上書きできるようにする（1-1 から）
-const D2_SLOT = { AF: ['頭', true], AP: ['頭', true], AN: ['首', false], AB: ['体', false], AW: ['手首', false] };   // 小物の付ける場所（ファイル名 acc_<code>）：[一覧の名前, 頭に付く（頭のずらしで動かす）]
+const D2_SLOT = { AF: ['頭', true], AP: ['頭', true], AG: ['顔', true], AN: ['首', false], AB: ['体', false], AW: ['手首', false] };   // 小物の付ける場所（ファイル名 acc_<code>）：[一覧の名前, 頭に付く（頭のずらしで動かす）]
 const D2Z = { hairBack: 1, armBack: 2, body: 3, head: 4, socks: 5, bottom: 6, shoes: 7, inner: 8, outer: 9, arm: 10, cheek: 11, hairFront: 12, face: 13, headItem: 14, hand: 15, fore: 16 };
 // 頭の形（head_nokubi の不透明の枠）：cx＝まん中、top＝てっぺん、chin＝あごの下（512×768 の中）
 function d2HeadGeo(D, G) {
@@ -700,7 +701,7 @@ function composeD2(P, L) {
     const q = it.d2, OG = d2Of(P, q.owner); if (!OG || (q.standOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) continue;   // standOnly（手首の小物）：両うでが立ちのときだけ
     let im = D[`${OG.dir}/${q.file}`]; const dy = q.head ? (G.headOffset?.dy || 0) - (OG.headOffset?.dy || 0) : 0, dx = q.head ? (G.headOffset?.dx || 0) - (OG.headOffset?.dx || 0) : 0;
     if (im && (dy || dx)) { const k = `${OG.dir}|${dir}|item|${q.file}`; if (!D[k]) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, dx, dy); D[k] = c; } im = D[k]; }
-    (q.head ? hput : put)(q.z, im); }
+    (q.head ? hput : put)(q.file === 'acc_AG' && zOf15(P, L, 'eyeZ15') !== 'under' ? D2Z.face + .1 : q.z, im); }   // めがね（acc_AG、4-2 は 11.97＝目と前髪のあいだ）：目が前髪の上の子がかけるときは、顔の上（13.1）にして目でふちが切れないように
   const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
   for (let [, , im, o] of Z.sort((a, b) => a[0] - b[0] || a[1] - b[1])) { if (tilt && HEADS.has(im)) im = d2Rot(D, im, tilt, HGEO);
     x.drawImage(im, (o ? o[1] : 0) * 3, (o ? o[0] : 0) * 3, 1536, 2304); }
@@ -835,7 +836,7 @@ async function loadBig() {
     const b = D2['sotai/body'];   // 服を着たときの体：両うでが立ち＝sotai_cut、バンザイ＝sotai_cut_banzai の所を消す
     const cutBody = cut => { const c = document.createElement('canvas'); c.width = b.width; c.height = b.height; const x = c.getContext('2d'); x.drawImage(b, 0, 0); if (cut) { x.globalCompositeOperation = 'destination-out'; x.drawImage(cut, 0, 0); } return c; };
     for (const G of Object.values(cfg)) { const d = G.dir, ho = G.headOffset;
-      if (ho && (ho.dy || ho.dx)) for (const n of Object.keys(D2)) if (n.startsWith(d + '/') && /^(hair_back|head_nokubi|hair_front|acc_AF|acc_AP|cheek_normal|cheek_shy|face_\w+)$/.test(n.slice(d.length + 1))) {   // 頭身の調整（headOffset）：後ろ髪・頭・顔・ほお・前髪・頭の小物だけ、下（右）へずらす。体・服・うで・手・かばんは動かさない
+      if (ho && (ho.dy || ho.dx)) for (const n of Object.keys(D2)) if (n.startsWith(d + '/') && /^(hair_back|head_nokubi|hair_front|acc_AF|acc_AP|acc_AG|cheek_normal|cheek_shy|face_\w+)$/.test(n.slice(d.length + 1))) {   // 頭身の調整（headOffset）：後ろ髪・頭・顔・ほお・前髪・頭の小物だけ、下（右）へずらす。体・服・うで・手・かばんは動かさない
         const im = D2[n]; if (!im) continue; const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, ho.dx || 0, ho.dy || 0); D2[n] = c; }
       if (b) { D2[`${d}/bodyCut`] = cutBody(D2[`${d}/sotai_cut`]); D2[`${d}/bodyCutBanzai`] = cutBody(D2[`${d}/sotai_cut_banzai`]); }
       if (!G.blink) G.blink = d2Band(D2[`${d}/face_normal`], D2[`${d}/face_close`]); }

@@ -74,7 +74,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     } else if (tab.kind === 'items15') {   // b版の小物・装飾品：押すと付ける・はずす
       if (full) { const its = bigItems(P), slots = [...new Set(its.map(q => q[2]))], cell = ([id, n]) => `<button class="du-item" data-it15="${esc(id)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`;   // 付ける場所ごとに分ける（2026-12-01 くりた「小物はつける場所によってカテゴリ分け」）
         body.innerHTML = `<p class="du-hint">押すと付けたり、はずしたりできます。同じ所に付く物は入れかわります</p><div class="du-grid face"><button class="du-item" data-it15=""><canvas></canvas><span class="du-nm">ぜんぶはずす</span></button></div>`
-          + slots.map(sl => `${sl ? `<p class="du-lab du-slot">${esc(sl)}</p>` : ''}<div class="du-grid ${sl === '頭' ? 'face' : 'body'}">${its.filter(q => q[2] === sl).map(cell).join('')}</div>`).join(''); }
+          + slots.map(sl => `${sl ? `<p class="du-lab du-slot">${esc(sl)}</p>` : ''}<div class="du-grid ${sl === '頭' || sl === '顔' ? 'face' : 'body'}">${its.filter(q => q[2] === sl).map(cell).join('')}</div>`).join(''); }
       const on15 = itemsOn15(P, L); body.querySelectorAll('[data-it15]').forEach(b => { const id = b.dataset.it15, on = id ? on15.includes(id) : !on15.length; b.setAttribute('aria-pressed', String(on)); const t = clone(L); if (id) { if (!on) toggleItem15(P, t, id); } else t.items15 = []; drawLook(b.querySelector('canvas'), P, t, b.closest('.du-grid')?.classList.contains('body') ? 'body' : 'face'); });
     } else if (tab.kind === 'skin15') {   // b版の肌の色：体と頭の肌を、えらんだ色に寄せる
       if (full) body.innerHTML = `${swatches('skin')}<p class="du-hint">体と顔の肌の色が変わります。服の色は変わりません</p>`;
