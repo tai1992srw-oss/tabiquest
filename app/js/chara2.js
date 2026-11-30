@@ -477,6 +477,7 @@ const D2C = {
   c2_1: { dir: 'c2_1', manifest: true, hairBehind: 210, wear: { top: 'c2_1.uniform.top', bottom: 'c2_1.uniform.bottom', socks: 'c2_1.uniform.socks', shoes: 'c2_1.uniform.shoes' } },
   c2_2: { dir: 'c2_2', manifest: true, hairBehind: 215, wear: { top: 'c2_2.uniform.top', bottom: 'c2_2.uniform.bottom', socks: 'c2_2.uniform.socks', shoes: 'c2_2.uniform.shoes' } },
   c5_1: { dir: 'c5_1', manifest: true, hairBehind: 213, replace: true, cutAll: true, wear: { top: 'c5_1.uniform.top', bottom: 'c5_1.uniform.bottom', socks: 'c5_1.uniform.socks', shoes: 'c5_1.uniform.shoes' } },   // 5-1 を作り直した物（2026-11-30）。前の 4px の 5-1（parts15.json の c5_1）は、デバッグ2版ではこれに入れかえる。cutAll：sotai_cut（足もとの脚のはし）を、うでのポーズによらず消す
+  c5_3: { dir: 'c5_3', manifest: true, hairBehind: 210, replace: true, cutAll: true, wear: { top: 'c5_3.uniform.top', bottom: 'c5_3.uniform.bottom', socks: 'c5_3.uniform.socks', shoes: 'c5_3.uniform.shoes' } },   // 5-3 を作り直した物（2026-11-30）。前の 33番（c5_3）は、デバッグ2版ではこれに入れかえる
 };
 const d2Of = (P, id) => P.big?.D2?.cfg?.[id] || null;
 function d2Band(n, c) {   // まばたきの目の帯：ふだんと「目を閉じる」でちがう行のうち、いちばん多い行から、2マス以上ちがう行が続く所（まゆはふくめない）。上下に1行ずつ広げる
@@ -549,7 +550,7 @@ function composeD2(P, L) {
   }
   put(D2Z.cheek, D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')]); put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
   if (G.af ? G.af(L) : (L.items15 || []).includes(`${L.big}_AF`)) put(D2Z.headItem, D[`${dir}/acc_AF`]);
-  if (G.zAB != null) put(G.zAB, D[`${dir}/acc_AB`]);
+  if (G.zAB != null && !(G.abStandOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) put(G.zAB, D[`${dir}/acc_AB`]);   // standOnly（5-3 の手首のシュシュ）：両うでが立ちのときだけ
   for (const q of G.acc || []) put(q.z, D[`${dir}/${q.file}`]);   // その子の小物（いつも付けている）   // かばん（1-3。装飾品として、服を着ていなくても付ける）   // 上げた手は頭の小物（ツインテールのリボン）より前
   const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
   for (const [, , im, o] of Z.sort((a, b) => a[0] - b[0] || a[1] - b[1])) x.drawImage(im, (o ? o[1] : 0) * 3, (o ? o[0] : 0) * 3, 1536, 2304);
@@ -658,7 +659,7 @@ async function loadBig() {
       if (G.manifest) {   // 1-1 など：manifest.json（表情・ほお・手のずらし・服の z）
         const M = await fetch(`assets/sotai2/d2/${G.dir}/manifest.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (!M) continue;
         const W = M.wear?.parts || {}, ho = M.wear?.hands?.handOffset || {};
-        Object.assign(G, { banzai: !!(M.wear?.banzai || W.inner?.banzai), zBzArm: M.wear?.banzai ? M.wear.banzai.arms?.z ?? D2Z.fore : M.wear?.arms?.z ?? D2Z.fore, bottomFile: W.pants ? 'pants' : 'skirt', bzInner: typeof W.inner?.banzai === 'string' ? W.inner.banzai : M.wear?.banzai?.inner?.file || 'inner_banzai', zBottom: (W.pants || W.skirt)?.z, faces: M.faces, faceNames: M.faceNames, unique: M.unique, name: M.name, uniqueName: M.uniquePose?.name, shyFor: M.cheek?.shyFor, af: () => true, split: !!W.inner, hasOuter: !!W.outer, zAB: W.acc_AB?.z, acc: M.acc || [], headOffset: M.headOffset, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, tuckDefault: !!W.inner?.tuckDefault,
+        Object.assign(G, { banzai: !!(M.wear?.banzai || W.inner?.banzai), zBzArm: M.wear?.banzai ? M.wear.banzai.arms?.z ?? D2Z.fore : M.wear?.arms?.z ?? D2Z.fore, bottomFile: W.pants ? 'pants' : 'skirt', bzInner: typeof W.inner?.banzai === 'string' ? W.inner.banzai : M.wear?.banzai?.inner?.file || 'inner_banzai', zBottom: (W.pants || W.skirt)?.z, faces: M.faces, faceNames: M.faceNames, unique: M.unique, name: M.name, uniqueName: M.uniquePose?.name, shyFor: M.cheek?.shyFor, af: () => true, split: !!W.inner, hasOuter: !!W.outer, zAB: W.acc_AB?.z, abStandOnly: !!W.acc_AB?.standOnly, acc: M.acc || [], headOffset: M.headOffset, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, tuckDefault: !!W.inner?.tuckDefault,
           zOuter: W.outer?.z ?? D2Z.outer, zExtra: W.outer?.extra_z ?? W.inner?.extra_z, zAN: W.acc_AN?.z, zShoes: W.legwear?.z ?? W.shoes?.z, zSocks: W.socks?.z, shoesFile: W.legwear ? 'legwear' : 'shoes', hoff: Object.fromEntries(Object.entries(ho).map(([k, v]) => [k, [v.dy, v.dx]])), wearName: M.wear?.name,
           partNames: { top: W.outer ? `${W.outer.name}・${W.inner?.name || ''}` : W.inner?.name, bottom: (W.skirt || W.pants)?.name, socks: W.socks?.name, shoes: (W.legwear || W.shoes)?.name } });
       }

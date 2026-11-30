@@ -1,0 +1,153 @@
+{
+ "id": "c5_3",
+ "name": "5-3",
+ "headOffset": {
+  "dy": 4
+ },
+ "size": [
+  512,
+  768
+ ],
+ "cell": 3,
+ "note": "3px・しきい値100・96色・デザインの色のまま（髪のプリセット・vividHair はかけない）。R＝キャラ本人の右＝絵の左。素体は sotai2/debug2/sotai をそのまま使う。肌は素体の体の地 #FCD9C9 にそろえた。headOffset：後ろ髪・頭・顔・ほお・前髪・頭の小物（acc_AF）を dy マス下へ（コンペの絵に近い首の長さにするため。くりた）。体・服・うで・手・くつ・固有ポーズは動かさない。5-3 の dy は 4（工程7のレビューで、コンペの絵の首の長さ・頭と体のつり合いに 0・2・4 のうちいちばん近かった）。5-3 のえりはねかせた丸えりで、4マス下げてもあごにかぶらない（えりの切りぬきはしていない）。前髪のあごより下を体の後ろに回す行（hairBehind）は、頭の下のはし＋dy",
+ "persona": "性格は「夜になると元気になる小悪魔のいたずら好き」。物かげから「ばあっ！」と両手を広げて飛び出して、みんなをびっくりさせるのが好き。でも、いやがることはしない。夜のおまつりの灯りと、ライトアップが大好き。",
+ "catch": "「ばあっ！びっくりした？」「夜はこれからじゃん！」",
+ "speech": "gal",
+ "places": [
+  "秩父神社（埼玉）",
+  "東京タワー（東京）",
+  "ねぶたの家 ワ・ラッセ（青森）"
+ ],
+ "unique": {
+  "key": "bee",
+  "name": "べーっ！"
+ },
+ "faces": [
+  "normal",
+  "egao",
+  "smile",
+  "close",
+  "wink",
+  "surprise",
+  "trouble",
+  "shy",
+  "angry",
+  "jito",
+  "bee"
+ ],
+ "faceNames": {
+  "normal": "ふだん",
+  "egao": "笑顔",
+  "smile": "にっこり",
+  "close": "目を閉じる",
+  "wink": "ウインク",
+  "surprise": "おどろき",
+  "trouble": "困り",
+  "shy": "照れ",
+  "angry": "むっと",
+  "jito": "ジト目",
+  "bee": "べーっ！"
+ },
+ "cheek": {
+  "normal": "cheek_normal",
+  "shy": "cheek_shy",
+  "shyFor": [
+   "shy"
+  ]
+ },
+ "uniquePose": {
+  "img": "pose_unique.png",
+  "name": "小さくジャンプして、両手を大きく広げる"
+ },
+ "z_rule": "research/style/重ね順_強さ.md（小さい数から順に重ねる。同じ数は書いた順）",
+ "z": {
+  "hair_back": 1,
+  "head_nokubi": 4,
+  "cheek_normal / cheek_shy": 11,
+  "hair_front": 12,
+  "face_<表情>": 13,
+  "acc_AF（頭の左右のコウモリの羽のヘアピン、頭の小物）": 14
+ },
+ "wear": {
+  "name": "5-3 の黒ゴス（黒のゴシック・ロリータのワンピース・黒いひざ下のくつ下・銀のバックルの黒いストラップシューズ）",
+  "parts": {
+   "inner": {
+    "file": "inner",
+    "z": 8,
+    "name": "黒のゴシック・ロリータのワンピース（上半身：紫のえり・むねのリボンとブローチ・ボタン・ベルト・こしの両横のリボン）",
+    "note": "ワンピースの上半身（アウターのない服は胴を 8。重ね順_強さ.md）。スカート（6）の上。半そでのそでは、うでの部品に入っている",
+    "extra": {
+     "up": "torso_extra_up",
+     "front": "torso_extra_front",
+     "back": "torso_extra_back"
+    },
+    "extra_z": 9,
+    "banzai": "inner",
+    "banzai_note": "5-3 もバンザイでも胴は立ちの胴（inner）のまま。バンザイのうで（arm_banzai_<s>、z 10）を肩とわきの下まで広げて上にのせる（2-2・1-3 と同じ。スキル tabiquest-chara-flow 工程6）"
+   },
+   "skirt": {
+    "file": "skirt",
+    "z": 6,
+    "name": "ワンピースのスカート（うすい紫のレースのすその黒いスカートと、紫・黒・紫の段々のフリル）"
+   },
+   "socks": {
+    "file": "socks",
+    "z": 5,
+    "name": "黒いひざ下のくつ下"
+   },
+   "shoes": {
+    "file": "shoes",
+    "z": 7,
+    "name": "銀のまるいバックルの黒いストラップシューズ"
+   },
+   "acc_AB": {
+    "file": "acc_AB",
+    "z": 10.1,
+    "name": "両手首の紫のフリルのシュシュ",
+    "standOnly": true,
+    "note": "立ち（うでを下ろしたとき）だけ出す。うでのポーズ（上げる・むねの前・後ろ・バンザイ）では出さない（pose-wear の服の決まり7：手首の小物は standOnly）。うで（10）のすぐ上"
+   }
+  },
+  "arms": {
+   "file": "arm_<角度>_<R|L>",
+   "z": 10,
+   "note": "半そで：うでの部品は、そでのつけ根から手首まで（はだのうでもふくむ。1-2 と同じ）。down は手つき。back も 10。banzai は arm_banzai_<s>（10）。up・front は arm_<角度>_<s>_fore（z 16）にうでを入れてある（5-2 と同じ切り方：up は y337 より上がぜんぶ fore、front は y304 から下が fore）"
+  },
+  "hands": {
+   "file": "sotai/hand_<角度>_<s>_<手>",
+   "z": 15,
+   "handOffset": {
+    "up_R": {
+     "dy": -1,
+     "dx": -8
+    },
+    "up_L": {
+     "dy": -5,
+     "dx": 7
+    },
+    "front_R": {
+     "dy": -1,
+     "dx": -1
+    },
+    "front_L": {
+     "dy": -1,
+     "dx": 2
+    },
+    "banzai_R": {
+     "dy": 3,
+     "dx": -6
+    },
+    "banzai_L": {
+     "dy": 3,
+     "dx": 5
+    }
+   },
+   "note": "up・front・banzai のとき、素体の手を handOffset ずらす。手は手首の下（うでの部品の下）"
+  },
+  "sotai_cut": {
+   "file": "sotai_cut",
+   "banzai": "sotai_cut_banzai",
+   "note": "服を着ているときに sotai/body から消す所"
+  }
+ }
+}
