@@ -79,9 +79,10 @@
   "parts": {
    "inner": {
     "file": "inner",
-    "z": 8,
+    "z": 5.9,
     "zTuck": 5.9,
     "tuckDefault": true,
+    "note": "すそをスカートに入れるデザイン（くりたの直し A）なので、出すをえらんでもスカートの下（z 5.9）。胴のすそは入れる前提で y777 まで長い（出すと帯の上にはみ出した。2026-12-01 くりた「はみ出てる」）",
     "name": "クリーム色のセーラー服（胴）",
     "extra": {
      "up": "torso_extra_up",
@@ -140,7 +141,7 @@
    "note": "立ちの胴（inner と同じ絵の inner_banzai）＋広げたうで",
    "inner": {
     "file": "inner_banzai",
-    "z": 8,
+    "z": 5.9,
     "zTuck": 5.9
    },
    "arms": {
