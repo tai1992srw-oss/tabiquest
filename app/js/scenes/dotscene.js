@@ -2,7 +2,9 @@
 // 絵は Codex の元の絵を tools/make_<名所>.py で層に分けたもの。コードでは絵を描き足さない
 //   層：空／景色／手前（動く物より前にあるもの）／キャラ
 //   差分：昼の絵・夜の絵・雪の絵（どれも同じ位置）と、空（朝・夕暮れ・夜・曇り・冬）を組み合わせる
-//   印（景色の G）：1＝海のきらめき 2＝街灯の灯り 3＝窓（夜にまたたく） 5＝観覧車の輪（夜に色が回る。B＝角度） 6＝提灯（夕暮れ・夜に灯る） 7＝ライトアップする建物（夕暮れに灯る。夜は夜の絵）
+//   印（景色の G）：1＝海のきらめき 2＝街灯の灯り 3＝窓（夜にまたたく） 4＝イルミネーションの電球（夜にまたたく） 5＝観覧車の輪（夜に色が回る。B＝角度） 6＝提灯（夕暮れ・夜に灯る） 7＝ライトアップする建物（夕暮れに灯る。夜は夜の絵）
+//                  8＝信号の赤（車の青のあいだは消える） 9＝信号の青（車の青のあいだ灯る） 10＝大きな画面（色がときどき変わる。B＝画面の番号） 11＝葉（風でゆれる。冬と雪の日はゆれない）
+//   景色の B＝64：動く物（movers の clip）が見えてよいマス（水そうの中など）
 import { loadTextures, palTex, setPal, makeLayer, makeChara, makeParticles, charaLods } from '../card.js';
 import { loadParts, applyParts } from '../chara2.js';
 import { TIME, TIME_GRAY, WEATHER, tint, both, mix, kindOf, season, gradeChara, charaPlace, placeChara } from './look.js';
@@ -10,7 +12,7 @@ const THREE = window.THREE;
 
 // 海のマス（B＝128）：空の差分を使うとき、空を上下に反転して映す（uRefl＝水面の行。0なら映さない）
 // 夕焼け（uReflE＝水面の行）：波の暗い所はすみれ色、明るい所は空の色（オレンジを暗くすると、にごった緑に見えるため）
-const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE; uniform vec2 uSkyOff;
+const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSway; uniform vec2 uSkyOff;
   void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; if(hidden(px)) discard; vec2 s=px-uOff; vec4 t=smp(s); if(t.a<.5) discard;
   vec3 c=pal(t.r); float fl=floor(t.g*255.+.5), ph=hash(s);
   if((uRefl>.5 || uReflE>.5) && abs(t.b*255.-128.)<2.){ vec2 q=vec2(px.x-uSkyOff.x+floor(sin(px.y*1.7+uF*.3)*2.), 2.*max(uRefl,uReflE)-px.y);
@@ -22,6 +24,12 @@ const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE; unifor
   if(fl>4.5 && fl<5.5 && uNight>.75 && lum(c)>.45){ float h=fract(t.b*3.+uF/32.); vec3 pc=h<.2?vec3(1.,.35,.54):h<.4?vec3(1.,.78,.34):h<.6?vec3(.42,.94,.75):h<.8?vec3(.35,.7,1.):vec3(.75,.48,1.); c=mix(c,pc,.65); }
   if(fl>5.5 && fl<6.5 && uNight>.25){ c=mix(c,vec3(1.,.5,.25),uNight>.75?.15:.35)*(1.+.08*sin(uF*.7+ph*9.)); }
   if(fl>6.5 && fl<7.5 && uNight>.25 && uNight<.75){ c=mix(c,vec3(1.,.64,.26),.5)*1.14; }
+  if(fl>3.5 && fl<4.5 && uNight>.75){ float q=fract(ph*17.3+floor(uF/3.+ph*5.)*.618); c*=q<.22?.55:q>.9?1.35:1.; }
+  if(fl>7.5 && fl<8.5 && uGo>.5) c*=.32;
+  if(fl>8.5 && fl<9.5 && uGo>.5) c=mix(c,vec3(.3,1.,.82),.85);
+  if(fl>9.5 && fl<10.5){ float id=floor(t.b*255.+.5), k=mod(id*3.+floor(uF/60.+id*.37),5.); vec3 sc=k<1.?vec3(.35,.75,1.):k<2.?vec3(1.,.45,.7):k<3.?vec3(.45,1.,.6):k<4.?vec3(1.,.85,.35):vec3(.75,.55,1.);
+    c=mix(c,sc*(.55+.6*lum(c)),.6); if(mod(s.y+floor(uF/2.),3.)<1.) c*=.93; }
+  if(fl>10.5 && fl<11.5 && uSway>.5){ float dx=floor(sin(s.y*.21+s.x*.07-uF*.23)*sin(s.x*.11+uF*.07)*1.6+.5); vec4 t2=smp(s+vec2(dx,0.)); if(abs(t2.g*255.-11.)<.5) c=pal(t2.r); }
   if(uWet>.5 && s.y>uSize.y*.72 && lum(c)<.62 && mod(ph*26.+uF*.5,26.)<1.) c=mix(c,vec3(.78,.82,.92),.4);
   gl_FragColor=vec4(c,1.); }`;
 
@@ -32,9 +40,22 @@ const SPRITE = `void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; vec
 const GULL = `void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; vec2 s=px; if(uWet>.5) s.x=uSize.x-1.-s.x;
   vec4 t=texture2D(tIdx,(vec2(s.x+uOff.x*uSize.x,s.y)+.5)/vec2(uSize.x*2.,uSize.y)*vec2(1.,-1.)+vec2(0.,1.)); if(t.a<.5) discard; gl_FragColor=vec4(pal(t.r),1.); }`;
 
+// 動く物（2026-12-01、東京の5か所）：バス・車・ペンギンなど。絵は Codex の別の絵（sp_<名前>.png）。uFrames＝横に並んだコマの数
+//   clip：景色の B＝64 のマスの中だけに見える（uOrig＝絵の左上が来る景色のマス、uScl＝大きさ）
+const MOVER = `uniform sampler2D tMask; uniform vec2 uOrig,uMaskSize,uMaskOff; uniform float uScl,uClip,uFlip,uFrames,uFrame;
+  void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; vec2 s=px; if(uFlip>.5) s.x=uSize.x-1.-s.x;
+  vec4 t=texture2D(tIdx,(vec2(s.x+uFrame*uSize.x,s.y)+.5)/vec2(uSize.x*uFrames,uSize.y)*vec2(1.,-1.)+vec2(0.,1.)); if(t.a<.5) discard;
+  if(uClip>.5){ vec2 g=floor(uOrig+(vUv*vec2(1.,-1.)+vec2(0.,1.))*uSize*uScl)-uMaskOff; vec4 m=texture2D(tMask,(g+.5)/uMaskSize*vec2(1.,-1.)+vec2(0.,1.)); if(abs(m.b*255.-64.)>2. || m.a<.5) discard; }
+  gl_FragColor=vec4(pal(t.r),1.); }`;
+// 夜の飛行機の灯り：白いせん光と赤い灯り（2ドット）
+const PLANE = `void main(){ float x=floor(vUv.x*uSize.x); float b=mod(uF,12.); if(x<.5){ if(b>1.) discard; gl_FragColor=vec4(1.,1.,.95,1.); } else { if(mod(uF,18.)>9.) discard; gl_FragColor=vec4(1.,.25,.2,1.); } }`;
+
 // cfg：{ base, ground（キャラの地面：look.js の charaPlace）, gulls（カモメの高さの列。なければ出さない）, boat（船が通るなら true）,
 //        boatDir（舟の向きを決める：1＝右へ、-1＝左へ）, boatDay（true なら夜・雨・雪の日は舟を出さない）,
-//        steam（湯気を出す場所 [[x,y],...]）, par（層ごとのずれの大きさ [空,景色,キャラ]） }
+//        steam（湯気を出す場所 [[x,y],...]）, smoke（お線香のけむりを出す場所 [[x,y],...]）, par（層ごとのずれの大きさ [空,景色,キャラ]）,
+//        movers（動く物の列 [{ sprites:[名前...], from:[x,y], to:[x,y]（足もと＝下のまん中。景色のマス）, s:[はじめの大きさ,おわりの大きさ], dur:通るコマ数, gap:次が出るまでのコマ数, t0:ずらし,
+//                   persp:true（遠近。from＝手前、to＝奥）, toward:true（奥から手前へ）, bob:true（車体が小さくゆれる）, go:true（信号が車の青のときだけ走りだす）, clip:true（B＝64 のマスだけ）, day:true（夜・雨・雪は出ない）, z:層 }]）,
+//        signal（信号 { cycle:1回りのコマ数, go:[車の青のはじめ,おわり] }）, sway（葉のゆれ）, clouds（雲がゆっくりゆれる）, planes（夜の飛行機の灯りの高さ [y0,y1]） }
 // 夕焼けの日の景色の色づけ：夕日の色（明るい所はオレンジ、かげは少し紫）。鎌倉高校前（kamakura.js）は look.js の TIME.evening のまま
 const EVENING = { mul: [1.1, .8, .6], add: [18, 6, 20], desat: .05 };
 export async function buildDot(cfg) {
@@ -47,6 +68,8 @@ export async function buildDot(cfg) {
   if (D.pal.main_nightw) names.push('scene_nightw', 'front_nightw');   // 冬の夜の絵（表参道のイルミネーションなど）
   if (D.sprites?.boat) names.push('boat');
   if (D.sprites?.gull) names.push('gulls');
+  const MV = Object.keys(D.sprites || {}).filter(n => n !== 'boat' && n !== 'gull');
+  for (const n of MV) names.push('sp_' + n);
   const tex = await loadTextures(base, names);
   const W = D.W, H = D.H, k = W / 360, P = cfg.par || [3, 9, 14];
   const scene = new THREE.Scene(); scene.userData = { W, H };
@@ -55,13 +78,18 @@ export async function buildDot(cfg) {
   const sky = makeLayer(scene, 0, `void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; if(hidden(px)) discard; vec2 s=px-uOff; vec4 t=smp(s); gl_FragColor=vec4(pal(t.r),1.); }`);
   const scn = makeLayer(scene, 1, FRAG);
   const front = makeLayer(scene, 3, FRAG);
-  for (const m of [scn, front]) { Object.assign(m.material.uniforms, { tSky: { value: null }, tSkyPal: { value: null }, uRefl: { value: 0 }, uReflE: { value: 0 }, uSkyOff: { value: new THREE.Vector2() } }); m.material.needsUpdate = true; }
+  for (const m of [scn, front]) { Object.assign(m.material.uniforms, { tSky: { value: null }, tSkyPal: { value: null }, uRefl: { value: 0 }, uReflE: { value: 0 }, uGo: { value: 0 }, uSway: { value: 0 }, uSkyOff: { value: new THREE.Vector2() } }); m.material.needsUpdate = true; }
   let boat = null, BW = 0, BH = 0, boatWin = [];
   if (D.sprites?.boat) { [BW, BH] = D.sprites.boat; boat = makeLayer(scene, 2, SPRITE, BW, BH); boat.material.uniforms.tIdx.value = tex.boat;
     boatWin = D.pal.boat.map(([r, g, b]) => b > r + 30 && r * .3 + g * .59 + b * .11 > 130); }
   const gulls = D.sprites?.gull && cfg.gulls ? cfg.gulls.map(() => makeLayer(scene, .5, GULL, ...D.sprites.gull)) : [];
   for (const g of gulls) g.material.uniforms.tIdx.value = tex.gulls;
   const [GW] = D.sprites?.gull || [0];
+  const movers = (cfg.movers || []).map(m => ({ ...m, meshes: m.sprites.map(n => { const [w, h, fr = 1] = D.sprites[n], me = makeLayer(scene, m.z ?? 2, MOVER, w, h), u = me.material.uniforms;
+    Object.assign(u, { tMask: { value: tex.scene }, uOrig: { value: new THREE.Vector2() }, uMaskSize: { value: new THREE.Vector2(W, H) }, uMaskOff: { value: new THREE.Vector2() }, uScl: { value: 1 }, uClip: { value: m.clip ? 1 : 0 }, uFlip: { value: 0 }, uFrames: { value: fr }, uFrame: { value: 0 } });
+    me.material.needsUpdate = true; u.tIdx.value = tex['sp_' + n]; me.visible = false; return me; }) }));
+  const planes = cfg.planes ? [makeLayer(scene, .6, PLANE, 2, 1)] : [];
+  const goAt = f => !cfg.signal || (f % cfg.signal.cycle >= cfg.signal.go[0] && f % cfg.signal.cycle < cfg.signal.go[1]);
   const ch = makeChara(scene, D.chara, 0x1a2a44, .35, D.charaFrames || 1, D.charaBlink || 0, D.charaPoseIds); ch.chara.material.uniforms.tIdx.value = tex.chara;
   ch.setLods(await charaLods(base, D, tex.chara));
   const CP = await loadParts().catch(() => null);   // 髪型・腕の層（読めなければ、髪型なしの絵のまま）
@@ -106,12 +134,17 @@ export async function buildDot(cfg) {
       self.gullN = st.time === 'night' || ['rain', 'snow'].includes(st.weather) ? 0 : st.weather === 'cloudy' || st.season === 'winter' ? 1 : st.season === 'summer' ? 3 : 2;
       self.leaves = st.season === 'autumn' && st.weather !== 'snow' && cfg.leaves;
       self.steam = cfg.steam && st.weather !== 'rain' ? cfg.steam : null;
+      self.smoke = cfg.smoke && st.weather !== 'rain' ? cfg.smoke : null;
+      for (const m of movers) m.meshes.forEach((me, i) => setPal(me, palTex(D.pal['sp_' + m.sprites[i]], c => tint(c, tw))));
+      for (const m of [scn, front]) m.material.uniforms.uSway.value = cfg.sway && st.season !== 'winter' && st.weather !== 'snow' && v === 'day' ? 1 : 0;
+      self.night = night; self.planeOK = st.weather !== 'rain' && st.weather !== 'snow';
       // キャラ：その見た目の絵と色の表（chara2.js）。色の表に、時間帯・天気の色づけをかける
       setPal(ch.chara, palTex((CP && applyParts(CP, ch, st)) || D.pal.chara, c => gradeChara(c, st)));
     },
     frame(par, f, newF, rm, st) {
       const off = v => Math.round(-par * v * k);
-      sky.material.uniforms.uOff.value.set(off(P[0]), 0); scn.material.uniforms.uOff.value.set(off(P[1]), 0); front.material.uniforms.uOff.value.set(off(P[1]), 0);
+      const drift = cfg.clouds && !rm ? Math.round(Math.sin(f / 420) * 4) : 0;   // 雲：ゆっくり左右にゆれる
+      sky.material.uniforms.uOff.value.set(off(P[0]) + drift, 0); scn.material.uniforms.uOff.value.set(off(P[1]), 0); front.material.uniforms.uOff.value.set(off(P[1]), 0);
       scn.material.uniforms.uSkyOff.value.set(off(P[0]), 0); front.material.uniforms.uSkyOff.value.set(off(P[0]), 0);
       front.material.uniforms.uReveal.value = scn.material.uniforms.uReveal.value;
       // 船：30秒に1回、ゆっくり横切る（向きは1回ごとに入れかわる）
@@ -130,13 +163,35 @@ export async function buildDot(cfg) {
         g.material.uniforms.uWet.value = right ? 0 : 1;
         g.material.uniforms.uOff.value.set(Math.floor(f / 3 + i) % 8 < 6 ? Math.floor(f / 3 + i) % 2 : 1, 0);
       });
+      // 信号と、道や線にそって動く物
+      const go = !rm && goAt(f) ? 1 : 0; scn.material.uniforms.uGo.value = front.material.uniforms.uGo.value = cfg.signal ? go : 0;
+      for (const m of movers) {
+        for (const me of m.meshes) me.visible = false;
+        if (rm || (m.day && self.noBoat)) continue;
+        const T = f + (m.t0 || 0), k = Math.floor(T / m.gap), t = T % m.gap;
+        if (t >= m.dur || (m.go && !goAt(f - t))) continue;
+        const i = Math.floor(Math.abs(Math.sin(k * 12.9898 + (m.t0 || 0)) * 43758.5453)) % m.sprites.length, me = m.meshes[i], [w, h] = D.sprites[m.sprites[i]];
+        const p = t / m.dur; let x = m.from[0] + (m.to[0] - m.from[0]) * p, y = m.from[1] + (m.to[1] - m.from[1]) * p, sc = m.s ? m.s[0] + (m.s[1] - m.s[0]) * p : 1;
+        if (m.persp) {   // 遠近：from＝手前（大きさ s[0]）、to＝奥（s[1]）。奥ほど小さく、ゆっくり動いて見える。toward＝奥から手前へ来る
+          const u = m.toward ? 1 - p : p, [s0, s1] = m.s; sc = s0 / (1 + u * (s0 / s1 - 1)); const fr = (sc - s1) / (s0 - s1);
+          x = m.to[0] + (m.from[0] - m.to[0]) * fr; y = m.to[1] + (m.from[1] - m.to[1]) * fr; }
+        const sw = Math.max(1, Math.round(w * sc)), sh = Math.max(1, Math.round(h * sc)), left = Math.round(x - sw / 2) + off(P[1]), top = Math.round(y - sh) + (m.bob ? ((f >> 2) & 1) : 0);
+        me.visible = true; me.scale.set(sw / w, sh / h, 1); me.position.set(left + sw / 2, H - top - sh / 2, m.z ?? 2);
+        const u = me.material.uniforms; u.uOrig.value.set(left, top); u.uScl.value = sw / w; u.uMaskOff.value.set(off(P[1]), 0);
+        u.uFlip.value = !m.persp && m.to[0] < m.from[0] ? 1 : 0; u.uFrame.value = u.uFrames.value > 1 ? Math.floor(f / 4) % u.uFrames.value : 0;
+      }
+      for (const [i, pl] of planes.entries()) {   // 夜の飛行機：40秒に1回、右から左へゆっくり
+        const per = 480, q = (f + i * 240) % per, len = 360;
+        if (rm || self.night < .25 || !self.planeOK || q >= len) { pl.visible = false; continue; }
+        const [y0, y1] = cfg.planes, p = q / len; pl.visible = true; pl.position.set(Math.round(W + 4 - p * (W + 8)) + 1 + off(P[0]), H - Math.round(y0 + (y1 - y0) * p), .6); pl.material.uniforms.uF.value = f;
+      }
       const cp = charaPlace(st, W, H, cfg.ground), cx = W / 2 + off(P[2]) + cp.dx;
       ch.setPose(self.forcePose ?? st.photo?.pose ?? 0, f, rm);   // 到着の演出では forcePose（喜び）が優先
       placeChara(ch, cx, cp.feet, cp.s, H, self.drop, cp.r, st);
       ch.chara.material.uniforms.uOff.value.set(0, rm ? 0 : (Math.floor(f / 9) & 1));
       if (newF) {
         scn.material.uniforms.uF.value = front.material.uniforms.uF.value = rm ? 0 : f;
-        parts.draw(f, st.weather, { leaves: self.leaves && !rm, steam: !rm && self.steam });
+        parts.draw(f, st.weather, { leaves: self.leaves && !rm, steam: !rm && self.steam, smoke: !rm && self.smoke });
       }
     },
   };
