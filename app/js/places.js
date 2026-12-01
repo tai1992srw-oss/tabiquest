@@ -421,6 +421,146 @@ const DOT = [
     item: { id: 'miyazaki-007-omiyage', name: '天安河原の石のお守り（仮）' },
     alt: '天安河原の川べりの道に分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。飫肥城の大手門。苔むした石垣と、飫肥杉・楠の大木
+    id: 'miyazaki-003', kind: 'dot', no: '045-03', name: '飫肥城', pref: '宮崎県', city: '日南市',
+    lat: 31.629015, lng: 131.350376, radius: 400, categories: ['城・史跡', '街並み・港'],
+    scene: 'obi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '石垣と武家屋敷の残る城下町',
+    welcome: 'ようこそ、飫肥城へ！',
+    item: { id: 'miyazaki-003-omiyage', name: '飫肥杉のしおり（仮）' },
+    alt: '飫肥城の大手門の前の石畳に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。海べの洞くつの中に建つ朱塗りの本殿
+    id: 'miyazaki-004', kind: 'dot', no: '045-04', name: '鵜戸神宮', pref: '宮崎県', city: '日南市',
+    lat: 31.650278, lng: 131.466667, radius: 300, categories: ['神社・寺', '自然・絶景'],
+    scene: 'udo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海に面した洞くつの中に朱色の本殿がある',
+    welcome: 'ようこそ、鵜戸神宮へ！',
+    item: { id: 'miyazaki-004-omiyage', name: '鵜戸神宮の運玉のお守り（仮）' },
+    alt: '鵜戸神宮の洞くつの前の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。草原に古墳がならぶ西都原古墳群。春は桜と菜の花
+    id: 'miyazaki-005', kind: 'dot', no: '045-05', name: '西都原古墳群', pref: '宮崎県', city: '西都市',
+    lat: 32.117778, lng: 131.389444, radius: 800, categories: ['城・史跡', '自然・絶景'],
+    scene: 'saitobaru', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '300あまりの古墳が並ぶ台地。春は桜と菜の花',
+    welcome: 'ようこそ、西都原古墳群へ！',
+    item: { id: 'miyazaki-005-omiyage', name: '西都原の埴輪のキーホルダー（仮）' },
+    alt: '西都原古墳群の小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。杉の大木にかこまれた高千穂神社の社殿
+    id: 'miyazaki-006', kind: 'dot', no: '045-06', name: '高千穂神社', pref: '宮崎県', city: '高千穂町',
+    lat: 32.70667, lng: 131.30167, radius: 300, categories: ['神社・寺'],
+    scene: 'takachihojinja', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '杉の大木に囲まれた神社。夜に観光客向けの高千穂神楽',
+    welcome: 'ようこそ、高千穂神社へ！',
+    item: { id: 'miyazaki-006-omiyage', name: '夫婦杉のお守り（仮）' },
+    alt: '高千穂神社の参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。国見ヶ丘から、高千穂の盆地と阿蘇の山なみを見わたす
+    id: 'miyazaki-008', kind: 'dot', no: '045-08', name: '国見ヶ丘', pref: '宮崎県', city: '高千穂町',
+    lat: 32.71856, lng: 131.27782, radius: 300, categories: ['自然・絶景'],
+    scene: 'kunimigaoka', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '高千穂の盆地を見下ろす展望所。雲海の名所',
+    welcome: 'ようこそ、国見ヶ丘へ！',
+    item: { id: 'miyazaki-008-omiyage', name: '国見ヶ丘の雲海のしおり（仮）' },
+    alt: '国見ヶ丘の展望所に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。神宮の森にかこまれた宮崎神宮の社殿
+    id: 'miyazaki-009', kind: 'dot', no: '045-09', name: '宮崎神宮', pref: '宮崎県', city: '宮崎市',
+    lat: 31.93861, lng: 131.42333, radius: 400, categories: ['神社・寺'],
+    scene: 'miyazakijingu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '神武天皇をまつる、森の中の神社',
+    welcome: 'ようこそ、宮崎神宮へ！',
+    item: { id: 'miyazaki-009-omiyage', name: '宮崎神宮のお守り（仮）' },
+    alt: '宮崎神宮の参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。太平洋を背に7体のモアイ像がならぶ丘
+    id: 'miyazaki-011', kind: 'dot', no: '045-11', name: 'サンメッセ日南', pref: '宮崎県', city: '日南市',
+    lat: 31.66297, lng: 131.46101, radius: 500, categories: ['テーマパーク・施設', '自然・絶景'],
+    scene: 'sunmesse', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '太平洋を見下ろす丘に、7体のモアイ像が並ぶ',
+    welcome: 'ようこそ、サンメッセ日南へ！',
+    item: { id: 'miyazaki-011-omiyage', name: 'モアイのキーホルダー（仮）' },
+    alt: 'サンメッセ日南の芝生に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。都井岬の草原と白い灯台。野生の御崎馬
+    id: 'miyazaki-012', kind: 'dot', no: '045-12', name: '都井岬', pref: '宮崎県', city: '串間市',
+    lat: 31.36456, lng: 131.34739, radius: 600, categories: ['自然・絶景'],
+    scene: 'toimisaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '野生の御崎馬が草をはむ岬と灯台',
+    welcome: 'ようこそ、都井岬へ！',
+    item: { id: 'miyazaki-012-omiyage', name: '御崎馬のぬいぐるみ（仮）' },
+    alt: '都井岬の草原に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。照葉樹林の深い谷にかかる綾の照葉大吊橋
+    id: 'miyazaki-013', kind: 'dot', no: '045-13', name: '綾の照葉大吊橋', pref: '宮崎県', city: '綾町',
+    lat: 32.02984, lng: 131.19427, radius: 300, categories: ['自然・絶景'],
+    scene: 'aya', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '照葉樹の森の谷にかかる、高いつり橋',
+    welcome: 'ようこそ、綾の照葉大吊橋へ！',
+    item: { id: 'miyazaki-013-omiyage', name: '照葉樹の葉のしおり（仮）' },
+    alt: '綾の照葉大吊橋のたもとに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。霧島の山なみのえびの高原。ススキの草原と池、硫黄山
+    id: 'miyazaki-014', kind: 'dot', no: '045-14', name: 'えびの高原', pref: '宮崎県', city: 'えびの市',
+    lat: 32.0423, lng: 130.81593, radius: 500, categories: ['自然・絶景'],
+    scene: 'ebino', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '霧島の山々に囲まれた高原と池めぐりの道',
+    welcome: 'ようこそ、えびの高原へ！',
+    item: { id: 'miyazaki-014-omiyage', name: '硫黄山の石のお守り（仮）' },
+    alt: 'えびの高原の岩場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。平和台公園の石の塔と大階段
+    id: 'miyazaki-019', kind: 'dot', no: '045-19', name: '平和台公園', pref: '宮崎県', city: '宮崎市',
+    lat: 31.9478, lng: 131.414, radius: 500, categories: ['城・史跡'],
+    scene: 'heiwadai', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '石を積んだ大きな平和の塔と、はにわが並ぶはにわ園',
+    welcome: 'ようこそ、平和台公園へ！',
+    item: { id: 'miyazaki-019-omiyage', name: '平和の塔のキーホルダー（仮）' },
+    alt: '平和台公園の塔の下の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。石積みの岸と石橋の油津・堀川運河
+    id: 'miyazaki-020', kind: 'dot', no: '045-20', name: '油津の堀川運河', pref: '宮崎県', city: '日南市',
+    lat: 31.58676, lng: 131.39626, radius: 300, categories: ['街並み・港'],
+    scene: 'aburatsu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '飫肥杉を運んだ運河。石の橋と古い商家',
+    welcome: 'ようこそ、油津の堀川運河へ！',
+    item: { id: 'miyazaki-020-omiyage', name: '堀川運河の飫肥杉の小舟（仮）' },
+    alt: '堀川運河の石の岸に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。椎葉村の山あいに建つ、大きな屋根の古い屋敷
+    id: 'miyazaki-021', kind: 'dot', no: '045-21', name: '鶴富屋敷', pref: '宮崎県', city: '椎葉村',
+    lat: 32.46444, lng: 131.15472, radius: 200, categories: ['城・史跡'],
+    scene: 'tsurutomi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '平家の落人の伝説が残る、山の村の古い家',
+    welcome: 'ようこそ、鶴富屋敷へ！',
+    item: { id: 'miyazaki-021-omiyage', name: '鶴富屋敷のしおり（仮）' },
+    alt: '鶴富屋敷の前の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。生駒高原の花畑と霧島の山なみ
+    id: 'miyazaki-023', kind: 'dot', no: '045-23', name: '生駒高原', pref: '宮崎県', city: '小林市',
+    lat: 31.97944, lng: 130.90598, radius: 400, categories: ['自然・絶景'],
+    scene: 'ikoma', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '霧島連山を望む花の高原',
+    welcome: 'ようこそ、生駒高原へ！',
+    item: { id: 'miyazaki-023-omiyage', name: '生駒高原の花のしおり（仮）' },
+    alt: '生駒高原の花畑の上の小道に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ

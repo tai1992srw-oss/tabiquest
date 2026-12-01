@@ -200,6 +200,11 @@ export function makeParticles(scene, splash) {
       const age = (f * .5 + i * 2.3) % 55, x = Math.round(sx + Math.sin(age / 7 + i * 1.7) * (1 + age / 9) + age * .18), y = Math.round(sy - age * 1.15), r = age < 8 ? 1 : age < 22 ? 2 : 3;
       pctx.fillStyle = `rgba(206,208,214,${(.8 * (1 - age / 55)).toFixed(2)})`; pctx.fillRect(x, y, r, r);
     }
+    // 火山の噴気（2026-12-01、えびの高原の硫黄山）：太い白い湯気が、ふくらみながら高く上り、風で横へ流れて消える
+    if (o.fume) for (const [sx, sy] of o.fume) for (let i = 0; i < 48; i++) {
+      const age = (f * .45 + i * 1.6) % 77, x = Math.round(sx + Math.sin(age / 9 + i * 2.3) * (1 + age / 6) + age * .3), y = Math.round(sy - age * 1.05), r = age < 6 ? 3 : age < 24 ? 4 : 5;
+      pctx.fillStyle = `rgba(250,250,247,${(.95 * Math.min(1, (1 - age / 77) * 1.6)).toFixed(2)})`; pctx.fillRect(x - (r >> 1), y, r, r);
+    }
     // 水そうの泡（2026-12-01、サンシャイン水族館）：下から上へまっすぐ上がって、水面（上の行）で消える小さな粒
     if (o.bubbles) { const [x0, x1, ya, yb, yz] = o.bubbles; for (let i = 0; i < 22; i++) {
       const bx = x0 + P[i + 160][2] * (x1 - x0), top = ya + (yb - ya) * (bx - x0) / (x1 - x0), span = yz - top, sp = .35 + P[i + 160][0] / W * .4;
