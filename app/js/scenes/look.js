@@ -54,7 +54,7 @@ export function season(c, kind, s) {
     const g = s === 'winter' ? [124, 108, 98] : kind === 'ginkgo' ? [238, 196, 40] : (l < .4 ? [150, 78, 40] : [212, 146, 58]);
     return g.map(v => Math.min(255, v * (.45 + l * 1.1)));
   }
-  if (kind === 'cap') return s === 'summer' ? mix(c, [86, 108, 150], .82) : c;
+  if (kind === 'cap') return s === 'summer' ? mix(c, [40, 140, 240], .88) : c;   // 富士山の雪：夏は消えて、まわりの山はだと同じ青に（2026-12-01 くりた「夏、富士山の頭が黒い」）
   if (!kind || s === 'summer') return c;
   if (kind === 'grass') return s === 'autumn' ? mix(c, [186, 178, 84], .38) : s === 'winter' ? mix(c, [150, 148, 96], .5) : mix(c, [150, 206, 86], .2);   // 芝生：秋は少し黄色く、冬は枯れ色（赤くはしない）
   const l = (c[0] * .3 + c[1] * .59 + c[2] * .11) / 255;
