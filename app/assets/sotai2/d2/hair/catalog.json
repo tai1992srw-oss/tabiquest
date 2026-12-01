@@ -45,6 +45,62 @@
    "hairBehind": 206
   },
   {
+   "id": "h_B02",
+   "no": "B-02",
+   "name": "切りっぱなしボブ",
+   "cat": "B",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_B03",
+   "no": "B-03",
+   "name": "内巻きワンカール",
+   "cat": "B",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_B04",
+   "no": "B-04",
+   "name": "前下がりボブ",
+   "cat": "B",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_B05",
+   "no": "B-05",
+   "name": "片耳かけ外はね",
+   "cat": "B",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_B06",
+   "no": "B-06",
+   "name": "ゆるウェーブボブ",
+   "cat": "B",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_B07",
+   "no": "B-07",
+   "name": "ワンレンボブ",
+   "cat": "B",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_B08",
+   "no": "B-08",
+   "name": "マッシュボブ",
+   "cat": "B",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_B09",
+   "no": "B-09",
+   "name": "ミニボブ",
+   "cat": "B",
+   "hairBehind": 206
+  },
+  {
    "id": "h_M01",
    "no": "M-01",
    "name": "外はねミディアム",
