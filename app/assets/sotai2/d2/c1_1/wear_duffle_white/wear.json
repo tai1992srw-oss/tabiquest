@@ -1,7 +1,7 @@
 {
  "id": "duffle_white",
- "name": "白いダッフルコート（トグルを上まで全部とめた白いダッフルコート・赤いチェックのミニスカート・白いタイツ・茶色のショートブーツ）",
- "note": "1-1 の着せ替え服（冬服コンペ1回目 案 A）。しくみは 1-1 の制服・キャメルのコートと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはコートの胴1つ（outer。inner なし）。バンザイは廃止なので作らない。作り方：research/style/roster/wear_duffle_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "name": "白いダッフルコート（えりもとがV字に開いた白いダッフルコート・赤いチェックのミニスカート・白いタイツ・茶色のショートブーツ）",
+ "note": "1-1 の着せ替え服（冬服コンペ1回目 案 A。v0.10.358 の立ちえりを、見本どおりのV字のえりもとに直した版）。しくみは 1-1 の制服・キャメルのコートと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはコートの胴1つ（outer。inner なし）。バンザイは廃止なので作らない。作り方：research/style/roster/wear_duffle_line/（作業メモ.md、スキル tabiquest-wear-line）",
  "parts": {
   "legs": {
    "file": "legs",
@@ -27,7 +27,7 @@
   "outer": {
    "file": "outer",
    "z": 9,
-   "name": "白いダッフルコート（胴。トップスは1つの部品）",
+   "name": "白いダッフルコート（胴。えりもとはV字に開いて、トグルはむねから4つ。トップスは1つの部品）",
    "extra": {
     "up": "torso_extra_up",
     "front": "torso_extra_front",
