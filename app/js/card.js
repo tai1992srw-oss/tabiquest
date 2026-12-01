@@ -195,10 +195,10 @@ export function makeParticles(scene, splash) {
       const age = (f * .6 + i * 4.3) % 30, x = Math.round(sx + Math.sin(age / 4 + i) * 2 + (i % 3) - 1), y = Math.round(sy - age);
       pctx.fillStyle = `rgba(240,240,236,${(.55 * (1 - age / 30)).toFixed(2)})`; pctx.fillRect(x, y, age > 12 ? 2 : 1, age > 12 ? 2 : 1);
     }
-    // お線香のけむり（2026-12-01、巣鴨の香炉）：香炉から、ゆらゆら広がりながら高く上って消える。湯気より太く、長い
+    // お線香のけむり（2026-12-01、巣鴨の香炉）：o.smokeCol＝けむりの色（'r,g,b'。明るい物の前では濃い灰色に）。香炉から、ゆらゆら広がりながら高く上って消える。湯気より太く、長い
     if (o.smoke) for (const [sx, sy] of o.smoke) for (let i = 0; i < 24; i++) {
       const age = (f * .5 + i * 2.3) % 55, x = Math.round(sx + Math.sin(age / 7 + i * 1.7) * (1 + age / 9) + age * .18), y = Math.round(sy - age * 1.15), r = age < 8 ? 1 : age < 22 ? 2 : 3;
-      pctx.fillStyle = `rgba(206,208,214,${(.8 * (1 - age / 55)).toFixed(2)})`; pctx.fillRect(x, y, r, r);
+      pctx.fillStyle = `rgba(${o.smokeCol || '206,208,214'},${(.8 * (1 - age / 55)).toFixed(2)})`; pctx.fillRect(x, y, r, r);
     }
     // 火山の噴気（2026-12-01、えびの高原の硫黄山）：太い白い湯気が、ふくらみながら高く上り、風で横へ流れて消える
     if (o.fume) for (const [sx, sy] of o.fume) for (let i = 0; i < 120; i++) {
