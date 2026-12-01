@@ -63,9 +63,11 @@ const FACE_KEYS = VALS.map(q => q[0]);
 export const HAIR_VALS = [
   ['hairS', '髪の大きさ', -12, 12, '％。輪郭に合わせた大きさから'], ['hairDy', '髪の高さ', -12, 12, 'ドット。小さいほど上'], ['hairDx', '髪の横の位置', -8, 8, 'ドット。小さいほど左'],
 ];
+const WEAR_COL = ['#f4efe4', '#e8e0d0', '#d8c3a5', '#c99a6a', '#8a5a3c', '#5a4636', '#33363d', '#6a6f78', '#3d4f80', '#7a9ad0', '#8fae8b', '#4f7a5a', '#f2a7b6', '#c2405a', '#7a2a3a', '#b8a0d8', '#e8c860'];
 export const COLORS = { hair: { name: '髪の色', list: ['#a8643c', '#6b4226', '#2b2224', '#e6c070', '#f4e2a8', '#b8a898', '#f09ab8', '#e2667a', '#c8ccd8', '#8a6ce0', '#3b5fb8', '#5fb8c8', '#6fbf8a'] },
   eye: { name: '目の色', list: ['#3a6fd8', '#5fb8e8', '#2f8c5a', '#8a4cbc', '#c23a52', '#e08a2a', '#d4a22a', '#7a4a2a', '#e2667a', '#3ed6c4', '#6a7088'] },
   skin: { name: '肌の色', list: ['#ffe6d2', '#fde0c8', '#fbd9bf', '#f6ceb0', '#f1c4a0', '#eaba94', '#e4b088', '#dea87e', '#d9a074'] },   // 2026-12-01 くりた「一番薄いの一番濃いのはこのまま、間にもう一段階ずつ」（間は、となりの2色のまん中）
+  top: { name: 'トップスの色', list: WEAR_COL }, bottom: { name: 'ボトムスの色', list: WEAR_COL },   // 服の色（2026-12-01 くりた「服の色変更機能っていける？」→ ボード「A」→「入れて」）。いちばん多い色の系統だけをかえる（d2WearCol）
   brow: { name: 'まゆの色', list: ['#3a2418', '#5a3524', '#7a4a2c', '#a8643c', '#c99a5a', '#e0bf7a', '#9a8a80', '#d0607a', '#6a4a8a', '#3b4a7a'] } };   // まゆの色（2026-12-01 くりた「眉毛の色も変えれる機能欲しい」）   // 濃い方の4つ（#c08458・#a86c48・#8a5638・#6b4330）はやめた（2026-12-01 くりた「そこまでいくと粗がでます」「４つ減らそう」）
 const HAIR0 = { hairS: 0, hairDy: 0, hairDx: 0 };
 // 輪郭のプリセット（顔のバランス）に替える。髪の調整は、そのまま残す
@@ -646,6 +648,25 @@ function d2HairFx(D, im, a, g, wind, f) {
 }
 // ボトムスのはば（bw15）：b版の widenBottom（1行ずつ、まん中から左右へのばす）
 function d2Wide(D, im, name, n) { if (!im || !(n > 0)) return im; n = Math.min(BW15_MAX, n); const k = `wide|${name}|${n}|${d2Key(im)}`; return D[k] || (D[k] = widenBottom({}, Object.assign(d2Cv(im), { src: k }), n)); }
+// 服の色（2026-12-01）：部品のむれ（トップス・ボトムス）の中で、いちばん多い色の系統（色み＝r:g:b の割合が近い）だけを、えらんだ色にぬりかえる（明るさの割合はそのまま）。
+//   線（#211012 に近い色）・ふち・ボタン・柄など、ほかの色はそのまま。暗い影は色みの見分けをゆるく、線とのきわは「地より暗い点」だけ2マス広げる（ボード research/style/wear_color/ボード_服の色かえ_2.png）
+const D2_WEAR_TOP = /^(inner|outer|torso|torso_banzai|inner_banzai|outer_banzai|inner_bust|torso_extra_\w+|arm_\w+)$/, D2_WEAR_BOT = /^(skirt|pants|skirt_\w+)$/;
+const d2Line = (r, g, b) => Math.hypot(r - 33, g - 16, b - 18) < 28;
+function d2WearDom(P, dir, re) {   // そのむれの、いちばん多い色の系統（もとの絵で数える）
+  const B = P.big.D2, W = B._wcDom || (B._wcDom = new Map()), key = dir + '|' + re.source; if (W.has(key)) return W.get(key);
+  const H = new Map();
+  for (const [k, im] of Object.entries(B)) { if (!im?.width || !k.startsWith(dir + '/') || !re.test(k.slice(dir.length + 1))) continue; const q = d2px(im);
+    for (let i = 0; i < q.length; i += 4) { if (q[i + 3] < 200) continue; const r = q[i], g = q[i + 1], b = q[i + 2], s = r + g + b; if (s < 90 || d2Line(r, g, b)) continue; const cr = r / s, cg = g / s, h = Math.round(cr * 60) + '_' + Math.round(cg * 60), e = H.get(h) || { n: 0, cr: 0, cg: 0, l: 0 }; e.n++; e.cr += cr; e.cg += cg; e.l += s; H.set(h, e); } }
+  let b = null; for (const e of H.values()) if (!b || e.n > b.n) b = e; const v = b ? { cr: b.cr / b.n, cg: b.cg / b.n, l: b.l / b.n } : null; W.set(key, v); return v; }
+function d2WearCol(P, D, k, dir, re, hex) {
+  const im = D[k]; if (!im || !/^#[0-9a-f]{6}$/i.test(hex || '')) return im; const ck = `${k}|wc|${hex}`; if (D[ck]) return D[ck];
+  const dm = d2WearDom(P, dir, re); if (!dm) return im; const t = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const id = x.getImageData(0, 0, c.width, c.height), d = id.data, W = c.width, H = c.height, on = new Uint8Array(W * H);
+  const lum = i => d[i] + d[i + 1] + d[i + 2], dist = i => { const s = lum(i) || 1; return Math.hypot(d[i] / s - dm.cr, d[i + 1] / s - dm.cg); }, ok = i => d[i + 3] && !d2Line(d[i], d[i + 1], d[i + 2]);
+  for (let p = 0; p < W * H; p++) { const i = p * 4; if (!ok(i)) continue; const L = lum(i); if (L > dm.l * 1.6) continue; if (dist(i) <= .035 * (L < dm.l ? 1 + 1.5 * (1 - L / dm.l) : 1)) on[p] = 1; }
+  for (let g = 0; g < 2; g++) { const add = []; for (let p = 0; p < W * H; p++) { if (on[p]) continue; const i = p * 4; if (!ok(i) || lum(i) > dm.l * 1.02) continue; const y = (p / W) | 0, xx = p % W; if (!((xx > 0 && on[p - 1]) || (xx < W - 1 && on[p + 1]) || (y > 0 && on[p - W]) || (y < H - 1 && on[p + W]))) continue; if (dist(i) <= .09) add.push(p); } for (const p of add) on[p] = 1; }
+  for (let p = 0; p < W * H; p++) { if (!on[p]) continue; const i = p * 4, f = lum(i) / dm.l; d[i] = Math.min(255, t[0] * f); d[i + 1] = Math.min(255, t[1] * f); d[i + 2] = Math.min(255, t[2] * f); }
+  x.putImageData(id, 0, 0); return D[ck] = c; }
 function composeD2(P, L) {
   const G = d2Of(P, L.big), D = d2SkinD(P, G, L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT), dir = G.dir, ux = String(L.face || '').startsWith('u:') ? L.face.slice(2) : '', ex = EXPR15[L.face] || {};
   let e = ux || (L.face === 'smile' ? 'egao' : '') || ex.e || ex.m || 'normal'; if (!D[`${dir}/face_${e}`]) e = 'normal';
@@ -658,6 +679,9 @@ function composeD2(P, L) {
   // 着ている部品（2026-11-30 くりた OK：部品ごとに）。デバッグ2版の子の服の部品（<子>.uniform.<部分>）だけを、その服の持ち主の子の 3px の部品で出す
   const p = L.w15 === 'parts' ? L.p15 || {} : L.w15 === 'design' ? G.wear : {}, own = k => { const v = p[k]; if (!v) return null; const [c, w] = String(v).split('.'), H0 = d2Of(P, c), H = H0 && w !== 'uniform' ? H0.outfits?.[w] : H0; return H && H.wear[k] === v ? H : null; };   // 2着目からの服（outfits）は '<子>.<服の id>.<部分>'
   const T = own('top'), Bt = own('bottom'), So = own('socks'), Sh = own('shoes'), Lg = own('legs');
+  const TC = T && L.colors?.top, BC = Bt && L.colors?.bottom, wcOf = (dir, re, hex) => k => typeof k === 'string' && k.startsWith(dir + '/') && re.test(k.slice(dir.length + 1)) ? hex : '';   // 服の色（L.colors.top・bottom）
+  const tcK = TC ? wcOf(T.dir, D2_WEAR_TOP, TC) : () => '', bcK = BC ? wcOf(Bt.dir, D2_WEAR_BOT, BC) : () => '';
+  const DW = TC || BC ? new Proxy(D, { get(t, k) { const h = tcK(k), b = !h && bcK(k); return h ? d2WearCol(P, t, k, T.dir, D2_WEAR_TOP, h) : b ? d2WearCol(P, t, k, Bt.dir, D2_WEAR_BOT, b) : t[k]; } }) : D;
   let bz = side.R[0] === 'banzai'; if (bz && T && !T.banzai && !T.bareArms) { side.R[0] = side.L[0] = 'up'; side.R[1] = side.L[1] = 'gu'; bz = false; }   // バンザイの服がない上着は、両手を上げるに
   const HG = (L.hair15 && L.hair15 !== L.big && d2HairOf(P, L.hair15)) || G, hd = HG.dir, hdy = (G.headOffset?.dy || 0) - (HG.headOffset?.dy || 0), hdx = (G.headOffset?.dx || 0) - (HG.headOffset?.dx || 0);   // 髪型（hair15）：ほかの子の髪をかぶる（2026-12-01 くりた「髪型変更機能なくなってるね」）。頭のずらし（headOffset）のちがいの分だけ動かす
   const hsh = im => { if (!im || (!hdy && !hdx)) return im; const k = `${hd}|${dir}|hsh|${im._k || (im._k = Math.random())}`; if (D[k]) return D[k]; const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, hdx, hdy); return D[k] = c; };
@@ -689,7 +713,7 @@ function composeD2(P, L) {
   put(D2Z.body, BD);   // 上を着て両うでが立ちのときは、こしの横のはみ出しを消した体
   if (Lg) put(Lg.zLegs ?? D2Z.socks, D[`${Lg.dir}/legs`]);   // タイツ（宮崎の冬服 H）
   if (So) put(So.zSocks ?? D2Z.socks, D[`${So.dir}/socks`]);
-  if (Bt) put(Bt.zBottom ?? D2Z.bottom, d2Wide(D, D[`${Bt.dir}/${Bt.bottomFile || 'skirt'}`], `${Bt.dir}/${Bt.bottomFile || 'skirt'}`, Math.round(+L.bw15 || 0))); if (Bt?.bottomBack) put(Bt.bottomBack.z, D[`${Bt.dir}/${Bt.bottomBack.file}`]);   // ボトムスの2まいめ（5-3 の背中のリボン、z 0.9＝いちばんうしろ）   // スカート（2-1 はパンツ pants）
+  if (Bt) put(Bt.zBottom ?? D2Z.bottom, d2Wide(D, DW[`${Bt.dir}/${Bt.bottomFile || 'skirt'}`], `${Bt.dir}/${Bt.bottomFile || 'skirt'}`, Math.round(+L.bw15 || 0))); if (Bt?.bottomBack) put(Bt.bottomBack.z, DW[`${Bt.dir}/${Bt.bottomBack.file}`]);   // ボトムスの2まいめ（5-3 の背中のリボン、z 0.9＝いちばんうしろ）   // スカート（2-1 はパンツ pants）
   if (Sh) put(Sh.zShoes ?? D2Z.shoes, D[`${Sh.dir}/${Sh.shoesFile || 'shoes'}`]);
   if (SA) for (const s of 'RL') { const [a, h] = side[s];   // 上を着ていないとき：素体のうでと手。立ちはうで（10）、上げる・むねの前の二のうでは頭のすぐ下（3.9）、ひじから先と手は顔より上
     if (a === 'banzai') { const zb = AZ.banzai ?? T?.bareArmsZ?.banzai ?? D2Z.hand; put(zb, ac(`arm_banzai_${s}_upper`, 'banzai')); put(zb, ac(`arm_banzai_${s}_fore`, 'banzai')); put(zb, D[`${SD}/hand_banzai_${s}_${h}`]); }   // bareArmsZ（3-2）：そでのない水着のバンザイのうでは胴の下 7.9
@@ -697,15 +721,15 @@ function composeD2(P, L) {
     else if (a !== 'back') { put(zUp(AZ.upper ?? D2Z.head - .1), ac(`arm_${a}_${s}_upper`, a)); put(AZ.fore ?? D2Z.hand, ac(`arm_${a}_${s}_fore`, a)); put(AZ.fore ?? D2Z.hand, hIm(a, s, h)); } }
   hput(D2Z.head, D[`${dir}/head_nokubi`]);
   if (T) { const td = T.dir, tuck = T.zTuck != null && (L.w15 === 'design' ? T.tuckDefault : !!L.tuck15);   // 上の服。インナー・アウターに分かれた子（1-1）は、それぞれの z（シャツを入れるときは zTuck）
-    if (bz && T.split) { put(tuck ? T.zTuck : T.zInner, D[`${td}/${T.bzInner || 'inner_banzai'}`]); put(T.zOuter, D[`${td}/outer_banzai`]); if (T.zAN != null) put(T.zAN, D[`${td}/acc_AN`]); }   // バンザイの胴（インナー・アウター。リボンタイは立ちと同じ物）
-    else if (bz) put(D2Z.inner, D[`${td}/torso_banzai`]);
-    else if (T.split) { put(tuck ? T.zTuck : T.zInner, D[`${td}/inner`]); put(T.zOuter, D[`${td}/outer`]); if (T.zAN != null) put(T.zAN, D[`${td}/acc_AN`]); }
-    else put(D2Z.inner, D[`${td}/torso`]);   // 上（リボンまでの胴。アウターがないので インナー 8）
-    if (T.bust) put(T.bust.z, D[`${td}/${T.bust.file}`]);   // inner_bust（3-2）：下ろしたうでにかくれるむねの横を、うでの上に出す部品（どのポーズでも上の服といっしょ）
+    if (bz && T.split) { put(tuck ? T.zTuck : T.zInner, DW[`${td}/${T.bzInner || 'inner_banzai'}`]); put(T.zOuter, DW[`${td}/outer_banzai`]); if (T.zAN != null) put(T.zAN, DW[`${td}/acc_AN`]); }   // バンザイの胴（インナー・アウター。リボンタイは立ちと同じ物）
+    else if (bz) put(D2Z.inner, DW[`${td}/torso_banzai`]);
+    else if (T.split) { put(tuck ? T.zTuck : T.zInner, DW[`${td}/inner`]); put(T.zOuter, DW[`${td}/outer`]); if (T.zAN != null) put(T.zAN, DW[`${td}/acc_AN`]); }
+    else put(D2Z.inner, DW[`${td}/torso`]);   // 上（リボンまでの胴。アウターがないので インナー 8）
+    if (T.bust) put(T.bust.z, DW[`${td}/${T.bust.file}`]);   // inner_bust（3-2）：下ろしたうでにかくれるむねの横を、うでの上に出す部品（どのポーズでも上の服といっしょ）
     if (!T.bareArms) { const ext = [...new Set([side.R[0], side.L[0]])]; if (T.manifest) ext.sort();   // 胴の足しの順：1-1 などは名前の順（check_c1_1.py）、5-2 は右・左の順（いままでどおり）
-    if (!bz) for (const a of ext) if (a !== 'down') put(T.zExtra ?? D2Z.outer, D[`${td}/torso_extra_${a}`]);
+    if (!bz) for (const a of ext) if (a !== 'down') put(T.zExtra ?? D2Z.outer, DW[`${td}/torso_extra_${a}`]);
     if (!T.sotaiArms) for (const s of 'RL') { const [a, h] = side[s], o = T.hoff[`${a}_${s}`]; if (h === 'coffee') { const r = T.hoff.front_R, l = T.hoff.front_L; if (s === 'R') put(D2Z.hand, hIm(a, s, h), r || l ? [Math.round(((r?.[0] || 0) + (l?.[0] || 0)) / 2), Math.round(((r?.[1] || 0) + (l?.[1] || 0)) / 2)] : undefined); } else if (bz || a === 'up' || a === 'front') put(D2Z.hand, hIm(a, s, h), o); }   // コーヒーの手のずらしは、左右の handOffset の平均   // sotaiArms の子は、手も素体のうでといっしょに上で出した   // 手は、その服の handOffset でずらした素体の手（そでの下）
-    for (const s of 'RL') { const a = side[s][0]; if (bz) put(T.zBzArm ?? D2Z.fore, D[`${td}/arm_banzai_${s}`]); else { put(a === 'up' || a === 'front' ? zUp(D2Z.arm) : D2Z.arm, D[`${td}/arm_${a}_${s}`]); if (a === 'up' || a === 'front') put(D2Z.fore, D[`${td}/arm_${a}_${s}_fore`]); } } }   // bareArms（そでのない水着）は、服のうで・胴の足し・手のずらしがない
+    for (const s of 'RL') { const a = side[s][0]; if (bz) put(T.zBzArm ?? D2Z.fore, DW[`${td}/arm_banzai_${s}`]); else { put(a === 'up' || a === 'front' ? zUp(D2Z.arm) : D2Z.arm, DW[`${td}/arm_${a}_${s}`]); if (a === 'up' || a === 'front') put(D2Z.fore, DW[`${td}/arm_${a}_${s}_fore`]); } } }   // bareArms（そでのない水着）は、服のうで・胴の足し・手のずらしがない
   }
   const chk = D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')], skHex = L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT;
   hput(D2Z.cheek, L.cheekSkin !== false && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') && skHex.toUpperCase() !== '#FCD9C9' ? d2Tint(D, chk, skHex) : chk); hput(D2Z.hairFront, HFT); d2FaceZ(D, G, L, faceImg, hput);   // ほおも肌と同じ割合で色をかえる（2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」→「この案で入れる」。cheekSkin: false で前のピンクのまま）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
@@ -931,6 +955,7 @@ function fixBig(P, L) {
   if (B.J.hairPresets[L.h15]) o.h15 = L.h15;
   if (/^#[0-9a-f]{6}$/i.test(L.colors?.skin || '')) o.colors = { skin: L.colors.skin };   // 肌の色
   if (/^#[0-9a-f]{6}$/i.test(L.colors?.brow || '')) o.colors = { ...(o.colors || {}), brow: L.colors.brow };   // まゆの色
+  for (const k of ['top', 'bottom']) if (/^#[0-9a-f]{6}$/i.test(L.colors?.[k] || '')) o.colors = { ...(o.colors || {}), [k]: L.colors[k] };   // 服の色
   for (const k of ['browZ15', 'eyeZ15']) if (L[k] === 'over' || L[k] === 'under') o[k] = L[k];   // まゆ・目を髪の上に出すか下に置くか
   // 前の形（w15 にそのキャラの服の名前・off15＝ぬいでいる部分）は、部分の組み合わせに直す
   let w = L.w15, p15 = L.p15;
