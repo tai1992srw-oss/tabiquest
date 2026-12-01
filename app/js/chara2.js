@@ -743,8 +743,8 @@ function composeD2(P, L) {
   const chk = D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')], skHex = L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT;
   hput(D2Z.cheek, L.cheekSkin !== false && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') && skHex.toUpperCase() !== '#FCD9C9' ? d2Tint(D, chk, skHex) : chk); hput(D2Z.hairFront, HFT); d2FaceZ(D, G, L, faceImg, hput, HG);   // ほおも肌と同じ割合で色をかえる（2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」→「この案で入れる」。cheekSkin: false で前のピンクのまま）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
   if (!WO) for (const it of itemsOn15(P, L).map(q => P.big.J.items.find(x => x.id === q)).filter(q => q?.d2)) {   // 小物（look.items15。ないときはその子のふだんの小物）
-    const q = it.d2, OG = d2Of(P, q.owner); if (!OG || (q.standOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) continue;   // standOnly（手首の小物）：両うでが立ちのときだけ
-    let im = D[`${OG.dir}/${q.file}`]; const dy = q.head ? (G.headOffset?.dy || 0) - (OG.headOffset?.dy || 0) : 0, dx = q.head ? (G.headOffset?.dx || 0) - (OG.headOffset?.dx || 0) : 0;
+    const q = it.d2, OG = q.catalog ? { dir: '', headOffset: { dy: 0 } } : d2Of(P, q.owner); if (!OG || (q.standOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) continue;   // standOnly（手首の小物）：両うでが立ちのときだけ。catalog：小物カタログの物（1-1 の場所で作ってある）
+    let im = q.catalog ? D[q.file] : D[`${OG.dir}/${q.file}`]; const dy = q.head ? (G.headOffset?.dy || 0) - (OG.headOffset?.dy || 0) : 0, dx = q.head ? (G.headOffset?.dx || 0) - (OG.headOffset?.dx || 0) : 0;
     if (im && (dy || dx)) { const k = `${OG.dir}|${dir}|item|${q.file}`; if (!D[k]) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, dx, dy); D[k] = c; } im = D[k]; }
     (q.head ? hput : put)(q.file === 'acc_AG' && zOf15(P, L, 'eyeZ15') !== 'under' ? D2Z.face + .1 : q.z, im); }   // めがね（acc_AG、4-2 は 11.97＝目と前髪のあいだ）：目が前髪の上の子がかけるときは、顔の上（13.1）にして目でふちが切れないように
   const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
@@ -916,7 +916,9 @@ async function loadBig() {
     }
     const HCat = await fetch('assets/sotai2/d2/hair/catalog.json').then(r => r.ok ? r.json() : null).catch(() => null), hairs = {};   // 髪型カタログ（2026-12-01 くりた「髪型全部つくろう」）：キャラから切りはなした髪型。1-1 の頭の場所（headOffset 0）で作ってある
     for (const h of HCat?.hairs || []) { const d = `hair/${h.id}`; hairs[h.id] = { ...h, dir: d, headOffset: { dy: 0 }, catalog: true }; for (const n of ['hair_front', 'hair_back', ...(h.ties || [])]) names.add(`${d}/${n}`); }
-    D2 = { cfg, hairs, hairCats: HCat?.cats || [] }; await Promise.all([...names].map(async n => { D2[n] = await image(`assets/sotai2/d2/${n}.png`).catch(() => null); }));
+    const ACat = await fetch('assets/sotai2/d2/acc/catalog.json').then(r => r.ok ? r.json() : null).catch(() => null), accs = [];   // 小物カタログ（2026-12-02 くりた「カタログを作る」）：キャラからはなした小物。1-1 の場所（headOffset 0）で作ってある。首の小物は体に付くので、どの子もずらさない
+    for (const a of ACat?.items || []) { if (!D2_SLOT[a.slot]) continue; const f = `acc/${a.id}/${a.file || 'acc_' + a.slot}`; accs.push({ ...a, path: f }); names.add(f); }
+    D2 = { cfg, hairs, hairCats: HCat?.cats || [], accs }; await Promise.all([...names].map(async n => { D2[n] = await image(`assets/sotai2/d2/${n}.png`).catch(() => null); }));
     const b = D2['sotai/body'];   // 服を着たときの体：両うでが立ち＝sotai_cut、バンザイ＝sotai_cut_banzai の所を消す
     const cutBody = cut => { const c = document.createElement('canvas'); c.width = b.width; c.height = b.height; const x = c.getContext('2d'); x.drawImage(b, 0, 0); if (cut) { x.globalCompositeOperation = 'destination-out'; x.drawImage(cut, 0, 0); } return c; };
     for (const G of Object.values(cfg)) { const d = G.dir, ho = G.headOffset;
@@ -941,6 +943,7 @@ async function loadBig() {
       add('acc_AF', D2Z.headItem); if (G.zAB != null) add('acc_AB', G.zAB, { standOnly: G.abStandOnly, name: G.abName }); for (const q of G.acc || []) add(q.file, q.z, q);
       for (const [w, O] of Object.entries(G.outfits && !Array.isArray(G.outfits) ? G.outfits : {})) for (const q of O.items || []) add(q.file, q.z, { ...q, iid: `${id}_${w}_${q.file.split('_').pop()}`, outfit: true });   // 2着目からの服の小物（宮崎の冬服 H のマフラー）。はじめは付けない
     }
+    for (const a of D2.accs || []) { if (!D2[a.path] || d2items.some(q => q.id === a.id)) continue; const sl = D2_SLOT[a.slot]; d2items.push({ id: a.id, name: a.name || a.id, slot: sl[0], catalog: true, d2: { owner: '', catalog: true, file: a.path, z: a.z ?? 9.2, head: !!(sl[1] && a.head !== false && a.slot !== 'AN'), standOnly: false } }); }   // 小物カタログの物：はじめはだれにも付けない
     J.items = d2items; for (const id of Object.keys(cfg)) if (J.chars[id]) J.chars[id].items = d2items.filter(q => q.d2.owner === id && !q.outfit).map(q => q.id); }
   const SC = J.shared?.cheek; if (SC) for (const k of Object.keys(SC.kinds)) files.add(SC.path.replace('{kind}', k));
   J.items = J.items || []; for (const it of J.items) for (const k of ['front', 'back']) if (it[k]) files.add(it[k]);   // 小物・装飾品
