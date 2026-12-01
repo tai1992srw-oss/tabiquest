@@ -1,0 +1,74 @@
+{
+ "id": "down_short_cream",
+ "name": "クリームのショートダウン（クリーム色のショート丈のダウンジャケット・グレーのケーブルニットのミニスカート・白いハイソックス・ムートンブーツ）",
+ "note": "1-1 の服（冬服コンペ1回目 案 D）。しくみは 1-1 の制服・ニット E と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはダウンの胴1つ（outer。inner なし。すそは外に出す）。バンザイは廃止なので作らない。作り方：research/style/roster/wear_shortdown_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "白いハイソックス",
+   "label": "白いハイソックス",
+   "genre": "high"
+  },
+  "skirt": {
+   "file": "skirt",
+   "z": 6,
+   "name": "グレーのケーブルニットのミニスカート",
+   "label": "グレーのニットミニスカート",
+   "genre": "skirt"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "ムートンブーツ",
+   "label": "ムートンブーツ",
+   "genre": "boots"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "クリーム色のショート丈のダウンジャケット（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "クリームのショートダウン",
+   "noteExtra": "上げる・むねの前の torso_extra は、えりだけ（その2ポーズでは前髪が体の後ろに入り、えりの左右のかどと裏地の輪が見えて首がしずんで見えたため、かどをもち上げないえりを上にかさねる）"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口の帯だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "note": "1-1 の制服と同じ（立ちで、胴の行の素体の体を消す）。いまは中身が空（消す所 0）"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "ハイソックス（socks）を着ているときは、どのポーズでも・トップスがなくても sotai/body からこの絵の不透明な所を消す（ソックス・ブーツの外に出る素体の脚。ニット E と同じしくみ）"
+ },
+ "label": "クリームのショートダウン",
+ "genre": "jacket",
+ "seasons": [
+  "冬"
+ ]
+}
