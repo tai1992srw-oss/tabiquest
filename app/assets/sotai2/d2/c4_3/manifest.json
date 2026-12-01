@@ -2,14 +2,15 @@
  "id": "c4_3",
  "name": "4-3",
  "headOffset": {
-  "dy": 2
+  "dy": 4
  },
  "size": [
   512,
   768
  ],
  "cell": 3,
- "note": "2026-12-01 ショートカット女子コンペ1回目の F（くりたのメモ「内気女子」）から作った新しい 4-3（4-の組＝内気女子。スキル tabiquest-chara-flow、research/style/chara4_3/）。3px・しきい値100・96色。R＝キャラ本人の右＝絵の左。素体は sotai2/debug2/sotai をそのまま使う。頭の肌は素体の体の地 #FCD9C9 にそろえた。headOffset：後ろ髪・頭・ほお・前髪・顔・頭の小物（acc_AF）を 2マス下へ（名前をかくした選び）。服の部品に肌は入れない（素体に服を着せる。うでは wear.sotaiArms）。",
+ "note": "2026-12-01 作り直し（v2）。ショートカット女子コンペ1回目の F（くりたのメモ「内気女子」）。スキル tabiquest-chara-flow、research/style/chara4_3_v2/。3px・しきい値100・96色。R＝キャラ本人の右＝絵の左。素体は sotai2/debug2/sotai をそのまま使う。頭の肌は素体の体の地 #FCD9C9 にそろえた。headOffset：後ろ髪・頭・ほお・前髪・顔・頭の小物（acc_AF）を 4マス下へ（名前をかくした選び）。服の部品に肌は入れない（素体に服を着せる。うでは wear.sotaiArms）。",
+ "note2": "トップスはブラウスとニットベストとリボンタイ・ブローチを1つの部品（outer）にした（くりた 2026-12-01「トップスを分けるのやめましょう」）。inner・acc_AN はない。バンザイはない（v0.10.319 で廃止）",
  "persona": "性格は「はずかしがりの、草花ずき」。人見知りで、話しかけるまでに少し時間がかかる内気な子。でも、道ばたの小さな花や苔に、だれより先に気づく。見つけた物を、そっと指さしてみんなに教えるのが、精いっぱいの「好き」の伝え方。",
  "catch": "「あ、あの…ここ、きれい…です」「…いっしょに、見ませんか？」",
  "speech": "hazukashi",
@@ -49,9 +50,9 @@
   "saiteru": "…あ、咲いてる"
  },
  "skin": {
-  "default": "#F7C8AD",
+  "default": "#FBCAAF",
   "base": "#FCD9C9",
-  "note": "この子の基本の肌の色（固有ポーズの肌の地のいちばん多い色。くりた 2026-11-30「このキャラの基本は固有ポーズの色」）。確かめ：肌を #8D5A3C にして色が変わらない肌 0（research/style/chara4_3/tools/skin_check.py）"
+  "note": "この子の基本の肌の色（固有ポーズの脚の肌の地のいちばん多い色。くりた 2026-11-30「このキャラの基本は固有ポーズの色」）。確かめ：肌を #8D5A3C にして色が変わらない肌（research/style/chara4_3_v2/tools/skin_check.py）"
  },
  "cheek": {
   "normal": "cheek_normal",
@@ -78,12 +79,12 @@
   {
    "file": "acc_AB",
    "z": 9.9,
-   "name": "白い肩かけバッグとこげ茶のひも",
-   "note": "向かって左の肩からななめにかけたひもと、向かって右のこしの横のバッグ。ひもはベスト（9）とリボンタイ（9.1）の上、うで（10）のすぐ下の 9.9（重ね順_強さ.md の「すぐ下は −0.1」。3-2 の浮き輪と同じ）。どのポーズでも出す"
+   "name": "肩かけバッグとそのひも",
+   "note": "向かって左の肩からななめにかけたひもと、向かって右のこしの横のバッグ。ひもはトップスの胴（9）の上、服のうで（10）の下の 9.9。どのポーズでも出す"
   }
  ],
  "wear": {
-  "name": "4-3 の服（白いフリルのブラウス・緑のニットベスト・緑のリボンタイとブローチ・こげ茶のチェックのスカート・白いくつ下・こげ茶のストラップのくつ）",
+  "name": "4-3 の服（白いフリルのブラウス・緑のニットベスト・緑のリボンタイとブローチ・こげ茶のチェックのスカート・クリーム色のくつ下・こげ茶のストラップぐつ）",
   "parts": {
    "skirt": {
     "file": "skirt",
@@ -93,69 +94,48 @@
    "socks": {
     "file": "socks",
     "z": 5,
-    "name": "白いリブのくつ下（緑のリボン）"
+    "name": "クリーム色のフリルのくつ下（緑のリボン）"
    },
    "shoes": {
     "file": "shoes",
     "z": 7,
-    "name": "こげ茶のストラップのくつ"
+    "name": "こげ茶のストラップぐつ"
    },
    "outer": {
     "file": "outer",
     "z": 9,
-    "name": "緑のニットベストと白いブラウス（胴。1つの部品）",
+    "name": "緑のニットベストと白いブラウス（胴。リボンタイとブローチもふくむ1つの部品）",
     "extra": {
      "up": "torso_extra_up",
      "front": "torso_extra_front",
      "back": "torso_extra_back"
     },
     "extra_z": 9
-   },
-   "acc_AN": {
-    "file": "acc_AN",
-    "z": 9.1,
-    "name": "緑のリボンタイと金のふちの緑の石のブローチ（首の小物）"
    }
   },
   "arms": {
    "file": "arm_<角度>_<R|L>",
    "z": 10,
-   "note": "服のうでは、ブラウスのそでの布とそで口の帯だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）にもわかれている（up は y337 より上・front は y304 から下が fore）"
+   "note": "服のうでは、ふんわりしたそでの布とそで口だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）にもわかれている（up は y337 より上・front は y304 から下が fore）"
   },
   "sotaiArms": true,
   "sotaiArmsZ": {
    "down": 7.9,
    "upper": 7.9,
    "fore": 15,
-   "banzai": 15,
    "back": 2
   },
   "sotaiArmCut": {
    "file": "sotai_arm_cut_<角度>",
-   "note": "服を着ているときだけ、素体のうで（arm_<角度>_<s>_upper・_fore・arm_back_<s>）からこの絵の不透明な所を消す（そでの外・そでと胴のすき間・胴やスカートの上に出る所）。手（hand_*）は消さない。角度は down・up・front・back・banzai"
+   "note": "服を着ているときだけ、素体のうで（arm_<角度>_<s>_upper・_fore・arm_back_<s>）からこの絵の不透明な所を消す。手（hand_*）は消さない。角度は down・up・front・back"
   },
   "hands": {
    "file": "sotai/hand_<角度>_<s>_<手>",
-   "note": "手は素体の手のまま（立ちは hand_down_<s>_open、上げる・むねの前はえらんだ手、バンザイは open）。服の handOffset はなし"
+   "note": "手は素体の手のまま（立ちは hand_down_<s>_open、上げる・むねの前はえらんだ手）。服の handOffset はなし"
   },
   "sotai_cut": {
    "file": "sotai_cut",
-   "note": "立ちで服を着ているとき sotai/body から消す所（ベストの胴）"
-  },
-  "banzai": {
-   "note": "立ちの胴（outer と同じ絵の outer_banzai）＋広げたうで。わきの体は sotai_cut_banzai で消す",
-   "outer": {
-    "file": "outer_banzai",
-    "z": 9
-   },
-   "arms": {
-    "file": "arm_banzai_<R|L>",
-    "z": 16
-   },
-   "sotai_cut": {
-    "file": "sotai_cut_banzai"
-   }
+   "note": "立ちで服を着ているとき sotai/body から消す所"
   }
- },
- "note2": "胴はブラウスとベストを1つの部品にした（くりた 2026-12-01「トップスを分けるのやめましょう」）。inner はない"
+ }
 }
