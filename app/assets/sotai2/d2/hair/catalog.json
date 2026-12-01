@@ -320,6 +320,133 @@
    "hairBehind": 206
   },
   {
+   "id": "h_L02",
+   "no": "L-02",
+   "name": "ゆる巻きロング",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L03",
+   "no": "L-03",
+   "name": "シースルー前髪ロング",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L04",
+   "no": "L-04",
+   "name": "内巻きロング",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L05",
+   "no": "L-05",
+   "name": "顔まわりレイヤー",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L06",
+   "no": "L-06",
+   "name": "外はねロング",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L07",
+   "no": "L-07",
+   "name": "ななめ分けロング",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L08",
+   "no": "L-08",
+   "name": "くびれロング",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L09",
+   "no": "L-09",
+   "name": "片がわ編みこみロング",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L10",
+   "no": "L-10",
+   "name": "両耳かけロング",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L11",
+   "no": "L-11",
+   "name": "姫カット",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L12",
+   "no": "L-12",
+   "name": "超ロング",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L13",
+   "no": "L-13",
+   "name": "ウルフロング",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L14",
+   "no": "L-14",
+   "name": "ワンレンロング",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L15",
+   "no": "L-15",
+   "name": "センター分けロング",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L16",
+   "no": "L-16",
+   "name": "縦ロール",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L17",
+   "no": "L-17",
+   "name": "目かくれロング",
+   "cat": "L",
+   "hairBehind": 206,
+   "eyeUnder": true
+  },
+  {
+   "id": "h_L18",
+   "no": "L-18",
+   "name": "かきあげロング",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
+   "id": "h_L19",
+   "no": "L-19",
+   "name": "ぼさぼさロング",
+   "cat": "L",
+   "hairBehind": 206
+  },
+  {
    "id": "h_T01",
    "no": "T-01",
    "name": "ハイポニー",
