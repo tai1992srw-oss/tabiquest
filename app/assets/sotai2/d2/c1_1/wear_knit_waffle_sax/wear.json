@@ -1,22 +1,26 @@
 {
- "id": "knit2A",
+ "id": "knit_waffle_sax",
  "name": "サックスブルーのワッフルニット（Vネック・白いプリーツミニスカート・白いくつ下・黒いローファー）",
  "note": "1-1 の服（ニットのコンペ2回目 案 A）。しくみは 1-1 の制服（manifest.json の wear）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニット1つ（outer。inner なし・すそは外に出してスカートの上）。バンザイは廃止なので作らない。作り方：research/style/c1_1_wearKnit2A/（作業メモ.md）",
  "parts": {
   "socks": {
    "file": "socks",
    "z": 5,
-   "name": "白いくつ下"
+   "name": "白いくつ下",
+   "label": "白いくつ下"
   },
   "skirt": {
    "file": "skirt",
    "z": 6,
-   "name": "白いプリーツのミニスカート"
+   "name": "白いプリーツのミニスカート",
+   "label": "白いプリーツミニ",
+   "genre": "スカート"
   },
   "shoes": {
    "file": "shoes",
    "z": 7,
-   "name": "黒いローファー"
+   "name": "黒いローファー",
+   "label": "黒いローファー"
   },
   "outer": {
    "file": "outer",
@@ -27,7 +31,8 @@
     "front": "torso_extra_front",
     "back": "torso_extra_back"
    },
-   "extra_z": 9
+   "extra_z": 9,
+   "label": "サックスのワッフルニット"
   }
  },
  "arms": {
@@ -54,5 +59,8 @@
   "file": "sotai_cut",
   "allPoses": true,
   "note": "この服を着ているときは、どのポーズでも sotai/body から消す（くつ下・くつのふちから1マス出る素体の足。宮崎の冬服 H と同じ）"
- }
+ },
+ "oldId": "knit2A",
+ "label": "サックスのワッフルニット",
+ "genre": "ニット"
 }

@@ -117,13 +117,16 @@ export const firstLook = P => !SMALL ? bigLook(P, P.big.ids[0]) : ({ ...Object.f
 const RENAME15 = { c31n: 'c5_1', c32n: 'c5_2', c33n: 'c5_3' };
 const BOTSU15 = 'c5_2';   // ボツにして部品ごと消した子（2026-11-30 くりた「部品ごと消す」）の見た目・カードは、この子にかえて出す
 const RENAME15_HAIR = { '31番のデザイン': '5-1のデザイン', '32番のデザイン': '5-2のデザイン', '33番のデザイン': '5-3のデザイン' };
+const RENAME15_WEAR = { 'c1_1.knit2A': 'c1_1.knit_waffle_sax', 'c1_1.KnitF2': 'c1_1.knit_border_navy', 'c1_1.KnitC': 'c1_1.knit_fairisle_red', 'c1_1.KnitE': 'c1_1.knit_offshoulder_pink', 'c1_1.Knit2D': 'c1_1.knit_argyle_green', 'c1_1.miyazakiH': 'c1_1.coat_down_charcoal', 'c1_1.miyaC': 'c1_1.coat_camel' };   // 服の名前をジャンルでそろえた（2026-12-01）：前の名前で残っている見た目の服・小物を読みかえる
+const renWear = s => { const m = String(s).match(/^(c1_1)[._]([A-Za-z0-9]+)(?=$|[._])/); const n = m && RENAME15_WEAR[`${m[1]}.${m[2]}`]; return n ? n.replace('.', String(s)[4]) + String(s).slice(m[0].length) : s; };
 const ren = s => { const m = String(s).match(/^(c\d+n)(?=$|[._])/); return m && RENAME15[m[1]] ? RENAME15[m[1]] + String(s).slice(m[1].length) : s; };   // 'c31n' 'c31n.uniform.top' 'c31n_AF' → c5_1…
 function renameLook(L) {
   if (!L || typeof L !== 'object') return L; const o = { ...L };
   for (const k of ['big', 'hair15']) if (o[k]) o[k] = ren(o[k]);
   if (RENAME15_HAIR[o.h15]) o.h15 = RENAME15_HAIR[o.h15];
-  if (o.p15) o.p15 = Object.fromEntries(Object.entries(o.p15).map(([k, v]) => [k, v ? ren(v) : v]));
-  if (Array.isArray(o.items15)) o.items15 = o.items15.map(ren);
+  if (o.p15) o.p15 = Object.fromEntries(Object.entries(o.p15).map(([k, v]) => [k, v ? renWear(ren(v)) : v]));
+  if (Array.isArray(o.items15)) o.items15 = o.items15.map(q => renWear(ren(q)));
+  if (o.big === 'c1_1' && o.w15 && RENAME15_WEAR['c1_1.' + o.w15]) o.w15 = RENAME15_WEAR['c1_1.' + o.w15].slice(5);
   return o;
 }
 export function fixLook(P, L) {
@@ -476,7 +479,7 @@ const D2_HOFF = { up_R: [-1, -3], up_L: [-1, 2], front_R: [-6, -2], front_L: [-5
 //   部品の名前はどの子も同じ形（hair_back・head_nokubi・face_<表情>・arm_<角度>_<R|L> …）。服の部品は、その服の持ち主の子の物を使う（5-2 の服を 1-1 が着る、もできる）
 const D2C = {
   c5_2: { dir: 'c32n', faces: D2_FACES, hoff: D2_HOFF, blink: [148, 183], banzai: true, wear: { top: 'c5_2.uniform.top', bottom: 'c5_2.uniform.bottom', socks: 'c5_2.uniform.socks', shoes: 'c5_2.uniform.shoes' } },
-  c1_1: { dir: 'c1_1', manifest: true, hairBehind: 210, outfits: ['wear_miyazakiH', 'wear_miyaC', 'wear_knit2A', 'wear_KnitF2', 'wear_KnitC', 'wear_KnitE', 'wear_Knit2D'], wear: { top: 'c1_1.uniform.top', bottom: 'c1_1.uniform.bottom', socks: 'c1_1.uniform.socks', shoes: 'c1_1.uniform.shoes' } },   // 1-1 v2（2026-12-01 作り直し）：服のうでの下に素体のうで（sotaiArms）
+  c1_1: { dir: 'c1_1', manifest: true, hairBehind: 210, outfits: ['wear_knit_waffle_sax', 'wear_knit_border_navy', 'wear_knit_fairisle_red', 'wear_knit_offshoulder_pink', 'wear_knit_argyle_green', 'wear_coat_down_charcoal', 'wear_coat_camel'], wear: { top: 'c1_1.uniform.top', bottom: 'c1_1.uniform.bottom', socks: 'c1_1.uniform.socks', shoes: 'c1_1.uniform.shoes' } },   // 1-1 v2（2026-12-01 作り直し）：服のうでの下に素体のうで（sotaiArms）
   c1_2: { dir: 'c1_2', manifest: true, hairBehind: 207, cutAll: true, wear: { top: 'c1_2.uniform.top', bottom: 'c1_2.uniform.bottom', socks: 'c1_2.uniform.socks', shoes: 'c1_2.uniform.shoes' } },   // 1-2 v2（2026-12-01 主人公コンペ3回戦の H。前の 1-2 の入れかえ）：胴は outer 1つ（ブレザーとワイシャツ。inner なし＝noInner）
   c1_3: { dir: 'c1_3', manifest: true, hairBehind: 203, wear: { top: 'c1_3.uniform.top', bottom: 'c1_3.uniform.bottom', socks: 'c1_3.uniform.socks', shoes: 'c1_3.uniform.shoes' } },   // 1-3（2026-12-01 主人公コンペ3回戦のポニーテールの子 F に入れかえ）：服のうでの下に素体のうで（sotaiArms）
   c2_1: { dir: 'c2_1', manifest: true, hairBehind: 206, wear: { top: 'c2_1.uniform.top', bottom: 'c2_1.uniform.bottom', socks: 'c2_1.uniform.socks', shoes: 'c2_1.uniform.shoes' } },
@@ -747,18 +750,29 @@ const isBig = (P, id) => !!P.big?.J.chars[id];
 export const WEAR15_PARTS = [['top', 'トップス'], ['bottom', 'ボトムス'], ['shoes', 'くつ'], ['socks', 'くつ下'], ['legs', 'タイツ']];   // legs：タイツ（2026-11-28 くりた。新しい部品。体のすぐ上）。socks：くつ下（2026-11-28 くりた「靴と靴下、別にしない？」。足の先まで描いた物。タイツの上・くつの下）
 const DRAW15 = ['legs', 'socks', 'bottom', 'shoes', 'top'], DRAW15_TUCK = ['legs', 'socks', 'top', 'bottom', 'shoes'];   // ふだん＝トップスを外に出す。look.tuck15 ＝ トップスをボトムスの中に入れる（2026-11-27 くりた「重ね順を変えられるように」）
 // 服の一覧：みんなの「素体に合わせた服」（chars.<c>.wears）を、部分（top・bottom・shoes）ごとに。番号は '<キャラ>.<服>.<部分>'
+// 服の一覧の分け方（2026-12-01 くりた「服のジャンルで分けたい」「キャラ固有服はキャラ固有で奥まったとこに」「1-1でつくった服をメインに」）：1-1 の服はジャンル（wear.json の genre）ごとに、ほかのキャラの服は「キャラの服」にたたむ。見える名前は短く（label。なければ（…）の前まで）
+const MAIN_WEAR = 'c1_1';
+const shortName = s => String(s || '').split('（')[0].trim();
+function d2PartInfo(W, key) { const o = {}, top = W.outer || W.inner || W.torso, bt = W.skirt || W.pants; if (top?.[key]) o.top = top[key]; if (bt?.[key]) o.bottom = bt[key]; for (const k of ['socks', 'shoes', 'legs']) if ((k === 'shoes' ? W.legwear || W.shoes : W[k])?.[key]) o[k] = (k === 'shoes' ? W.legwear || W.shoes : W[k])[key]; return o; }
 function wearCatalog(J) {
   const parts = [], sets = [];
   for (const [c, C] of Object.entries(J.chars)) for (const [w, W] of Object.entries(C.wears || {})) {
     if (oldWearHidden(J, c)) continue;   // 差し替えた前の子の服は、新しい子に服があれば出さない
-    const ps = {}; for (const [k, f] of Object.entries(W.parts || {})) { if (k === 'topTuck') continue; const id = `${c}.${w}.${k}`; ps[k] = id; parts.push({ id, kind: k, file: f, name: `${W.name || w}の${W.partNames?.[k] || WEAR15_PARTS.find(q => q[0] === k)?.[1] || k}`, owner: c, arms: k === 'top' ? W.arms || null : null, ...(k === 'top' && W.parts.topTuck ? { tuckFile: W.parts.topTuck } : {}) }); }   // arms：うでのポーズの部品（トップスの胴と、うで 角度×右左）。tuckFile：中に入れたとき用の短い胴（topTuck。6番〜）
-    sets.push({ id: `${c}.${w}`, name: W.name || w, parts: ps, owner: c, tuck: !!W.tuckDefault });   // tuck：もとのデザインはトップスを中に入れる服
+    const ps = {}; for (const [k, f] of Object.entries(W.parts || {})) { if (k === 'topTuck') continue; const id = `${c}.${w}.${k}`; ps[k] = id; const pn = W.partNames?.[k] || WEAR15_PARTS.find(q => q[0] === k)?.[1] || k, main = c === MAIN_WEAR; parts.push({ id, kind: k, file: f, name: main ? W.partLabels?.[k] || shortName(pn) : `${/^c\d+_\d+$/.test(c) && C.name || shortName(W.name || w)} の${shortName(pn)}`, main, genre: main ? (W.partGenres?.[k] || (k === 'top' ? W.genre : '')) || '' : '', owner: c, arms: k === 'top' ? W.arms || null : null, ...(k === 'top' && W.parts.topTuck ? { tuckFile: W.parts.topTuck } : {}) }); }   // arms：うでのポーズの部品（トップスの胴と、うで 角度×右左）。tuckFile：中に入れたとき用の短い胴（topTuck。6番〜）
+    sets.push({ id: `${c}.${w}`, name: c === MAIN_WEAR ? W.label || shortName(W.name || w) : shortName(W.name || w), main: c === MAIN_WEAR, genre: c === MAIN_WEAR ? W.genre || '' : '', parts: ps, owner: c, tuck: !!W.tuckDefault });   // tuck：もとのデザインはトップスを中に入れる服
   }
   return { parts, sets };
 }
 // 服のひとそろいの一覧（お着替えの「セット」）：[番号, 名前]。'tshirt'・そのキャラのデザインの服・みんなの服・'sotai'（素体＝なにも着ない）
 const TSHIRT_SET = 'c0.tshirt';   // 分けたTシャツ（2026-11-27）。あれば、前の1枚の Tシャツ（wear/tshirt.png）のかわりに使う
 export const bigWears = (P, id) => { const C = P.big.J.chars[id]; return [...(P.big.wears.sets.some(q => q.id === TSHIRT_SET) ? [] : [['tshirt', 'Tシャツ']]), ...P.big.wears.sets.map(s => [s.id, s.name]), ...(C.design && !C.wears ? [['design', 'デザインの服']] : []), ['sotai', '素体']]; };
+// お着替えの一覧を、メイン（ジャンルごと）とキャラの服に分ける：{ main: [[ジャンル, [[番号, 名前]…]]…], chara: [[番号, 名前]…] }。kind ＝ 'set' か部分
+export const bigWearGroups = (P, id, kind) => {
+  const B = P.big.wears, src = kind === 'set' ? B.sets : B.parts.filter(q => q.kind === kind), main = new Map(), chara = [];
+  if (kind === 'set') main.set('', bigWears(P, id).filter(([k]) => k === 'sotai' || k === 'design').map(([k, n]) => [k, n]));
+  for (const q of src) { if (q.main) { const g = q.genre || ''; if (!main.has(g)) main.set(g, []); main.get(g).push([q.id, q.name]); } else chara.push([q.id, q.name]); }
+  if (kind === 'set' && !B.sets.some(q => q.id === TSHIRT_SET)) chara.unshift(['tshirt', 'Tシャツ']);
+  return { main: [...main].filter(([, l]) => l.length), chara }; };
 export const bigParts = (P, kind) => P.big.wears.parts.filter(q => q.kind === kind).map(q => [q.id, q.name]);   // 部分ごとの一覧
 // えらんでいるか・えらぶ（kind：'set' か 部分。v：番号）
 export function bigWearOn(P, L, kind, v) {
@@ -851,7 +865,7 @@ async function loadBig() {
         const M = await fetch(`assets/sotai2/d2/${G.dir}/manifest.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (!M) continue;
         const W = M.wear?.parts || {}, ho = M.wear?.hands?.handOffset || {};
         Object.assign(G, { banzai: !!(M.wear?.banzai || W.inner?.banzai), zBzArm: M.wear?.banzai ? M.wear.banzai.arms?.z ?? D2Z.fore : M.wear?.arms?.z ?? D2Z.fore, bottomFile: W.pants ? 'pants' : 'skirt', bzInner: typeof W.inner?.banzai === 'string' ? W.inner.banzai : M.wear?.banzai?.inner?.file || (M.wear?.bareArms ? 'inner' : 'inner_banzai'), bareArms: !!M.wear?.bareArms, sotaiArms: !!M.wear?.sotaiArms, sotaiArmsZ: M.wear?.sotaiArmsZ || null, armCut: M.wear?.sotaiArmCut?.file || null, skinDefault: M.skin?.default, sotaiDir: M.wear?.sotaiDir, bareArmsZ: M.wear?.bareArmsZ, zBottom: (W.pants || W.skirt)?.z, bottomBack: (W.pants || W.skirt)?.back, bust: W.inner_bust, faces: M.faces, faceNames: M.faceNames, unique: M.unique, name: M.name, uniqueName: M.uniquePose?.name, shyFor: M.cheek?.shyFor, af: () => true, split: !!(W.inner || W.outer), noInner: !W.inner && !!W.outer, hasOuter: !!W.outer, zAB: W.acc_AB?.z, abStandOnly: !!W.acc_AB?.standOnly, abName: W.acc_AB?.name, acc: M.acc || [], headOffset: M.headOffset, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, tuckDefault: !!W.inner?.tuckDefault,
-          zOuter: W.outer?.z ?? D2Z.outer, zExtra: W.outer?.extra_z ?? W.inner?.extra_z, zAN: W.acc_AN?.z, zShoes: W.legwear?.z ?? W.shoes?.z, zSocks: W.socks?.z, shoesFile: W.legwear ? 'legwear' : 'shoes', hoff: Object.fromEntries(Object.entries(ho).map(([k, v]) => [k, [v.dy, v.dx]])), wearName: M.wear?.name,
+          zOuter: W.outer?.z ?? D2Z.outer, zExtra: W.outer?.extra_z ?? W.inner?.extra_z, zAN: W.acc_AN?.z, zShoes: W.legwear?.z ?? W.shoes?.z, zSocks: W.socks?.z, shoesFile: W.legwear ? 'legwear' : 'shoes', hoff: Object.fromEntries(Object.entries(ho).map(([k, v]) => [k, [v.dy, v.dx]])), wearName: M.wear?.name, wearLabel: M.wear?.label, genre: M.wear?.genre, partLabels: d2PartInfo(W, 'label'), partGenres: d2PartInfo(W, 'genre'),
           partNames: { top: [W.outer?.name, W.inner?.name].filter(Boolean).join('・'), bottom: (W.skirt || W.pants)?.name, socks: W.socks?.name, shoes: (W.legwear || W.shoes)?.name } });
       }
       const d = G.dir, add = n => names.add(`${d}/${n}`);
@@ -871,7 +885,7 @@ async function loadBig() {
         const O = { dir: od, manifest: true, sotaiArms: !!Wj.sotaiArms, sotaiArmsZ: Wj.sotaiArmsZ || null, armCut: Wj.sotaiArmCut?.file || null, bareArms: !!Wj.bareArms, cutAll: !!Wj.sotai_cut?.allPoses, legsCut: W.legs && Wj.sotai_cut_legs?.file || null, pantsCut: W.pants && Wj.sotai_cut_pants?.file || null, socksCut: W.socks && Wj.sotai_cut_socks?.file || null, banzai: false,
           split: !!(W.inner || W.outer), noInner: !W.inner && !!W.outer, hasOuter: !!W.outer, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, zOuter: W.outer?.z ?? D2Z.outer, zExtra: W.outer?.extra_z ?? W.inner?.extra_z, zAN: null,
           items: W.acc_AN ? [{ file: `${f}/acc_AN`, z: W.acc_AN.z ?? 9.1, name: String(W.acc_AN.name || '').split('（')[0] }] : [],   // マフラー（首の小物）はトップスに入れず、小物の「首」でえらぶ（2026-12-01 くりた「マフラーはトップスじゃなくてマフラーの項目か装飾品の項目にいれて」）
-          bottomFile: W.pants ? 'pants' : 'skirt', zBottom: bt?.z, zShoes: W.shoes?.z, zSocks: W.socks?.z, zLegs: W.legs?.z, shoesFile: 'shoes', hoff: {}, wearName: Wj.name || oid,
+          bottomFile: W.pants ? 'pants' : 'skirt', zBottom: bt?.z, zShoes: W.shoes?.z, zSocks: W.socks?.z, zLegs: W.legs?.z, shoesFile: 'shoes', hoff: {}, wearName: Wj.name || oid, wearLabel: Wj.label, genre: Wj.genre, partLabels: d2PartInfo(W, 'label'), partGenres: d2PartInfo(W, 'genre'),
           partNames: { top: [W.outer?.name, W.inner?.name].filter(Boolean).join('・'), bottom: bt?.name, socks: W.socks?.name, shoes: W.shoes?.name, legs: W.legs?.name }, wear: {} };
         for (const [k, on] of [['top', O.split || W.torso], ['bottom', bt], ['socks', W.socks], ['shoes', W.shoes], ['legs', W.legs]]) if (on) O.wear[k] = `${id}.${oid}.${k}`;
         oadd('sotai_cut'); if (W.acc_AN) oadd('acc_AN'); if (O.split) [...(O.noInner ? [] : ['inner']), ...(O.hasOuter ? ['outer'] : []), ...(O.zAN != null ? ['acc_AN'] : [])].forEach(oadd); else if (W.torso) oadd('torso');
@@ -895,8 +909,8 @@ async function loadBig() {
     for (const [id, G] of Object.entries(cfg)) { if (J.chars[id] && !G.replace) continue;   // replace：前の子（5-1）を、デバッグ2版の子に入れかえる
       const FP = C2.faceParts ? { ...C2.faceParts, exprs: [...new Set([...C2.faceParts.exprs, ...(G.unique ? [G.unique.key] : [])])], uniqueExprs: G.unique ? [G.unique.key] : [] } : C2.faceParts;
       J.chars[id] = { ...C2, name: G.name || id, number: 1, items: [], hairPreset: undefined, hairNoVivid: undefined, faceNames: { ...(C2.faceNames || {}), ...(G.faceNames || {}) }, faceParts: FP,
-        uniquePose: G.uniqueName ? { ...C2.uniquePose, name: G.uniqueName } : undefined, wears: { uniform: { name: G.wearName || '制服', parts: Object.fromEntries(Object.keys(G.wear).map(k => [k, `d2only/${id}_${k}.png`])), partNames: G.partNames, tuckDefault: G.tuckDefault },
-          ...Object.fromEntries(Object.entries(G.outfits && !Array.isArray(G.outfits) ? G.outfits : {}).map(([w, O]) => [w, { name: O.wearName, parts: Object.fromEntries(Object.keys(O.wear).map(k => [k, `d2only/${id}_${w}_${k}.png`])), partNames: O.partNames }])) } }; }
+        uniquePose: G.uniqueName ? { ...C2.uniquePose, name: G.uniqueName } : undefined, wears: { uniform: { name: G.wearName || '制服', label: G.wearLabel, genre: G.genre, partLabels: G.partLabels, partGenres: G.partGenres, parts: Object.fromEntries(Object.keys(G.wear).map(k => [k, `d2only/${id}_${k}.png`])), partNames: G.partNames, tuckDefault: G.tuckDefault },
+          ...Object.fromEntries(Object.entries(G.outfits && !Array.isArray(G.outfits) ? G.outfits : {}).map(([w, O]) => [w, { name: O.wearName, label: O.wearLabel, genre: O.genre, partLabels: O.partLabels, partGenres: O.partGenres, parts: Object.fromEntries(Object.keys(O.wear).map(k => [k, `d2only/${id}_${w}_${k}.png`])), partNames: O.partNames }])) } }; }
     // 小物（2026-12-01 くりた「小物付け替えの機能もいま機能してない」「つける場所によってカテゴリ分け」）：みんなの子の小物を、付ける場所（D2_SLOT）ごとの一覧にする。
     //   はじめはその子の小物をぜんぶ付ける（chars.<c>.items）。ほかの子の小物も付けられる（頭の小物は、頭のずらしのちがいの分だけ動かす）
     const old = J.items || [], d2items = [];

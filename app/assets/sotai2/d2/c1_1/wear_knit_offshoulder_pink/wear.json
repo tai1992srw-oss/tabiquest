@@ -1,22 +1,26 @@
 {
- "id": "KnitE",
+ "id": "knit_offshoulder_pink",
  "name": "ピンクのオフショルダーニット（ピンクのケーブル編みのオフショルダーニット・デニムのミニスカート・白いニーハイソックス・ピンクのスニーカー）",
  "note": "1-1 の服（ニットコンペ1回目 案 E）。しくみは 1-1 の制服（manifest.json の wear）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニットの胴1つ（outer。inner なし）。オフショルダーなので、肩・鎖骨の肌は素体の体とうで（服の部品に肌なし）。バンザイは廃止なので作らない。作り方：research/style/c1_1_wearKnitE/（wear/gen.py → wear/dot.py → wear/dot_fix.py）",
  "parts": {
   "socks": {
    "file": "socks",
    "z": 5,
-   "name": "白いニーハイソックス"
+   "name": "白いニーハイソックス",
+   "label": "白いニーハイ"
   },
   "skirt": {
    "file": "skirt",
    "z": 6,
-   "name": "デニムのミニスカート"
+   "name": "デニムのミニスカート",
+   "label": "デニムのミニスカート",
+   "genre": "スカート"
   },
   "shoes": {
    "file": "shoes",
    "z": 7,
-   "name": "ピンクのスニーカー"
+   "name": "ピンクのスニーカー",
+   "label": "ピンクのスニーカー"
   },
   "outer": {
    "file": "outer",
@@ -27,7 +31,8 @@
     "front": "torso_extra_front",
     "back": "torso_extra_back"
    },
-   "extra_z": 9
+   "extra_z": 9,
+   "label": "ピンクのオフショルダーニット"
   }
  },
  "arms": {
@@ -57,5 +62,8 @@
  "sotai_cut_socks": {
   "file": "sotai_cut_socks",
   "note": "ニーハイ（socks）を着ているときは、どのポーズでも・トップスがなくても sotai/body からこの絵の不透明な所を消す（ニーハイ・くつの外に1〜2マス出る素体の脚・内くるぶし。宮崎 H の sotai_cut_legs と同じ考え。アプリはいまタイツ legs だけ legsCut を読むので、くつ下にも同じしくみが要る）"
- }
+ },
+ "oldId": "KnitE",
+ "label": "ピンクのオフショルダー",
+ "genre": "ニット"
 }

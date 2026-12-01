@@ -1,22 +1,26 @@
 {
- "id": "KnitC",
+ "id": "knit_fairisle_red",
  "name": "ニット（赤いフェアアイルのクルーネックニット・ベージュのショートパンツ・黒いタイツ・茶色のレースアップブーツ）",
  "note": "1-1 の着せ替え服（ニットのコンペ1回目 案 C）。しくみは 1-1 の制服・宮崎の冬服 H と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはセーターの胴1つ（outer。inner なし。すそは外に出す）。バンザイは廃止なので作らない。作り方：research/style/c1_1_wearKnitC/（作業メモ.md）",
  "parts": {
   "legs": {
    "file": "legs",
    "z": 5,
-   "name": "黒いタイツ"
+   "name": "黒いタイツ",
+   "label": "黒いタイツ"
   },
   "pants": {
    "file": "pants",
    "z": 6,
-   "name": "ベージュのショートパンツ"
+   "name": "ベージュのショートパンツ",
+   "label": "ベージュのショートパンツ",
+   "genre": "パンツ"
   },
   "shoes": {
    "file": "shoes",
    "z": 7,
-   "name": "茶色のレースアップのショートブーツ"
+   "name": "茶色のレースアップのショートブーツ",
+   "label": "茶色のレースアップブーツ"
   },
   "outer": {
    "file": "outer",
@@ -27,7 +31,8 @@
     "front": "torso_extra_front",
     "back": "torso_extra_back"
    },
-   "extra_z": 9
+   "extra_z": 9,
+   "label": "赤いフェアアイルニット"
   }
  },
  "arms": {
@@ -58,5 +63,8 @@
  "sotai_cut_legs": {
   "file": "sotai_cut_legs",
   "note": "タイツ（legs）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（宮崎の冬服 H と同じしくみ）"
- }
+ },
+ "oldId": "KnitC",
+ "label": "赤いフェアアイルニット",
+ "genre": "ニット"
 }

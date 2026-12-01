@@ -86,17 +86,21 @@
    "skirt": {
     "file": "skirt",
     "z": 6,
-    "name": "えんじ色のプリーツスカート"
+    "name": "えんじ色のプリーツスカート",
+    "label": "えんじのプリーツスカート",
+    "genre": "スカート"
    },
    "socks": {
     "file": "socks",
     "z": 5,
-    "name": "こげ茶のハイソックス"
+    "name": "こげ茶のハイソックス",
+    "label": "こげ茶のハイソックス"
    },
    "shoes": {
     "file": "shoes",
     "z": 7,
-    "name": "こげ茶のローファー"
+    "name": "こげ茶のローファー",
+    "label": "こげ茶のローファー"
    },
    "outer": {
     "file": "outer",
@@ -107,12 +111,15 @@
      "front": "torso_extra_front",
      "back": "torso_extra_back"
     },
-    "extra_z": 9
+    "extra_z": 9,
+    "label": "クリームのブレザー",
+    "genre": "ブレザー"
    },
    "acc_AN": {
     "file": "acc_AN",
     "z": 9.1,
-    "name": "えんじ色のリボン（首の小物）"
+    "name": "えんじ色のリボン（首の小物）",
+    "label": "えんじのリボン"
    }
   },
   "arms": {
@@ -158,6 +165,8 @@
    "sotai_cut": {
     "file": "sotai_cut_banzai"
    }
-  }
+  },
+  "label": "クリームのブレザー",
+  "genre": "制服"
  }
 }

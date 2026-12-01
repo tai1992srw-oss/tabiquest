@@ -1,16 +1,18 @@
 {
- "id": "miyazakiH",
+ "id": "coat_down_charcoal",
  "name": "宮崎の冬服（チャコールグレーのダウンコート・白いマフラー・白い厚手のタイツ・黒いショートブーツ）",
  "parts": {
   "legs": {
    "file": "legs",
    "z": 5,
-   "name": "白い厚手のタイツ"
+   "name": "白い厚手のタイツ",
+   "label": "白い厚手タイツ"
   },
   "shoes": {
    "file": "shoes",
    "z": 7,
-   "name": "黒いショートブーツ"
+   "name": "黒いショートブーツ",
+   "label": "黒いショートブーツ"
   },
   "outer": {
    "file": "outer",
@@ -21,12 +23,14 @@
     "front": "torso_extra_front",
     "back": "torso_extra_back"
    },
-   "extra_z": 9
+   "extra_z": 9,
+   "label": "チャコールのダウンコート"
   },
   "acc_AN": {
    "file": "acc_AN",
    "z": 9.1,
-   "name": "白いマフラー（首の小物）"
+   "name": "白いマフラー（首の小物）",
+   "label": "白いマフラー"
   }
  },
  "arms": {
@@ -74,5 +78,8 @@
  "sotai_cut_legs": {
   "file": "sotai_cut_legs",
   "note": "タイツ（legs）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（タイツの外に出る素体の足の外がわ・もものふち。トップスなしでも）"
- }
+ },
+ "oldId": "miyazakiH",
+ "label": "チャコールのダウン",
+ "genre": "コート"
 }

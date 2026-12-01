@@ -1,22 +1,26 @@
 {
- "id": "Knit2D",
+ "id": "knit_argyle_green",
  "name": "グリーンのアーガイルニット（クルーネック・チェックのプリーツミニスカート・紺のハイソックス・茶色のローファー）",
  "note": "1-1 の服（ニットのコンペ2回目 案 D）。しくみは 1-1 の制服（manifest.json の wear）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニット1つ（outer。inner なし・すそは外に出してスカートの上）。バンザイは廃止なので作らない。作り方：research/style/c1_1_wearKnit2D/（作業メモ.md・wear/dot.py → wear/dot_fix.py）",
  "parts": {
   "socks": {
    "file": "socks",
    "z": 5,
-   "name": "紺のハイソックス"
+   "name": "紺のハイソックス",
+   "label": "紺のハイソックス"
   },
   "skirt": {
    "file": "skirt",
    "z": 6,
-   "name": "こげ茶とクリーム色のチェックのプリーツミニスカート"
+   "name": "こげ茶とクリーム色のチェックのプリーツミニスカート",
+   "label": "チェックのプリーツミニ",
+   "genre": "スカート"
   },
   "shoes": {
    "file": "shoes",
    "z": 7,
-   "name": "茶色のローファー"
+   "name": "茶色のローファー",
+   "label": "茶色のローファー"
   },
   "outer": {
    "file": "outer",
@@ -27,7 +31,8 @@
     "front": "torso_extra_front",
     "back": "torso_extra_back"
    },
-   "extra_z": 9
+   "extra_z": 9,
+   "label": "グリーンのアーガイルニット"
   }
  },
  "arms": {
@@ -53,5 +58,8 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "note": "制服と同じ（立ちだけ）。ほぼ空（1点）"
- }
+ },
+ "oldId": "Knit2D",
+ "label": "グリーンのアーガイル",
+ "genre": "ニット"
 }

@@ -1,5 +1,5 @@
 {
- "id": "miyaC",
+ "id": "coat_camel",
  "name": "宮崎の冬服（キャメルのコート・こげ茶のプリーツスカート・茶色のタイツ・こげ茶のローファー）",
  "note": "1-1 の2つめの服（宮崎の冬服コンペ 案 C・鵜戸神宮）。しくみは 1-1 の制服（manifest.json の wear）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはコートの胴1つ（outer。inner なし）。バンザイは廃止なので作らない。作り方：research/style/chara1_1_C/wear_miyaC/（gen.py → dot.py → dot_fix.py）",
  "parts": {
@@ -7,17 +7,21 @@
    "file": "legs",
    "z": 4.9,
    "name": "茶色のタイツ",
-   "note": "新しい部品（こしのウエスト y370 からつま先まで）。3px のキャラで初めてのタイツ。くつ下（z5）の下"
+   "note": "新しい部品（こしのウエスト y370 からつま先まで）。3px のキャラで初めてのタイツ。くつ下（z5）の下",
+   "label": "茶色のタイツ"
   },
   "skirt": {
    "file": "skirt",
    "z": 6,
-   "name": "こげ茶のプリーツスカート"
+   "name": "こげ茶のプリーツスカート",
+   "label": "こげ茶のプリーツスカート",
+   "genre": "スカート"
   },
   "shoes": {
    "file": "shoes",
    "z": 7,
-   "name": "こげ茶のローファー"
+   "name": "こげ茶のローファー",
+   "label": "こげ茶のローファー"
   },
   "outer": {
    "file": "outer",
@@ -28,7 +32,8 @@
     "front": "torso_extra_front",
     "back": "torso_extra_back"
    },
-   "extra_z": 9
+   "extra_z": 9,
+   "label": "キャメルのコート"
   }
  },
  "arms": {
@@ -54,5 +59,8 @@
  },
  "sotai_cut": {
   "file": "sotai_cut"
- }
+ },
+ "oldId": "miyaC",
+ "label": "キャメルのコート",
+ "genre": "コート"
 }

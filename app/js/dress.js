@@ -3,7 +3,7 @@
 //   見た目（look）と、絵の組み立ては chara2.js。絵は描き足さない
 //   輪郭を替えると、バランスはその輪郭のプリセットになる（そこから自由に動かせる）
 import { settings, saveSettings } from './store.js';
-import { loadParts, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
+import { loadParts, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
 import { esc, toast } from './ui.js';
 
 const ICON = { rin: '◯', eye: '◉', brow: '⌒', mouth: '◡', cheek: '❀', hairF: '✂', hairB: '≋', wear: '♥' };
@@ -25,6 +25,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 export function openDress({ look, home = null, title = 'お着替え', note = '', onChange, onSave, onClose } = {}) {
   document.querySelector('.dressup')?.remove();
   let wf = 'set';   // 服の絞りこみ
+  let wg = '', wc = null;   // 服のジャンルの絞りこみ（'' ＝ すべて）・「キャラの服」をひらいているか（null ＝ えらんでいる服があればひらく）
   let hc = '';   // 髪型の絞りこみ（'' ＝ キャラの髪。ほかは髪型カタログのカテゴリの字 S・B・M・L・T・A）
   let P = null, first = null, L = null, homeL = null, TABS = DRESS, tab = TABS[0], hist = [], whole = false, faceMode = false;
   // タブの組：ふつうのキャラか 1.5倍のキャラか、「顔をつくる」か で変わる
@@ -57,8 +58,12 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
   function renderBody(full = true) {
     if (!P) return;
     if (tab.kind === 'w15') {   // b版の服：上の絞りこみ（セット・トップス・ボトムス・くつ）で、ひとそろいと部分を切りかえる。部分は、キャラをこえて組み合わせられる
-      const f = wf, list = f === 'set' ? bigWears(P, L.big) : [['', 'なし'], ...bigParts(P, f)];
-      if (full) body.innerHTML = `<div class="du-chips">${[['set', 'セット'], ...WEAR15_PARTS.filter(([k]) => bigParts(P, k).length)].map(([k, n]) => `<button data-wf="${k}" aria-pressed="${k === f}">${n}</button>`).join('')}</div><div class="du-shape"><button data-a="tuck15"></button></div>${f === 'set' || f === 'top' ? swatches('top') : ''}${f === 'set' || f === 'bottom' ? swatches('bottom') : ''}${sliders([['bw15', 'ボトムスのはば', 0, BW15_MAX, '中に入れたトップスが横から出るときに広げる']])}<div class="du-grid body">${list.map(([k, n]) => `<button class="du-item" data-w15="${esc(k)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`).join('')}</div>`;
+      const f = wf, G = bigWearGroups(P, L.big, f), genres = G.main.map(([g]) => g).filter(Boolean), item = ([k, n]) => `<button class="du-item" data-w15="${esc(k)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`;   // 1-1 の服はジャンルごと、ほかのキャラの服は下にたたむ（2026-12-01）
+      if (wg && !genres.includes(wg)) wg = '';
+      const open = wc ?? G.chara.some(([k]) => bigWearOn(P, L, f, k));
+      const mainHtml = (f === 'set' ? [] : [['', [['', 'なし']]]]).concat(G.main).filter(([g]) => !wg || !g || g === wg).map(([g, l]) => `${g && !wg ? `<div class="du-gh">${esc(g)}</div>` : ''}<div class="du-grid body">${l.map(item).join('')}</div>`).join('');
+      const charaHtml = G.chara.length ? `<button class="du-fold" data-a="wfold" aria-expanded="${open}"><b>${open ? '▾' : '▸'} キャラの服</b><span>${G.chara.length}${f === 'set' ? '着' : 'こ'}</span></button>${open ? `<div class="du-grid body">${G.chara.map(item).join('')}</div>` : ''}` : '';
+      if (full) body.innerHTML = `<div class="du-chips">${[['set', 'セット'], ...WEAR15_PARTS.filter(([k]) => bigParts(P, k).length)].map(([k, n]) => `<button data-wf="${k}" aria-pressed="${k === f}">${n}</button>`).join('')}</div><div class="du-shape"><button data-a="tuck15"></button></div>${f === 'set' || f === 'top' ? swatches('top') : ''}${f === 'set' || f === 'bottom' ? swatches('bottom') : ''}${sliders([['bw15', 'ボトムスのはば', 0, BW15_MAX, '中に入れたトップスが横から出るときに広げる']])}${genres.length ? `<div class="du-chips du-genre">${[['', 'すべて'], ...genres.map(g => [g, g])].map(([k, n]) => `<button data-wg="${esc(k)}" aria-pressed="${k === wg}">${esc(n)}</button>`).join('')}</div>` : ''}${mainHtml}${charaHtml}`;
       markColors('top'); markColors('bottom');   // 服の色（トップス・ボトムス。いちばん多い色だけかわる）
       setSliders(); body.querySelectorAll('.du-sl[data-k=bw15] button, .du-sl[data-k=bw15] input').forEach(e => { e.disabled = !(L.w15 === 'parts' && L.p15?.bottom); });
       const tb = body.querySelector('[data-a=tuck15]'); if (tb) { const ok = L.w15 === 'parts' && L.p15?.top && L.p15?.bottom; tb.disabled = !ok; tb.setAttribute('aria-pressed', String(!!L.tuck15)); tb.textContent = L.tuck15 ? 'トップス：中に入れている（押すと外に出す）' : 'トップス：外に出している（押すと中に入れる）'; }
@@ -133,7 +138,9 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     else if (b.dataset.chara) { const t = fixLook(P, charaLook(P, b.dataset.chara)); if (!same(t, fixLook(P, L))) change(x => { for (const k of Object.keys(x)) delete x[k]; Object.assign(x, t); }); }
     else if (b.dataset.c !== undefined) { const k = b.closest('.du-colors').dataset.k; if ((L.colors?.[k] || '') !== b.dataset.c) change(x => setColor(x, k, b.dataset.c)); }
     else if (b.dataset.it !== undefined) { const id = b.dataset.it; if (id) change(x => toggleItem(P, x, id)); else if ((L.items || []).length) change(x => { delete x.items; }); }
-    else if (b.dataset.wf) { wf = b.dataset.wf; renderBody(); }
+    else if (b.dataset.wf) { wf = b.dataset.wf; wg = ''; wc = null; renderBody(); }
+    else if (b.dataset.wg !== undefined) { wg = b.dataset.wg; renderBody(); }
+    else if (a === 'wfold') { wc = b.getAttribute('aria-expanded') !== 'true'; renderBody(); }
     else if (b.dataset.hc !== undefined) { hc = b.dataset.hc; renderBody(); }
     else if (b.dataset.w !== undefined) { if (!wearOn(P, L, wf, b.dataset.w)) change(x => pickWear(P, x, wf, b.dataset.w)); }
     else if (b.dataset.v !== undefined) { if (cur(L, tab.id) !== b.dataset.v) change(x => pick(x, tab.id, b.dataset.v)); }
