@@ -1,0 +1,74 @@
+{
+ "id": "boa_fleece_ivory",
+ "name": "アイボリーのボアフリース（ジッパーを上までしめたアイボリーのボアフリースのジャケット・こげ茶のナイロンのキュロット・黒いタイツ・茶色のショートブーツ）",
+ "note": "1-1 の服（アウトドアのコンペ B）。しくみは 1-1 の制服・ニットC と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはボアの胴1つ（outer。inner なし。すそは外に出す）。バンザイは廃止なので作らない。作り方：research/style/roster/wear_boafleece_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "legs": {
+   "file": "legs",
+   "z": 5,
+   "name": "黒いタイツ",
+   "label": "黒いタイツ",
+   "genre": "tights"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "こげ茶のナイロンのキュロット",
+   "label": "こげ茶のキュロット",
+   "genre": "shorts"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "茶色のショートブーツ（足首のバックルつき）",
+   "label": "茶色のショートブーツ",
+   "genre": "boots"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "アイボリーのボアフリースのジャケット（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "アイボリーのボアフリース"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（宮崎の冬服 H と同じ）"
+ },
+ "sotai_cut_legs": {
+  "file": "sotai_cut_legs",
+  "note": "タイツ（legs）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（宮崎の冬服 H と同じしくみ）"
+ },
+ "label": "アイボリーのボアフリース",
+ "genre": "sport",
+ "seasons": [
+  "冬"
+ ]
+}
