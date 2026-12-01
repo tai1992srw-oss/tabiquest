@@ -76,7 +76,7 @@ export const presetOf = (P, rin, v = {}) => ({ ...P.J.chars[rin].rel, ...Object.
 export const FRAME = [272, 376], OFF = [8, 4];
 
 let parts = null;
-const image = src => new Promise((ok, ng) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ng(new Error(src)); i.src = src; });
+const image = (src, retry = 1) => new Promise((ok, ng) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => retry > 0 ? setTimeout(() => image(src, retry - 1).then(ok, ng), 400) : ng(new Error(src)); i.src = src; });   // 読みそこねたら1回だけ読みなおす（2026-12-02：いちどに何百まいも読むと、たまに1まい落ちて、うでが欠けたままになった）
 // 2026-11-27 くりた：前の版のキャラ（256×384 の部品で組むキャラ1〜4）は外して、b版（1.5倍のキャラ1b・キャラ0）だけにする。
 //   前の版は git のタグ chara2-small（絵は dot/chara_parts/）。下の組み立ては残してあるが、SMALL が false のあいだは読みこまない
 const SMALL = false;
