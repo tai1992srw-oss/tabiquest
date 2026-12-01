@@ -38,6 +38,13 @@
    ]
   },
   {
+   "id": "h_S02",
+   "no": "S-02",
+   "name": "丸みショート",
+   "cat": "S",
+   "hairBehind": 206
+  },
+  {
    "id": "h_B01",
    "no": "B-01",
    "name": "アホ毛ボブ",
@@ -101,11 +108,83 @@
    "hairBehind": 206
   },
   {
+   "id": "h_B10",
+   "no": "B-10",
+   "name": "重め前髪ボブ",
+   "cat": "B",
+   "hairBehind": 206,
+   "eyeUnder": true
+  },
+  {
+   "id": "h_B11",
+   "no": "B-11",
+   "name": "もっさり目かくれ",
+   "cat": "B",
+   "hairBehind": 206,
+   "eyeUnder": true
+  },
+  {
+   "id": "h_B12",
+   "no": "B-12",
+   "name": "片目かくしボブ",
+   "cat": "B",
+   "hairBehind": 206,
+   "eyeUnder": true
+  },
+  {
+   "id": "h_B13",
+   "no": "B-13",
+   "name": "ぱっつん目ぎりぎり",
+   "cat": "B",
+   "hairBehind": 206,
+   "eyeUnder": true
+  },
+  {
+   "id": "h_B14",
+   "no": "B-14",
+   "name": "すだれ前髪ボブ",
+   "cat": "B",
+   "hairBehind": 206,
+   "eyeUnder": true
+  },
+  {
+   "id": "h_B15",
+   "no": "B-15",
+   "name": "鼻まで前髪ボブ",
+   "cat": "B",
+   "hairBehind": 206,
+   "eyeUnder": true
+  },
+  {
+   "id": "h_B16",
+   "no": "B-16",
+   "name": "くせ毛片目かくし",
+   "cat": "B",
+   "hairBehind": 206,
+   "eyeUnder": true
+  },
+  {
+   "id": "h_B17",
+   "no": "B-17",
+   "name": "触角ボブ",
+   "cat": "B",
+   "hairBehind": 206,
+   "eyeUnder": true
+  },
+  {
    "id": "h_M01",
    "no": "M-01",
    "name": "外はねミディアム",
    "cat": "M",
    "hairBehind": 206
+  },
+  {
+   "id": "h_M02",
+   "no": "M-02",
+   "name": "長め前髪ウルフ",
+   "cat": "M",
+   "hairBehind": 206,
+   "eyeUnder": true
   },
   {
    "id": "h_L01",

@@ -544,9 +544,9 @@ const d2px = im => { const c = document.createElement('canvas'); c.width = im.wi
 // まゆ・目を、前髪の上に出すか下に置くか（2026-12-01 くりた「眉と目、それぞれ髪より上に出すか下に置くか設定できるようにしたい」）
 //   顔の絵を、まばたきの帯（G.blink＝目の上と下の行）で3つに切る：上＝まゆ、帯＝目、下＝鼻・口。鼻・口はいつも顔の z（13）
 //   look.browZ15・eyeZ15：'over'＝髪の上（いままで）、'under'＝髪の下（ほおの上）。ないときは、その子の決め（D2C の browUnder・eyeUnder）→ 上
-export const zOf15 = (P, L, k) => { const G = d2Of(P, L.big), n = k.replace('Z15', ''); return L[k] || (G?.[`${n}Under`] ? 'under' : 'over'); };
-function d2FaceZ(D, G, L, im, put) {
-  const zo = n => L[`${n}Z15`] || (G[`${n}Under`] ? 'under' : 'over'), zb = zo('brow'), ze = zo('eye');
+export const zOf15 = (P, L, k) => { const G = d2Of(P, L.big), n = k.replace('Z15', ''), H = n === 'eye' && L.hair15 ? P.big?.D2?.hairs?.[L.hair15] : null; return L[k] || ((H?.eyeUnder ?? G?.[`${n}Under`]) ? 'under' : 'over'); };   // 目かくれの髪型（髪型カタログの eyeUnder。2026-12-01 くりた「自動で下にする」「眉は上でいいや」）：えらんでいなければ、まず髪型、なければその子
+function d2FaceZ(D, G, L, im, put, HG) {
+  const zo = n => L[`${n}Z15`] || (((n === 'eye' && HG?.catalog ? HG.eyeUnder : undefined) ?? G[`${n}Under`]) ? 'under' : 'over'), zb = zo('brow'), ze = zo('eye');
   if (!im || !G.blink || (zb === 'over' && ze === 'over')) return put(D2Z.face, im);
   const band = (y0, y1) => { const k = `fz|${y0}|${y1}|${im._k || (im._k = Math.random())}`; if (D[k]) return D[k]; const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.beginPath(); x.rect(0, y0, c.width, y1 - y0); x.clip(); x.drawImage(im, 0, 0); return D[k] = c; };
   const [b0, b1] = G.blink, zz = v => v === 'under' ? D2Z.hairFront - .05 : D2Z.face;
@@ -741,7 +741,7 @@ function composeD2(P, L) {
     for (const s of 'RL') { const a = side[s][0]; if (bz) put(T.zBzArm ?? D2Z.fore, DW[`${td}/arm_banzai_${s}`]); else { put(a === 'up' || a === 'front' ? zUp(D2Z.arm) : D2Z.arm, DW[`${td}/arm_${a}_${s}`]); if (a === 'up' || a === 'front') put(D2Z.fore, DW[`${td}/arm_${a}_${s}_fore`]); } } }   // bareArms（そでのない水着）は、服のうで・胴の足し・手のずらしがない
   }
   const chk = D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')], skHex = L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT;
-  hput(D2Z.cheek, L.cheekSkin !== false && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') && skHex.toUpperCase() !== '#FCD9C9' ? d2Tint(D, chk, skHex) : chk); hput(D2Z.hairFront, HFT); d2FaceZ(D, G, L, faceImg, hput);   // ほおも肌と同じ割合で色をかえる（2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」→「この案で入れる」。cheekSkin: false で前のピンクのまま）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
+  hput(D2Z.cheek, L.cheekSkin !== false && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') && skHex.toUpperCase() !== '#FCD9C9' ? d2Tint(D, chk, skHex) : chk); hput(D2Z.hairFront, HFT); d2FaceZ(D, G, L, faceImg, hput, HG);   // ほおも肌と同じ割合で色をかえる（2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」→「この案で入れる」。cheekSkin: false で前のピンクのまま）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
   if (!WO) for (const it of itemsOn15(P, L).map(q => P.big.J.items.find(x => x.id === q)).filter(q => q?.d2)) {   // 小物（look.items15。ないときはその子のふだんの小物）
     const q = it.d2, OG = d2Of(P, q.owner); if (!OG || (q.standOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) continue;   // standOnly（手首の小物）：両うでが立ちのときだけ
     let im = D[`${OG.dir}/${q.file}`]; const dy = q.head ? (G.headOffset?.dy || 0) - (OG.headOffset?.dy || 0) : 0, dx = q.head ? (G.headOffset?.dx || 0) - (OG.headOffset?.dx || 0) : 0;
