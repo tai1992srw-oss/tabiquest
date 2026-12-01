@@ -71,5 +71,8 @@
  "seasons": [
   "秋",
   "冬"
- ]
+ ],
+ "colorMode": {
+  "top": "hue"
+ }
 }
