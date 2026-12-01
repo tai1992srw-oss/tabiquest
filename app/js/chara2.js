@@ -683,7 +683,10 @@ function composeD2(P, L) {
     const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'destination-out'; x.drawImage(cut, 0, 0); return D[k] = c; };
   if (SA) for (const s of 'RL') if (side[s][0] === 'back') put(AZ.back ?? D2Z.armBack, ac(`arm_back_${s}`, 'back'));
   const cutK = T && bz ? 'bodyCutBanzai' : T && (T.cutAll || side.R[0] === 'down' && side.L[0] === 'down') ? 'bodyCut' : '';
-  put(D2Z.body, SD === 'sotai' ? (cutK ? D[`${T.dir}/${cutK}`] : D['sotai/body']) : d2Body(D, SD, cutK && T.dir, cutK === 'bodyCutBanzai'));   // 上を着て両うでが立ちのときは、こしの横のはみ出しを消した体
+  let BD = SD === 'sotai' ? (cutK ? D[`${T.dir}/${cutK}`] : D['sotai/body']) : d2Body(D, SD, cutK && T.dir, cutK === 'bodyCutBanzai');
+  const LC = Lg?.legsCut && D[`${Lg.dir}/${Lg.legsCut}`];   // タイツの外に出る素体の脚（宮崎の冬服 H の sotai_cut_legs）：タイツを着ているときは、トップスがなくても、どのポーズでも消す（2026-12-01 くりた「タイツのしたみえてるよ」）
+  if (BD && LC) { const k = `${Lg.dir}|legcut|${SD}|${cutK && T.dir}|${cutK}`; if (!D[k]) { const c = document.createElement('canvas'); c.width = BD.width; c.height = BD.height; const x = c.getContext('2d'); x.drawImage(BD, 0, 0); x.globalCompositeOperation = 'destination-out'; x.drawImage(LC, 0, 0); D[k] = c; } BD = D[k]; }
+  put(D2Z.body, BD);   // 上を着て両うでが立ちのときは、こしの横のはみ出しを消した体
   if (Lg) put(Lg.zLegs ?? D2Z.socks, D[`${Lg.dir}/legs`]);   // タイツ（宮崎の冬服 H）
   if (So) put(So.zSocks ?? D2Z.socks, D[`${So.dir}/socks`]);
   if (Bt) put(Bt.zBottom ?? D2Z.bottom, d2Wide(D, D[`${Bt.dir}/${Bt.bottomFile || 'skirt'}`], `${Bt.dir}/${Bt.bottomFile || 'skirt'}`, Math.round(+L.bw15 || 0))); if (Bt?.bottomBack) put(Bt.bottomBack.z, D[`${Bt.dir}/${Bt.bottomBack.file}`]);   // ボトムスの2まいめ（5-3 の背中のリボン、z 0.9＝いちばんうしろ）   // スカート（2-1 はパンツ pants）
@@ -841,14 +844,14 @@ async function loadBig() {
       // 2着目からの服（2026-12-01 宮崎の冬服 H）：<子>/<フォルダ>/wear.json（manifest の wear と同じ形）。服の部品だけを読む。番号は '<子>.<wear.json の id>.<部分>'
       for (const f of G0.outfits || []) { const Wj = await fetch(`assets/sotai2/d2/${G.dir}/${f}/wear.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (!Wj) continue;
         const W = Wj.parts || {}, od = `${G.dir}/${f}`, oid = Wj.id || f, bt = W.skirt || W.pants, oadd = n => names.add(`${od}/${n}`);
-        const O = { dir: od, manifest: true, sotaiArms: !!Wj.sotaiArms, sotaiArmsZ: Wj.sotaiArmsZ || null, armCut: Wj.sotaiArmCut?.file || null, bareArms: !!Wj.bareArms, cutAll: !!Wj.sotai_cut?.allPoses, banzai: false,
+        const O = { dir: od, manifest: true, sotaiArms: !!Wj.sotaiArms, sotaiArmsZ: Wj.sotaiArmsZ || null, armCut: Wj.sotaiArmCut?.file || null, bareArms: !!Wj.bareArms, cutAll: !!Wj.sotai_cut?.allPoses, legsCut: W.legs && Wj.sotai_cut_legs?.file || null, banzai: false,
           split: !!(W.inner || W.outer), noInner: !W.inner && !!W.outer, hasOuter: !!W.outer, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, zOuter: W.outer?.z ?? D2Z.outer, zExtra: W.outer?.extra_z ?? W.inner?.extra_z, zAN: null,
           items: W.acc_AN ? [{ file: `${f}/acc_AN`, z: W.acc_AN.z ?? 9.1, name: String(W.acc_AN.name || '').split('（')[0] }] : [],   // マフラー（首の小物）はトップスに入れず、小物の「首」でえらぶ（2026-12-01 くりた「マフラーはトップスじゃなくてマフラーの項目か装飾品の項目にいれて」）
           bottomFile: W.pants ? 'pants' : 'skirt', zBottom: bt?.z, zShoes: W.shoes?.z, zSocks: W.socks?.z, zLegs: W.legs?.z, shoesFile: 'shoes', hoff: {}, wearName: Wj.name || oid,
           partNames: { top: [W.outer?.name, W.inner?.name].filter(Boolean).join('・'), bottom: bt?.name, socks: W.socks?.name, shoes: W.shoes?.name, legs: W.legs?.name }, wear: {} };
         for (const [k, on] of [['top', O.split || W.torso], ['bottom', bt], ['socks', W.socks], ['shoes', W.shoes], ['legs', W.legs]]) if (on) O.wear[k] = `${id}.${oid}.${k}`;
         oadd('sotai_cut'); if (W.acc_AN) oadd('acc_AN'); if (O.split) [...(O.noInner ? [] : ['inner']), ...(O.hasOuter ? ['outer'] : []), ...(O.zAN != null ? ['acc_AN'] : [])].forEach(oadd); else if (W.torso) oadd('torso');
-        if (bt) oadd(O.bottomFile); for (const k of ['socks', 'shoes', 'legs']) if (W[k]) oadd(k);
+        if (bt) oadd(O.bottomFile); for (const k of ['socks', 'shoes', 'legs']) if (W[k]) oadd(k); if (O.legsCut) oadd(O.legsCut);
         if (O.armCut) for (const a of ['down', 'up', 'front', 'back']) oadd(O.armCut.replace('<角度>', a));
         if (!O.bareArms) { for (const a of ['up', 'front', 'back']) oadd('torso_extra_' + a); for (const s of 'RL') { for (const a of ['down', 'up', 'front', 'back']) oadd(`arm_${a}_${s}`); for (const a of ['up', 'front']) oadd(`arm_${a}_${s}_fore`); } }
         (G.outfits = G.outfits && !Array.isArray(G.outfits) ? G.outfits : {})[oid] = O; }
