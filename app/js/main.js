@@ -57,7 +57,7 @@ import * as amanoiwato from './scenes/amanoiwato.js';
 import * as kamakura from './scenes/kamakura.js';
 import * as photo from './scenes/photo.js';
 
-export const VERSION = '0.10.315';
+export const VERSION = '0.10.316';
 engine.register('minatomirai', minatomirai.build);
 engine.register('chukagai', chukagai.build);
 engine.register('tokyotower', tokyotower.build);
