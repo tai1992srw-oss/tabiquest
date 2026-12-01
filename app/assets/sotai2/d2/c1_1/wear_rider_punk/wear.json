@@ -1,0 +1,75 @@
+{
+ "id": "rider_punk",
+ "name": "黒いライダースと赤タータン（黒いレザーのライダースジャケット・赤いタータンチェックのプリーツミニスカート・黒いタイツ・黒い厚底ブーツ）",
+ "note": "1-1 の着せ替え服（冬服のコンペ2回目 案 D、パンク）。しくみは 赤いフェアアイルニット（knit_fairisle_red）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはライダースの胴1つ（outer。inner なし。ジッパーは上まで全部しめる・すそは外に出す）。バンザイは廃止なので作らない。作り方：research/style/roster/wear_punk_line/（作業メモ.md、線つきの流れ）",
+ "parts": {
+  "legs": {
+   "file": "legs",
+   "z": 5,
+   "name": "黒いタイツ",
+   "label": "黒いタイツ",
+   "genre": "tights"
+  },
+  "skirt": {
+   "file": "skirt",
+   "z": 6,
+   "name": "赤いタータンチェックのプリーツミニスカート",
+   "label": "赤タータンのミニスカート",
+   "genre": "skirt"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒い厚底のレースアップブーツ",
+   "label": "黒い厚底ブーツ",
+   "genre": "boots"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "黒いレザーのライダースジャケット（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "黒いライダース"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口のジッパー・バックルのベルトだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下。up の arm_up_<s> は空）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（宮崎の冬服 H と同じ）"
+ },
+ "sotai_cut_legs": {
+  "file": "sotai_cut_legs",
+  "note": "タイツ（legs）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（宮崎の冬服 H と同じしくみ）"
+ },
+ "oldId": "punkD",
+ "label": "黒いライダースと赤タータン",
+ "genre": "jacket",
+ "seasons": [
+  "冬"
+ ]
+}

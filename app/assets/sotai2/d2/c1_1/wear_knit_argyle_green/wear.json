@@ -1,7 +1,7 @@
 {
  "id": "knit_argyle_green",
  "name": "グリーンのアーガイルニット（クルーネック・チェックのプリーツミニスカート・紺のハイソックス・茶色のローファー）",
- "note": "1-1 の服（ニットのコンペ2回目 案 D）。しくみは 1-1 の制服（manifest.json の wear）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニット1つ（outer。inner なし・すそは外に出してスカートの上）。バンザイは廃止なので作らない。作り方：research/style/c1_1_wearKnit2D/（作業メモ.md・wear/dot.py → wear/dot_fix.py）",
+ "note": "1-1 の服（ニットのコンペ2回目 案 D）。しくみは 1-1 の制服（manifest.json の wear）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニット1つ（outer。inner なし・すそは外に出してスカートの上）。バンザイは廃止なので作らない。作り方：research/style/roster/knit2d_line/（線つきの流れ・スキル tabiquest-wear-line。作業メモ.md・tools/dot_2d.py → tools/dot_fix_2d.py、2026-12-02 作り直し）",
  "parts": {
   "socks": {
    "file": "socks",

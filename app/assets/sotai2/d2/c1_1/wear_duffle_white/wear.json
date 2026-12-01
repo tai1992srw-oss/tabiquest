@@ -1,0 +1,75 @@
+{
+ "id": "duffle_white",
+ "name": "白いダッフルコート（トグルを上まで全部とめた白いダッフルコート・赤いチェックのミニスカート・白いタイツ・茶色のショートブーツ）",
+ "note": "1-1 の着せ替え服（冬服コンペ1回目 案 A）。しくみは 1-1 の制服・キャメルのコートと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはコートの胴1つ（outer。inner なし）。バンザイは廃止なので作らない。作り方：research/style/roster/wear_duffle_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "legs": {
+   "file": "legs",
+   "z": 5,
+   "name": "白いタイツ",
+   "label": "白いタイツ",
+   "genre": "tights"
+  },
+  "skirt": {
+   "file": "skirt",
+   "z": 6,
+   "name": "赤いチェックのミニスカート",
+   "label": "赤いチェックのミニスカート",
+   "genre": "skirt"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "茶色のショートブーツ（足首にバックルのベルト）",
+   "label": "茶色のショートブーツ",
+   "genre": "boots"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "白いダッフルコート（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "白いダッフルコート"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口のボタンつきベルトだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down だけ制服（7.9）とちがう：キャメルのコートと同じく、コートのすそが広がっていて、立ちの素体の手が z9 のコートにかくれる。9.5 でコートの上・服のうで（z10）の下に出す",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（いまは消す所なし）"
+ },
+ "sotai_cut_legs": {
+  "file": "sotai_cut_legs",
+  "note": "タイツ（legs）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
+ },
+ "label": "白いダッフルコート",
+ "genre": "coat",
+ "seasons": [
+  "冬"
+ ]
+}
