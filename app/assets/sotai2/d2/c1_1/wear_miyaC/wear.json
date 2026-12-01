@@ -1,0 +1,58 @@
+{
+ "id": "miyaC",
+ "name": "宮崎の冬服（キャメルのコート・こげ茶のプリーツスカート・茶色のタイツ・こげ茶のローファー）",
+ "note": "1-1 の2つめの服（宮崎の冬服コンペ 案 C・鵜戸神宮）。しくみは 1-1 の制服（manifest.json の wear）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはコートの胴1つ（outer。inner なし）。バンザイは廃止なので作らない。作り方：research/style/chara1_1_C/wear_miyaC/（gen.py → dot.py → dot_fix.py）",
+ "parts": {
+  "legs": {
+   "file": "legs",
+   "z": 4.9,
+   "name": "茶色のタイツ",
+   "note": "新しい部品（こしのウエスト y370 からつま先まで）。3px のキャラで初めてのタイツ。くつ下（z5）の下"
+  },
+  "skirt": {
+   "file": "skirt",
+   "z": 6,
+   "name": "こげ茶のプリーツスカート"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "こげ茶のローファー"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "キャメルのコート（胴）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "制服と同じ。そでの布とカフスだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）にもわかれている（up は y337 より上・front は y304 から下が fore）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down だけ制服（7.9）とちがう：コートのすそが広がっていて、立ちの素体の手が z9 のコートにかくれる（R 271・L 351点）。9.5 でコートの上・服のうで（z10）の下に出す（レビューずみ）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "制服と同じ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "制服と同じ。服の handOffset はなし（レビューで測った：ずらすと肩の線が二重になる）"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut"
+ }
+}
