@@ -463,8 +463,9 @@ export function applyParts(P, ch, st) {
 const BASE15 = 'assets/chara15/';
 const DEBUG2 = typeof location !== 'undefined' && new URLSearchParams(location.search).has('debug2');   // デバッグ2版：新しい頭身の素体のためし（32番だけ）
 const D2_FACES = ['normal', 'smile', 'egao', 'close', 'wink', 'surprise', 'trouble', 'shy', 'angry', 'jito', 'moji'];   // egao：目を開いた笑顔（表情えらびの「笑顔」smile。「にっこり」grin は smile の絵）
-const D2_HANDS = { down: ['open'], up: ['gu', 'peace', 'wave'], front: ['gu'], banzai: ['open'] };   // banzai：両うでを肩からまっすぐ上げるバンザイ（2026-11-30 くりた OK。手はパーだけ）
-const D2_PRESETS = [['up.peace-down', 'ピース'], ['up.wave-down', 'はーい'], ['banzai-banzai', 'バンザイ'], ['front-front', 'わくわく'], ['back-back', 'おすまし'], ['up.peace-front', 'ピース＋むねの前'], ['up-down', 'ガッツポーズ']];   // よく使うポーズを、この順に（2026-11-30 くりた OK。案_ポーズの並び.png、両手でピースはぬく）。ほかは「細かく変える」で作る
+const D2_HANDS = { down: ['open'], up: ['gu', 'peace', 'wave'], front: ['gu', 'coffee'], banzai: ['open'] };   // coffee：両手で紙コップを包む手（両手首＋コップで1まい sotai/hand_front_RL_coffee。2026-12-01 くりた「取りこんでOK」）。両うでがむねの前のときだけ
+const D2_HAND_NAMES = { coffee: 'コーヒー' };   // banzai：両うでを肩からまっすぐ上げるバンザイ（2026-11-30 くりた OK。手はパーだけ）
+const D2_PRESETS = [['up.peace-down', 'ピース'], ['up.wave-down', 'はーい'], ['banzai-banzai', 'バンザイ'], ['front-front', 'わくわく'], ['front.coffee-front.coffee', 'コーヒー'], ['back-back', 'おすまし'], ['up.peace-front', 'ピース＋むねの前'], ['up-down', 'ガッツポーズ']];   // よく使うポーズを、この順に（2026-11-30 くりた OK。案_ポーズの並び.png、両手でピースはぬく）。ほかは「細かく変える」で作る
 const D2_HOFF = { up_R: [-1, -3], up_L: [-1, 2], front_R: [-6, -2], front_L: [-5, 0], banzai_R: [0, -12], banzai_L: [1, 11] };   // 32番の服のときの手のずらし [dy, dx]（512×768 の目もり）
 // デバッグ2版の32番：512×768 の絵を3倍（1536×2304＝いまの枠の4倍）にして返す。ちょうどの倍数なのでドットはにじまない。drawLook などは絵のはばから倍率を出すので、そのまま使える
 //   うでのポーズ（look.pose15 '<右>[.<手>]-<左>[.<手>]'）と手も、manifest.json のとおりに重ねる。服を1つでも着ていれば32番の服、なにも着ていなければ素体
@@ -512,16 +513,17 @@ function d2SkinD(P, G, hex) {
   const to = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), SK = D._skin || (D._skin = new Map()), key = `${hex}|${G.dir}`, C = SK.get(key) || new Map(); SK.set(key, C);
   const tab = () => {   // 肌の色の表：素体（sotai/）の体・うで・手ぜんぶと、その子の頭の、肌らしい色
     if (G._skinTab) return G._skinTab; const t = new Set();
-    for (const [k, im] of Object.entries(D)) if (im && (k.startsWith('sotai/') || k === `${G.dir}/head_nokubi`) && im.width) { const q = d2px(im); for (let i = 0; i < q.length; i += 4) if (q[i + 3] > 0 && skinLike3(q[i], q[i + 1], q[i + 2])) t.add((q[i] << 16) | (q[i + 1] << 8) | q[i + 2]); }
+    for (const [k, im] of Object.entries(D)) if (im && ((k.startsWith('sotai/') && !k.endsWith('_coffee')) || k === `${G.dir}/head_nokubi`) && im.width) { const q = d2px(im); for (let i = 0; i < q.length; i += 4) if (q[i + 3] > 0 && skinLike3(q[i], q[i + 1], q[i + 2])) t.add((q[i] << 16) | (q[i + 1] << 8) | q[i + 2]); }
     return G._skinTab = t; };
-  const rec = (im, exact) => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height), q = d.data, T = exact ? tab() : null;
-    for (let i = 0; i < q.length; i += 4) { if (!q[i + 3]) continue; const r = q[i], g = q[i + 1], b = q[i + 2]; if (exact ? !T.has((r << 16) | (g << 8) | b) : !skinLike3(r, g, b)) continue;
+  const rec = (im, exact, cup) => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height), q = d.data, T = exact ? tab() : null;
+    for (let i = 0; i < q.length; i += 4) { if (!q[i + 3]) continue; const r = q[i], g = q[i + 1], b = q[i + 2]; if (exact ? !T.has((r << 16) | (g << 8) | b) : !skinLike3(r, g, b) || cup && g - b >= 32) continue;
       q[i] = Math.min(255, Math.round(r * to[0] / D2_SKIN_BASE[0])); q[i + 1] = Math.min(255, Math.round(g * to[1] / D2_SKIN_BASE[1])); q[i + 2] = Math.min(255, Math.round(b * to[2] / D2_SKIN_BASE[2])); }
     x.putImageData(d, 0, 0); return c; };
+  // コーヒーの手（_coffee）は、コップ（茶色・g−b が 32 以上）の色を変えない。肌の色の表にも入れない
   return new Proxy(D, { get(t, k) {
     if (typeof k !== 'string') return t[k]; if (C.has(k)) return C.get(k); const im = t[k]; if (!im || !im.width) return im;
     const n = k.slice(k.lastIndexOf('/') + 1), soft = k.startsWith('sotai/') || /\/sotai\//.test(k) || n === 'head_nokubi' || n === 'bodyCut' || n === 'bodyCutBanzai';
-    if (!soft && !D2_SKIN_EXACT.test(n)) return im; const r = rec(im, !soft); C.set(k, r); return r; },
+    if (!soft && !D2_SKIN_EXACT.test(n)) return im; const r = rec(im, !soft, n.endsWith('_coffee')); C.set(k, r); return r; },
     set(t, k, v) { C.set(k, v); return true; } });
 }
 function d2Tint(D, im, hex) {   // 絵ぜんたいの色を「えらんだ肌の色 ÷ もとの肌の地 #FCD9C9」の割合でかける（ほおのためし）
@@ -650,6 +652,7 @@ function composeD2(P, L) {
   const ag = [...(ARMS15(L.pose15) || ['down', 'down'])], hs = handsOfPose(L.pose15), side = {}, ok = ['down', 'up', 'front', 'back', 'banzai'];
   if ((ag[0] === 'banzai') !== (ag[1] === 'banzai')) ag.forEach((a, i) => { if (a === 'banzai') ag[i] = 'up'; });   // バンザイは両うでいっしょのときだけ（胴が両うで用）
   ['R', 'L'].forEach((s, i) => { const a = ok.includes(ag[i]) ? ag[i] : 'down', h = D2_HANDS[a]?.includes(hs[i]) ? hs[i] : (D2_HANDS[a] || [''])[0]; side[s] = [a, h]; });
+  { const cf = side.R[1] === 'coffee' || side.L[1] === 'coffee', both = side.R[0] === 'front' && side.L[0] === 'front'; for (const s of 'RL') if (side[s][0] === 'front') side[s][1] = cf && both ? 'coffee' : side[s][1] === 'coffee' ? 'gu' : side[s][1]; }   // コーヒーは両うでがむねの前のときだけ（両手いっしょ）。片うでだけのときはグー
   // 着ている部品（2026-11-30 くりた OK：部品ごとに）。デバッグ2版の子の服の部品（<子>.uniform.<部分>）だけを、その服の持ち主の子の 3px の部品で出す
   const p = L.w15 === 'parts' ? L.p15 || {} : L.w15 === 'design' ? G.wear : {}, own = k => { const v = p[k]; if (!v) return null; const c = String(v).split('.')[0], H = d2Of(P, c); return H && H.wear[k] === v ? H : null; };
   const T = own('top'), Bt = own('bottom'), So = own('socks'), Sh = own('shoes');
@@ -665,7 +668,8 @@ function composeD2(P, L) {
   const HGEO = d2HeadGeo(D, G), tilt = Math.max(-12, Math.min(12, +L.tilt || 0)), wind = Math.max(-2, Math.min(2, +L.wind || 0)), ha = hairAdj(L);
   const HB = d2HairFx(D, HB0, ha, HGEO, wind, 7), HF = d2HairFx(D, HF0, ha, HGEO, wind, 3.5);
   // 重ね順は「強さ」z（小さい数から順に重ねる。research/style/重ね順_強さ.md、2026-11-30 くりた）。同じ数は入れた順
-  const Z = [], put = (z, im, o) => { if (im) Z.push([z, Z.length, im, o]); }, HEADS = new Set(), hput = (z, im, o) => { if (im) { HEADS.add(im); put(z, im, o); } }, SD = G.sotaiDir || 'sotai';   // SD：素体の体・うで・手のフォルダ（manifest の wear.sotaiDir。いまは使う子なし。肌の色は d2SkinD）
+  const Z = [], put = (z, im, o) => { if (im) Z.push([z, Z.length, im, o]); }, HEADS = new Set(), hput = (z, im, o) => { if (im) { HEADS.add(im); put(z, im, o); } }, SD = G.sotaiDir || 'sotai';
+  const hIm = (a, s, h) => h === 'coffee' ? (s === 'R' ? D[`${SD}/hand_front_RL_coffee`] || D['sotai/hand_front_RL_coffee'] : null) : D[`${SD}/hand_${a}_${s}_${h}`];   // コーヒーの手は1まいで両手（右手の所に1回だけ出す）   // SD：素体の体・うで・手のフォルダ（manifest の wear.sotaiDir。いまは使う子なし。肌の色は d2SkinD）
   hput(D2Z.hairBack, HB);
   const OH = !!L.armOverHair, zUp = z => OH ? D2Z.hairFront + .1 : z;   // armOverHair（ためし。2026-12-01 くりた「長い髪の子でその見た目だけみてみたい」）：上げたうでをまるごと髪の上にして、前髪は切らない
   const hB = HG.hairBehind ? HG.hairBehind + hdy : 0;   // 前髪を切る高さは、髪の持ち主の物
@@ -684,7 +688,7 @@ function composeD2(P, L) {
   if (SA) for (const s of 'RL') { const [a, h] = side[s];   // 上を着ていないとき：素体のうでと手。立ちはうで（10）、上げる・むねの前の二のうでは頭のすぐ下（3.9）、ひじから先と手は顔より上
     if (a === 'banzai') { const zb = AZ.banzai ?? T?.bareArmsZ?.banzai ?? D2Z.hand; put(zb, ac(`arm_banzai_${s}_upper`, 'banzai')); put(zb, ac(`arm_banzai_${s}_fore`, 'banzai')); put(zb, D[`${SD}/hand_banzai_${s}_${h}`]); }   // bareArmsZ（3-2）：そでのない水着のバンザイのうでは胴の下 7.9
     else if (a === 'down') { const zd = AZ.down ?? D2Z.arm; put(zd, ac(`arm_down_${s}_upper`, 'down')); put(zd, ac(`arm_down_${s}_fore`, 'down')); put(zd, D[`${SD}/hand_down_${s}_${h}`]); }
-    else if (a !== 'back') { put(zUp(AZ.upper ?? D2Z.head - .1), ac(`arm_${a}_${s}_upper`, a)); put(AZ.fore ?? D2Z.hand, ac(`arm_${a}_${s}_fore`, a)); put(AZ.fore ?? D2Z.hand, D[`${SD}/hand_${a}_${s}_${h}`]); } }
+    else if (a !== 'back') { put(zUp(AZ.upper ?? D2Z.head - .1), ac(`arm_${a}_${s}_upper`, a)); put(AZ.fore ?? D2Z.hand, ac(`arm_${a}_${s}_fore`, a)); put(AZ.fore ?? D2Z.hand, hIm(a, s, h)); } }
   hput(D2Z.head, D[`${dir}/head_nokubi`]);
   if (T) { const td = T.dir, tuck = T.zTuck != null && (L.w15 === 'design' ? T.tuckDefault : !!L.tuck15);   // 上の服。インナー・アウターに分かれた子（1-1）は、それぞれの z（シャツを入れるときは zTuck）
     if (bz && T.split) { put(tuck ? T.zTuck : T.zInner, D[`${td}/${T.bzInner || 'inner_banzai'}`]); put(T.zOuter, D[`${td}/outer_banzai`]); if (T.zAN != null) put(T.zAN, D[`${td}/acc_AN`]); }   // バンザイの胴（インナー・アウター。リボンタイは立ちと同じ物）
@@ -694,7 +698,7 @@ function composeD2(P, L) {
     if (T.bust) put(T.bust.z, D[`${td}/${T.bust.file}`]);   // inner_bust（3-2）：下ろしたうでにかくれるむねの横を、うでの上に出す部品（どのポーズでも上の服といっしょ）
     if (!T.bareArms) { const ext = [...new Set([side.R[0], side.L[0]])]; if (T.manifest) ext.sort();   // 胴の足しの順：1-1 などは名前の順（check_c1_1.py）、5-2 は右・左の順（いままでどおり）
     if (!bz) for (const a of ext) if (a !== 'down') put(T.zExtra ?? D2Z.outer, D[`${td}/torso_extra_${a}`]);
-    if (!T.sotaiArms) for (const s of 'RL') { const [a, h] = side[s], o = T.hoff[`${a}_${s}`]; if (bz || a === 'up' || a === 'front') put(D2Z.hand, D[`${SD}/hand_${a}_${s}_${h}`], o); }   // sotaiArms の子は、手も素体のうでといっしょに上で出した   // 手は、その服の handOffset でずらした素体の手（そでの下）
+    if (!T.sotaiArms) for (const s of 'RL') { const [a, h] = side[s], o = T.hoff[`${a}_${s}`]; if (h === 'coffee') { const r = T.hoff.front_R, l = T.hoff.front_L; if (s === 'R') put(D2Z.hand, hIm(a, s, h), r || l ? [Math.round(((r?.[0] || 0) + (l?.[0] || 0)) / 2), Math.round(((r?.[1] || 0) + (l?.[1] || 0)) / 2)] : undefined); } else if (bz || a === 'up' || a === 'front') put(D2Z.hand, hIm(a, s, h), o); }   // コーヒーの手のずらしは、左右の handOffset の平均   // sotaiArms の子は、手も素体のうでといっしょに上で出した   // 手は、その服の handOffset でずらした素体の手（そでの下）
     for (const s of 'RL') { const a = side[s][0]; if (bz) put(T.zBzArm ?? D2Z.fore, D[`${td}/arm_banzai_${s}`]); else { put(a === 'up' || a === 'front' ? zUp(D2Z.arm) : D2Z.arm, D[`${td}/arm_${a}_${s}`]); if (a === 'up' || a === 'front') put(D2Z.fore, D[`${td}/arm_${a}_${s}_fore`]); } } }   // bareArms（そでのない水着）は、服のうで・胴の足し・手のずらしがない
   }
   const chk = D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')], skHex = L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT;
@@ -785,7 +789,7 @@ function poseOf(P, L) {
 // えらべる手：[手, 名前]（その角度で、いまの服で手をかえられるときだけ。はじめのグーもふくむ）
 const isD2 = (P, L) => !!d2Of(P, L?.big);   // デバッグ2版の32番：手とポーズは D2_HANDS のとおり（服のデータを見ない）
 export const bigHands = (P, L, side) => { const J = P.big?.J;
-  if (isD2(P, L)) { const a = (ARMS15(L.pose15) || ['down', 'down'])[side === 'R' ? 0 : 1], hs = D2_HANDS[a] || []; return hs.length > 1 ? hs.map(h => [h, J.arms?.handNames?.[h] || h]) : []; }
+  if (isD2(P, L)) { const a = (ARMS15(L.pose15) || ['down', 'down'])[side === 'R' ? 0 : 1], hs = D2_HANDS[a] || []; return hs.length > 1 ? hs.map(h => [h, D2_HAND_NAMES[h] || J.arms?.handNames?.[h] || h]) : []; }
   const PZ = J?.arms && poseOf(P, L); if (!PZ) return []; const a = side === 'R' ? PZ.r : PZ.l;
   const hs = (J.arms.hands?.[a] || []).filter(h => h === 'gu' || handOk(J, PZ.A, a, side, h)); return hs.length > 1 ? hs.map(h => [h, J.arms.handNames?.[h] || h]) : []; };
 // えらべるポーズ：[番号, 名前]（プリセット。いまの服で着られる物だけ）。はじめは「立ち」（''）
@@ -810,7 +814,7 @@ async function loadBig() {
     const cfg = {}, names = new Set(['sotai/body']);
     for (const s of 'RL') { names.add(`sotai/arm_back_${s}`); names.add(`sotai/hand_down_${s}_open`);   // 素体のうでと手（みんな同じ）
       for (const a of ['down', 'up', 'front', 'banzai']) { names.add(`sotai/arm_${a}_${s}_upper`); names.add(`sotai/arm_${a}_${s}_fore`); }
-      for (const h of D2_HANDS.up) names.add(`sotai/hand_up_${s}_${h}`); names.add(`sotai/hand_front_${s}_gu`); names.add(`sotai/hand_banzai_${s}_open`); }
+      for (const h of D2_HANDS.up) names.add(`sotai/hand_up_${s}_${h}`); names.add(`sotai/hand_front_${s}_gu`); names.add('sotai/hand_front_RL_coffee'); names.add(`sotai/hand_banzai_${s}_open`); }
     for (const [id, G0] of Object.entries(D2C)) {
       const G = { ...G0 };
       if (G.manifest) {   // 1-1 など：manifest.json（表情・ほお・手のずらし・服の z）
