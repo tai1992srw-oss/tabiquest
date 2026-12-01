@@ -1,0 +1,57 @@
+{
+ "id": "Knit2D",
+ "name": "グリーンのアーガイルニット（クルーネック・チェックのプリーツミニスカート・紺のハイソックス・茶色のローファー）",
+ "note": "1-1 の服（ニットのコンペ2回目 案 D）。しくみは 1-1 の制服（manifest.json の wear）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニット1つ（outer。inner なし・すそは外に出してスカートの上）。バンザイは廃止なので作らない。作り方：research/style/c1_1_wearKnit2D/（作業メモ.md・wear/dot.py → wear/dot_fix.py）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "紺のハイソックス"
+  },
+  "skirt": {
+   "file": "skirt",
+   "z": 6,
+   "name": "こげ茶とクリーム色のチェックのプリーツミニスカート"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "茶色のローファー"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "グリーンのアーガイル柄のクルーネックニット（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "制服と同じ。そでの布とそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）にもわかれている（up は y337 より上・front は y304 から下が fore）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "制服と同じ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "制服と同じ。服の handOffset はなし（レビューで測った：手とそで口のあいだは素体の手首が見えるだけで、すき間なし）"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "note": "制服と同じ（立ちだけ）。ほぼ空（1点）"
+ }
+}
