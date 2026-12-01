@@ -449,7 +449,7 @@
   {
    "id": "h_T01",
    "no": "T-01",
-   "name": "ハイポニー",
+   "name": "ストレートハイポニー",
    "cat": "T",
    "hairBehind": 206,
    "ties": [
@@ -460,7 +460,7 @@
   {
    "id": "h_T02",
    "no": "T-02",
-   "name": "ゆるふわサイドテール",
+   "name": "サイドポニー",
    "cat": "T",
    "hairBehind": 206,
    "ties": [
@@ -471,7 +471,182 @@
   {
    "id": "h_T03",
    "no": "T-03",
-   "name": "ゆるツイン",
+   "name": "低い二つ結び",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T04",
+   "no": "T-04",
+   "name": "後れ毛ゆるポニー",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T05",
+   "no": "T-05",
+   "name": "くるりんぱポニー",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T06",
+   "no": "T-06",
+   "name": "低いサイドテール",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T07",
+   "no": "T-07",
+   "name": "ハイツイン",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T08",
+   "no": "T-08",
+   "name": "ロングツイン",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T09",
+   "no": "T-09",
+   "name": "三つ編みポニー",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T10",
+   "no": "T-10",
+   "name": "大リボンポニー",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T11",
+   "no": "T-11",
+   "name": "超ロングハイポニー",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T12",
+   "no": "T-12",
+   "name": "超ロングツイン",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T13",
+   "no": "T-13",
+   "name": "縦ロールツイン",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T14",
+   "no": "T-14",
+   "name": "バブルツイン",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T15",
+   "no": "T-15",
+   "name": "アシンメトリーツイン",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T16",
+   "no": "T-16",
+   "name": "ちょこんとツイン",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T17",
+   "no": "T-17",
+   "name": "ひっつめポニー",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T18",
+   "no": "T-18",
+   "name": "ウルフポニー",
+   "cat": "T",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
+  },
+  {
+   "id": "h_T19",
+   "no": "T-19",
+   "name": "ループツイン",
    "cat": "T",
    "hairBehind": 206,
    "ties": [
@@ -506,6 +681,17 @@
    "name": "お団子ツイン",
    "cat": "A",
    "hairBehind": 206
+  },
+  {
+   "id": "h_A04",
+   "no": "A-04",
+   "name": "ハーフツイン",
+   "cat": "A",
+   "hairBehind": 206,
+   "ties": [
+    "tie_front",
+    "tie_back"
+   ]
   }
  ]
 }
