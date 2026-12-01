@@ -88,19 +88,21 @@
     "z": 6,
     "name": "えんじ色のプリーツスカート",
     "label": "えんじのプリーツスカート",
-    "genre": "スカート"
+    "genre": "skirt"
    },
    "socks": {
     "file": "socks",
     "z": 5,
     "name": "こげ茶のハイソックス",
-    "label": "こげ茶のハイソックス"
+    "label": "こげ茶のハイソックス",
+    "genre": "high"
    },
    "shoes": {
     "file": "shoes",
     "z": 7,
     "name": "こげ茶のローファー",
-    "label": "こげ茶のローファー"
+    "label": "こげ茶のローファー",
+    "genre": "loafer"
    },
    "outer": {
     "file": "outer",
@@ -112,8 +114,7 @@
      "back": "torso_extra_back"
     },
     "extra_z": 9,
-    "label": "クリームのブレザー",
-    "genre": "ブレザー"
+    "label": "クリームのブレザー"
    },
    "acc_AN": {
     "file": "acc_AN",
@@ -167,6 +168,11 @@
    }
   },
   "label": "クリームのブレザー",
-  "genre": "制服"
+  "genre": "uniform",
+  "seasons": [
+   "春",
+   "秋",
+   "冬"
+  ]
  }
 }

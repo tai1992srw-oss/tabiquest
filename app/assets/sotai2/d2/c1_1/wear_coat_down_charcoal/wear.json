@@ -6,13 +6,15 @@
    "file": "legs",
    "z": 5,
    "name": "白い厚手のタイツ",
-   "label": "白い厚手タイツ"
+   "label": "白い厚手タイツ",
+   "genre": "tights"
   },
   "shoes": {
    "file": "shoes",
    "z": 7,
    "name": "黒いショートブーツ",
-   "label": "黒いショートブーツ"
+   "label": "黒いショートブーツ",
+   "genre": "boots"
   },
   "outer": {
    "file": "outer",
@@ -81,5 +83,8 @@
  },
  "oldId": "miyazakiH",
  "label": "チャコールのダウン",
- "genre": "コート"
+ "genre": "coat",
+ "seasons": [
+  "冬"
+ ]
 }

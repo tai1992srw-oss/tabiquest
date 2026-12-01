@@ -7,20 +7,22 @@
    "file": "legs",
    "z": 5,
    "name": "黒いタイツ",
-   "label": "黒いタイツ"
+   "label": "黒いタイツ",
+   "genre": "tights"
   },
   "pants": {
    "file": "pants",
    "z": 6,
    "name": "ベージュのショートパンツ",
    "label": "ベージュのショートパンツ",
-   "genre": "パンツ"
+   "genre": "shorts"
   },
   "shoes": {
    "file": "shoes",
    "z": 7,
    "name": "茶色のレースアップのショートブーツ",
-   "label": "茶色のレースアップブーツ"
+   "label": "茶色のレースアップブーツ",
+   "genre": "boots"
   },
   "outer": {
    "file": "outer",
@@ -66,5 +68,8 @@
  },
  "oldId": "KnitC",
  "label": "赤いフェアアイルニット",
- "genre": "ニット"
+ "genre": "knit",
+ "seasons": [
+  "冬"
+ ]
 }

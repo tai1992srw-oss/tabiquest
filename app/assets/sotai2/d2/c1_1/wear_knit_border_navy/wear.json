@@ -8,7 +8,8 @@
    "z": 5,
    "name": "白いショートソックス",
    "note": "パンツのすそとくつにかくれる（くつの中の足）",
-   "label": "白いショートソックス"
+   "label": "白いショートソックス",
+   "genre": "short"
   },
   "pants": {
    "file": "pants",
@@ -16,13 +17,14 @@
    "name": "ベージュのハイウエストのワイドパンツ",
    "note": "ワイドパンツのすそはくつの上にかぶるので、くつ（z7）のすぐ上の 7.1",
    "label": "ベージュのワイドパンツ",
-   "genre": "パンツ"
+   "genre": "pants"
   },
   "shoes": {
    "file": "shoes",
    "z": 7,
    "name": "白いスニーカー",
-   "label": "白いスニーカー"
+   "label": "白いスニーカー",
+   "genre": "sneaker"
   },
   "outer": {
    "file": "outer",
@@ -68,5 +70,9 @@
  },
  "oldId": "KnitF2",
  "label": "ネイビーのボーダーニット",
- "genre": "ニット"
+ "genre": "knit",
+ "seasons": [
+  "秋",
+  "冬"
+ ]
 }

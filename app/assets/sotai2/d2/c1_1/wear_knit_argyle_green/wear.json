@@ -7,20 +7,22 @@
    "file": "socks",
    "z": 5,
    "name": "紺のハイソックス",
-   "label": "紺のハイソックス"
+   "label": "紺のハイソックス",
+   "genre": "high"
   },
   "skirt": {
    "file": "skirt",
    "z": 6,
    "name": "こげ茶とクリーム色のチェックのプリーツミニスカート",
    "label": "チェックのプリーツミニ",
-   "genre": "スカート"
+   "genre": "skirt"
   },
   "shoes": {
    "file": "shoes",
    "z": 7,
    "name": "茶色のローファー",
-   "label": "茶色のローファー"
+   "label": "茶色のローファー",
+   "genre": "loafer"
   },
   "outer": {
    "file": "outer",
@@ -61,5 +63,9 @@
  },
  "oldId": "Knit2D",
  "label": "グリーンのアーガイル",
- "genre": "ニット"
+ "genre": "knit",
+ "seasons": [
+  "秋",
+  "冬"
+ ]
 }

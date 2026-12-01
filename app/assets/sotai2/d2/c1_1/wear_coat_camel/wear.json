@@ -8,20 +8,22 @@
    "z": 4.9,
    "name": "茶色のタイツ",
    "note": "新しい部品（こしのウエスト y370 からつま先まで）。3px のキャラで初めてのタイツ。くつ下（z5）の下",
-   "label": "茶色のタイツ"
+   "label": "茶色のタイツ",
+   "genre": "tights"
   },
   "skirt": {
    "file": "skirt",
    "z": 6,
    "name": "こげ茶のプリーツスカート",
    "label": "こげ茶のプリーツスカート",
-   "genre": "スカート"
+   "genre": "skirt"
   },
   "shoes": {
    "file": "shoes",
    "z": 7,
    "name": "こげ茶のローファー",
-   "label": "こげ茶のローファー"
+   "label": "こげ茶のローファー",
+   "genre": "loafer"
   },
   "outer": {
    "file": "outer",
@@ -62,5 +64,9 @@
  },
  "oldId": "miyaC",
  "label": "キャメルのコート",
- "genre": "コート"
+ "genre": "coat",
+ "seasons": [
+  "秋",
+  "冬"
+ ]
 }

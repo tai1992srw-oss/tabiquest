@@ -7,20 +7,22 @@
    "file": "socks",
    "z": 5,
    "name": "白いニーハイソックス",
-   "label": "白いニーハイ"
+   "label": "白いニーハイ",
+   "genre": "knee"
   },
   "skirt": {
    "file": "skirt",
    "z": 6,
    "name": "デニムのミニスカート",
    "label": "デニムのミニスカート",
-   "genre": "スカート"
+   "genre": "skirt"
   },
   "shoes": {
    "file": "shoes",
    "z": 7,
    "name": "ピンクのスニーカー",
-   "label": "ピンクのスニーカー"
+   "label": "ピンクのスニーカー",
+   "genre": "sneaker"
   },
   "outer": {
    "file": "outer",
@@ -65,5 +67,9 @@
  },
  "oldId": "KnitE",
  "label": "ピンクのオフショルダー",
- "genre": "ニット"
+ "genre": "knit",
+ "seasons": [
+  "秋",
+  "冬"
+ ]
 }

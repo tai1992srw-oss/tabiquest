@@ -620,7 +620,7 @@ function d2Tie(D, im, tie, key) {
   if (!im || !tie) return im || tie; const k = key + '|tie'; D._hair = D._hair || {}; if (D._hair[k]) return D._hair[k];
   const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.drawImage(tie, 0, 0); return (D._hair[k] = c); }
 // 重ね順の強さ（z）の表。大きいほど手前。小数は「となりの物のすぐ下・すぐ上にもぐる」ときだけ（−0.1・＋0.1）。服の部品は wear の z・zTuck で上書きできるようにする（1-1 から）
-const D2_SLOT = { AF: ['頭', true], AP: ['頭', true], AG: ['顔', true], AN: ['首', false], AB: ['体', false], AW: ['手首', false] };   // 小物の付ける場所（ファイル名 acc_<code>）：[一覧の名前, 頭に付く（頭のずらしで動かす）]
+const D2_SLOT = { AF: ['頭', true], AP: ['頭', true], AG: ['顔', true], AN: ['首', false], AB: ['体', false], AW: ['手首', false], H1: ['片手に持つ', false], H2: ['両手に持つ', false] };   // H1・H2：名所の報酬の持つ物（2026-12-01 ジャンルの一覧で足した場所。まだ物はない）   // 小物の付ける場所（ファイル名 acc_<code>）：[一覧の名前, 頭に付く（頭のずらしで動かす）]
 const D2Z = { hairBack: 1, armBack: 2, body: 3, head: 4, socks: 5, bottom: 6, shoes: 7, inner: 8, outer: 9, arm: 10, cheek: 11, hairFront: 12, face: 13, headItem: 14, hand: 15, fore: 16 };
 // 頭の形（head_nokubi の不透明の枠）：cx＝まん中、top＝てっぺん、chin＝あごの下（512×768 の中）
 function d2HeadGeo(D, G) {
@@ -752,13 +752,23 @@ const DRAW15 = ['legs', 'socks', 'bottom', 'shoes', 'top'], DRAW15_TUCK = ['legs
 // 服の一覧：みんなの「素体に合わせた服」（chars.<c>.wears）を、部分（top・bottom・shoes）ごとに。番号は '<キャラ>.<服>.<部分>'
 // 服の一覧の分け方（2026-12-01 くりた「服のジャンルで分けたい」「キャラ固有服はキャラ固有で奥まったとこに」「1-1でつくった服をメインに」）：1-1 の服はジャンル（wear.json の genre）ごとに、ほかのキャラの服は「キャラの服」にたたむ。見える名前は短く（label。なければ（…）の前まで）
 const MAIN_WEAR = 'c1_1';
+// ジャンルの一覧（2026-12-01 くりた「ジャンルをあらかじめ作っておきたい」→ ボード research/style/wear_name/ボード_ジャンル一覧.html を「このまま入れて」）：[id, 名前]。ならび順もこの順。wear.json の genre（セット＝トップス）と parts.<部品>.genre に id を書く。物が1つもないジャンルは出さない
+export const WEAR_GENRES = {
+  top: [['uniform', '制服'], ['blouse', 'シャツ・ブラウス'], ['tee', 'Tシャツ'], ['knit', 'ニット'], ['hoodie', 'パーカー'], ['jacket', 'ジャケット'], ['coat', 'コート'], ['onepiece', 'ワンピース'], ['wafuku', '和服'], ['sport', 'スポーツ・外あそび'], ['swim', '水着']],
+  bottom: [['skirt', 'スカート'], ['pants', 'パンツ'], ['shorts', 'ショートパンツ'], ['onepiece', 'ワンピース'], ['wafuku', '和服'], ['swim', '水着']],
+  shoes: [['loafer', 'ローファー'], ['sneaker', 'スニーカー'], ['boots', 'ブーツ'], ['sandal', 'サンダル'], ['geta', 'げた・ぞうり']],
+  socks: [['short', 'ショート'], ['high', 'ハイソックス'], ['knee', 'ニーハイ']],
+  legs: [['tights', 'タイツ']] };
+WEAR_GENRES.set = WEAR_GENRES.top;
+const GENRE_FLAT = new Set(['socks', 'legs']);   // くつ下・タイツは数が少ないので、ジャンルのボタンと見出しを出さない（ジャンルの順にならべるだけ）
+const SAME_GENRE = new Set(['onepiece', 'wafuku', 'swim']);   // 上と下が同じジャンルの服
 const shortName = s => String(s || '').split('（')[0].trim();
 function d2PartInfo(W, key) { const o = {}, top = W.outer || W.inner || W.torso, bt = W.skirt || W.pants; if (top?.[key]) o.top = top[key]; if (bt?.[key]) o.bottom = bt[key]; for (const k of ['socks', 'shoes', 'legs']) if ((k === 'shoes' ? W.legwear || W.shoes : W[k])?.[key]) o[k] = (k === 'shoes' ? W.legwear || W.shoes : W[k])[key]; return o; }
 function wearCatalog(J) {
   const parts = [], sets = [];
   for (const [c, C] of Object.entries(J.chars)) for (const [w, W] of Object.entries(C.wears || {})) {
     if (oldWearHidden(J, c)) continue;   // 差し替えた前の子の服は、新しい子に服があれば出さない
-    const ps = {}; for (const [k, f] of Object.entries(W.parts || {})) { if (k === 'topTuck') continue; const id = `${c}.${w}.${k}`; ps[k] = id; const pn = W.partNames?.[k] || WEAR15_PARTS.find(q => q[0] === k)?.[1] || k, main = c === MAIN_WEAR; parts.push({ id, kind: k, file: f, name: main ? W.partLabels?.[k] || shortName(pn) : `${/^c\d+_\d+$/.test(c) && C.name || shortName(W.name || w)} の${shortName(pn)}`, main, genre: main ? (W.partGenres?.[k] || (k === 'top' ? W.genre : '')) || '' : '', owner: c, arms: k === 'top' ? W.arms || null : null, ...(k === 'top' && W.parts.topTuck ? { tuckFile: W.parts.topTuck } : {}) }); }   // arms：うでのポーズの部品（トップスの胴と、うで 角度×右左）。tuckFile：中に入れたとき用の短い胴（topTuck。6番〜）
+    const ps = {}; for (const [k, f] of Object.entries(W.parts || {})) { if (k === 'topTuck') continue; const id = `${c}.${w}.${k}`; ps[k] = id; const pn = W.partNames?.[k] || WEAR15_PARTS.find(q => q[0] === k)?.[1] || k, main = c === MAIN_WEAR; parts.push({ id, kind: k, file: f, name: main ? W.partLabels?.[k] || shortName(pn) : `${/^c\d+_\d+$/.test(c) && C.name || shortName(W.name || w)} の${shortName(pn)}`, main, genre: main ? (W.partGenres?.[k] || (k === 'top' || k === 'bottom' && SAME_GENRE.has(W.genre) ? W.genre : '')) || '' : '', owner: c, arms: k === 'top' ? W.arms || null : null, ...(k === 'top' && W.parts.topTuck ? { tuckFile: W.parts.topTuck } : {}) }); }   // arms：うでのポーズの部品（トップスの胴と、うで 角度×右左）。tuckFile：中に入れたとき用の短い胴（topTuck。6番〜）
     sets.push({ id: `${c}.${w}`, name: c === MAIN_WEAR ? W.label || shortName(W.name || w) : shortName(W.name || w), main: c === MAIN_WEAR, genre: c === MAIN_WEAR ? W.genre || '' : '', parts: ps, owner: c, tuck: !!W.tuckDefault });   // tuck：もとのデザインはトップスを中に入れる服
   }
   return { parts, sets };
@@ -768,9 +778,12 @@ const TSHIRT_SET = 'c0.tshirt';   // 分けたTシャツ（2026-11-27）。あ�
 export const bigWears = (P, id) => { const C = P.big.J.chars[id]; return [...(P.big.wears.sets.some(q => q.id === TSHIRT_SET) ? [] : [['tshirt', 'Tシャツ']]), ...P.big.wears.sets.map(s => [s.id, s.name]), ...(C.design && !C.wears ? [['design', 'デザインの服']] : []), ['sotai', '素体']]; };
 // お着替えの一覧を、メイン（ジャンルごと）とキャラの服に分ける：{ main: [[ジャンル, [[番号, 名前]…]]…], chara: [[番号, 名前]…] }。kind ＝ 'set' か部分
 export const bigWearGroups = (P, id, kind) => {
-  const B = P.big.wears, src = kind === 'set' ? B.sets : B.parts.filter(q => q.kind === kind), main = new Map(), chara = [];
+  const B = P.big.wears, src = kind === 'set' ? B.sets : B.parts.filter(q => q.kind === kind), GL = WEAR_GENRES[kind] || [], gi = g => { const i = GL.findIndex(([k, n]) => k === g || n === g); return i < 0 ? GL.length : i; }, gn = g => GL.find(([k, n]) => k === g || n === g)?.[1] || g, flat = GENRE_FLAT.has(kind);
+  const main = new Map(), chara = [];
   if (kind === 'set') main.set('', bigWears(P, id).filter(([k]) => k === 'sotai' || k === 'design').map(([k, n]) => [k, n]));
-  for (const q of src) { if (q.main) { const g = q.genre || ''; if (!main.has(g)) main.set(g, []); main.get(g).push([q.id, q.name]); } else chara.push([q.id, q.name]); }
+  const mine = src.filter(q => q.main).map((q, i) => [q, i]).sort((a, b) => gi(a[0].genre) - gi(b[0].genre) || a[1] - b[1]).map(([q]) => q);   // ジャンルの順（同じジャンルの中は作った順）
+  for (const q of mine) { const g = flat || !q.genre ? '' : gn(q.genre); if (!main.has(g)) main.set(g, []); main.get(g).push([q.id, q.name]); }
+  for (const q of src) if (!q.main) chara.push([q.id, q.name]);
   if (kind === 'set' && !B.sets.some(q => q.id === TSHIRT_SET)) chara.unshift(['tshirt', 'Tシャツ']);
   return { main: [...main].filter(([, l]) => l.length), chara }; };
 export const bigParts = (P, kind) => P.big.wears.parts.filter(q => q.kind === kind).map(q => [q.id, q.name]);   // 部分ごとの一覧
@@ -916,7 +929,7 @@ async function loadBig() {
     const old = J.items || [], d2items = [];
     for (const [id, G] of Object.entries(cfg)) {
       // 立ちだけの小物（standOnly）は手首の物（5-3 のシュシュは acc_AB）
-      const add = (file, z, x = {}) => { const code = (String(file).split('/').pop().match(/^acc_([A-Z]+)$/) || [])[1], sl = x.standOnly ? D2_SLOT.AW : D2_SLOT[code]; if (!sl || !D2[`${G.dir}/${file}`]) return; const iid = x.iid || `${id}_${code}`; if (d2items.some(q => q.id === iid)) return;
+      const add = (file, z, x = {}) => { const code = (String(file).split('/').pop().match(/^acc_([A-Z][A-Z0-9]*)$/) || [])[1], sl = x.standOnly ? D2_SLOT.AW : D2_SLOT[code]; if (!sl || !D2[`${G.dir}/${file}`]) return; const iid = x.iid || `${id}_${code}`; if (d2items.some(q => q.id === iid)) return;
         d2items.push({ id: iid, ...(x.outfit ? { outfit: true } : {}), name: x.name || old.find(q => q.id === iid)?.name || `${J.chars[id]?.name || G.name || id}の${sl[0]}の小物`, slot: sl[0], ...(x.standOnly ? { standOnly: true } : {}), d2: { owner: id, file, z, head: sl[1], standOnly: !!x.standOnly } }); };
       add('acc_AF', D2Z.headItem); if (G.zAB != null) add('acc_AB', G.zAB, { standOnly: G.abStandOnly, name: G.abName }); for (const q of G.acc || []) add(q.file, q.z, q);
       for (const [w, O] of Object.entries(G.outfits && !Array.isArray(G.outfits) ? G.outfits : {})) for (const q of O.items || []) add(q.file, q.z, { ...q, iid: `${id}_${w}_${q.file.split('_').pop()}`, outfit: true });   // 2着目からの服の小物（宮崎の冬服 H のマフラー）。はじめは付けない

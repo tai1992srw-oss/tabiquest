@@ -7,20 +7,22 @@
    "file": "socks",
    "z": 5,
    "name": "白いくつ下",
-   "label": "白いくつ下"
+   "label": "白いくつ下",
+   "genre": "short"
   },
   "skirt": {
    "file": "skirt",
    "z": 6,
    "name": "白いプリーツのミニスカート",
    "label": "白いプリーツミニ",
-   "genre": "スカート"
+   "genre": "skirt"
   },
   "shoes": {
    "file": "shoes",
    "z": 7,
    "name": "黒いローファー",
-   "label": "黒いローファー"
+   "label": "黒いローファー",
+   "genre": "loafer"
   },
   "outer": {
    "file": "outer",
@@ -62,5 +64,9 @@
  },
  "oldId": "knit2A",
  "label": "サックスのワッフルニット",
- "genre": "ニット"
+ "genre": "knit",
+ "seasons": [
+  "秋",
+  "冬"
+ ]
 }
