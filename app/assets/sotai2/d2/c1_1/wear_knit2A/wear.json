@@ -1,0 +1,58 @@
+{
+ "id": "knit2A",
+ "name": "サックスブルーのワッフルニット（Vネック・白いプリーツミニスカート・白いくつ下・黒いローファー）",
+ "note": "1-1 の服（ニットのコンペ2回目 案 A）。しくみは 1-1 の制服（manifest.json の wear）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニット1つ（outer。inner なし・すそは外に出してスカートの上）。バンザイは廃止なので作らない。作り方：research/style/c1_1_wearKnit2A/（作業メモ.md）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "白いくつ下"
+  },
+  "skirt": {
+   "file": "skirt",
+   "z": 6,
+   "name": "白いプリーツのミニスカート"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒いローファー"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "サックスブルーのワッフル編みのVネックニット（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "制服と同じ。そでの布とそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）にもわかれている（up は y337 より上・front は y304 から下が fore）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "制服と同じ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "制服と同じ。服の handOffset はなし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（くつ下・くつのふちから1マス出る素体の足。宮崎の冬服 H と同じ）"
+ }
+}
