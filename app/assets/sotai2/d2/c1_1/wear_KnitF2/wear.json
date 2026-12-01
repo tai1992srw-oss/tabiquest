@@ -1,0 +1,64 @@
+{
+ "id": "KnitF2",
+ "name": "ボーダーニットとワイドパンツ（ネイビーと白のボーダーのボートネックニット・ベージュのワイドパンツ・白いスニーカー）",
+ "note": "1-1 の服（ニットのコンペ knit1 の F2）。しくみは 1-1 の制服・宮崎の冬服と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニットの胴1つ（outer。inner なし）。バンザイは廃止なので作らない。作り方：research/style/c1_1_wearKnitF2/（作業メモ.md）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "白いショートソックス",
+   "note": "パンツのすそとくつにかくれる（くつの中の足）"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 7.1,
+   "name": "ベージュのハイウエストのワイドパンツ",
+   "note": "ワイドパンツのすそはくつの上にかぶるので、くつ（z7）のすぐ上の 7.1"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "白いスニーカー"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "ネイビーと白のボーダーのボートネックニット（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服（KnitF2）を着ているときは、どのポーズでも sotai/body から消す（くつ・くつ下・パンツの外に1〜2マス出る素体の足のふち・こしの横。H の宮崎の冬服と同じ）"
+ },
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "新しい：パンツ（pants）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（パンツのこしが素体より数マス細く、わきにショーツの白が出るため。H の sotai_cut_legs と同じ考え）"
+ }
+}
