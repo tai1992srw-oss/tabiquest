@@ -466,6 +466,7 @@ const D2_FACES = ['normal', 'smile', 'egao', 'close', 'wink', 'surprise', 'troub
 const D2_HANDS = { down: ['open'], up: ['gu', 'peace', 'wave'], front: ['gu', 'coffee'], banzai: ['open'] };   // coffee：両手で紙コップを包む手（両手首＋コップで1まい sotai/hand_front_RL_coffee。2026-12-01 くりた「取りこんでOK」）。両うでがむねの前のときだけ   // banzai：両うでを肩からまっすぐ上げるバンザイ（2026-11-30 くりた OK。手はパーだけ）
 const D2_HAND_NAMES = { coffee: 'コーヒー' };   // 手の名前（デバッグ2版だけの手）
 const D2_PRESETS = [['up.peace-down', 'ピース'], ['up.wave-down', 'はーい'], ['banzai-banzai', 'バンザイ'], ['front-front', 'わくわく'], ['front.coffee-front.coffee', 'コーヒー'], ['back-back', 'おすまし'], ['up.peace-front', 'ピース＋むねの前'], ['up-down', 'ガッツポーズ']];   // よく使うポーズを、この順に（2026-11-30 くりた OK。案_ポーズの並び.png、両手でピースはぬく）。ほかは「細かく変える」で作る
+const D2_BANZAI = false;   // バンザイ（2026-12-01 くりた「バンザイさ、あんまかわいくないしフローの邪魔でもあるから廃止しようかぁ」）。false：えらべない・読まない・前にバンザイにした見た目は両手を上げる（グー）に。部品はのこしてある
 const D2_HOFF = { up_R: [-1, -3], up_L: [-1, 2], front_R: [-6, -2], front_L: [-5, 0], banzai_R: [0, -12], banzai_L: [1, 11] };   // 32番の服のときの手のずらし [dy, dx]（512×768 の目もり）
 // デバッグ2版の32番：512×768 の絵を3倍（1536×2304＝いまの枠の4倍）にして返す。ちょうどの倍数なのでドットはにじまない。drawLook などは絵のはばから倍率を出すので、そのまま使える
 //   うでのポーズ（look.pose15 '<右>[.<手>]-<左>[.<手>]'）と手も、manifest.json のとおりに重ねる。服を1つでも着ていれば32番の服、なにも着ていなければ素体
@@ -650,6 +651,7 @@ function composeD2(P, L) {
   let e = ux || (L.face === 'smile' ? 'egao' : '') || ex.e || ex.m || 'normal'; if (!D[`${dir}/face_${e}`]) e = 'normal';
   const faceImg = d2Brow(D, G, L.blink ? d2Blink(D, G, e) : D[`${dir}/face_${e}`], L.colors?.brow);   // まばたき：目の帯だけ「目を閉じる」に（口・まゆはいまの顔のまま。2026-11-30 くりた OK）
   const ag = [...(ARMS15(L.pose15) || ['down', 'down'])], hs = handsOfPose(L.pose15), side = {}, ok = ['down', 'up', 'front', 'back', 'banzai'];
+  if (!D2_BANZAI) ag.forEach((a, i) => { if (a === 'banzai') ag[i] = 'up'; });
   if ((ag[0] === 'banzai') !== (ag[1] === 'banzai')) ag.forEach((a, i) => { if (a === 'banzai') ag[i] = 'up'; });   // バンザイは両うでいっしょのときだけ（胴が両うで用）
   ['R', 'L'].forEach((s, i) => { const a = ok.includes(ag[i]) ? ag[i] : 'down', h = D2_HANDS[a]?.includes(hs[i]) ? hs[i] : (D2_HANDS[a] || [''])[0]; side[s] = [a, h]; });
   { const cf = side.R[1] === 'coffee' || side.L[1] === 'coffee', both = side.R[0] === 'front' && side.L[0] === 'front'; for (const s of 'RL') if (side[s][0] === 'front') side[s][1] = cf && both ? 'coffee' : side[s][1] === 'coffee' ? 'gu' : side[s][1]; }   // コーヒーは両うでがむねの前のときだけ（両手いっしょ）。片うでだけのときはグー
@@ -794,14 +796,14 @@ export const bigHands = (P, L, side) => { const J = P.big?.J;
   const hs = (J.arms.hands?.[a] || []).filter(h => h === 'gu' || handOk(J, PZ.A, a, side, h)); return hs.length > 1 ? hs.map(h => [h, J.arms.handNames?.[h] || h]) : []; };
 // えらべるポーズ：[番号, 名前]（プリセット。いまの服で着られる物だけ）。はじめは「立ち」（''）
 export const bigPoses = (P, L) => { const J = P.big?.J; if (!J) return []; const out = [];
-  if (isD2(P, L)) out.push(...D2_PRESETS.filter(([v]) => v !== 'banzai-banzai' || d2Of(P, L.big).banzai));   // バンザイは、バンザイの服がある子だけ
+  if (isD2(P, L)) out.push(...D2_PRESETS.filter(([v]) => v !== 'banzai-banzai' || D2_BANZAI && d2Of(P, L.big).banzai));   // バンザイは、バンザイの服がある子だけ
   else for (const [v, n] of J.arms?.presets || []) { if (v === 'down-down') continue; if (poseOf(P, { ...L, pose15: v })) out.push([v, n]); }   // デバッグ2版の32番：ピース・はーいの入ったポーズ（2026-11-29 くりた「パーもチョキも実装されてない」）
   const U = J.chars[L.big]?.uniquePose; if (U?.img && P.big.IM[U.img]) out.push([UNIQUE_POSE, U.name || 'とくべつなポーズ']);   // そのキャラだけのポーズ（1まい絵）
   return out.length ? [['', '立ち'], ...out] : []; };
 // そのキャラだけのポーズ（2026-11-28。31番〜）：chars.<c>.uniquePose ＝ { img, name }。384×576 の1まい絵で、着せかえ・表情・髪の色はなし（絵のまま）。look.pose15 ＝ 'unique' のとき、体・服・頭・顔のかわりに、この1まいだけをかく
 export const UNIQUE_POSE = 'unique';
 // うでの角度の一覧（細かくえらぶ欄）：[角度, 名前]。いまの服で着られないときは []
-export const bigArmAngles = (P, L) => { const J = P.big?.J; if (!J?.arms || !(isD2(P, L) || poseOf(P, { ...L, pose15: 'up-up' }))) return []; return J.arms.angles.map(a => [a, J.arms.names?.[a] || a]); };
+export const bigArmAngles = (P, L) => { const J = P.big?.J; if (!J?.arms || !(isD2(P, L) || poseOf(P, { ...L, pose15: 'up-up' }))) return []; return J.arms.angles.filter(a => a !== 'banzai' || D2_BANZAI || !isD2(P, L)).map(a => [a, J.arms.names?.[a] || a]); };
 export const armsOfPose = v => ARMS15(v) || ['down', 'down'];
 // 表情（FACES の id）を、顔の部品ごとの表情（faceParts.exprs）にする。e：目、b：まゆ、m：口（ないときは ふだん）
 const EXPR15 = { smile: { m: 'smile' }, grin: { e: 'smile', b: 'smile', m: 'smile' }, close: { e: 'close', b: 'close', m: 'close' }, wink: { e: 'wink', b: 'wink', m: 'wink' },
@@ -831,7 +833,7 @@ async function loadBig() {
       if (G.armCut) for (const a of ['down', 'up', 'front', 'back', 'banzai']) add(G.armCut.replace('<角度>', a));
       if (G.bottomBack) add(G.bottomBack.file); if (G.bust) add(G.bust.file); if (G.zAB != null) add('acc_AB'); for (const q of G.acc || []) add(q.file);   // その子の小物（1-2 の金のヘアピン acc_AP など。manifest の acc）   // かばん（装飾品。いつも付けている）
       if (G.wear.socks) add('socks'); if (G.wear.shoes) add(G.shoesFile || 'shoes');   // くつのない子（3-3 ははだし）は読まない
-      if (G.banzai) [...(G.split ? (G.noInner ? [] : [G.bzInner || 'inner_banzai']) : ['torso_banzai']), ...(G.split && G.hasOuter ? ['outer_banzai'] : []), 'sotai_cut_banzai', 'arm_banzai_R', 'arm_banzai_L'].forEach(add);   // バンザイの胴：1-1 などはインナー・アウターに分かれている
+      if (G.banzai && D2_BANZAI) [...(G.split ? (G.noInner ? [] : [G.bzInner || 'inner_banzai']) : ['torso_banzai']), ...(G.split && G.hasOuter ? ['outer_banzai'] : []), 'sotai_cut_banzai', 'arm_banzai_R', 'arm_banzai_L'].forEach(add);   // バンザイの胴：1-1 などはインナー・アウターに分かれている
       if (!G.bareArms) for (const a of ['up', 'front', 'back']) add('torso_extra_' + a);
       if (!G.bareArms) for (const s of 'RL') { for (const a of ['down', 'up', 'front', 'back']) add(`arm_${a}_${s}`); for (const a of ['up', 'front']) add(`arm_${a}_${s}_fore`); }
       cfg[id] = G;
