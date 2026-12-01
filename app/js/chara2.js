@@ -842,11 +842,12 @@ async function loadBig() {
       for (const f of G0.outfits || []) { const Wj = await fetch(`assets/sotai2/d2/${G.dir}/${f}/wear.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (!Wj) continue;
         const W = Wj.parts || {}, od = `${G.dir}/${f}`, oid = Wj.id || f, bt = W.skirt || W.pants, oadd = n => names.add(`${od}/${n}`);
         const O = { dir: od, manifest: true, sotaiArms: !!Wj.sotaiArms, sotaiArmsZ: Wj.sotaiArmsZ || null, armCut: Wj.sotaiArmCut?.file || null, bareArms: !!Wj.bareArms, cutAll: !!Wj.sotai_cut?.allPoses, banzai: false,
-          split: !!(W.inner || W.outer), noInner: !W.inner && !!W.outer, hasOuter: !!W.outer, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, zOuter: W.outer?.z ?? D2Z.outer, zExtra: W.outer?.extra_z ?? W.inner?.extra_z, zAN: W.acc_AN?.z,
+          split: !!(W.inner || W.outer), noInner: !W.inner && !!W.outer, hasOuter: !!W.outer, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, zOuter: W.outer?.z ?? D2Z.outer, zExtra: W.outer?.extra_z ?? W.inner?.extra_z, zAN: null,
+          items: W.acc_AN ? [{ file: `${f}/acc_AN`, z: W.acc_AN.z ?? 9.1, name: String(W.acc_AN.name || '').split('（')[0] }] : [],   // マフラー（首の小物）はトップスに入れず、小物の「首」でえらぶ（2026-12-01 くりた「マフラーはトップスじゃなくてマフラーの項目か装飾品の項目にいれて」）
           bottomFile: W.pants ? 'pants' : 'skirt', zBottom: bt?.z, zShoes: W.shoes?.z, zSocks: W.socks?.z, zLegs: W.legs?.z, shoesFile: 'shoes', hoff: {}, wearName: Wj.name || oid,
           partNames: { top: [W.outer?.name, W.inner?.name].filter(Boolean).join('・'), bottom: bt?.name, socks: W.socks?.name, shoes: W.shoes?.name, legs: W.legs?.name }, wear: {} };
         for (const [k, on] of [['top', O.split || W.torso], ['bottom', bt], ['socks', W.socks], ['shoes', W.shoes], ['legs', W.legs]]) if (on) O.wear[k] = `${id}.${oid}.${k}`;
-        oadd('sotai_cut'); if (O.split) [...(O.noInner ? [] : ['inner']), ...(O.hasOuter ? ['outer'] : []), ...(O.zAN != null ? ['acc_AN'] : [])].forEach(oadd); else if (W.torso) oadd('torso');
+        oadd('sotai_cut'); if (W.acc_AN) oadd('acc_AN'); if (O.split) [...(O.noInner ? [] : ['inner']), ...(O.hasOuter ? ['outer'] : []), ...(O.zAN != null ? ['acc_AN'] : [])].forEach(oadd); else if (W.torso) oadd('torso');
         if (bt) oadd(O.bottomFile); for (const k of ['socks', 'shoes', 'legs']) if (W[k]) oadd(k);
         if (O.armCut) for (const a of ['down', 'up', 'front', 'back']) oadd(O.armCut.replace('<角度>', a));
         if (!O.bareArms) { for (const a of ['up', 'front', 'back']) oadd('torso_extra_' + a); for (const s of 'RL') { for (const a of ['down', 'up', 'front', 'back']) oadd(`arm_${a}_${s}`); for (const a of ['up', 'front']) oadd(`arm_${a}_${s}_fore`); } }
@@ -874,11 +875,12 @@ async function loadBig() {
     const old = J.items || [], d2items = [];
     for (const [id, G] of Object.entries(cfg)) {
       // 立ちだけの小物（standOnly）は手首の物（5-3 のシュシュは acc_AB）
-      const add = (file, z, x = {}) => { const code = (String(file).match(/^acc_([A-Z]+)$/) || [])[1], sl = x.standOnly ? D2_SLOT.AW : D2_SLOT[code]; if (!sl || !D2[`${G.dir}/${file}`]) return; const iid = `${id}_${code}`; if (d2items.some(q => q.id === iid)) return;
-        d2items.push({ id: iid, name: x.name || old.find(q => q.id === iid)?.name || `${J.chars[id]?.name || G.name || id}の${sl[0]}の小物`, slot: sl[0], ...(x.standOnly ? { standOnly: true } : {}), d2: { owner: id, file, z, head: sl[1], standOnly: !!x.standOnly } }); };
+      const add = (file, z, x = {}) => { const code = (String(file).split('/').pop().match(/^acc_([A-Z]+)$/) || [])[1], sl = x.standOnly ? D2_SLOT.AW : D2_SLOT[code]; if (!sl || !D2[`${G.dir}/${file}`]) return; const iid = x.iid || `${id}_${code}`; if (d2items.some(q => q.id === iid)) return;
+        d2items.push({ id: iid, ...(x.outfit ? { outfit: true } : {}), name: x.name || old.find(q => q.id === iid)?.name || `${J.chars[id]?.name || G.name || id}の${sl[0]}の小物`, slot: sl[0], ...(x.standOnly ? { standOnly: true } : {}), d2: { owner: id, file, z, head: sl[1], standOnly: !!x.standOnly } }); };
       add('acc_AF', D2Z.headItem); if (G.zAB != null) add('acc_AB', G.zAB, { standOnly: G.abStandOnly, name: G.abName }); for (const q of G.acc || []) add(q.file, q.z, q);
+      for (const [w, O] of Object.entries(G.outfits && !Array.isArray(G.outfits) ? G.outfits : {})) for (const q of O.items || []) add(q.file, q.z, { ...q, iid: `${id}_${w}_${q.file.split('_').pop()}`, outfit: true });   // 2着目からの服の小物（宮崎の冬服 H のマフラー）。はじめは付けない
     }
-    J.items = d2items; for (const id of Object.keys(cfg)) if (J.chars[id]) J.chars[id].items = d2items.filter(q => q.d2.owner === id).map(q => q.id); }
+    J.items = d2items; for (const id of Object.keys(cfg)) if (J.chars[id]) J.chars[id].items = d2items.filter(q => q.d2.owner === id && !q.outfit).map(q => q.id); }
   const SC = J.shared?.cheek; if (SC) for (const k of Object.keys(SC.kinds)) files.add(SC.path.replace('{kind}', k));
   J.items = J.items || []; for (const it of J.items) for (const k of ['front', 'back']) if (it[k]) files.add(it[k]);   // 小物・装飾品
   for (const [k, v] of Object.entries(HAIR_EXTRA)) if (!J.hairPresets[k]) J.hairPresets[k] = { line: '#211012', shadow2: v[0], shadow1: v[1], base: v[2], light: v[3], highlight: v[4] };   // 足した髪の色（2026-11-30 くりた「色数もっと増やしたい」）
