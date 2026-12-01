@@ -1,0 +1,62 @@
+{
+ "id": "KnitC",
+ "name": "ニット（赤いフェアアイルのクルーネックニット・ベージュのショートパンツ・黒いタイツ・茶色のレースアップブーツ）",
+ "note": "1-1 の着せ替え服（ニットのコンペ1回目 案 C）。しくみは 1-1 の制服・宮崎の冬服 H と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはセーターの胴1つ（outer。inner なし。すそは外に出す）。バンザイは廃止なので作らない。作り方：research/style/c1_1_wearKnitC/（作業メモ.md）",
+ "parts": {
+  "legs": {
+   "file": "legs",
+   "z": 5,
+   "name": "黒いタイツ"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "ベージュのショートパンツ"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "茶色のレースアップのショートブーツ"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "赤いフェアアイル柄のクルーネックニット（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（宮崎の冬服 H と同じ）"
+ },
+ "sotai_cut_legs": {
+  "file": "sotai_cut_legs",
+  "note": "タイツ（legs）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（宮崎の冬服 H と同じしくみ）"
+ }
+}
