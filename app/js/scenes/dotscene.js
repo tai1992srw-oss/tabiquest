@@ -57,6 +57,8 @@ const SPRITE = `void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; vec
 const GULL = `void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; vec2 s=px; if(uWet>.5) s.x=uSize.x-1.-s.x;
   vec4 t=texture2D(tIdx,(vec2(s.x+uOff.x*uSize.x,s.y)+.5)/vec2(uSize.x*2.,uSize.y)*vec2(1.,-1.)+vec2(0.,1.)); if(t.a<.5) discard; gl_FragColor=vec4(pal(t.r),1.); }`;
 
+// 季節の花の層（2026-12-01、生駒高原）：景色と同じずれで重ねる
+const OVL = `void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; if(hidden(px)) discard; vec2 s=px-uOff; vec4 t=smp(s); if(t.a<.5) discard; gl_FragColor=vec4(pal(t.r),1.); }`;
 // 霧・雲海（2026-12-01、宮崎）：Codex が昼の絵に霧を足した絵との差から作った層（make_haze.py）。R＝色番号、G＝こさ。uAmt＝全体のこさ（その場で濃くなったり薄くなったりする）
 const HAZE = `uniform float uAmt; void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; if(hidden(px)) discard; vec2 s=px-uOff; vec4 t=smp(s); if(t.a<.5) discard;
   float a=t.g*uAmt*(.8+.2*sin(s.x*.05+s.y*.03+uF*.02)); if(a<.02) discard; gl_FragColor=vec4(pal(t.r),a); }`;
@@ -89,6 +91,7 @@ export async function buildDot(cfg) {
   if (D.sprites?.boat) names.push('boat');
   if (D.sprites?.gull) names.push('gulls');
   if (D.haze) names.push('haze');
+  for (const n of Object.keys(D.ov || {})) names.push('ov_' + n);   // 季節の花の層（生駒高原の花畑）
   const MV = Object.keys(D.sprites || {}).filter(n => n !== 'boat' && n !== 'gull');
   for (const n of MV) names.push('sp_' + n);
   const tex = await loadTextures(base, names);
@@ -111,6 +114,7 @@ export async function buildDot(cfg) {
     me.material.needsUpdate = true; u.tIdx.value = tex['sp_' + n]; me.visible = false; return me; }) }));
   const haze = D.haze && cfg.haze ? makeLayer(scene, 1.5, HAZE) : null;   // cfg.haze：{ times:[時間帯], seasons:[季節], per:濃さが1回りするコマ数, lo・hi:こさのはば, drift:横に流れる幅（マス）, dper }
   if (haze) { haze.material.uniforms.tIdx.value = tex.haze; haze.material.uniforms.uAmt = { value: 0 }; haze.material.needsUpdate = true; }
+  const ovs = Object.keys(D.ov || {}).map(n => { const m = makeLayer(scene, 1.2, OVL); m.material.uniforms.tIdx.value = tex['ov_' + n]; m.userData.ov = n; return m; });   // D.ov：{ 名前: [季節...] }。その季節の昼・朝・夕方だけ重ねる
   const planes = cfg.planes ? [makeLayer(scene, .6, PLANE, 2, 1)] : [];
   const goAt = f => !cfg.signal || (f % cfg.signal.cycle >= cfg.signal.go[0] && f % cfg.signal.cycle < cfg.signal.go[1]);
   const ch = makeChara(scene, D.chara, 0x1a2a44, .35, D.charaFrames || 1, D.charaBlink || 0, D.charaPoseIds); ch.chara.material.uniforms.tIdx.value = tex.chara;
@@ -164,6 +168,7 @@ export async function buildDot(cfg) {
       self.smoke = cfg.smoke && st.weather !== 'rain' ? cfg.smoke : null;
       self.fume = cfg.fume && st.weather !== 'rain' ? cfg.fume : null;
       self.bubbles = cfg.bubbles || null;
+      for (const m of ovs) { m.visible = D.ov[m.userData.ov].includes(st.season) && v === 'day'; if (m.visible) setPal(m, palTex(D.pal['ov_' + m.userData.ov], sc)); }
       if (haze) { const h = cfg.haze; self.hazeOn = (!h.times || h.times.includes(st.time)) && (!h.seasons || h.seasons.includes(st.season)) && st.weather !== 'rain' && st.weather !== 'snow'; haze.visible = self.hazeOn; setPal(haze, palTex(D.pal.haze, c => tint(c, tw))); }
       for (const m of movers) m.meshes.forEach((me, i) => setPal(me, palTex(D.pal['sp_' + m.sprites[i]], c => tint(c, tw))));
       for (const m of [scn, front]) m.material.uniforms.uSway.value = cfg.sway && (cfg.swayAll || st.season !== 'winter') && st.weather !== 'snow' && v === 'day' ? 1 : 0;   // swayAll：一年じゅう葉のある木（ヤシ・松）は冬もゆれる
@@ -193,6 +198,7 @@ export async function buildDot(cfg) {
         g.material.uniforms.uWet.value = right ? 0 : 1;
         g.material.uniforms.uOff.value.set(Math.floor(f / 3 + i) % 8 < 6 ? Math.floor(f / 3 + i) % 2 : 1, 0);
       });
+      for (const m of ovs) m.material.uniforms.uOff.value.set(off(P[1]), 0);
       if (haze && self.hazeOn) { const h = cfg.haze, ph = rm ? 1 : Math.sin(f / (h.per || 240) * 6.2832); haze.material.uniforms.uAmt.value = (h.lo ?? .45) + ((h.hi ?? 1) - (h.lo ?? .45)) * (ph * .5 + .5);
         haze.material.uniforms.uOff.value.set(off(P[1]) + (h.drift && !rm ? Math.round(Math.sin(f / (h.dper || 600) * 6.2832) * h.drift) : 0), 0); haze.material.uniforms.uF.value = rm ? 0 : f; }
       // 信号と、道や線にそって動く物
