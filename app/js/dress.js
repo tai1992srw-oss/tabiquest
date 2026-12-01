@@ -3,7 +3,7 @@
 //   見た目（look）と、絵の組み立ては chara2.js。絵は描き足さない
 //   輪郭を替えると、バランスはその輪郭のプリセットになる（そこから自由に動かせる）
 import { settings, saveSettings } from './store.js';
-import { loadParts, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
+import { compose, loadParts, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
 import { esc, toast } from './ui.js';
 
 const ICON = { rin: '◯', eye: '◉', brow: '⌒', mouth: '◡', cheek: '❀', hairF: '✂', hairB: '≋', wear: '♥' };
@@ -34,7 +34,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
   root.innerHTML = `
     <div class="du-top"><button class="du-x" data-a="cancel" aria-label="やめてとじる">×</button><div class="du-ttl"><b>${esc(title)}</b>${note ? `<small>${esc(note)}</small>` : ''}</div><button class="du-ok" data-a="save">決定</button></div>
     <div class="du-stage"><canvas class="du-chara" aria-label="いまの見た目"></canvas>
-      <div class="du-tools"><button data-a="undo" disabled>1つ戻す</button>${home ? '<button data-a="home">ホームに合わせる</button>' : ''}<button data-a="zoom" aria-pressed="false">全身</button><button data-a="face" aria-pressed="false">顔をつくる</button></div></div>
+      <div class="du-tools"><button data-a="undo" disabled>1つ戻す</button>${home ? '<button data-a="home">ホームに合わせる</button>' : ''}<button data-a="zoom" aria-pressed="false">全身</button><button data-a="face" aria-pressed="false">顔をつくる</button><button data-a="cpanel" aria-pressed="false" hidden>色</button></div><div class="du-cpanel" hidden></div></div>
     <div class="du-panel">
       <div class="du-tabs" role="tablist"></div>
       <div class="du-body"><p class="du-load">読みこみ中…</p></div>
@@ -52,7 +52,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     const z = Math.max(.5, Math.floor(Math.min((stage.clientHeight - 20) / crop[3], (stage.clientWidth - 16) / crop[2]) * 2) / 2);
     drawLook(cv, P, L, kind); cv.style.width = crop[2] * z + 'px'; cv.style.height = crop[3] * z + 'px';
   };
-  const change = (fn, keep = true) => { if (keep) { hist.push(clone(L)); if (hist.length > 40) hist.shift(); } fn(L); root.querySelector('[data-a=undo]').disabled = !hist.length; const sw = syncTabs(); paint(); renderBody(sw); onChange?.(clone(L)); };
+  const change = (fn, keep = true) => { if (keep) { hist.push(clone(L)); if (hist.length > 40) hist.shift(); } fn(L); root.querySelector('[data-a=undo]').disabled = !hist.length; const sw = syncTabs(); paint(); renderBody(sw); cpanel(); onChange?.(clone(L)); };
   const coords = () => (settings.chara2Coords || []).filter(c => c.look?.rin || c.look?.big);
   // 下の一覧を描く。full＝タブを切りかえたとき（絵から作り直す）。そうでなければ、えらんだ印と数字だけ直す
   function renderBody(full = true) {
@@ -61,13 +61,11 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
       const f = wf, G = bigWearGroups(P, L.big, f), genres = G.main.map(([g]) => g).filter(Boolean), item = ([k, n]) => `<button class="du-item" data-w15="${esc(k)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`;   // 1-1 の服はジャンルごと、ほかのキャラの服は下にたたむ（2026-12-01）
       if (wg && !genres.includes(wg)) wg = '';
       const open = wc ?? G.chara.some(([k]) => bigWearOn(P, L, f, k));
-      const mainHtml = (f === 'set' ? [] : [['', [['', 'なし']]]]).concat(G.main).filter(([g]) => !wg || !g || g === wg).map(([g, l]) => `${g && !wg ? `<div class="du-gh">${esc(g)}</div>` : ''}<div class="du-grid body">${l.map(item).join('')}</div>`).join('');
+      const mainHtml = G.main.filter(([g]) => !wg || !g || g === wg).map(([g, l]) => `${g && !wg ? `<div class="du-gh">${esc(g)}</div>` : ''}<div class="du-grid body">${l.map(item).join('')}</div>`).join('');
       const charaHtml = G.chara.length ? `<button class="du-fold" data-a="wfold" aria-expanded="${open}"><b>${open ? '▾' : '▸'} キャラの服</b><span>${G.chara.length}${f === 'set' ? '着' : 'こ'}</span></button>${open ? `<div class="du-grid body">${G.chara.map(item).join('')}</div>` : ''}` : '';
-      if (full) body.innerHTML = `<div class="du-chips">${[['set', 'セット'], ...WEAR15_PARTS.filter(([k]) => bigParts(P, k).length)].map(([k, n]) => `<button data-wf="${k}" aria-pressed="${k === f}">${n}</button>`).join('')}</div><div class="du-shape"><button data-a="tuck15"></button></div>${f === 'set' || f === 'top' ? swatches('top') : ''}${f === 'set' || f === 'bottom' ? swatches('bottom') : ''}${sliders([['bw15', 'ボトムスのはば', 0, BW15_MAX, '中に入れたトップスが横から出るときに広げる']])}${genres.length ? `<div class="du-chips du-genre">${[['', 'すべて'], ...genres.map(g => [g, g])].map(([k, n]) => `<button data-wg="${esc(k)}" aria-pressed="${k === wg}">${esc(n)}</button>`).join('')}</div>` : ''}${mainHtml}${charaHtml}`;
-      markColors('top'); markColors('bottom');   // 服の色（トップス・ボトムス。いちばん多い色だけかわる）
-      setSliders(); body.querySelectorAll('.du-sl[data-k=bw15] button, .du-sl[data-k=bw15] input').forEach(e => { e.disabled = !(L.w15 === 'parts' && L.p15?.bottom); });
-      const tb = body.querySelector('[data-a=tuck15]'); if (tb) { const ok = L.w15 === 'parts' && L.p15?.top && L.p15?.bottom; tb.disabled = !ok; tb.setAttribute('aria-pressed', String(!!L.tuck15)); tb.textContent = L.tuck15 ? 'トップス：中に入れている（押すと外に出す）' : 'トップス：外に出している（押すと中に入れる）'; }
-      body.querySelectorAll('[data-w15]').forEach(b => { const v = b.dataset.w15; b.setAttribute('aria-pressed', String(bigWearOn(P, L, f, v))); const t = clone(L); bigPickWear(P, t, f, v); drawLook(b.querySelector('canvas'), P, fixLook(P, t), 'body'); });
+      if (full) body.innerHTML = `<div class="du-chips">${[['set', 'セット'], ...WEAR15_PARTS.filter(([k]) => bigParts(P, k).length)].map(([k, n]) => `<button data-wf="${k}" aria-pressed="${k === f}">${n}</button>`).join('')}</div>${genres.length ? `<div class="du-chips du-genre">${[['', 'すべて'], ...genres.map(g => [g, g])].map(([k, n]) => `<button data-wg="${esc(k)}" aria-pressed="${k === wg}">${esc(n)}</button>`).join('')}</div>` : ''}${mainHtml}${charaHtml}`;
+      cpanel();   // 服の色・トップスを中に入れる・ボトムスのはば は、上のキャラの横の「色」の板（2026-12-01 くりた「服の色設定、一番上にあると邪魔」→ 案A）
+      body.querySelectorAll('[data-w15]').forEach(b => { const v = b.dataset.w15; b.setAttribute('aria-pressed', String(bigWearOn(P, L, f, v))); if (!full) return; const t = f === 'set' ? clone(L) : { big: L.big, w15: 'parts', p15: v ? { [f]: v } : {} }; if (f === 'set') bigPickWear(P, t, f, v); delete t.colors; wearThumb(b, t); });   // 服の一覧は服だけの絵（2026-12-01 くりた「服一覧、キャラクターいらない」）
     } else if (tab.kind === 'h15') {   // b版の髪：髪型（みんなの髪）と、髪の色（プリセット）
       if (full) body.innerHTML = `<div class="du-colors"><span class="du-lab">髪の色</span><div class="du-sws"><button class="du-sw none" data-h15="" aria-label="髪の色を元の色に">元</button>${bigHairs(P).map(([k, c]) => `<button class="du-sw" data-h15="${esc(k)}" style="background:${c}" aria-label="${esc(k)}" title="${esc(k)}"></button>`).join('')}</div></div>${bigHairCats(P).length ? `<div class="du-chips">${[['', 'キャラの髪'], ...bigHairCats(P)].map(([k, n]) => `<button data-hc="${k}" aria-pressed="${k === hc}">${esc(n)}</button>`).join('')}</div>` : ''}<div class="du-grid face">${(hc ? bigHairCatalog(P, hc).map(([c, no, n]) => [c, `${no} ${n}`]) : bigHairStyles(P)).map(([c, n]) => `<button class="du-item" data-hs15="${c}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`).join('')}</div>`;   // 髪型カタログ（2026-12-01）：カテゴリで絞りこむ。名前の前に番号（B-01 など）
       if (full) body.insertAdjacentHTML('beforeend', swatches('brow'));   // まゆの色（2026-12-01）
@@ -112,8 +110,24 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     }
   }
   // 色の列：元の色・候補・自由にえらぶ
+  // 服だけの絵：体・頭をぬいて組み、服のあるはんいだけを切りぬいてカードいっぱいに。なにもない（服なし・なし）ときは ✕
+  const wearThumb = (b, t) => { const cv = b.querySelector('canvas'); let im = null; try { im = compose(P, { ...fixLook(P, t), wearOnly: true }); } catch { im = null; }
+    const s = document.createElement('canvas'), q = 8; if (im) { s.width = Math.ceil(im.width / q); s.height = Math.ceil(im.height / q); s.getContext('2d').drawImage(im, 0, 0, s.width, s.height); }
+    let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1; if (im) { const d = s.getContext('2d').getImageData(0, 0, s.width, s.height).data; for (let y = 0; y < s.height; y++) for (let x = 0; x < s.width; x++) if (d[(y * s.width + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+    b.classList.toggle('wnone', x1 < 0); if (x1 < 0) { cv.width = cv.height = 1; return; }
+    const sx = Math.max(0, (x0 - 1) * q), sy = Math.max(0, (y0 - 1) * q), sw = Math.min(im.width - sx, (x1 - x0 + 3) * q), sh = Math.min(im.height - sy, (y1 - y0 + 3) * q), k = im.d2 || 1;
+    cv.width = Math.round(sw / k); cv.height = Math.round(sh / k); const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height); };
+  // 色の板（上のキャラの横の「色」）：服の色・トップスを中に入れる・ボトムスのはば
+  const cpEl = root.querySelector('.du-cpanel'), cpBtn = root.querySelector('[data-a=cpanel]'); let cpOpen = false;
+  const cpanel = (build = false) => { const on = !!L?.big && !faceMode; cpBtn.hidden = !on; if (!on) cpOpen = false; cpBtn.setAttribute('aria-pressed', String(cpOpen)); cpEl.hidden = !cpOpen; if (!cpOpen) return;
+    if (build || !cpEl.firstChild) cpEl.innerHTML = `${swatches('top')}${swatches('bottom')}<div class="du-shape"><button data-a="tuck15"></button></div>${sliders([['bw15', 'ボトムスのはば', 0, BW15_MAX, '中に入れたトップスが横から出るときに広げる']])}`;
+    markColors('top'); markColors('bottom'); setSliders();
+    const hasT = L.w15 === 'parts' && L.p15?.top, hasB = L.w15 === 'parts' && L.p15?.bottom;
+    cpEl.querySelectorAll('.du-colors[data-k=top] button, .du-colors[data-k=top] input').forEach(e => { e.disabled = !hasT; }); cpEl.querySelectorAll('.du-colors[data-k=bottom] button, .du-colors[data-k=bottom] input').forEach(e => { e.disabled = !hasB; });
+    cpEl.querySelectorAll('.du-sl[data-k=bw15] button, .du-sl[data-k=bw15] input').forEach(e => { e.disabled = !hasB; });
+    const tb = cpEl.querySelector('[data-a=tuck15]'); if (tb) { const ok = hasT && hasB; tb.disabled = !ok; tb.setAttribute('aria-pressed', String(!!L.tuck15)); tb.textContent = L.tuck15 ? 'トップス：中に入れている（押すと外に出す）' : 'トップス：外に出している（押すと中に入れる）'; } };
   const swatches = k => `<div class="du-colors" data-k="${k}"><span class="du-lab">${COLORS[k].name}</span><div class="du-sws"><button class="du-sw none" data-c="" aria-label="${COLORS[k].name}を元の色に">元</button>${COLORS[k].list.map(h => `<button class="du-sw" data-c="${h}" style="background:${h}" aria-label="${h}"></button>`).join('')}<label class="du-sw pick" aria-label="${COLORS[k].name}を自由にえらぶ"><input type="color" value="${COLORS[k].list[0]}"><span>＋</span></label></div></div>`;
-  const markColors = k => { const cur = L.colors?.[k] || '', box = body.querySelector(`.du-colors[data-k="${k}"]`); if (!box) return; let hit = false;
+  const markColors = k => { const cur = L.colors?.[k] || '', box = root.querySelector(`.du-colors[data-k="${k}"]`); if (!box) return; let hit = false;
     box.querySelectorAll('button.du-sw').forEach(b => { const on = b.dataset.c.toLowerCase() === cur.toLowerCase(); hit = hit || on; b.setAttribute('aria-pressed', String(on)); });
     const pk = box.querySelector('.pick'); pk.classList.toggle('on', !!cur && !hit); pk.style.background = cur && !hit ? cur : ''; if (cur) pk.querySelector('input').value = cur; };
   const setColor = (x, k, hex) => { const c = { ...(x.colors || {}) }; if (hex) c[k] = hex; else delete c[k]; if (Object.keys(c).length) x.colors = c; else delete x.colors; };
@@ -122,7 +136,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
   // スライダーの値：b版は髪の調整（look.hv15）、前の版は look.v
   const vGet = (x, k) => (k === 'bw15' ? +(x.bw15 || 0) : x.big ? +(x.hv15?.[k] || 0) : x.v[k]);
   const vSet = (x, k, n) => { if (k === 'bw15') { if (n > 0) x.bw15 = n; else delete x.bw15; return; } if (!x.big) { x.v[k] = n; return; } const h = { ...(x.hv15 || {}) }; if (n) h[k] = n; else delete h[k]; if (Object.keys(h).length) x.hv15 = h; else delete x.hv15; };
-  const setSliders = () => body.querySelectorAll('.du-sl').forEach(s => { s.querySelector('input').value = vGet(L, s.dataset.k); s.querySelector('output').textContent = sg(vGet(L, s.dataset.k)); });
+  const setSliders = () => root.querySelectorAll('.du-sl').forEach(s => { s.querySelector('input').value = vGet(L, s.dataset.k); s.querySelector('output').textContent = sg(vGet(L, s.dataset.k)); });
   // 部品を替える。輪郭を替えたら、バランスをその輪郭のプリセットにする
   const pick = (t, k, c) => { if (k === 'hair') { t.hairF = c; t.hairB = c; } else t[k] = c; if (k === 'rin') t.v = presetOf(P, c, t.v); };
   const cur = (t, k) => (k === 'hair' ? (t.hairF === t.hairB ? t.hairF : null) : t[k]);   // 前髪と後ろ髪がちがう見た目（前に残した物）は、どれにも印を付けない
@@ -153,11 +167,12 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     else if (b.dataset.coord !== undefined) { const c = coords()[+b.dataset.coord]; if (c) { change(x => { for (const k of Object.keys(x)) delete x[k]; Object.assign(x, fixLook(P, c.look)); }); renderBody(); } }
     else if (b.dataset.del !== undefined) { const cs = coords().slice(), c = cs[+b.dataset.del]; if (c && confirm(`「${c.name}」を消しますか？`)) { cs.splice(+b.dataset.del, 1); settings.chara2Coords = cs; saveSettings(); renderBody(); } }
     else if (a === 'addcoord') { const cs = coords().slice(), name = (prompt('コーデの名前', `コーデ${cs.length + 1}`) || '').trim().slice(0, 12); if (!name) return; cs.push({ name, look: clone(L) }); settings.chara2Coords = cs; saveSettings(); renderBody(); toast(`「${name}」を残しました`); }
-    else if (a === 'undo') { const p = hist.pop(); if (p) { L = p; b.disabled = !hist.length; syncTabs(); paint(); renderBody(); onChange?.(clone(L)); } }
+    else if (a === 'undo') { const p = hist.pop(); if (p) { L = p; b.disabled = !hist.length; syncTabs(); paint(); renderBody(); cpanel(); onChange?.(clone(L)); } }
     else if (a === 'home' && homeL) { if (!same(L, homeL)) { change(x => { for (const k of Object.keys(x)) delete x[k]; Object.assign(x, clone(homeL)); }); renderBody(); } }
     else if (a === 'face') {   // 「顔をつくる」の入り切り：下のタブを、顔の部品とバランスに切りかえる
-      faceMode = !faceMode; syncTabs(); tab = TABS[0]; renderTabs(); b.setAttribute('aria-pressed', String(faceMode)); b.textContent = faceMode ? 'お着替えにもどる' : '顔をつくる'; paint(); renderBody();
+      faceMode = !faceMode; syncTabs(); tab = TABS[0]; renderTabs(); b.setAttribute('aria-pressed', String(faceMode)); b.textContent = faceMode ? 'お着替えにもどる' : '顔をつくる'; paint(); renderBody(); cpanel();
     }
+    else if (a === 'cpanel') { cpOpen = !cpOpen; cpanel(true); }
     else if (a === 'zoom') { whole = !whole; b.setAttribute('aria-pressed', String(whole)); paint(); }
     else if (a === 'save') { onSave?.(clone(L)); close(); }
     else if (a === 'cancel') { if (!same(L, first)) { if (!confirm('えらんだお着替えをやめて、とじますか？')) return; onChange?.(clone(first)); } close(); }
@@ -170,8 +185,18 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     const s = e.target.closest('.du-sl'); if (!s) return; if (!sliding) sliding = clone(L); vSet(L, s.dataset.k, +e.target.value); s.querySelector('output').textContent = sg(+e.target.value); paint(); onChange?.(clone(L));
   });
   root.addEventListener('change', e => { if (!(e.target.closest('.du-sl') || e.target.type === 'color') || !sliding) return; hist.push(sliding); sliding = null; root.querySelector('[data-a=undo]').disabled = false; renderBody(false); });
+  // 上のキャラをピンチでズーム（2026-12-01 くりた「ピンチでズームできた方がうれしい 回転はいらない」）：2本指で大きく・小さく（1〜4倍）、大きいときは1本指でうごかす、2回たたくと元に。パソコンは ctrl＋ホイール
+  let zs = 1, zx = 0, zy = 0, pinch = null, lastTap = 0; const pts = new Map();
+  const applyZ = () => { if (zs <= 1.001) { zs = 1; zx = zy = 0; } const mx = (cv.offsetWidth * (zs - 1)) / 2 + 20, my = (cv.offsetHeight * (zs - 1)) / 2 + 20; zx = Math.max(-mx, Math.min(mx, zx)); zy = Math.max(-my, Math.min(my, zy)); cv.style.transform = zs === 1 ? '' : `translate(${zx}px,${zy}px) scale(${zs})`; };
+  const pd = () => { const [p1, p2] = [...pts.values()]; return Math.hypot(p1.x - p2.x, p1.y - p2.y) || 1; };
+  stage.addEventListener('pointerdown', e => { if (e.target.closest('button,.du-cpanel,input,label')) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { stage.setPointerCapture(e.pointerId); } catch {}
+    if (pts.size === 2) pinch = { d: pd(), s: zs }; else if (pts.size === 1) { const now = Date.now(); if (now - lastTap < 300) { zs = 1; applyZ(); lastTap = 0; } else lastTap = now; } });
+  stage.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (pinch && pts.size === 2) { zs = Math.max(1, Math.min(4, pinch.s * pd() / pinch.d)); applyZ(); } else if (pts.size === 1 && zs > 1) { zx += dx; zy += dy; applyZ(); } });
+  const pu = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; }; stage.addEventListener('pointerup', pu); stage.addEventListener('pointercancel', pu);
+  stage.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); zs = Math.max(1, Math.min(4, zs * Math.exp(-e.deltaY * .01))); applyZ(); }, { passive: false });
   addEventListener('resize', paint); document.addEventListener('keydown', onKey);
-  loadParts().then(v => { P = v; L = fixLook(P, look); first = clone(L); homeL = home ? fixLook(P, home) : null; syncTabs(); paint(); renderBody(); }).catch(() => { body.innerHTML = '<p class="du-load">キャラの絵を読みこめませんでした</p>'; });
+  loadParts().then(v => { P = v; L = fixLook(P, look); first = clone(L); homeL = home ? fixLook(P, home) : null; syncTabs(); paint(); renderBody(); cpanel(); }).catch(() => { body.innerHTML = '<p class="du-load">キャラの絵を読みこめませんでした</p>'; });
   root.querySelector('.du-ok').focus({ preventScroll: true });
   return close;
 }
