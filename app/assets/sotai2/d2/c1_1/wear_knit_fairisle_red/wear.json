@@ -71,5 +71,8 @@
  "genre": "knit",
  "seasons": [
   "冬"
- ]
+ ],
+ "colorMode": {
+  "top": "hue"
+ }
 }
