@@ -1,0 +1,74 @@
+{
+ "id": "miyazakiH",
+ "name": "宮崎の冬服（チャコールグレーのダウンコート・白いマフラー・白い厚手のタイツ・黒いショートブーツ）",
+ "parts": {
+  "legs": {
+   "file": "legs",
+   "z": 5,
+   "name": "白い厚手のタイツ"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒いショートブーツ"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "チャコールグレーのダウンコート（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9
+  },
+  "acc_AN": {
+   "file": "acc_AN",
+   "z": 9.1,
+   "name": "白いマフラー（首の小物）"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "banzai": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（タイツの外に1〜2マス出る素体の脚・ブーツの横の足。立ちだけだと、ほかのポーズで脚のふちに肌のすじが出る）"
+ },
+ "banzai": {
+  "note": "立ちの胴（outer と同じ絵の outer_banzai）＋広げたうで",
+  "outer": {
+   "file": "outer_banzai",
+   "z": 9
+  },
+  "arms": {
+   "file": "arm_banzai_<R|L>",
+   "z": 16
+  },
+  "sotai_cut": {
+   "file": "sotai_cut"
+  }
+ },
+ "noBottom": true,
+ "noteBottom": "スカート・パンツなし。コートがひざ下まであり、タイツがこしまで（ショーツの上のはし約3マスはタイツより上だが、コートでかくれる）"
+}
