@@ -28,6 +28,8 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 //   title・note：上に出す言葉。onChange(look)：えらぶたび。onSave(look)：決定。onClose()：とじたとき（決定でも取り消しでも）
 // 服だけの絵（一覧の小さな絵）は、一度作ったら覚えておく（2026-12-02 くりた「お着替えにはいるの動作重いね」：開くたびに37着ぶん作り直して、約5秒かかっていた）
 const WEAR_THUMBS = new Map();
+// 髪・小物の一覧も、その物だけの絵にする（2026-12-03 くりた「一覧は髪だけとか服だけとかの一番軽いサムネイルに。重ね合わせるのは上の自分のキャラだけでいい」）
+const PART_THUMBS = new Map();
 export function openDress({ look, home = null, title = 'お着替え', note = '', onChange, onSave, onClose } = {}) {
   document.querySelector('.dressup')?.remove();
   let wf = 'set';   // 服の絞りこみ
@@ -85,13 +87,13 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
       if (full) body.insertAdjacentHTML('beforeend', `<p class="du-hint">髪は、頭の大きさに合わせて置きます。合わないときは、ここで直せます（±0＝頭に合わせた所）</p>${sliders(HAIR15_VALS)}<div class="du-shape"><button data-a="hair15_0">髪の大きさと位置をもどす</button></div>`);
       setSliders();
       body.querySelectorAll('[data-h15]').forEach(b => b.setAttribute('aria-pressed', String((L.h15 || '') === b.dataset.h15))); markColors('brow');
-      body.querySelectorAll('[data-hs15]').forEach(b => { const c = b.dataset.hs15; b.setAttribute('aria-pressed', String((L.hair15 || L.big) === c)); const t = fixLook(P, { ...L, hair15: c }); whenReady(t, () => drawLook(b.querySelector('canvas'), P, t, 'face'), b); });
+      body.querySelectorAll('[data-hs15]').forEach(b => { const c = b.dataset.hs15; b.setAttribute('aria-pressed', String((L.hair15 || L.big) === c)); partThumb(b, hairKeys(c), 'h|' + c); });
     } else if (tab.kind === 'items15') {   // b版の小物・装飾品：押すと付ける・はずす
       if (full) { const its = bigItems(P).filter(q => !q[3] || hasItem('r_' + q[3])), slots = [...new Set(its.map(q => q[2]))], cell = ([id, n]) => `<button class="du-item" data-it15="${esc(id)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`;   // 付ける場所ごとに分ける（2026-12-01 くりた「小物はつける場所によってカテゴリ分け」）
         body.innerHTML = `<p class="du-hint">押すと付けたり、はずしたりできます。同じ所に付く物は入れかわります</p><div class="du-grid face"><button class="du-item" data-it15=""><canvas></canvas><span class="du-nm">ぜんぶはずす</span></button></div>`
           + slots.map(sl => `${sl ? `<p class="du-lab du-slot">${esc(sl)}</p>` : ''}${sl === '頭' ? '<div class="du-hatadj" data-kind="hat"></div>' : sl === '顔' ? '<div class="du-hatadj" data-kind="glasses"></div>' : ''}<div class="du-grid ${sl === '頭' || sl === '顔' ? 'face' : 'body'}">${its.filter(q => q[2] === sl).map(cell).join('')}</div>`).join(''); }
       hatAdjUi();   // 帽子の位置と大きさ（かぶっているときだけ。たためる）
-      const on15 = itemsOn15(P, L); body.querySelectorAll('[data-it15]').forEach(b => { const id = b.dataset.it15, on = id ? on15.includes(id) : !on15.length; b.setAttribute('aria-pressed', String(on)); const t = clone(L); if (id) { if (!on) toggleItem15(P, t, id); } else t.items15 = []; whenReady(t, () => drawLook(b.querySelector('canvas'), P, t, b.closest('.du-grid')?.classList.contains('body') ? 'body' : 'face'), b); });
+      const on15 = itemsOn15(P, L); body.querySelectorAll('[data-it15]').forEach(b => { const id = b.dataset.it15, on = id ? on15.includes(id) : !on15.length; b.setAttribute('aria-pressed', String(on)); const t = clone(L); if (id) { if (!on) toggleItem15(P, t, id); } else t.items15 = []; if (id) partThumb(b, itemKeys(id), 'i|' + id); else whenReady(t, () => drawLook(b.querySelector('canvas'), P, t, 'face'), b); });
     } else if (tab.kind === 'eyes15') {   // 目の種類：えらぶと、どの表情もその目の顔になる（look.eyes）
       if (full) body.innerHTML = `<p class="du-hint">目の形をえらびます。表情はみんな、えらんだ目の顔になります</p><div class="du-grid face">${eyesOf(P, L.big).map(([id, n]) => `<button class="du-item" data-eye="${esc(id)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`).join('')}</div>`;
       body.querySelectorAll('[data-eye]').forEach(b => { const id = b.dataset.eye; b.setAttribute('aria-pressed', String((L.eyes || '') === id)); const t = clone(L); if (id) t.eyes = id; else delete t.eyes; whenReady(t, () => drawLook(b.querySelector('canvas'), P, t, 'face'), b); });
@@ -136,6 +138,17 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
   // 色の列：元の色・候補・自由にえらぶ
   // 服だけの絵：体・頭をぬいて組み、服のあるはんいだけを切りぬいてカードいっぱいに。なにもない（服なし・なし）ときは ✕
   let thumbRun = 0, fullReady = false;
+  // その物だけの絵：髪（後ろ髪・前髪・結び目）や小物の絵を重ねて、絵のある所だけを切りぬく。キャラとは重ねない
+  const hairKeys = c => { const D2 = P.big?.D2, h = D2?.hairs?.[c]; if (h) return [`${h.dir}/hair_back`, `${h.dir}/hair_front`, ...(h.ties || []).map(n => `${h.dir}/${n}`)]; const g = D2?.cfg?.[c]; return g ? [`${g.dir}/hair_back`, `${g.dir}/hair_front`] : []; };
+  const itemKeys = id => { const q = P.big.J.items.find(x => x.id === id)?.d2; if (!q) return []; if (q.catalog) return [q.file]; const g = P.big.D2?.cfg?.[q.owner]; return g ? [`${g.dir}/${q.file}`] : []; };
+  const showThumb = (b, c) => { const cv = b.querySelector('canvas'); b.classList.toggle('wnone', !c); if (!c) { cv.width = cv.height = 1; return; } cv.width = c.width; cv.height = c.height; const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(c, 0, 0); };
+  const partThumb = (b, keys, ck) => { if (PART_THUMBS.has(ck)) return showThumb(b, PART_THUMBS.get(ck)); const D2 = P.big?.D2; if (!D2) return; const ks = keys.filter(k => D2._names.has(k));
+    D2._load(ks.filter(k => !D2._loaded.has(k))).then(() => { const ims = ks.map(k => D2[k]).filter(im => im && im.width); if (!ims.length) { PART_THUMBS.set(ck, null); if (b.isConnected) showThumb(b, null); return; }
+      const W = ims[0].width, H = ims[0].height, a = document.createElement('canvas'); a.width = W; a.height = H; const ag = a.getContext('2d', { willReadFrequently: true }); for (const im of ims) ag.drawImage(im, 0, 0);
+      const d = ag.getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = -1, y1 = -1; for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (d[(y * W + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      if (x1 < 0) { PART_THUMBS.set(ck, null); if (b.isConnected) showThumb(b, null); return; }
+      x0 = Math.max(0, x0 - 3); y0 = Math.max(0, y0 - 3); x1 = Math.min(W - 1, x1 + 3); y1 = Math.min(H - 1, y1 + 3); const c = document.createElement('canvas'); c.width = x1 - x0 + 1; c.height = y1 - y0 + 1; c.getContext('2d').drawImage(a, x0, y0, c.width, c.height, 0, 0, c.width, c.height);
+      PART_THUMBS.set(ck, c); if (b.isConnected) showThumb(b, c); }).catch(() => { if (b.isConnected) showThumb(b, null); }); };
   const whenReady = (t, fn, b) => { if (fullReady) return fn(); loadLook(P, t).then(() => { if (!b || b.isConnected) fn(); }).catch(() => {}); };   // 絵がそろう前は、その見た目の絵を読んでから描く
   const wearThumb = (b, t, key) => { const cv = b.querySelector('canvas'), hit = key && WEAR_THUMBS.get(key);
     if (hit !== undefined && hit !== false) { b.classList.toggle('wnone', !hit); if (!hit) { cv.width = cv.height = 1; return; } cv.width = hit.width; cv.height = hit.height; const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(hit, 0, 0); return; }
