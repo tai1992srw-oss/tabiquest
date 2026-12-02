@@ -898,10 +898,14 @@ async function loadBig() {
     for (const s of 'RL') { names.add(`sotai/arm_back_${s}`); names.add(`sotai/hand_down_${s}_open`);   // 素体のうでと手（みんな同じ）
       for (const a of ['down', 'up', 'front', 'banzai']) { names.add(`sotai/arm_${a}_${s}_upper`); names.add(`sotai/arm_${a}_${s}_fore`); }
       for (const h of D2_HANDS.up) names.add(`sotai/hand_up_${s}_${h}`); names.add(`sotai/hand_front_${s}_gu`); names.add('sotai/hand_front_RL_coffee'); names.add(`sotai/hand_banzai_${s}_open`); }
+    // JSON はいっせいに読みはじめる（2026-12-02 アンドロイド版：1つずつ読んで13秒かかっていた）
+    const pre = new Map(), fj = u => { if (!pre.has(u)) pre.set(u, fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)); return pre.get(u); };
+    for (const G0 of Object.values(D2C)) { if (G0.manifest) fj(`assets/sotai2/d2/${G0.dir}/manifest.json`); for (const f of G0.outfits || []) fj(`assets/sotai2/d2/${G0.dir}/${f}/wear.json`); }
+    fj('assets/sotai2/d2/hair/catalog.json'); fj('assets/sotai2/d2/acc/catalog.json');
     for (const [id, G0] of Object.entries(D2C)) {
       const G = { ...G0 };
       if (G.manifest) {   // 1-1 など：manifest.json（表情・ほお・手のずらし・服の z）
-        const M = await fetch(`assets/sotai2/d2/${G.dir}/manifest.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (!M) continue;
+        const M = await fj(`assets/sotai2/d2/${G.dir}/manifest.json`); if (!M) continue;
         const W = M.wear?.parts || {}, ho = M.wear?.hands?.handOffset || {};
         Object.assign(G, { banzai: !!(M.wear?.banzai || W.inner?.banzai), zBzArm: M.wear?.banzai ? M.wear.banzai.arms?.z ?? D2Z.fore : M.wear?.arms?.z ?? D2Z.fore, bottomFile: W.pants ? 'pants' : 'skirt', bzInner: typeof W.inner?.banzai === 'string' ? W.inner.banzai : M.wear?.banzai?.inner?.file || (M.wear?.bareArms ? 'inner' : 'inner_banzai'), bareArms: !!M.wear?.bareArms, sotaiArms: !!M.wear?.sotaiArms, sotaiArmsZ: M.wear?.sotaiArmsZ || null, armCut: M.wear?.sotaiArmCut?.file || null, skinDefault: M.skin?.default, sotaiDir: M.wear?.sotaiDir, bareArmsZ: M.wear?.bareArmsZ, zBottom: (W.pants || W.skirt)?.z, bottomBack: (W.pants || W.skirt)?.back, bust: W.inner_bust, faces: M.faces, faceNames: M.faceNames, unique: M.unique, name: M.name, uniqueName: M.uniquePose?.name, shyFor: M.cheek?.shyFor, af: () => true, split: !!(W.inner || W.outer), noInner: !W.inner && !!W.outer, hasOuter: !!W.outer, zAB: W.acc_AB?.z, abStandOnly: !!W.acc_AB?.standOnly, abName: W.acc_AB?.name, acc: M.acc || [], headOffset: M.headOffset, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, tuckDefault: !!W.inner?.tuckDefault,
           zOuter: W.outer?.z ?? D2Z.outer, zExtra: W.outer?.extra_z ?? W.inner?.extra_z, zAN: W.acc_AN?.z, zShoes: W.legwear?.z ?? W.shoes?.z, zSocks: W.socks?.z, shoesFile: W.legwear ? 'legwear' : 'shoes', hoff: Object.fromEntries(Object.entries(ho).map(([k, v]) => [k, [v.dy, v.dx]])), wearName: M.wear?.name, wearLabel: M.wear?.label, genre: M.wear?.genre, colorMode: M.wear?.colorMode || null, colorBase: M.wear?.colorBase || null, partLabels: d2PartInfo(W, 'label'), partGenres: d2PartInfo(W, 'genre'),
@@ -919,7 +923,7 @@ async function loadBig() {
       if (!G.bareArms) for (const s of 'RL') { for (const a of ['down', 'up', 'front', 'back']) add(`arm_${a}_${s}`); for (const a of ['up', 'front']) add(`arm_${a}_${s}_fore`); }
       cfg[id] = G;
       // 2着目からの服（2026-12-01 宮崎の冬服 H）：<子>/<フォルダ>/wear.json（manifest の wear と同じ形）。服の部品だけを読む。番号は '<子>.<wear.json の id>.<部分>'
-      for (const f of G0.outfits || []) { const Wj = await fetch(`assets/sotai2/d2/${G.dir}/${f}/wear.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (!Wj) continue;
+      for (const f of G0.outfits || []) { const Wj = await fj(`assets/sotai2/d2/${G.dir}/${f}/wear.json`); if (!Wj) continue;
         const W = Wj.parts || {}, od = `${G.dir}/${f}`, oid = Wj.id || f, bt = W.skirt || W.pants, oadd = n => names.add(`${od}/${n}`);
         const O = { dir: od, manifest: true, sotaiArms: !!Wj.sotaiArms, sotaiArmsZ: Wj.sotaiArmsZ || null, armCut: Wj.sotaiArmCut?.file || null, bareArms: !!Wj.bareArms, cutAll: !!Wj.sotai_cut?.allPoses, legsCut: W.legs && Wj.sotai_cut_legs?.file || null, pantsCut: W.pants && Wj.sotai_cut_pants?.file || null, socksCut: W.socks && Wj.sotai_cut_socks?.file || null, banzai: false,
           split: !!(W.inner || W.outer), noInner: !W.inner && !!W.outer, hasOuter: !!W.outer, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, zOuter: W.outer?.z ?? D2Z.outer, zExtra: W.outer?.extra_z ?? W.inner?.extra_z, zAN: null,
@@ -933,9 +937,9 @@ async function loadBig() {
         if (!O.bareArms) { for (const a of ['up', 'front', 'back']) oadd('torso_extra_' + a); for (const s of 'RL') { for (const a of ['down', 'up', 'front', 'back']) oadd(`arm_${a}_${s}`); for (const a of ['up', 'front']) oadd(`arm_${a}_${s}_fore`); } }
         (G.outfits = G.outfits && !Array.isArray(G.outfits) ? G.outfits : {})[oid] = O; }
     }
-    const HCat = await fetch('assets/sotai2/d2/hair/catalog.json').then(r => r.ok ? r.json() : null).catch(() => null), hairs = {};   // 髪型カタログ（2026-12-01 くりた「髪型全部つくろう」）：キャラから切りはなした髪型。1-1 の頭の場所（headOffset 0）で作ってある
+    const HCat = await fj('assets/sotai2/d2/hair/catalog.json'), hairs = {};   // 髪型カタログ（2026-12-01 くりた「髪型全部つくろう」）：キャラから切りはなした髪型。1-1 の頭の場所（headOffset 0）で作ってある
     for (const h of HCat?.hairs || []) { const d = `hair/${h.id}`; hairs[h.id] = { ...h, dir: d, headOffset: { dy: 0 }, catalog: true }; for (const n of ['hair_front', 'hair_back', ...(h.ties || [])]) names.add(`${d}/${n}`); }
-    const ACat = await fetch('assets/sotai2/d2/acc/catalog.json').then(r => r.ok ? r.json() : null).catch(() => null), accs = [];   // 小物カタログ（2026-12-02 くりた「カタログを作る」）：キャラからはなした小物。1-1 の場所（headOffset 0）で作ってある。首の小物は体に付くので、どの子もずらさない
+    const ACat = await fj('assets/sotai2/d2/acc/catalog.json'), accs = [];   // 小物カタログ（2026-12-02 くりた「カタログを作る」）：キャラからはなした小物。1-1 の場所（headOffset 0）で作ってある。首の小物は体に付くので、どの子もずらさない
     for (const a of ACat?.items || []) { if (!D2_SLOT[a.slot]) continue; const f = `acc/${a.id}/${a.file || 'acc_' + a.slot}`; accs.push({ ...a, path: f }); names.add(f); }
     // 絵は、いるときに読む（2026-12-02 アンドロイド版で、ホームのキャラが出るまで30秒かかった：14人・髪型97こ・服・小物を、ぜんぶ読み終えてから出していた）。
     //   D2._load(keys)：絵を読んで D2[key] に入れ、そのあとの手当て（頭のずらし・服を着た体・まばたきの帯）をする。同じ絵を2回読まない・2回ずらさない
