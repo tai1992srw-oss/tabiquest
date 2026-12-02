@@ -1,0 +1,74 @@
+{
+ "id": "tee_white_denim",
+ "name": "白いTシャツとデニムのショートパンツ（白い無地のゆったりしたクルーネックの半袖Tシャツ・ブルーのデニムのショートパンツ・白いくつ下・白いスニーカー）",
+ "note": "1-1 の着せ替え服（半袖Tシャツのコンペ1回目 案 A）。しくみは 1-1 の制服・カーキのアノラックと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはTの胴1つ（outer。inner なし。すそは外に出す）。半そでなので、うでの部品は半そでの布だけで、ひじから先は素体のうで。バンザイは廃止なので作らない。作り方：research/style/roster/wear_tee_white_line/（作業メモ.md、線つきの流れ）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "白いくつ下",
+   "label": "白いくつ下",
+   "genre": "short"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "ブルーのデニムのショートパンツ（すそ折り返し）",
+   "label": "デニムのショートパンツ",
+   "genre": "shorts"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "白いスニーカー",
+   "label": "白いスニーカー",
+   "genre": "sneaker"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "白い無地のゆったりしたクルーネックの半袖Tシャツ（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "白いTシャツ"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "半そでの布だけ（肌も手もなし）。上げるは、そでを前腕（z15）より後ろにするため、ぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の arm_front_<s>_fore（z16、y304 から下）には、そでのすその最後の数行（y304〜307）が入っている（そで口の線を前腕より上に出すため）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。半そでなので、消すのはそでの布の下の二の腕だけ（そで口から下のうで・前腕は消さない）"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（アノラックと同じ）。いまは中身が空（消す所 0）"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）を着ているときは、どのポーズでも・トップスがなくても sotai/body からこの絵の不透明な所を消す（くつ下・くつの外に出る素体の足。ニットE と同じしくみ）"
+ },
+ "label": "白いTシャツとデニムのショートパンツ",
+ "genre": "tee",
+ "seasons": [
+  "夏"
+ ]
+}
