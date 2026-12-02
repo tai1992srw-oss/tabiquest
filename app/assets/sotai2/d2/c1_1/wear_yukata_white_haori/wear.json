@@ -1,0 +1,69 @@
+{
+ "id": "yukata_white_haori",
+ "name": "白い浴衣とえんじの羽織（白地に紺の小紋の浴衣・くるぶし丈・えりは右前・紺の帯のリボン結び・前を開けたうすいえんじの旅館の羽織・白い足袋・木の下駄）",
+ "note": "1-1 の着せ替え服（旅館の館内着コンペ 案 B3）。しくみは 紺の浴衣とこげ茶の羽織（wear_yukata_navy_haori）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスは 浴衣（くるぶしまで）＋帯＋羽織の身ごろ の1つの部品（outer。inner・ボトムスなし）。そでは羽織のたもとつき。作り方：research/style/roster/wear_yukata_white_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "白い足袋",
+   "label": "白い足袋",
+   "genre": "short"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "木の下駄（えんじの鼻緒）",
+   "label": "木の下駄",
+   "genre": "sandal"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "白い浴衣とえんじの羽織（胴。浴衣はくるぶし丈・えりは右前・紺の帯のリボン結び・羽織は前を開ける。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "白い浴衣とえんじの羽織",
+   "genre": "wafuku"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "羽織のそで（たもとつき）の布だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down だけ制服（7.9）とちがう：紺の浴衣・キャメルのコート・白いダッフルと同じく 9.5（羽織の前身ごろの上に、立ちの素体の手を出す）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（いまは消す所 0点）"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "足袋（socks）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（足袋の横からはみ出す素体の足と、下駄の台より下〔歯のあいだ〕の素体の足）"
+ },
+ "label": "白い浴衣とえんじの羽織",
+ "genre": "wafuku",
+ "seasons": [
+  "冬"
+ ]
+}
