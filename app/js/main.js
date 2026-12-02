@@ -16,7 +16,7 @@ import { renderHome } from './home.js';
 import { PERSONAS, charaPersona, setCharaPersona, loadSerifu, pick } from './serifu.js';
 import * as photo from './scenes/photo.js';
 
-export const VERSION = '0.10.410';
+export const VERSION = '0.10.411';
 // 名所の絵は、出すときに読む（2026-12-02 アンドロイド版：はじめに98この scenes をぜんぶ読んで、起動が遅かった）
 engine.register('minatomirai', () => import('./scenes/minatomirai.js').then(m => m.build()));
 engine.register('chukagai', () => import('./scenes/chukagai.js').then(m => m.build()));
@@ -363,6 +363,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       const w = reg.installing; w?.addEventListener('statechange', () => { if (w.state === 'activated' && navigator.serviceWorker.controller) { toast('新しい版にしました'); setTimeout(() => location.reload(), 900); } });
     });
   }).catch(() => {});
+  // 起動のたびに、SW に「一覧をくらべて、変わった物だけ消して」と頼む。本体（html・css・js）が変わっていたら、読みなおす（2026-12-02 くりた「変わった所だけ読みこむ」）
+  navigator.serviceWorker?.ready.then(reg => { navigator.serviceWorker.addEventListener('message', e => { if (e.data?.type === 'synced' && e.data.core) { toast('新しい版にしました'); setTimeout(() => location.reload(), 900); } }); (navigator.serviceWorker.controller || reg.active)?.postMessage({ type: 'sync' }); }).catch(() => {});
   // 古い版の保存を消す（2026-12-02 アンドロイド版で 0.10.378〜380 が残っていた。sw.js の activate で消しきれないとき：入れる途中で止まった版や、消したあとに古い SW が書いた物）。
   //   この画面の版より古い物だけ消す（新しい SW の保存は消さない）
   const vnum = v => (v.match(/(\d+)\.(\d+)\.(\d+)/) || []).slice(1).reduce((a, n) => a * 1000 + +n, 0), mine = vnum(VERSION);

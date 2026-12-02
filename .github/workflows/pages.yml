@@ -19,6 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
+      # ファイルの一覧（app/files.json・files.ver）を作る。アプリは、これをくらべて、変わった物だけ読みなおす（2026-12-02）
+      - run: python3 .github/scripts/make_files.py app
       - uses: actions/upload-pages-artifact@v5
         with:
           path: app

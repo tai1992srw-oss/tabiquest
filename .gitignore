@@ -6,3 +6,7 @@
 !/.gitignore
 # アンドロイド版（Capacitor）のもと。Pages には出ない（公開は app/ だけ）
 !/android-app/
+
+# アプリのファイルの一覧は、公開のときに GitHub の上で作る（.github/scripts/make_files.py）
+app/files.json
+app/files.ver
