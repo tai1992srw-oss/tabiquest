@@ -57,5 +57,14 @@ export async function conditionsAt(place, pos) {
   };
 }
 
+// 実写の札（K-14）：位置から、空（天気）と日の出・日の入りを調べる。位置がなければ、空は「不明」
+//   時間帯は、撮ったときに timeAt で出す（実写は、入口で1回調べて、そのあと何枚も撮るため）
+export async function skyAt(pos) {
+  const want = mode() === 'debug' && settings.weather !== 'auto';
+  const w = pos ? await fetchWeather(pos.lat, pos.lng) : null;
+  return { sun: w?.sun || null, weather: want ? settings.weather : w ? weatherOf(w.code) : 'unknown', weatherSrc: want ? 'debug' : w ? `open-meteo:${w.code}` : 'none' };
+}
+export const timeAt = (now, sun) => (mode() === 'debug' && settings.time !== 'auto' ? settings.time : timeOfDay(now, sun));
+
 // 描くときの天気（不明は晴れで描く）
 export const drawWeather = w => (w === 'rain' || w === 'snow' || w === 'cloudy' ? w : 'clear');

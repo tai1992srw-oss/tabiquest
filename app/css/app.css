@@ -504,6 +504,37 @@ ol.tl::before{content:'';position:absolute;left:23px;top:24px;bottom:10px;border
 .tl-card .tm{font:400 11px var(--dot);color:var(--sub)}
 .tl-card b{font:900 15px var(--sans)}
 .tl-card small{font:500 11px var(--sans);color:var(--sub)}
+/* 実写（2026-12-02 ボードの案C＋札3）：カードとカードの間に続けて撮った実写は、1本の帯に横にならべる（多いときは横にすべらせる） */
+.tl-shots{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tl-jz{align-self:flex-start;display:inline-flex;align-items:center;gap:3px;font:900 10px/1.5 var(--sans);color:var(--paper);background:var(--ink);padding:0 7px;border-radius:999px}
+.tl-jz .ic{stroke-width:2.6}
+.tl-strip{display:flex;gap:8px;align-items:flex-start;overflow-x:auto;margin:-2px -16px -8px -8px;padding:2px 16px 14px 8px;scrollbar-width:none}
+.tl-strip::-webkit-scrollbar{display:none}
+.tl-shot{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:0;padding:0;border:0;border-radius:0;background:none;color:var(--ink);text-align:left}
+.tl-shot .ph{position:relative;display:block;height:144px;border-radius:12px;background:var(--paper2);box-shadow:0 6px 14px rgba(40,30,90,.12)}
+.tl-shot .ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px}
+.tl-shot .tm{font:400 11px var(--dot);color:var(--sub);padding:2px 2px 0}
+.tl-shot small{font:500 11px/1.3 var(--sans);color:var(--sub);padding:0 2px}
+/* 札3：名所の中で撮った1枚だけ、写真の角に名所の名前の荷札（時間帯と空は、下の文字） */
+.tl-fuda{position:absolute;left:-6px;bottom:9px;max-width:calc(100% + 2px);box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;background:var(--paper);color:var(--ink);font:900 11px/1.2 var(--sans);padding:5px 9px 5px 7px;border-radius:4px 8px 8px 4px;box-shadow:0 3px 8px rgba(20,19,41,.35);transform:rotate(-4deg);transform-origin:0 100%}
+.tl-fuda i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.tl-fuda span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* 実写の1枚を大きく見る（旅の記録から）：上に日時と×、まん中に写真、下に札と「スマホに保存」「消す」 */
+.viewer.shotv{padding:0;gap:0;overflow:hidden;background:#141329;color:#FFFDF8;font-family:var(--sans)}
+.shotv .sv-bg{position:absolute;inset:-48px;background:center/cover no-repeat;filter:blur(30px) brightness(.45) saturate(1.1);pointer-events:none}
+.shotv .sv-top,.shotv .sv-pic,.shotv .sv-bot{position:relative;width:min(100vw,calc(100dvh * .5625));box-sizing:border-box}
+.shotv .sv-top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 14px) 16px 12px 20px}
+.shotv .sv-top div{display:flex;flex-direction:column;gap:2px}
+.shotv .sv-top b{font:900 17px var(--sans)}
+.shotv .sv-top span{font:400 12px var(--dot);color:rgba(255,253,248,.85)}
+.shotv .sv-x{margin-left:auto;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:rgba(20,19,41,.5);box-shadow:0 0 0 1px rgba(255,253,248,.28);color:#FFFDF8;display:grid;place-items:center}
+.shotv .sv-pic{flex:1;min-height:0}
+.shotv .sv-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.shotv .sv-bot{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 16px calc(env(safe-area-inset-bottom) + 26px);text-align:center}
+.shotv .sv-bot>b{display:inline-flex;align-items:center;gap:5px;font:900 17px var(--sans)}
+.shotv .sv-bot>span{font:500 13px var(--sans);color:rgba(255,253,248,.85)}
+.shotv .sv-bot div{display:flex;gap:12px;margin-top:12px}
+.shotv .sv-bot button{min-height:50px;padding:0 20px;border-radius:16px;background:rgba(255,253,248,.16);box-shadow:0 0 0 1px rgba(255,253,248,.35);color:#FFFDF8;font:700 15px var(--sans);display:inline-flex;align-items:center;gap:8px}
 
 /* ---- 称号 ---- */
 .titlecard{position:relative;height:156px;border-radius:22px;overflow:hidden;background-color:var(--ink);background-image:radial-gradient(rgba(255,255,255,.10) 1.2px,transparent 1.3px);background-size:14px 14px;color:#fff}

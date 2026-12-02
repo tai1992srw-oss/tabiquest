@@ -13,14 +13,23 @@
 //     edit  ：止まった1枚（入れた写真・「直す」をえらんだ1枚）の上で、合わせ方や奥行きを直す
 //     review：撮れた1枚を見て、保存する・直す・撮りなおす をえらぶ
 //     nocam ：カメラがひらけなかった。写真を入れるか、スマホのカメラアプリで撮る
-//   まだ入れていない物（決まってはいる）：アプリの中にためる（K-13）・旅の記録と名所のページ（K-15）・名所の札（K-14）・
-//     名所のページの入口（K-17）・見た目のドットと雰囲気（K-20）・「置く」の影（K-22）・線でかくす形（K-23 の D1）・光と風
+//   ためる（2026-12-02。K-13・K-14・K-16）：「保存する」で、その場でカメラで撮った1枚を、アプリの中（js/shots.js。IndexedDB）にためて、旅の記録に出す。
+//     いっしょに、推しを置く前の写真と、置き方（位置・大きさ・角度・ポーズ・表情・奥行き）・この1枚の見た目もためる（あとで置き直せるように）。スマホへも、これまでどおり出す
+//     「写真を入れる」で入れた前の写真は、スマホに出すだけ。アプリの中にも、旅の記録にも入れない（K-16）
+//     カメラがひらけないときの「カメラアプリで撮る」の1枚は、写真に撮った日時（Exif）が入っていれば、その日時の1枚としてためる。入っていなければ、スマホに出すだけ
+//       （2026-12-02 くりた「日付のメタ情報があれば入れてもよい。旅の記録として残すアプリになればうれしいので」）。名所と空の札は、いま撮った1枚（5分以内）だけにつける
+//     札：位置を取るのは、この画面をひらいたときの1回だけ。名所の中なら名所の名前、時間帯は時計、空は天気。取れなければ、名所の外としてあつかう
+//       ひらいたまま10分より長くはなれて戻ったときは、取りなおす（2026-12-02 くりた「取りなおす」）
+//   まだ入れていない物（決まってはいる）：名所のページの「実写」の欄と入口（K-15・K-17）・ためた1枚の置き直し・
+//     見た目のドットと雰囲気（K-20）・「置く」の影（K-22）・線でかくす形（K-23 の D1）・光と風
 //   写真は、スマホの外に送らない。奥行きの AI は js/depth.js（使うときだけ読みこむ）
 import { loadPartsFull, fixLook, compose, drawLook, bigPoses, facesOf } from './chara2.js';
 import { settings, defaultLook } from './store.js';
-import { icon, toast, esc } from './ui.js';
+import { icon, toast, esc, fmtDate, fmtTime } from './ui.js';
 import { openDress } from './dress.js';
 import { estimateDepth, loadDepth, fitDepth, cutFront, frontCenterX, farEdgeY, personCenterX, depthSizeMB, depthCached } from './depth.js';
+import { addShot, updateShot, whereNow, tagOf, toPhone, shotName, photoDate } from './shots.js';
+import { placeById } from './places.js';
 
 const WORK = 1920;      // 写真の長い辺（K-13 の「小さく」の目安と同じ）
 const SOFT = 0.01;      // 手前の物のふちのやわらかさ
@@ -70,6 +79,7 @@ function css() {
   background:linear-gradient(rgba(20,19,41,0),rgba(20,19,41,.72) 60px,rgba(20,19,41,.8));color:#FFFDF8;font-family:var(--sans);text-align:center}
 .viewer.jissha .jz-review b{font:900 17px var(--sans)}
 .viewer.jissha .jz-review p{margin:0;font:700 12px/1.6 var(--sans);opacity:.85}
+.viewer.jissha .jz-review small{margin-top:-6px;max-width:24em;font:700 11.5px/1.5 var(--sans);opacity:.82;text-wrap:balance}
 .viewer.jissha .jz-review div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .viewer.jissha .jz-review .go{min-width:132px}
 `;
@@ -122,6 +132,7 @@ export function openJissha({ onClose } = {}) {
     <div class="jz-review" hidden>
       <p></p>
       <b>この1枚を保存しますか？</b>
+      <small></small>
       <div><button class="sub" data-a="redo">撮りなおす</button><button class="sub" data-a="fix">直す</button><button class="go" data-a="keep">${icon('down', 20)}保存する</button></div>
     </div>
     <div class="cflash"></div>
@@ -134,12 +145,22 @@ export function openJissha({ onClose } = {}) {
   const layer = document.createElement('canvas'), lg = layer.getContext('2d'), mc = document.createElement('canvas'), mg = mc.getContext('2d');
 
   let alive = true, P = null, cur = null, mask = null, d = null, depthErr = false, busy = false, mode = 'pose', lineT = 0, drawQ = false;
-  let phase = '', stream = null, facing = 'environment', liveId = 0, hasPhoto = false, fromLive = false, bgT = 0;
+  let phase = '', stream = null, facing = 'environment', liveId = 0, hasPhoto = false, fromLive = false, via = '', photoAt = null, bgT = 0;   // via：止まった1枚の入れ方（'pick'＝写真を入れる、'app'＝カメラアプリで撮る）。photoAt：その写真に入っていた撮影の日時
   // st：推しの置き方。x・y＝絵のまん中（写真の中の割合）、size＝絵の高さ（写真の高さの割合）、r＝かたむき（ラジアン）、c＝奥行き（0〜1。1が手前）、auto＝奥行きを自動で合わせるか、moved＝指で動かしたか
   const st = { x: 0.5, y: 0.5, size: 0.6, r: 0, pose15: settings.homePose || '', face: settings.homeFace || '', tilt: 0, fit: 'stand', c: 1, auto: true, moved: false };
   const partsP = loadPartsFull().then(p => { P = p; return p; });   // キャラは、ひらいたらすぐ読みはじめる
   partsP.then(() => { if (alive && hasPhoto) { if (!st.moved) place('stand'); fillStrip(); redraw(); } }).catch(() => { if (alive) toast('キャラを読みこめませんでした'); });
   depthCached().then(ok => { if (ok && alive) loadDepth().catch(() => {}); });   // AI がもうスマホにあれば、裏で用意しておく（撮ってすぐ当てられるように）
+  // 札（K-14）：位置を取るのは、ひらいたときの1回だけ。名所の中か・空を調べておく。取れなければ、名所の外としてあつかう
+  //   where：分かったこと（まだ・取れなかったときは null）。waitTag：分かる前にためた1枚（分かったら、札を足す）
+  //   画面をひらいたまま長く（10分より長く）はなれて戻ったときは、入口を押しなおしたのと同じあつかいで、取りなおす（前の場所の札が、ちがう場所の1枚につかないように）
+  let where = null, whereId = 0, hidAt = 0; const waitTag = [];
+  function findWhere() {
+    const id = ++whereId; where = null;
+    whereNow().then(w => { if (id !== whereId) return; where = w; for (const [sid, at] of waitTag.splice(0)) updateShot(sid, tagOf(w, new Date(at))).catch(() => {}); })
+      .catch(e => { console.warn('[jissha] 位置と空が分かりませんでした', e); });
+  }
+  findWhere();
 
   // いまの見た目（ホームの服のまま。「着替え」で、この1枚だけ変えられる）
   const look = () => ({ ...fixLook(P, cur && Object.keys(cur).length ? cur : settings.chara2), pose15: st.pose15 || undefined, face: st.face || undefined, tilt: st.tilt || undefined });
@@ -219,7 +240,7 @@ export function openJissha({ onClose } = {}) {
   // ---- カメラ（画面にそのまま映す） ----
   function stopCam() { liveId++; if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } video.srcObject = null; }
   async function startCam() {
-    if (busy || !alive) return; stopCam(); d = null; depthErr = false; fromLive = false; say('');
+    if (busy || !alive) return; stopCam(); d = null; depthErr = false; fromLive = false; via = ''; photoAt = null; say('');
     if (!navigator.mediaDevices?.getUserMedia) { show('nocam'); return; }
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: facing }, width: { ideal: 1920 }, height: { ideal: 1440 } } }); }
     catch (e) { console.warn('[jissha] カメラがひらけません', e); if (alive) show('nocam'); return; }
@@ -303,15 +324,20 @@ export function openJissha({ onClose } = {}) {
       } else draw();
       review.querySelector('p').textContent = d && fromLive ? WHY[st.fit] + '。ちがうときは「直す」で変えられます' : '';
       review.querySelector('[data-a="redo"]').textContent = fromLive ? '撮りなおす' : 'カメラへ';
+      const pl = where?.placeId && placeById(where.placeId);   // 名所の中で撮ったとき
+      review.querySelector('small').textContent = fromLive ? `保存すると、旅の記録にも入ります${pl ? `（「${pl.name}」の札つき）` : ''}`
+        : photoAt ? `保存すると、旅の記録にも入ります（写真の日付 ${fmtDate(photoAt)} ${fmtTime(photoAt)}）`
+        : via === 'app' ? 'この写真には撮った日付が入っていないので、スマホに保存だけ。旅の記録には入りません' : '前に撮った写真は、スマホに保存だけ。旅の記録には入りません';
       show('review');
     } finally { busy = false; }
   }
   // ---- 外から写真を入れる（編集） ----
-  async function usePhoto(file) {
+  async function usePhoto(file, how = 'pick') {
     if (busy || !alive) return; busy = true;
     try {
       const img = await loadImage(file); if (!alive) return;
-      stopCam(); fromLive = false; cur = cur || null;
+      const when = how === 'app' ? await photoDate(file) : null; if (!alive) return;
+      stopCam(); fromLive = false; via = how; photoAt = when; cur = cur || null;
       const k = Math.min(1, WORK / Math.max(img.naturalWidth, img.naturalHeight));
       sizeTo(Math.round(img.naturalWidth * k), Math.round(img.naturalHeight * k));
       pg.imageSmoothingQuality = 'high'; pg.drawImage(img, 0, 0, photo.width, photo.height);
@@ -378,15 +404,30 @@ export function openJissha({ onClose } = {}) {
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
   stage.addEventListener('wheel', e => { if (!hasPhoto || !P || cam.hidden) return; e.preventDefault(); st.moved = true; if (e.shiftKey) st.r += e.deltaY < 0 ? 0.04 : -0.04; else st.size = Math.min(3, Math.max(0.08, st.size * (e.deltaY < 0 ? 1.06 : 1 / 1.06))); applyFit(); redraw(); }, { passive: false });
 
-  // ---- 保存：スマホに出す（共有できれば共有、できなければダウンロード。いまの撮影と同じ）。戻り値：出せたか ----
+  // ---- 保存：アプリの中にためて（その場でカメラで撮った1枚だけ。K-13・K-16）、スマホにも出す（共有できれば共有、できなければダウンロード） ----
+  const toBlob = (c, q) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
+  // アプリの中にためる。view：推しを置いた1枚（スマホに出すのと同じ物）。いっしょに、置く前の写真（photo）・置き方・見た目・札もためる
+  async function keepInApp(view, at) {
+    const W = cv.width, H = cv.height, k = Math.min(1, 432 / H), t = document.createElement('canvas');   // 一覧用の小さい絵（高さ 432）
+    t.width = Math.max(1, Math.round(W * k)); t.height = Math.max(1, Math.round(H * k));
+    const x = t.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cv, 0, 0, t.width, t.height);
+    const [thumb, raw] = await Promise.all([toBlob(t, 0.82), toBlob(photo, 0.9)]);
+    if (!thumb) throw new Error('小さい絵が作れませんでした');
+    // 名所と空の札は、いま撮った1枚だけ（カメラアプリの写真は、入っていた日時が5分以内のとき）。前の写真は、時間帯だけ（名所と空は確かめられないので）
+    const fresh = fromLive || Math.abs(Date.now() - at.getTime()) <= 5 * 60000, { moved, ...put } = st, w = fresh ? where : null;
+    const m = await addShot({ at: at.toISOString(), src: fromLive ? 'live' : 'app', w: W, h: H, tw: t.width, th: t.height, ...(fresh ? tagOf(w, at) : { ...tagOf(null, at), tagged: true }), st: put,
+      look: JSON.parse(JSON.stringify(cur && Object.keys(cur).length ? cur : settings.chara2 || {})), facing: fromLive ? facing : null, ai: { used: !!d, kind: d?.kind || null }, style: 'plain', mood: 'none' }, { thumb, view, raw });
+    if (fresh && !w) { if (where) updateShot(m.id, tagOf(where, at)).catch(() => {}); else waitTag.push([m.id, m.at]); }   // 札が分かる前にためた：ためている間に分かっていたら、すぐ足す。まだなら、分かったときに足す
+    return m;
+  }
+  // 戻り値：{ phone：スマホに出せたか（共有をやめたら false）, kept：アプリの中にためた記録（ためていなければ null） }。絵が作れなかったら null
   async function save() {
     draw();
-    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.92)); if (!blob) { toast('保存できませんでした'); return false; }
-    const t = new Date(), z = n => String(n).padStart(2, '0'), name = `tabiquest-jissha-${t.getFullYear()}${z(t.getMonth() + 1)}${z(t.getDate())}-${z(t.getHours())}${z(t.getMinutes())}${z(t.getSeconds())}.jpg`;
-    const file = new File([blob], name, { type: 'image/jpeg' });
-    if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], title: '実写' }); return true; } catch (e) { if (e.name === 'AbortError') return false; } }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    return true;
+    const blob = await toBlob(cv, 0.92); if (!blob) { toast('保存できませんでした'); return null; }
+    const now = new Date(), at = fromLive ? now : photoAt;   // ためるのは、カメラで撮った1枚と、撮った日時の入ったカメラアプリの1枚
+    const keepP = at ? keepInApp(blob, at).catch(e => { console.warn('[jissha] アプリの中に残せませんでした', e); return null; }) : Promise.resolve(null);   // 待たずに始める（共有は、押してすぐでないとひらけないことがあるので）
+    const phone = await toPhone(blob, shotName(now));
+    return { phone, kept: await keepP };
   }
 
   // ---- 押したとき ----
@@ -398,7 +439,18 @@ export function openJissha({ onClose } = {}) {
     else if (q.a === 'flip') { facing = facing === 'user' ? 'environment' : 'user'; startCam(); }
     else if (q.a === 'shot') shot().catch(err => { console.warn(err); toast('撮れませんでした'); });
     else if (q.a === 'fix') { mode = 'fit'; show('edit'); if (d) say(WHY[st.fit]); redraw(); }
-    else if (q.a === 'keep') { if (busy) return; busy = true; save().then(ok => { busy = false; if (ok && alive) { toast('保存しました'); startCam(); } }).catch(() => { busy = false; toast('保存できませんでした'); }); }
+    else if (q.a === 'keep') {
+      if (busy) return; busy = true;
+      save().then(r => {
+        busy = false; if (!r || !alive) return;
+        const rec = fromLive || !!photoAt;   // 旅の記録に入れる1枚か
+        if (!r.phone && !r.kept) { if (rec) toast('アプリの中に残せませんでした。もう一度「保存する」を押すと、スマホに保存できます', 4200); return; }   // スマホへ出すのをやめて、アプリにも入っていない：この1枚のまま
+        toast(!rec ? (via === 'app' ? 'スマホに保存しました（写真に日付がないので、旅の記録には入りません）' : 'スマホに保存しました（前に撮った写真は、旅の記録には入りません）')
+          : !r.kept ? 'スマホに保存しました（アプリの中には残せませんでした）'
+          : r.phone ? '保存しました。旅の記録にも入れました' : '旅の記録に入れました（スマホへの保存はやめました）', 3600);
+        startCam();
+      }).catch(e => { busy = false; console.warn(e); toast('保存できませんでした'); });
+    }
     else if (q.a === 'center') { place(st.fit); st.moved = false; st.auto = true; applyFit(); redraw(); }
     else if (q.a === 'auto') { st.auto = true; applyFit(); redraw(); }
     else if (q.a === 'ai') { if (busy) return; busy = true; try { localStorage.removeItem(AI_OK); } catch (err) {} analyze(false).then(() => { busy = false; if (alive) { if (d) say(WHY[st.fit]); fillStrip(); redraw(); } }); }
@@ -412,10 +464,15 @@ export function openJissha({ onClose } = {}) {
     else if (q.face !== undefined) { st.face = q.face; marks(); redraw(); }
     else if (q.tilt !== undefined) { st.tilt = +q.tilt; marks(); redraw(); }
   });
-  root.querySelectorAll('input[type=file]').forEach(i => i.addEventListener('change', () => { const f = i.files[0]; i.value = ''; if (f) usePhoto(f); }));
+  root.querySelectorAll('input[type=file]').forEach(i => i.addEventListener('change', () => { const f = i.files[0]; i.value = ''; if (f) usePhoto(f, i.dataset.in === 'shootapp' ? 'app' : 'pick'); }));
   const onKey = e => { if (e.key === 'Escape' && !document.querySelector('.dressup')) { close(); onClose?.(); } };
   const onResize = () => { layout(); };
-  const onHide = () => { if (document.hidden && phase === 'live') { stopCam(); } else if (!document.hidden && phase === 'live' && !stream && !busy) startCam(); };   // ほかのアプリに移ったら、カメラを止める
+  const onHide = () => {   // ほかのアプリに移ったら、カメラを止める。戻ったら、また映す
+    if (document.hidden) { hidAt = Date.now(); if (phase === 'live') stopCam(); return; }
+    if (hidAt && Date.now() - hidAt > 10 * 60000) findWhere();   // 長くはなれて戻った：位置と空を取りなおす
+    hidAt = 0;
+    if (phase === 'live' && !stream && !busy) startCam();
+  };
   document.addEventListener('keydown', onKey); addEventListener('resize', onResize); document.addEventListener('visibilitychange', onHide);
 
   function close() {
@@ -423,7 +480,7 @@ export function openJissha({ onClose } = {}) {
     document.removeEventListener('keydown', onKey); removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onHide); root.remove();
   }
   // 確かめ用（?debug のときだけ）：外から写真をわたす・中の数字を見る
-  if (new URLSearchParams(location.search).has('debug') || new URLSearchParams(location.search).has('debug2')) root._jz = { usePhoto, st, get d() { return d; }, get phase() { return phase; }, redraw, cv };
+  if (new URLSearchParams(location.search).has('debug') || new URLSearchParams(location.search).has('debug2')) root._jz = { usePhoto, st, get d() { return d; }, get phase() { return phase; }, get where() { return where; }, redraw, cv };
   startCam();   // ひらいたら、すぐカメラ
   return close;
 }
