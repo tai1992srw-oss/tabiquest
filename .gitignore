@@ -12,3 +12,5 @@ app/files.json
 app/files.ver
 # キャラの部品の絵のまとめファイルも、公開のときに GitHub の上で作る（.github/scripts/make_packs.py）
 app/packs/
+# しくみのまとめ（esbuild）も公開のときに作る
+app/jsb/

@@ -19,9 +19,24 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
-      # ファイルの一覧（app/files.json・files.ver）を作る。アプリは、これをくらべて、変わった物だけ読みなおす（2026-12-02）
+      # しくみのファイル（js）を、公開のときだけ esbuild でまとめる（app/jsb/。2026-12-03 アプリで js 27こを1つずつ読むと遅い）。
+      #   index.html は jsb/main.js を読むように書きかえる。sw.js の CORE も jsb にする。手もとの開発サーバーは、いままでどおり js/ を読む
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npx --yes esbuild@0.24.0 app/js/main.js --bundle --splitting --format=esm --outdir=app/jsb --minify --target=es2020
+      - run: |
+          sed -i 's#src="js/main.js"#src="jsb/main.js"#' app/index.html
+          grep -q 'src="jsb/main.js"' app/index.html
+          python3 - <<'PY'
+          import re
+          p = 'app/sw.js'; s = open(p, encoding='utf-8').read()
+          s = re.sub(r"'js/[^']*\.js',\s*", '', s).replace("'index.html',", "'index.html', 'jsb/main.js',", 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
       # キャラの部品の絵を、フォルダごとの「まとめファイル」にする（app/packs/。アプリで読む回数をへらす。2026-12-03）。一覧より先に作る
       - run: python3 .github/scripts/make_packs.py app
+      # ファイルの一覧（app/files.json・files.ver）を作る。アプリは、これをくらべて、変わった物だけ読みなおす（2026-12-02）
       - run: python3 .github/scripts/make_files.py app
       - uses: actions/upload-pages-artifact@v5
         with:
