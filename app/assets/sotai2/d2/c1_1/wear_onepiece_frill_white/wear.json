@@ -1,0 +1,60 @@
+{
+ "id": "onepiece_frill_white",
+ "name": "白いフリルのワンピース（四角いえりぐりにフリル・むねのピンタックとレースと小さなボタン・半そでのパフスリーブ・前のサッシュリボン・段ごとにレースのついたティアード）と白いストラップサンダル",
+ "kind": "onepiece",
+ "note": "1-1 の着せ替え服（ワンピースのコンペ dress3_stand 案 P）。前ボタンは元の絵（dress3/P）に合わせてむね元だけ。ワンピースは上下を分けない（くりた 2026-12-03）：えり〜すそを1つの部品（outer、genre onepiece。inner・ボトムスなし）。しくみは浴衣・白いTと同じ：素体のうで＋そでの布だけ（sotaiArms）。作り方：research/style/roster/wear_dress_p_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "白いストラップサンダル（金のバックル、素足）",
+   "label": "白いストラップサンダル",
+   "genre": "sandal"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "白いフリルのワンピース（胴。四角いえりぐりとフリル・むね元のボタン・前のサッシュリボン・段ごとにレースのティアード・ふくらはぎ丈。上下は1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "白いフリルのワンピース",
+   "genre": "onepiece"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "半そでのパフスリーブの布だけ（肌も手もなし）。上げるは、そでを前腕（z15）より後ろにするため、ぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前は y304 から下（そで口のフリル）を arm_front_<s>_fore（z16）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down だけ制服（7.9）とちがう：浴衣・ワンピース B と同じく 9.5（スカートの上に、立ちの素体のうでと手を出す）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "角度は down・up・front・back。半そでなので、消すのはそでの布の下の二の腕だけ（そで口から下のうで・前腕は消さない）"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（101点：こしの横・わきの下でワンピースの外に出る素体の体）。くつの外の足は sotai_cut に入れず、くつの部品のふちを広げてかくした（くつをぬいでも足は欠けない。ワンピース B と同じ）"
+ },
+ "label": "白いフリルのワンピース",
+ "genre": "onepiece",
+ "seasons": [
+  "春",
+  "夏"
+ ]
+}
