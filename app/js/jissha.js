@@ -40,7 +40,10 @@ import { placeById } from './places.js';
 
 const WORK = 1920;      // 写真の長い辺（K-13 の「小さく」の目安と同じ）
 const SOFT = 0.01;      // 手前の物のふちのやわらかさ
-const MODES = [['fit', '合わせ方'], ['depth', '奥行き'], ['pose', 'ポーズ'], ['face', '表情'], ['tilt', 'かしげ']];
+// ためし（2026-12-02 夜）：奥のぼかしの操作を、どこに置くか。?blurui=in（「奥行き」の中に2本めのバー）・?blurui=tab（列に「ぼかし」を足す）。つけなければ、ぼかしは出さない（くりたがボードでえらぶまで）
+const BLUR_UI = new URLSearchParams(location.search).get('blurui');
+const MODES = [['fit', '合わせ方'], ['depth', '奥行き'], ...(BLUR_UI === 'tab' ? [['blur', 'ぼかし']] : []), ['pose', 'ポーズ'], ['face', '表情'], ['tilt', 'かしげ']];
+const BLUR_ROW = '<label class="jz-blur"><span>奥のぼかし</span><input type="range" data-blur min="0" max="100" step="1" aria-label="奥のぼかし（右ほど強い）"></label>';
 const line = (d, s = 30, w = 1.9) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const FITS = [   // 合わせ方の絵（線だけ）：立つ＝人と地面／すわる＝人とテーブル／肩ごし＝手前の人と、その後ろの人
   ['stand', '立つ', line('<circle cx="12" cy="6" r="2.6"/><path d="M12 8.6v7.4M12 16l-2.6 4M12 16l2.6 4M8.6 11.6h6.8"/><path d="M4 21.4h16"/>')],
@@ -81,6 +84,11 @@ function css() {
 .viewer.jissha .cam .jz-depth input{width:100%;height:36px;margin:0;accent-color:#FFD66B;touch-action:none}
 .viewer.jissha .cam .jz-depth div{display:flex;justify-content:space-between;align-items:center;font:700 12px var(--sans);color:rgba(255,253,248,.85)}
 .viewer.jissha .cam .jz-depth button[disabled]{opacity:.45}
+.viewer.jissha .cam .jz-depth .jz-blur{display:flex;align-items:center;gap:10px;margin-top:2px;font:700 12px var(--sans);color:rgba(255,253,248,.85);white-space:nowrap}
+.viewer.jissha .cam .jz-depth .jz-blur input{flex:1;min-width:0;width:auto}
+.viewer.jissha .stage .jz-focus{position:absolute;z-index:2;width:68px;height:68px;margin:-34px 0 0 -34px;border:2px solid #FFD66B;border-radius:50%;box-shadow:0 0 0 1px rgba(20,19,41,.35);pointer-events:none;opacity:0}
+.viewer.jissha .stage .jz-focus.on{animation:jzfocus 1.2s ease-out}
+@keyframes jzfocus{0%{opacity:1;transform:scale(1.5)}25%{opacity:1;transform:scale(1)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 .viewer.jissha .cam.wait .strip,.viewer.jissha .cam.wait .modes,.viewer.jissha .cam.wait .cbar{opacity:.4;pointer-events:none}
 .viewer.jissha .cam .cbar.edit{align-items:center;gap:18px}
 .viewer.jissha .cam .jz-save{min-height:56px;min-width:150px;padding:0 24px;border-radius:999px;background:#FFFDF8;color:#2B2A4C;text-shadow:none;font:900 16px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 0 0 3px rgba(255,253,248,.3)}
@@ -107,7 +115,7 @@ export function openJissha({ onClose } = {}) {
   const root = document.createElement('div'); root.className = 'viewer story jissha posing'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', '実写で撮る');
   const sb = (a, ic, name) => `<button class="sb" data-a="${a}"><i aria-hidden="true">${ic}</i>${name}</button>`;
   root.innerHTML = `<div class="bgblur"></div><div class="frame">
-      <div class="stage"><canvas hidden></canvas></div>
+      <div class="stage"><canvas hidden></canvas><i class="jz-focus"></i></div>
       <div class="camf">
         <i class="mk tl"></i><i class="mk tr"></i><i class="mk bl"></i><i class="mk br"></i>
         <button class="cx" data-a="quit" aria-label="実写をとじる">${icon('close', 20)}</button>
@@ -145,7 +153,11 @@ export function openJissha({ onClose } = {}) {
   let pre = null, by = 'ai';   // pre：撮る前にえらんだ合わせ方（えらんでいなければ null＝AI がえらぶ）。by：いまの合わせ方を決めたのは（'ai'＝AI、'pre'＝撮る前にえらんだ、'hand'＝調整でえらんだ）
   let phase = '', stream = null, facing = 'environment', liveId = 0, hasPhoto = false, fromLive = false, via = '', photoAt = null, bgT = 0;   // via：止まった1枚の入れ方（'pick'＝写真を入れる、'app'＝カメラアプリで撮る）。photoAt：その写真に入っていた撮影の日時（あれば、旅の記録に入れる）
   // st：推しの置き方。x・y＝絵のまん中（写真の中の割合）、size＝絵の高さ（写真の高さの割合）、r＝かたむき（ラジアン）、c＝奥行き（0〜1。1が手前）、auto＝奥行きを自動で合わせるか、moved＝指で動かしたか
-  const st = { x: 0.5, y: 0.5, size: 0.6, r: 0, pose15: settings.homePose || '', face: settings.homeFace || '', tilt: 0, fit: 'stand', c: 1, auto: true, moved: false };
+  //   blur＝奥のぼかしの強さ（0〜1。0＝なし）。推しより奥の所を、遠いほど強くぼかす（撮ったあとの調整で）
+  const st = { x: 0.5, y: 0.5, size: 0.6, r: 0, pose15: settings.homePose || '', face: settings.homeFace || '', tilt: 0, fit: 'stand', c: 1, auto: true, moved: false, blur: 0 };
+  let track = null, focusModes = [], focusT = 0, toldFocus = false;   // ピント：いまのカメラと、そのカメラでえらべるピントの合わせ方（なければ空）
+  const blurCv = document.createElement('canvas'), bokeh = document.createElement('canvas'), mk = document.createElement('canvas');   // 奥のぼかし：ぼかした写真・奥だけ残した層・その型
+  let photoV = 0, blurKey = '';   // photoV：止まった1枚が変わるたびに1つ増える
   const partsP = loadPartsFull().then(p => { P = p; return p; });   // キャラは、ひらいたらすぐ読みはじめる
   partsP.then(() => { if (alive && hasPhoto) { if (!st.moved) place(pre || 'stand'); fillStrip(); redraw(); } }).catch(() => { if (alive) toast('キャラを読みこめませんでした'); });
   depthCached().then(ok => { if (ok && alive) loadDepth().catch(() => {}); });   // AI がもうスマホにあれば、裏で用意しておく（撮ってすぐ当てられるように）
@@ -185,6 +197,7 @@ export function openJissha({ onClose } = {}) {
     drawQ = false; if (!alive || !hasPhoto) return;
     const W = cv.width, H = cv.height;
     g.globalCompositeOperation = 'source-over'; g.drawImage(photo, 0, 0);
+    if (phase === 'edit') { const bl = bokehLayer(); if (bl) g.drawImage(bl, 0, 0); }   // 奥のぼかし（推しより奥の所だけ）
     if (!P) return;
     const { im, dw, dh } = chara(), cx = st.x * W, cy = st.y * H, cs = Math.abs(Math.cos(st.r)), sn = Math.abs(Math.sin(st.r)), bw = dw * cs + dh * sn, bh = dw * sn + dh * cs;
     const rx = Math.max(0, Math.floor(cx - bw / 2)), ry = Math.max(0, Math.floor(cy - bh / 2)), rw = Math.min(W, Math.ceil(cx + bw / 2)) - rx, rh = Math.min(H, Math.ceil(cy + bh / 2)) - ry;
@@ -197,6 +210,37 @@ export function openJissha({ onClose } = {}) {
       lg.globalCompositeOperation = 'destination-out'; lg.drawImage(mc, rx, ry, rw, rh, rx, ry, rw, rh); lg.globalCompositeOperation = 'source-over';
     }
     g.drawImage(layer, rx, ry, rw, rh, rx, ry, rw, rh);
+  }
+  // 奥のぼかしの層：ぼかした写真から、推しより奥の所だけを残した物。遠いほど濃く残る（＝強くぼける）。使わないときは null
+  //   ピントは、推しの奥行き（st.c）。推しと同じくらいの所と、それより手前は、くっきりのまま
+  function bokehLayer() {
+    if (!d || !(st.blur > 0) || !photo.width) return null;
+    const W = photo.width, H = photo.height, R = Math.round(st.blur * 0.011 * Math.max(W, H) * 2) / 2;   // ぼかしの強さ。いちばん強くて、長い辺の 1.1%（1920 で 約21px）
+    if (R < 0.5) return null;
+    const key = photoV + '|' + W + 'x' + H + '|' + R + '|' + Math.round(st.c * 500);
+    if (key !== blurKey) {   // 作りなおす（写真・強さ・推しの奥行きの、どれかが変わったとき）
+      blurKey = key;
+      // ① 型：推しより奥の所（遠いほど濃い）。3分の1の細かさで作って、なめらかにのばす
+      //    c0：ここより奥から、ぼけはじめる（推しのすぐ後ろ）。そこから、いちばん奥までの6わりの所で、いちばん強くなる
+      //    （AI の奥行きは、遠い所ほど数字の差が小さい。決まったはばにすると、推しが奥にいるとき、後ろのかべがほとんどぼけない）
+      const q = 3, mw = Math.ceil(W / q), mh = Math.ceil(H / q); mk.width = mw; mk.height = mh;
+      const x = mk.getContext('2d'), im = x.createImageData(mw, mh), a = im.data, near = d.near, c0 = st.c - Math.min(0.03, st.c * 0.25), k = 1 / Math.max(0.04, c0 * 0.6);
+      for (let j = 0; j < mh; j++) { const row = Math.min(H - 1, j * q + 1) * W; for (let i = 0; i < mw; i++) { let t = (c0 - near[row + Math.min(W - 1, i * q + 1)]) * k; t = t < 0 ? 0 : t > 1 ? 1 : t; a[(j * mw + i) * 4 + 3] = t * t * (3 - 2 * t) * 255; } }
+      x.putImageData(im, 0, 0);
+      const cut = o => { o.globalCompositeOperation = 'destination-in'; o.imageSmoothingQuality = 'high'; o.drawImage(mk, 0, 0, W, H); o.globalCompositeOperation = 'source-over'; };
+      // ② 写真から、奥の所だけを残して、ぼかす（手前の人や物の色が、ぼかしの中ににじんで、まわりが光って見えるのをふせぐ）
+      bokeh.width = W; bokeh.height = H; const o = bokeh.getContext('2d'); o.drawImage(photo, 0, 0); cut(o);
+      blurCv.width = W; blurCv.height = H; const b = blurCv.getContext('2d');
+      if (typeof b.filter === 'string') { b.filter = `blur(${R}px)`; b.drawImage(bokeh, 0, 0); b.filter = 'none'; }
+      else {   // ぼかしのフィルターがないブラウザ（古い iPhone など）：小さくしてから、大きくもどす
+        const f = Math.max(2, R / 1.5), t = document.createElement('canvas'); t.width = Math.max(1, Math.round(W / f)); t.height = Math.max(1, Math.round(H / f));
+        const tx = t.getContext('2d'); tx.imageSmoothingQuality = 'high'; tx.drawImage(bokeh, 0, 0, t.width, t.height);
+        b.imageSmoothingQuality = 'high'; b.drawImage(t, 0, 0, W, H);
+      }
+      // ③ ぼかすと、ふちの所がうすくなる。何回か重ねて濃さをもどしてから、もう一度、型で切る
+      o.clearRect(0, 0, W, H); for (let i = 0; i < 5; i++) o.drawImage(blurCv, 0, 0); cut(o);
+    }
+    return bokeh;
   }
   const redraw = () => { if (phase === 'live') return; if (!drawQ) { drawQ = true; raf(draw); } };   // カメラが映っている間は、毎コマかいている
   // 写真の大きさを決める（canvas をそろえる）。変わったときだけ作りなおす
@@ -241,7 +285,19 @@ export function openJissha({ onClose } = {}) {
   const preHint = () => pre ? `撮ると、「${fitName(pre)}」で置きます` : '合わせ方は、えらばなければ、撮ったときに AI がえらびます';
 
   // ---- カメラ（画面にそのまま映す） ----
-  function stopCam() { liveId++; if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } video.srcObject = null; }
+  function stopCam() { liveId++; clearTimeout(focusT); track = null; focusModes = []; if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } video.srcObject = null; }
+  // ピント：写真の上をたたいた所に、ピントと明るさを合わせる（スマホのカメラができるときだけ。できないときは false）。x・y：写真の中の割合（0〜1）
+  //   1回ピントを合わせて（single-shot）、4秒たったら、その場所を見たまま、合わせつづける形（continuous）にもどす
+  function focusAt(x, y) {
+    if (!track || !focusModes.length) return false;
+    const poi = [{ x: Math.min(1, Math.max(0, facing === 'user' ? 1 - x : x)), y: Math.min(1, Math.max(0, y)) }];   // インカメは鏡にして見せているので、元の向きにもどす
+    const set = (m, t = track) => t.applyConstraints({ advanced: [{ focusMode: m, pointsOfInterest: poi }] }).catch(() => t.applyConstraints({ advanced: [{ focusMode: m }] })).catch(e => { console.warn('[jissha] ピントを合わせられませんでした', e); });
+    clearTimeout(focusT);
+    if (focusModes.includes('single-shot')) { set('single-shot'); if (focusModes.includes('continuous')) focusT = setTimeout(() => { if (track) set('continuous'); }, 4000); }
+    else if (focusModes.includes('continuous')) set('continuous');
+    else return false;
+    return true;
+  }
   async function startCam() {
     if (busy || !alive) return; stopCam(); d = null; depthErr = false; fromLive = false; via = ''; photoAt = null; say('');
     if (!navigator.mediaDevices?.getUserMedia) { show('nocam'); return; }
@@ -250,9 +306,14 @@ export function openJissha({ onClose } = {}) {
     if (!alive) { stream.getTracks().forEach(t => t.stop()); return; }
     video.srcObject = stream; try { await video.play(); } catch (e) {}
     if (!alive || !stream) return;
+    track = stream.getVideoTracks?.()[0] || null; focusModes = [];
+    try { const fm = track?.getCapabilities?.().focusMode; if (Array.isArray(fm)) focusModes = fm.filter(m => m === 'single-shot' || m === 'continuous'); } catch (e) {}
     st.auto = true; st.c = 1; if (!st.moved && P) place(pre || 'stand');
-    if (mode === 'depth') mode = 'fit';   // 奥行きは、撮ったあとの物なので、カメラにもどったら「合わせ方」を出す
-    show('live'); if (mode === 'fit') say(preHint()); const id = ++liveId; raf(() => tick(id));
+    if (mode === 'depth' || mode === 'blur') mode = 'fit';   // 奥行きとぼかしは、撮ったあとの物なので、カメラにもどったら「合わせ方」を出す
+    show('live');
+    if (focusModes.length && !toldFocus) { toldFocus = true; say('写真の上をたたくと、そこにピントが合います'); }   // はじめの1回だけ知らせる
+    else if (mode === 'fit') say(preHint());
+    const id = ++liveId; raf(() => tick(id));
   }
   function tick(id) {   // カメラの絵を、毎コマ写真にうつして、推しを重ねる。インカメは、鏡のように左右を返す（見たままが撮れるように）
     if (!alive || phase !== 'live' || id !== liveId) return;
@@ -323,7 +384,7 @@ export function openJissha({ onClose } = {}) {
     if (busy || !hasPhoto || phase !== 'live') return; busy = true;
     try {
       const fl = $('.cflash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); setTimeout(() => fl.classList.remove('on'), 400);
-      stopCam(); fromLive = true; blurBg(); draw();          // いま映っている1枚で止める
+      stopCam(); fromLive = true; photoV++; blurBg(); draw();          // いま映っている1枚で止める
       mode = 'fit'; show('edit');                              // 奥行きを当てている間は、下の列がうすくなって待つ
       await analyze(st.moved, pre); if (!alive) return;       // キャラの絵がまだ読みこみ中でも、ここで待つ
       say(d ? why() : '');
@@ -340,7 +401,7 @@ export function openJissha({ onClose } = {}) {
       const k = Math.min(1, WORK / Math.max(img.naturalWidth, img.naturalHeight));
       sizeTo(Math.round(img.naturalWidth * k), Math.round(img.naturalHeight * k));
       pg.imageSmoothingQuality = 'high'; pg.drawImage(img, 0, 0, photo.width, photo.height);
-      hasPhoto = true; d = null; st.moved = false; blurBg();
+      hasPhoto = true; d = null; st.moved = false; photoV++; blurBg();
       await partsP; if (!alive) return;
       place('stand'); mode = 'fit'; show('edit'); draw();
       await analyze(false); if (!alive) return;
@@ -357,11 +418,12 @@ export function openJissha({ onClose } = {}) {
     strip.setAttribute('aria-label', MODES.find(m => m[0] === mode)[1]); strip.classList.toggle('mid', mode === 'fit');
     if (!P) { strip.innerHTML = '<span class="jz-note">読みこみ中…</span>'; return; }
     if (phase === 'live' && mode === 'fit') { strip.innerHTML = FITS.map(([v, n, s]) => opt('fit', v, n, s, 'fit')).join(''); marks(); return; }   // カメラが映っている間：先にえらんでおける（もう一度押すと、えらびを外す）
-    if (phase === 'live' && mode === 'depth') { strip.innerHTML = '<span class="jz-note">奥行きは、撮ったあとに動かせます</span>'; return; }
-    if ((mode === 'fit' || mode === 'depth') && !d) { strip.innerHTML = `<span class="jz-note">${depthErr ? '奥行きの AI を使っていません<button data-a="ai">奥行きの AI を使う</button>' : '奥行きを当てています…'}</span>`; return; }
+    if (phase === 'live' && (mode === 'depth' || mode === 'blur')) { strip.innerHTML = `<span class="jz-note">${mode === 'blur' ? '奥のぼかし' : BLUR_UI === 'in' ? '奥行きと、奥のぼかし' : '奥行き'}は、撮ったあとに動かせます</span>`; return; }
+    if ((mode === 'fit' || mode === 'depth' || mode === 'blur') && !d) { strip.innerHTML = `<span class="jz-note">${depthErr ? '奥行きの AI を使っていません<button data-a="ai">奥行きの AI を使う</button>' : '奥行きを当てています…'}</span>`; return; }
     const base = look();
     if (mode === 'fit') strip.innerHTML = FITS.map(([v, n, s]) => opt('fit', v, n, s, 'fit')).join('');
-    else if (mode === 'depth') strip.innerHTML = `<div class="jz-depth"><input type="range" min="0" max="1000" step="1" aria-label="推しの奥行き（左が手前、右が奥）"><div><span>← 手前</span><button data-a="auto">自動に戻す</button><span>奥 →</span></div></div>`;
+    else if (mode === 'depth') strip.innerHTML = `<div class="jz-depth"><input type="range" data-c min="0" max="1000" step="1" aria-label="推しの奥行き（左が手前、右が奥）"><div><span>← 手前</span><button data-a="auto">自動に戻す</button><span>奥 →</span></div>${BLUR_UI === 'in' ? BLUR_ROW : ''}</div>`;
+    else if (mode === 'blur') strip.innerHTML = `<div class="jz-depth"><input type="range" data-blur min="0" max="100" step="1" aria-label="奥のぼかし（右ほど強い）"><div><span>なし</span><span>推しより奥を、ぼかします</span><span>強い</span></div></div>`;
     else if (mode === 'pose') {
       const list = bigPoses(P, base);
       strip.innerHTML = list.length ? list.map(([v, n]) => opt('pose15', v, n, '<canvas></canvas>', 'pose')).join('') : '<span class="jz-note">この服では、ポーズはまだえらべません</span>';
@@ -377,15 +439,21 @@ export function openJissha({ onClose } = {}) {
     on('[data-fit]', q => q.fit === (phase === 'live' ? pre : st.fit)); on('[data-pose15]', q => q.pose15 === (st.pose15 || '')); on('[data-face]', q => q.face === (st.face || '')); on('[data-tilt]', q => +q.tilt === (+st.tilt || 0));
   }
   function syncDepth() {   // 奥行きのスライダーを、いまの数字に合わせる（左＝手前、右＝奥）
-    const r = strip.querySelector('.jz-depth input'); if (!r) return;
-    r.value = Math.round((1 - st.c) * 1000); strip.querySelector('[data-a="auto"]').disabled = st.auto;
+    const r = strip.querySelector('.jz-depth input[data-c]'), b = strip.querySelector('.jz-depth input[data-blur]');
+    if (r) { r.value = Math.round((1 - st.c) * 1000); strip.querySelector('[data-a="auto"]').disabled = st.auto; }
+    if (b) b.value = Math.round(st.blur * 100);
   }
-  strip.addEventListener('input', e => { if (!e.target.matches('.jz-depth input')) return; st.c = 1 - e.target.value / 1000; st.auto = false; strip.querySelector('[data-a="auto"]').disabled = false; redraw(); });
+  strip.addEventListener('input', e => {
+    const t = e.target; if (!t.matches('.jz-depth input')) return;
+    if (t.dataset.blur !== undefined) { st.blur = t.value / 100; redraw(); return; }   // 奥のぼかし
+    st.c = 1 - t.value / 1000; st.auto = false; strip.querySelector('[data-a="auto"]').disabled = false; redraw();
+  });
 
   // ---- 指の操作：一本指で動かす、二本指で大きさとかたむき。動かさずにたたくと、操作をかくす ----
-  const pts = new Map(); let pinch = null, moved = 0;
+  //   カメラが映っている間で、ピントを合わせられるカメラのとき：短くたたくと、そこにピント。長く押すと、操作をかくす（かくれているときは、たたくと出る）
+  const pts = new Map(); let pinch = null, moved = 0, downAt = 0;
   const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, cx: e.clientX, cy: e.clientY }; };
-  stage.addEventListener('pointerdown', e => { if (!hasPhoto || !P || cam.hidden) return; stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, pos(e)); pinch = null; if (pts.size === 1) moved = 0; e.preventDefault(); });
+  stage.addEventListener('pointerdown', e => { if (!hasPhoto || !P || cam.hidden) return; stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, pos(e)); pinch = null; if (pts.size === 1) { moved = 0; downAt = performance.now(); } e.preventDefault(); });
   stage.addEventListener('pointermove', e => {
     const prev = pts.get(e.pointerId); if (!prev) return; const now = pos(e);
     moved += Math.hypot(now.cx - prev.cx, now.cy - prev.cy);
@@ -398,8 +466,16 @@ export function openJissha({ onClose } = {}) {
     st.x = Math.min(1.4, Math.max(-0.4, st.x)); st.y = Math.min(1.8, Math.max(-0.8, st.y)); if (moved >= 8) st.moved = true; redraw();
   });
   const up = e => {
-    if (!pts.delete(e.pointerId)) return; pinch = null; if (pts.size) return;
-    if (moved < 8) { root.classList.toggle('camhide'); return; }
+    const tap = pts.get(e.pointerId); if (!pts.delete(e.pointerId)) return; pinch = null; if (pts.size) return;
+    if (moved < 8) {
+      if (root.classList.contains('camhide')) { root.classList.remove('camhide'); return; }
+      if (phase === 'live' && focusModes.length && e.type === 'pointerup' && performance.now() - downAt < 450 && tap.x >= 0 && tap.x <= 1 && tap.y >= 0 && tap.y <= 1 && focusAt(tap.x, tap.y)) {
+        const fr = $('.jz-focus'), sr = stage.getBoundingClientRect();   // ピントの輪を、たたいた所に出す
+        fr.style.left = tap.cx - sr.left + 'px'; fr.style.top = tap.cy - sr.top + 'px'; fr.classList.remove('on'); void fr.offsetWidth; fr.classList.add('on');
+        return;
+      }
+      root.classList.add('camhide'); return;
+    }
     applyFit(); redraw();
   };
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
