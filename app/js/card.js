@@ -251,6 +251,7 @@ class Engine {
     const s = await this.get(id);
     this.cur = s; this.fit(s); this.state = drawState(state); s.apply(this.state); this.reset(s); this.lastF = -1; this.par = 0; this.target = null;
     container.prepend(this.canvas);
+    { const c = this.canvas; requestAnimationFrame(() => requestAnimationFrame(() => { if (c.parentNode === container) container.insertBefore(c, c.nextSibling); })); }   // 入れ直す（2026-12-02 アンドロイドの WebView で、blur をかけた canvas の最初の絵が画面にのらず、ホームの背景がうす青のままだった）
     if (!this.running) { this.running = true; requestAnimationFrame(this.loop); }
     return s;
   }

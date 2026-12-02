@@ -1,6 +1,6 @@
 // オフライン対応：アプリ本体と絵を端末に保存して、電波がなくても開けるようにする
 // 版を上げるときは VERSION を変える（古い保存は消える）
-const VERSION = 'tabiquest-v0.10.384';
+const VERSION = 'tabiquest-v0.10.385';
 // 入れるときに保存するのは、アプリの本体（html・css・js・json）だけ（2026-12-02 アンドロイド版：名所の絵まで約2000こを毎回とり直して、install が105秒かかり、新しい版にならなかった）。
 // 絵は使ったときに 'tabiquest-img'（版の名前なし）に保存して、版を上げても消さない。変わった絵は、出したあとに裏で新しくする
 const IMG = 'tabiquest-img', FONTS = 'tabiquest-fonts';
@@ -38,7 +38,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(caches.open(isImg ? IMG : VERSION).then(async c => {
     const hit = await c.match(e.request, { ignoreSearch: true });
     const net = fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => null);
-    if (hit) { e.waitUntil(net); return hit; }
+    if (hit) { if (!isImg) e.waitUntil(net); return hit; }   // 絵の裏での新しくし直しは待たない（2026-12-02 アンドロイド版：数百まいぶん待って、新しい版への切りかわりが2分おくれた）
     const r = await net; if (r) return r;
     if (e.request.mode === 'navigate') return (await c.match('index.html')) || Response.error();
     return Response.error();
