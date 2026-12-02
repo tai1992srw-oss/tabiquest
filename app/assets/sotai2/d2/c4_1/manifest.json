@@ -18,10 +18,6 @@
   "草津温泉（湯畑）（群馬）",
   "城崎温泉（兵庫）"
  ],
- "unique": {
-  "key": "hotto",
-  "name": "ほっ…"
- },
  "faces": [
   "normal",
   "egao",
@@ -32,8 +28,7 @@
   "trouble",
   "shy",
   "angry",
-  "jito",
-  "hotto"
+  "jito"
  ],
  "faceNames": {
   "normal": "ふだん",
@@ -45,8 +40,7 @@
   "trouble": "困り",
   "shy": "照れ",
   "angry": "むっとする",
-  "jito": "ジト目",
-  "hotto": "ほっ…"
+  "jito": "ジト目"
  },
  "skin": {
   "default": "#FBCCAF",
@@ -57,8 +51,7 @@
   "normal": "cheek_normal",
   "shy": "cheek_shy",
   "shyFor": [
-   "shy",
-   "hotto"
+   "shy"
   ]
  },
  "uniquePose": {

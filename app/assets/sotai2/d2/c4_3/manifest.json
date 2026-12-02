@@ -19,10 +19,6 @@
   "羽黒山（五重塔）（山形）",
   "報国寺（竹の寺）（神奈川）"
  ],
- "unique": {
-  "key": "saiteru",
-  "name": "…あ、咲いてる"
- },
  "faces": [
   "normal",
   "egao",
@@ -33,8 +29,7 @@
   "trouble",
   "shy",
   "angry",
-  "jito",
-  "saiteru"
+  "jito"
  ],
  "faceNames": {
   "normal": "ふだん",
@@ -46,8 +41,7 @@
   "trouble": "困り",
   "shy": "照れ",
   "angry": "むっとする",
-  "jito": "ジト目",
-  "saiteru": "…あ、咲いてる"
+  "jito": "ジト目"
  },
  "skin": {
   "default": "#FBCAAF",
@@ -58,8 +52,7 @@
   "normal": "cheek_normal",
   "shy": "cheek_shy",
   "shyFor": [
-   "shy",
-   "saiteru"
+   "shy"
   ]
  },
  "uniquePose": {

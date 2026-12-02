@@ -18,10 +18,6 @@
   "東京タワー（東京）",
   "ねぶたの家 ワ・ラッセ（青森）"
  ],
- "unique": {
-  "key": "bee",
-  "name": "べーっ！"
- },
  "faces": [
   "normal",
   "egao",
@@ -32,8 +28,7 @@
   "trouble",
   "shy",
   "angry",
-  "jito",
-  "bee"
+  "jito"
  ],
  "faceNames": {
   "normal": "ふだん",
@@ -45,8 +40,7 @@
   "trouble": "困り",
   "shy": "照れ",
   "angry": "むっと",
-  "jito": "ジト目",
-  "bee": "べーっ！"
+  "jito": "ジト目"
  },
  "skin": {
   "default": "#FDD5BD",

@@ -18,10 +18,6 @@
   "犬吠埼灯台（千葉）",
   "三保の松原（静岡）"
  ],
- "unique": {
-  "key": "mabushi",
-  "name": "まぶしっ！"
- },
  "faces": [
   "normal",
   "egao",
@@ -32,8 +28,7 @@
   "trouble",
   "shy",
   "angry",
-  "jito",
-  "mabushi"
+  "jito"
  ],
  "faceNames": {
   "normal": "ふだん",
@@ -45,8 +40,7 @@
   "trouble": "困り",
   "shy": "照れ",
   "angry": "むっとする",
-  "jito": "ジト目",
-  "mabushi": "まぶしっ！"
+  "jito": "ジト目"
  },
  "skin": {
   "default": "#FCD2B4",

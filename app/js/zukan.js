@@ -202,9 +202,9 @@ export function openViewer({ cardId, preview, onClose, posing = false }) {
     }
     if (mode !== 'face') return;
     loadChara2().then(P => { const base = fixLook2(P, look());
-      if (mode !== 'face') return; strip.querySelectorAll('.opt.face.uniq, .gl.uniq').forEach(b => b.remove());   // そのキャラだけの表情（6番の「ぷいっ」など）を、列の終わりの「固有」の欄に足す
+      if (mode !== 'face') return; strip.querySelectorAll('.opt.face.uniq, .gl.uniq').forEach(b => b.remove());   // ふだんの10こよりあとの表情（1-1 の「おいしい」など）を、列の終わりの「ほかの表情」の欄に足す
       const uf = facesOf(P, base).filter(([id]) => id.startsWith('u:'));
-      if (uf.length) strip.insertAdjacentHTML('beforeend', `<span class="gl uniq">固有</span>${uf.map(([id, n]) => opt('face', id, n, '<canvas></canvas>', 'face uniq')).join('')}`); marks();
+      if (uf.length) strip.insertAdjacentHTML('beforeend', `<span class="gl uniq">ほかの表情</span>${uf.map(([id, n]) => opt('face', id, n, '<canvas></canvas>', 'face uniq')).join('')}`); marks();
       strip.querySelectorAll('.opt.face').forEach(b => { const c = b.querySelector('canvas'); if (c) drawLook(c, P, { ...base, face: b.dataset.face || undefined, turn: +ph.turn || undefined, tilt: +ph.tilt || undefined }, 'face'); }); }).catch(() => {});
   }
   const marks = () => {   // えらんでいるものに印

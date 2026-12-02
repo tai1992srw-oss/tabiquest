@@ -18,10 +18,6 @@
   "谷中銀座商店街（東京）",
   "門司港レトロ（福岡）"
  ],
- "unique": {
-  "key": "mitsuketa",
-  "name": "いい所、見つけた"
- },
  "faces": [
   "normal",
   "egao",
@@ -32,8 +28,7 @@
   "trouble",
   "shy",
   "angry",
-  "jito",
-  "mitsuketa"
+  "jito"
  ],
  "faceNames": {
   "normal": "ふだん",
@@ -45,8 +40,7 @@
   "trouble": "困り",
   "shy": "照れ",
   "angry": "むっとする",
-  "jito": "ジト目",
-  "mitsuketa": "いい所、見つけた"
+  "jito": "ジト目"
  },
  "skin": {
   "default": "#FBCDB0",

@@ -23,10 +23,6 @@
   "千里浜なぎさドライブウェイ（石川）",
   "入道崎（秋田）"
  ],
- "unique": {
-  "key": "peace",
-  "name": "ピース☆"
- },
  "faces": [
   "normal",
   "egao",
@@ -37,8 +33,7 @@
   "trouble",
   "shy",
   "angry",
-  "jito",
-  "peace"
+  "jito"
  ],
  "faceNames": {
   "normal": "ふだん",
@@ -50,15 +45,13 @@
   "trouble": "困り",
   "shy": "照れ",
   "angry": "むっと",
-  "jito": "ジト目",
-  "peace": "ピース☆"
+  "jito": "ジト目"
  },
  "cheek": {
   "normal": "cheek_normal",
   "shy": "cheek_shy",
   "shyFor": [
-   "shy",
-   "peace"
+   "shy"
   ]
  },
  "uniquePose": {

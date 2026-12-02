@@ -18,10 +18,6 @@
   "伊香保温泉（石段街）（群馬）",
   "立石寺（山寺）（山形）"
  ],
- "unique": {
-  "key": "shoubu",
-  "name": "勝負だよ！"
- },
  "faces": [
   "normal",
   "egao",
@@ -32,8 +28,7 @@
   "trouble",
   "shy",
   "angry",
-  "jito",
-  "shoubu"
+  "jito"
  ],
  "faceNames": {
   "normal": "ふだん",
@@ -45,8 +40,7 @@
   "trouble": "困り",
   "shy": "照れ",
   "angry": "むっとする",
-  "jito": "ジト目",
-  "shoubu": "勝負だよ！"
+  "jito": "ジト目"
  },
  "skin": {
   "default": "#FBCBAE",

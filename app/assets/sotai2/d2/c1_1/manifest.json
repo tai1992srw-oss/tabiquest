@@ -18,10 +18,6 @@
   "江の島（神奈川）",
   "白川郷（岐阜）"
  ],
- "unique": {
-  "key": "ikoiko",
-  "name": "行こ行こ！"
- },
  "faces": [
   "normal",
   "egao",
@@ -33,7 +29,14 @@
   "shy",
   "angry",
   "jito",
-  "ikoiko"
+  "oishii",
+  "kirakira",
+  "kanpai",
+  "uttori",
+  "nishishi",
+  "hokkori",
+  "samui",
+  "doya"
  ],
  "faceNames": {
   "normal": "ふだん",
@@ -46,7 +49,14 @@
   "shy": "照れ",
   "angry": "むっとする",
   "jito": "ジト目",
-  "ikoiko": "行こ行こ！"
+  "oishii": "おいしい",
+  "kirakira": "パァッとキラキラ",
+  "kanpai": "かんぱい",
+  "uttori": "うっとり",
+  "nishishi": "にしし",
+  "hokkori": "ほっこり",
+  "samui": "さむい",
+  "doya": "ドヤ"
  },
  "skin": {
   "default": "#FCCEAF",
@@ -57,7 +67,12 @@
   "normal": "cheek_normal",
   "shy": "cheek_shy",
   "shyFor": [
-   "shy"
+   "shy",
+   "oishii",
+   "kanpai",
+   "uttori",
+   "hokkori",
+   "samui"
   ]
  },
  "uniquePose": {

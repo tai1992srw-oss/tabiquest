@@ -18,10 +18,6 @@
   "グラバー園（長崎）",
   "港の見える丘公園（神奈川）"
  ],
- "unique": {
-  "key": "fufu",
-  "name": "ふふっ"
- },
  "faces": [
   "normal",
   "egao",
@@ -32,8 +28,7 @@
   "trouble",
   "shy",
   "angry",
-  "jito",
-  "fufu"
+  "jito"
  ],
  "faceNames": {
   "normal": "ふだん",
@@ -45,8 +40,7 @@
   "trouble": "困り",
   "shy": "照れ",
   "angry": "むっと",
-  "jito": "ジト目",
-  "fufu": "ふふっ"
+  "jito": "ジト目"
  },
  "cheek": {
   "normal": "cheek_normal",

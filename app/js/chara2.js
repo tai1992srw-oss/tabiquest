@@ -39,7 +39,10 @@ export const FACES = [
   ['muu', 'むっ', { brow: 'angry', mouth: 'he' }], ['jito', 'ジト目', { eye: 'jito', mouth: 'flat' }],   // ジト目：目は黒目・白目のある絵（2026-11-27）
 ];
 const FACE = Object.fromEntries(FACES.map(([id, , f]) => [id, f]));
-// キャラだけの表情（2026-11-27 6番の「ぷいっ」）：faceParts.uniqueExprs。look.face は 'u:<表情>'。その表情がないキャラでは、ふだんの顔
+// ふだんの10この表情のほかの表情（1-1 の「おいしい」「かんぱい」など。2026-12-02）：faceParts.uniqueExprs。look.face は 'u:<表情>'。その表情がないキャラでは、ふだんの顔
+//   前の「キャラだけの表情（固有）」のしくみは、2026-12-02 くりた「固有ってシステム消そう」でなくした（manifest の unique を消した。固有ポーズはそのまま）
+const D2_BASE_FACES = ['normal', 'egao', 'smile', 'close', 'wink', 'surprise', 'trouble', 'shy', 'angry', 'jito'];
+const d2ExtraFaces = G => (G.faces || []).filter(e => !D2_BASE_FACES.includes(e));
 export const isFace = id => !id || !!FACE[id] || /^u:[a-z0-9_]+$/.test(id);
 export const facesOf = (P, L) => { const C = L?.big && P.big?.J.chars[L.big], F = C?.faceParts; return [...FACES, ...(F?.uniqueExprs || []).filter(e => F.exprs.includes(e)).map(e => [`u:${e}`, C.faceNames?.[e] || e, {}])]; };
 // 持ち物・かざり：look.items に、物の番号をならべる。同じ所（attach）に付く物は1つだけ（紙袋とぬいぐるみは、どちらも右手）
@@ -969,7 +972,7 @@ async function loadBig() {
         post(todo); }; }
     const C2 = J.chars.c5_2;   // デバッグ2版だけの子（1-1）：アプリのキャラの一覧に入れる。4px の部品はないので、4px でしか使わない所（layers など）は 5-2 の物を借りる（絵には使わない）
     for (const [id, G] of Object.entries(cfg)) { if (J.chars[id] && !G.replace) continue;   // replace：前の子（5-1）を、デバッグ2版の子に入れかえる
-      const FP = C2.faceParts ? { ...C2.faceParts, exprs: [...new Set([...C2.faceParts.exprs, ...(G.unique ? [G.unique.key] : [])])], uniqueExprs: G.unique ? [G.unique.key] : [] } : C2.faceParts;
+      const FP = C2.faceParts ? { ...C2.faceParts, exprs: [...new Set([...C2.faceParts.exprs, ...d2ExtraFaces(G)])], uniqueExprs: d2ExtraFaces(G) } : C2.faceParts;
       J.chars[id] = { ...C2, name: G.name || id, number: 1, items: [], hairPreset: undefined, hairNoVivid: undefined, faceNames: { ...(C2.faceNames || {}), ...(G.faceNames || {}) }, faceParts: FP,
         uniquePose: G.uniqueName ? { ...C2.uniquePose, name: G.uniqueName } : undefined, wears: { uniform: { name: G.wearName || '制服', label: G.wearLabel, genre: G.genre, partLabels: G.partLabels, partGenres: G.partGenres, parts: Object.fromEntries(Object.keys(G.wear).map(k => [k, `d2only/${id}_${k}.png`])), partNames: G.partNames, tuckDefault: G.tuckDefault },
           ...Object.fromEntries(Object.entries(G.outfits && !Array.isArray(G.outfits) ? G.outfits : {}).map(([w, O]) => [w, { name: O.wearName, label: O.wearLabel, genre: O.genre, partLabels: O.partLabels, partGenres: O.partGenres, parts: Object.fromEntries(Object.keys(O.wear).map(k => [k, `d2only/${id}_${w}_${k}.png`])), partNames: O.partNames }])) } }; }
