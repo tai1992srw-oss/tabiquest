@@ -1,0 +1,70 @@
+{
+ "id": "tee_over_beige_baggy",
+ "name": "ベージュのオーバーサイズTとバギーデニム（肩の落ちたひじまでの半そでの、ベージュの無地のオーバーサイズTシャツ・こいインディゴのバギーデニム・茶色のスニーカー）",
+ "note": "1-1 の服（半袖Tシャツのコンペ2回目 G）。白いオーバーサイズT（v0.10.408）と同じ作り方・しくみ：素体のうで＋そでの布だけ（sotaiArms）。えりは首の付け根・肩はえりの横から水平ぎみで二の腕の上に落ちる（肩の落ちた布は胴の部品）・胴はわきの下からすそへ開く形。立ち・後ろのそでは分解図の T のそで、上げる・むねの前のそではポーズの絵から切りぬいて Codex に塗ってもらった。立ちの素体のうでは胴より上（sotaiArmsZ.down 9.5）で、そで口より上の二の腕は sotai_arm_cut_down で消す。作り方：research/style/roster/wear_tee_overbeige_line/（作業メモ.md）",
+ "parts": {
+  "shoes": {
+   "file": "shoes",
+   "z": 5.9,
+   "name": "茶色のスニーカー（ローカット、クリーム色のひもと底）",
+   "label": "茶色のスニーカー",
+   "genre": "sneaker",
+   "note": "パンツのすそがかぶさるように、パンツ（z6）の下にもぐらせた（−0.1）"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "こいインディゴのバギーデニム（太くてゆったりした長ズボン、からし色のステッチ）",
+   "label": "インディゴのバギーデニム",
+   "genre": "pants"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "ベージュの無地のオーバーサイズの半袖Tシャツ（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "ベージュのオーバーサイズT"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "半そでの布とそで口だけ（肌も手もなし。そで口はひじのすぐ下）。up・front の _fore は空（むねの前も前腕がそで口の手前に出るので、そではすべて z10）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "角度は down・up・front・back。立ちは「そで口の線より上の素体のうで」だけ消す（そで口より下の前腕は、胴の前にぜんぶ見せる）"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "どのポーズでも sotai/body から消す（いまは中身が空）"
+ },
+ "label": "ベージュのオーバーサイズTとバギーデニム",
+ "genre": "tee",
+ "seasons": [
+  "春",
+  "夏",
+  "秋"
+ ],
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "デニム（pants）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（デニムのこしの横から出る素体の白い下着とその線）"
+ }
+}
