@@ -2,7 +2,7 @@
 // 写真の形は変えず、時間帯・天気は色づけだけで表す。背景を描き足さない
 import { gradeChara, charaPlace, placeChara } from './look.js';
 import { near, palTex, setPal, makeLayer, makeChara, makeParticles, charaLods } from '../card.js';
-import { loadParts, applyParts } from '../chara2.js';
+import { loadPartsFull, applyParts } from '../chara2.js';
 const THREE = window.THREE;
 
 let charaData = null;
@@ -48,7 +48,7 @@ export async function build(place) {
 
   const ch = makeChara(scene, C.size, 0x100a26, .45, C.frames, C.blink, C.poseIds);
   ch.chara.material.uniforms.tIdx.value = C.tex; ch.setLods(C.lods);
-  const CP = await loadParts().catch(() => null);   // 髪型・腕の層
+  const CP = await loadPartsFull().catch(() => null);   // 髪型・腕の層
   const parts = makeParticles(scene, [Math.round(560 * k), H - 4]);
 
   const self = {

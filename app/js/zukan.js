@@ -3,7 +3,7 @@ import { PLACES, placeById, LABEL, TIMES, WEATHERS, PLAIN_BG } from './places.js
 // キャラのポーズ（コマの順。assets の data.json の charaPoses と同じ）
 //   体は1つで、腕を差し替える（2026-11-26）。番号は前の13ポーズのまま。なくなったポーズ（ジャンプ・撮る・ながめる・歩く・ハート・地図・自撮り）のカードは、立ちで出る
 const POSES = [[0, '立ち'], [1, 'ばんざい'], [2, 'ピース'], [3, '指さし'], [4, '手をふる'], [7, '持つ']];
-import { loadParts as loadChara2, FACES, facesOf, fixLook as fixLook2, drawLook, bigPoses, bigArmAngles, armsOfPose, handsOfPose, poseStr, bigHands, UNIQUE_POSE } from './chara2.js';
+import { loadPartsFull as loadChara2, FACES, facesOf, fixLook as fixLook2, drawLook, bigPoses, bigArmAngles, armsOfPose, handsOfPose, poseStr, bigHands, UNIQUE_POSE } from './chara2.js';
 import { book, cardsOf, cardById, setPhoto, defaultLook, shown, setFav, settings } from './store.js';
 import { openDress } from './dress.js';
 import { engine, snapshot, clearSnaps, RS, reduceMotion } from './card.js';

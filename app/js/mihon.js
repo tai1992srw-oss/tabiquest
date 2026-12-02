@@ -5,7 +5,7 @@
 //   絵は、アプリの本物の描き方（card.js の engine.snapshot、chara2.js の compose）で、その場で作る。描き足しはしない
 import { PLACES, LABEL, TIMES, WEATHERS, seasonOf } from './places.js';
 import { engine } from './card.js';
-import { loadParts, SLOTS, NONE, has, itemName, homeLook, drawLook, presetOf, charaLook, charaName, fixLook, compose, TURN_KEYS, TURN_DEF, turnOf, turnTune, FACES } from './chara2.js';
+import { loadPartsFull, SLOTS, NONE, has, itemName, homeLook, drawLook, presetOf, charaLook, charaName, fixLook, compose, TURN_KEYS, TURN_DEF, turnOf, turnTune, FACES } from './chara2.js';
 import { esc, toast } from './ui.js';
 
 const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
@@ -84,7 +84,7 @@ function renderPlaces(box) {
 function renderChara(box) {
   box.innerHTML = '<p class="note pad">読み込んでいます…</p>';
   const my = token;
-  loadParts().then(P => {
+  loadPartsFull().then(P => {
     if (my !== token) return; const base = homeLook(P), key = (k, c) => `${k}/${c || 'none'}`;
     const groups = SLOTS.filter(([k]) => k !== 'hairB').map(([k, name]) => { if (k === 'hairF') name = '髪'; const all = P.ids.filter(c => has(P, k, c)).concat(NONE[k] ? [''] : []); return { k, name, total: all.length, items: all.filter(c => ui.only === 'all' || isNew('wear', key(k, c))) }; });
     const look = (k, c) => { const t = JSON.parse(JSON.stringify(base)); t[k] = c; if (k === 'hairF') t.hairB = c;   // 髪は、前髪と後ろ髪のセット
@@ -101,7 +101,7 @@ function renderChara(box) {
 const tu = { c: '', dir: 'R', face: '' };
 function renderTurn(box) {
   box.innerHTML = '<p class="note pad">読み込んでいます…</p>';
-  loadParts().then(P => {
+  loadPartsFull().then(P => {
     if (!tu.c) tu.c = P.ids[0];
     const T = turnOf(P, tu.c, tu.dir), save = o => { const all = turnTune(); (all[tu.c] ||= {})[tu.dir] = o; try { localStorage.setItem('tabiquest:turnTune', JSON.stringify(all)); } catch (e) {} P.cache.clear(); };
     box.innerHTML = `<p class="note pad">キャラと向きをえらんで、数字を1つずつ動かします。真ん中が正面です。値はこの端末だけに残ります。</p>

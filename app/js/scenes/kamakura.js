@@ -5,7 +5,7 @@
 //               海のきらめき、踏切のランプ、電車とカモメの動き、雨・雪・落ち葉の粒、濡れた道の光
 // 絵はコードで描き足さない（形が変わるものは Codex の絵を使う）
 import { loadTextures, palTex, setPal, makeLayer, makeChara, makeParticles, charaLods } from '../card.js';
-import { loadParts, applyParts } from '../chara2.js';
+import { loadPartsFull, applyParts } from '../chara2.js';
 import { TIME, TIME_GRAY, WEATHER, tint, both, mix, kindOf, season, gradeChara, charaPlace, placeChara } from './look.js';
 const THREE = window.THREE;
 
@@ -53,7 +53,7 @@ export async function build() {
 
   train.material.uniforms.tIdx.value = tex.train; for (const g of gulls) g.material.uniforms.tIdx.value = tex.gulls; ch.chara.material.uniforms.tIdx.value = tex.chara;
   ch.setLods(await charaLods(base, D, tex.chara));
-  const CP = await loadParts().catch(() => null);   // 髪型・腕の層（読めなければ、髪型なしの絵のまま）
+  const CP = await loadPartsFull().catch(() => null);   // 髪型・腕の層（読めなければ、髪型なしの絵のまま）
 
   // どの空を使うか：曇り・雨・雪は曇り空、晴れは時間帯の空（冬の昼は富士山の見える空）
   function skyOf(st) {
