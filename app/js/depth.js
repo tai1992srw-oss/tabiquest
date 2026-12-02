@@ -10,12 +10,15 @@
 //   動かし方は2つ。自動でえらぶ：
 //     gpu：WebGPU が使えて、半分の細かさの計算（shader-f16）もできるスマホ。モデル 49.6MB＋部品 28.9MB
 //     cpu：そのほか。モデル 27.3MB＋部品 14.9MB。おそい（スレッドなしで、PC でも1枚3秒くらい）
+//     公開サイト（GitHub Pages）は、ファイルを gzip でちぢめて送る。じっさいに流れる量は、gpu 約53MB・cpu 約26MB。
 //   GPU で用意に失敗したとき・数字がくずれたときは、1回だけ CPU に切りかえてやりなおす。
 
 const ORT = new URL('../vendor/ort/', import.meta.url).href, MODEL = new URL('../assets/depth/', import.meta.url).href;
 const KINDS = {
-  gpu: { ep: 'webgpu', entry: 'ort.webgpu.min.mjs', wasm: 'ort-wasm-simd-threaded.asyncify.wasm', model: 'model_fp16.onnx', mb: 78.5 },
-  cpu: { ep: 'wasm', entry: 'ort.wasm.min.mjs', wasm: 'ort-wasm-simd-threaded.wasm', model: 'model_quantized.onnx', mb: 42.2 },
+  // wasmB・modelB：ファイルそのままの大きさ（バイト）。進みぐあいの全体に使う（ちぢめて送られると、Content-Length は小さい数になって合わないので、ここに持つ）
+  // mb：はじめの読みこみで、じっさいに流れる量（公開サイトが gzip でちぢめたとき）。「約○MB」と出すのに使う
+  gpu: { ep: 'webgpu', entry: 'ort.webgpu.min.mjs', wasm: 'ort-wasm-simd-threaded.asyncify.wasm', model: 'model_fp16.onnx', wasmB: 28747738, modelB: 49642442, mb: 53 },
+  cpu: { ep: 'wasm', entry: 'ort.wasm.min.mjs', wasm: 'ort-wasm-simd-threaded.wasm', model: 'model_quantized.onnx', wasmB: 14848852, modelB: 27258801, mb: 26 },
 };
 const SIZE = 518;                 // AI に入れる写真の短い辺（14 の倍数。Depth Anything の学習のときの大きさ）
 const CACHE = 'tabidepth-1';   // AI のファイルの保存場所。アプリ本体の保存（sw.js の tabiquest-〜）とは別の名前にして、版を上げても消えないようにする（sw.js は、この2つのフォルダを保存しない）
@@ -47,14 +50,13 @@ export async function depthCached() {
 async function getBytes(url, onGot) {
   let cache = null;
   try { if (self.caches) cache = await caches.open(CACHE); } catch (e) { cache = null; }
-  if (cache) { try { const hit = await cache.match(url); if (hit) { const b = await hit.arrayBuffer(); onGot && onGot(b.byteLength, b.byteLength); return b; } } catch (e) { /* 読めなければ取りなおす */ } }
+  if (cache) { try { const hit = await cache.match(url); if (hit) { const b = await hit.arrayBuffer(); onGot && onGot(b.byteLength); return b; } } catch (e) { /* 読めなければ取りなおす */ } }
   const res = await fetch(url);
   if (!res.ok) throw new Error('AI のファイルが読めません（' + res.status + '）');
-  const total = +res.headers.get('content-length') || 0;
   let u8;
   if (res.body && res.body.getReader) {
     const rd = res.body.getReader(), chunks = []; let got = 0;
-    for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length; onGot && onGot(got, total); }
+    for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length; onGot && onGot(got); }   // got は、ちぢめる前（もとの大きさ）のバイト数
     u8 = new Uint8Array(got); let o = 0; for (const c of chunks) { u8.set(c, o); o += c.length; }
   } else u8 = new Uint8Array(await res.arrayBuffer());
   if (cache) { try { await cache.put(url, new Response(u8.slice().buffer, { headers: { 'content-type': 'application/octet-stream' } })); } catch (e) { /* 保存できなくても動く */ } }
@@ -65,9 +67,11 @@ async function create(kind, onProg) {
   const K = KINDS[kind], say = (text, frac) => onProg && onProg({ text, frac });
   say('AI を読みこんでいます…', 0);
   const ort = await import(ORT + K.entry);
-  // 部品（.wasm）とモデルを、進みぐあいを出しながら読む。大きさの割合は、部品 3.5：モデル 5.5 くらい
-  const wb = await getBytes(ORT + K.wasm, (g, t) => say('AI を読みこんでいます… ' + (g / 1e6).toFixed(0) + ' / ' + (t / 1e6).toFixed(0) + ' MB', t ? g / t * 0.35 : 0));
-  const mb = await getBytes(MODEL + K.model, (g, t) => say('AI を読みこんでいます… ' + (g / 1e6).toFixed(0) + ' / ' + (t / 1e6).toFixed(0) + ' MB', 0.35 + (t ? g / t * 0.55 : 0)));
+  // 部品（.wasm）とモデルを、進みぐあいを出しながら読む。進みぐあいは、2つを合わせた大きさに対する割合（％）で出す
+  const all = K.wasmB + K.modelB;
+  const step = base => g => { const f = Math.min(1, (base + g) / all); say('AI を読みこんでいます… ' + Math.round(f * 100) + '%', f * 0.9); };
+  const wb = await getBytes(ORT + K.wasm, step(0));
+  const mb = await getBytes(MODEL + K.model, step(K.wasmB));
   say('AI を用意しています…', 0.93);
   ort.env.wasm.wasmPaths = ORT;
   ort.env.wasm.wasmBinary = wb;
