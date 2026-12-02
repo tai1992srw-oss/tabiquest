@@ -55,6 +55,8 @@ const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSw
   if(uGlass>.5 && ((fl>21.5 && fl<22.5) || (fl>24.5 && fl<25.5))){ vec4 k=texture2D(tSky,clamp((vec2(px.x-uSkyOff.x,px.y)+.5)/uSize,0.,1.)*vec2(1.,-1.)+vec2(0.,1.)); vec3 r=texture2D(tSkyPal,vec2((floor(k.r*255.+.5)+.5)/256.,.5)).rgb; c=mix(c,r*(.62+.5*lum(c)),.82); }   // 25（と22）：ガラスにいまの空が映る（昼・雪の絵のとき）
   if(fl>23.5 && fl<24.5){ c*=1.+.07*sin(uF*.045); }   // 24：灯りがそろってゆっくり明るくなる（いつも。関門トンネルの照明と、床・天井に映った光）
   if(fl>25.5 && fl<26.5){ float w=sin(s.x*.05-uF*.025); c*=1.+.1*smoothstep(.3,1.,w); }   // 26：光の波が横に流れる（関門トンネルの海の色の帯）
+  if(fl>26.5 && fl<27.5 && uNight>.75){ float h=.5+.5*sin(uF/520.); vec3 pc=mix(vec3(.45,.72,1.),vec3(.74,.46,1.),h); c=mix(c,pc*(.6+.7*lum(c)),.55); }   // 27：夜、塔ぜんたいが同じ色で、水色（粋）とむらさき（雅）のあいだをゆっくり行き来する（スカイツリー）
+  if(fl>27.5 && fl<28.5 && uNight>.75){ float w=fract((s.y*.6+s.x*.25)/90.-uF/900.); vec3 pc=w<.25?vec3(.35,.6,1.):w<.5?vec3(1.,.45,.75):w<.75?vec3(.5,1.,.7):vec3(1.,.8,.35); c=mix(c,pc*(.5+.8*lum(c)),.4); }   // 28：夜のプロジェクションマッピング（かべに色の帯がゆっくり流れる。都庁）
   if(fl>21.5 && fl<22.5 && uNight>.75){ float h=fract(uF/900.+s.y*.004); vec3 pc=h<.25?vec3(.45,.6,1.):h<.5?vec3(.75,.45,1.):h<.75?vec3(1.,.5,.7):vec3(.4,.95,.9); c=mix(c,pc*(.55+.7*lum(c)),.55); }
   if(uWet>.5 && s.y>uSize.y*.72 && lum(c)<.62 && mod(ph*26.+uF*.5,26.)<1.) c=mix(c,vec3(.78,.82,.92),.4);
   gl_FragColor=vec4(c,1.); }`;
