@@ -1,0 +1,75 @@
+{
+ "id": "coat_nocollar_camel",
+ "name": "キャメルのノーカラーのウールコート（低い立ちえり・金ボタンを上まで全部とめる・ななめのポケット・ひざ上丈のAライン・こげ茶のプリーツスカート・茶色のタイツ・こげ茶のローファー）",
+ "note": "1-1 の着せ替え服（宮崎の冬服コンペ 案 C）。しくみは白いダッフル・キャメルのコートと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはコートの胴1つ（outer。inner なし）。作り方：research/style/roster/wear_woolcoat_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "legs": {
+   "file": "legs",
+   "z": 5,
+   "name": "茶色のタイツ",
+   "label": "茶色のタイツ",
+   "genre": "tights"
+  },
+  "skirt": {
+   "file": "skirt",
+   "z": 6,
+   "name": "こげ茶のプリーツスカート",
+   "label": "こげ茶のプリーツスカート",
+   "genre": "skirt"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "こげ茶のローファー",
+   "label": "こげ茶のローファー",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "キャメルのノーカラーのウールコート（胴。低い立ちえり・金ボタンを上まで全部とめる。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "キャメルのノーカラーコート"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布と、金ボタンつきの折り返しのカフスだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）。後ろのうでは、胴に重なる所を消してある"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down はダッフル・キャメルのコートと同じ 9.5（コートのすその上に、立ちの素体の手を出す）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "sotai_cut_legs": {
+  "file": "sotai_cut_legs",
+  "note": "タイツ（legs）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
+ },
+ "label": "キャメルのノーカラーコート",
+ "genre": "coat",
+ "seasons": [
+  "冬"
+ ]
+}
