@@ -950,7 +950,7 @@ async function loadBig() {
       for (const h of D2_HANDS.up) names.add(`sotai/hand_up_${s}_${h}`); names.add(`sotai/hand_front_${s}_gu`); names.add('sotai/hand_front_RL_coffee'); names.add(`sotai/hand_banzai_${s}_open`); }
     // JSON はいっせいに読みはじめる（2026-12-02 アンドロイド版：1つずつ読んで13秒かかっていた）
     // 設定（manifest・wear.json・カタログ）は、まとめ（packs/j_….json）があれば、そこから1回で読む（2026-12-03 アプリで40こ近くを1つずつ読むと遅い）
-    const IX = fetch('packs/index.json').then(r => r.ok ? r.json() : null).catch(() => null), JB = IX.then(ix => ix?.json ? fetch('packs/' + ix.json).then(r => r.ok ? r.json() : null).catch(() => null) : null);
+    const IX = fetch('packs/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(ix => (ix?.dirs ? ix : null)).catch(() => null), JB = IX.then(ix => ix?.json ? fetch('packs/' + ix.json).then(r => r.ok ? r.json() : null).catch(() => null) : null);
     const pre = new Map(), fj = u => { if (!pre.has(u)) pre.set(u, JB.then(J => (J && J[u] !== undefined ? J[u] : fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)))); return pre.get(u); };
     for (const G0 of Object.values(D2C)) { if (G0.manifest) fj(`assets/sotai2/d2/${G0.dir}/manifest.json`); for (const f of G0.outfits || []) fj(`assets/sotai2/d2/${G0.dir}/${f}/wear.json`); }
     fj('assets/sotai2/d2/hair/catalog.json'); fj('assets/sotai2/d2/acc/catalog.json');
