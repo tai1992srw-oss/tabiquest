@@ -1,7 +1,7 @@
 {
  "id": "tee_over_white_denim",
  "name": "白いオーバーサイズTとストレートデニム（肩の落ちたひじまでの半そでの、白い無地のオーバーサイズTシャツ・ブルーのストレートデニム・白いスニーカー）",
- "note": "1-1 の服（半袖Tシャツのコンペ2回目 A）。しくみは 1-1 の制服・ニットC と同じ：素体のうで＋そでの布だけ（sotaiArms）。半そでなので、そでの布はひじまで、ひじから先は素体のうで（sotai_arm_cut はそでの布の下だけ）。トップスはTの胴1つ（outer。inner なし。すそは外に出す）。作り方：research/style/roster/wear_tee_overwhite_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "note": "1-1 の服（半袖Tシャツのコンペ2回目 A）。2026-12-02 に分解図から作り直した版。しくみは素体のうで＋そでの布だけ（sotaiArms）。えりは首の付け根・肩はえりの横から水平ぎみで二の腕の上に落ちる（ドロップショルダー。肩の落ちた布は胴の部品）・胴はわきの下からすそへ開く形（くりたが「正解」と言った分解図の T のまま）。立ち・後ろのそでは分解図の T のそで、上げる・むねの前のそではポーズの絵から切りぬいた（そで口が正面を向き、前腕がそで口から出る）。立ちの素体のうでは胴より上（sotaiArmsZ.down 9.5）で、そで口より上の二の腕は sotai_arm_cut_down で消す。作り方：research/style/roster/wear_tee_overwhite_line/（作業メモ.md）",
  "parts": {
   "shoes": {
    "file": "shoes",
@@ -34,18 +34,18 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "半そでの布とそで口だけ（肌も手もなし。そで口はひじのあたり）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+  "note": "半そでの布とそで口だけ（肌も手もなし。そで口はひじのすぐ下）。up・front の _fore は空（むねの前も前腕がそで口の手前に出るので、そではすべて z10）"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
-  "down": 7.9,
+  "down": 9.5,
   "upper": 7.9,
   "fore": 15,
   "back": 2
  },
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
-  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+  "note": "角度は down・up・front・back。立ちは「そで口の線より上の素体のうで」だけ消す（そで口より下の前腕は、胴の前にぜんぶ見せる）"
  },
  "hands": {
   "file": "sotai/hand_<角度>_<s>_<手>",
@@ -54,7 +54,7 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "1-1 の制服と同じ（立ちで、胴の行の素体の体を消す）。いまは中身が空（消す所 0）"
+  "note": "どのポーズでも sotai/body から消す（いまは中身が空）"
  },
  "label": "白いオーバーサイズTとストレートデニム",
  "genre": "tee",
