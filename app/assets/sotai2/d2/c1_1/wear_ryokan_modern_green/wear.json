@@ -1,0 +1,65 @@
+{
+ "id": "ryokan_modern_green",
+ "name": "くすみグリーンの館内着（えりを右前に合わせてわきのひもでとめる、ゆったりした短めの上着・同じ色のワイドパンツ・もこもこのクリーム色のルームソックス）",
+ "note": "1-1 の着せ替え服（旅館の館内着コンペ 案 H）。しくみは 1-1 の制服・黒いオーバーサイズT と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスは上着1つの部品（outer。inner なし。すそは外に出す。えりは右前）。くつはなく、ルームソックスだけ。作り方：research/style/roster/wear_ryokan_modern_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "もこもこのクリーム色のルームソックス",
+   "label": "もこもこのルームソックス",
+   "genre": "short"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "くすみグリーンのワイドパンツ（ゴムのウエスト）",
+   "label": "くすみグリーンのワイドパンツ",
+   "genre": "pants",
+   "note": "すそはルームソックス（z5）の上にかぶさる"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "くすみグリーンの館内着の上着（胴。えりは右前・わきのひも・クリーム色の帯のポケット2つ。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "くすみグリーンの館内着の上着",
+   "genre": "wafuku"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "長そでの布だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "どのポーズでも sotai/body から消す（いまは中身が空）"
+ },
+ "label": "くすみグリーンの館内着",
+ "genre": "wafuku",
+ "seasons": [
+  "冬"
+ ]
+}
