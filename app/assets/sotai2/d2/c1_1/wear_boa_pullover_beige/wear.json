@@ -1,0 +1,79 @@
+{
+ "id": "boa_pullover_beige",
+ "name": "ベージュのボアのプルオーバー（ジップを上までしめたベージュのボアのオーバーサイズのハーフジップのプルオーバー・黒いカーゴのジョガーパンツ・黒いくつ下・ベージュと黒の厚底スニーカー）",
+ "note": "1-1 の服（ストリートの冬服 winter5/D）。アウトドアのボアフリースのジャケット（boa_fleece_ivory）とは別の服。しくみは 1-1 の制服・ボアフリースと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはボアの胴1つ（outer。すそは外に出す）。肩の落ちたオーバーサイズ。作り方：research/style/roster/wear_boapullover_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "黒いくつ下（ピンクとベージュの線）",
+   "label": "黒いくつ下",
+   "genre": "short"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "黒いカーゴのジョガーパンツ（こげ茶のベルト・リブのすそ）",
+   "label": "黒いカーゴパンツ",
+   "genre": "pants"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "ベージュと黒の厚底スニーカー",
+   "label": "ベージュと黒の厚底スニーカー",
+   "genre": "sneaker"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "ベージュのボアのハーフジップのプルオーバー（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "ベージュのボアのプルオーバー",
+   "genre": "knit"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。消すのは服でかくれる所だけ"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "label": "ベージュのボアのプルオーバー",
+ "genre": "knit",
+ "seasons": [
+  "冬"
+ ],
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
+ },
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "パンツ（pants）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（こしの横の下着）"
+ }
+}
