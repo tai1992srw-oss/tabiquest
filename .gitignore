@@ -10,3 +10,5 @@
 # アプリのファイルの一覧は、公開のときに GitHub の上で作る（.github/scripts/make_files.py）
 app/files.json
 app/files.ver
+# キャラの部品の絵のまとめファイルも、公開のときに GitHub の上で作る（.github/scripts/make_packs.py）
+app/packs/
