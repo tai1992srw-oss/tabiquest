@@ -1,0 +1,75 @@
+{
+ "id": "shell_black",
+ "name": "黒いシェルジャケット（前を開けた黒いナイロンのフードつきショート丈シェルジャケット・中のグレーのモックネックのスウェット・ななめがけの黒いバッグ・黒いテックのカーゴパンツ・黒いくつ下・黒い厚底スニーカー）",
+ "note": "1-1 の服（ストリートの冬服 winter9/C）。しくみは 1-1 の制服・ボアフリースと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスは ジャケット＋中のスウェット＋バッグ の1つの部品（outer。中の服のすそは外に出す）。作り方：research/style/roster/wear_shell_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "黒いくつ下",
+   "label": "黒いくつ下",
+   "genre": "short"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "黒いテックのカーゴパンツ（グレーの切りかえ・ベルト・リブのすそ）",
+   "label": "黒いカーゴパンツ",
+   "genre": "pants"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒い厚底スニーカー",
+   "label": "黒い厚底スニーカー",
+   "genre": "sneaker"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "黒いシェルジャケットと中のグレーのスウェット・ななめがけのバッグ（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "黒いシェルジャケット",
+   "genre": "jacket"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。消すのは服でかくれる所だけ"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "label": "黒いシェルジャケット",
+ "genre": "jacket",
+ "seasons": [
+  "冬"
+ ],
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
+ }
+}
