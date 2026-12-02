@@ -466,7 +466,7 @@ export function applyParts(P, ch, st) {
 //   返す絵は 384×576（使う側は、はばの比 1.5 で合わせる）。顔の向き・かしげ・風・小物・顔のバランスは、まだない
 //   重ねる順：後ろ髪 → 素体の体 → 頭 → 服（ボトムス → くつ → トップス）→ 前髪 → ほお（全キャラ共通）→ 目 → まゆ → 口
 const BASE15 = 'assets/chara15/';
-const DEBUG2 = typeof location !== 'undefined' && new URLSearchParams(location.search).has('debug2');   // デバッグ2版：新しい頭身の素体のためし（32番だけ）
+const DEBUG2 = typeof location !== 'undefined' && (new URLSearchParams(location.search).has('debug2') || new URLSearchParams(location.search).has('app'));   // ?app：アンドロイド版。新しいキャラ・服だけ使い、デバッグの機能は出さない（2026-12-02 くりた）   // デバッグ2版：新しい頭身の素体のためし（32番だけ）
 const D2_FACES = ['normal', 'smile', 'egao', 'close', 'wink', 'surprise', 'trouble', 'shy', 'angry', 'jito', 'moji'];   // egao：目を開いた笑顔（表情えらびの「笑顔」smile。「にっこり」grin は smile の絵）
 const D2_HANDS = { down: ['open'], up: ['gu', 'peace', 'wave'], front: ['gu', 'coffee'], banzai: ['open'] };   // coffee：両手で紙コップを包む手（両手首＋コップで1まい sotai/hand_front_RL_coffee。2026-12-01 くりた「取りこんでOK」）。両うでがむねの前のときだけ   // banzai：両うでを肩からまっすぐ上げるバンザイ（2026-11-30 くりた OK。手はパーだけ）
 const D2_HAND_NAMES = { coffee: 'コーヒー' };   // 手の名前（デバッグ2版だけの手）
