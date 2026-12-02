@@ -1,0 +1,68 @@
+{
+ "id": "tee_gray_skinny",
+ "name": "グレーのポケットTと黒いスキニー（グレーのむねポケットつきクルーネックの半袖Tシャツ〔ピンクの丸とうすいラベンダーの三角の図形〕・黒いスキニーパンツ・白いスニーカー）",
+ "note": "1-1 の着せ替え服（半袖Tシャツのコンペ1回目 案 I）。しくみは 1-1 の制服・カーキのアノラックと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはTの胴1つ（outer。inner なし。すそは外に出す）。半そでなので、うでの部品は半そでの布だけで、ひじから先は素体のうで。長いパンツなのでくつ下はなし。くつは z5.9 でパンツ（z6）の下（すそがくつにかぶさる）。バンザイは廃止なので作らない。作り方：research/style/roster/wear_tee_gray_line/（作業メモ.md、線つきの流れ。えりは首の付け根・肩は水平・わきはまっすぐを分解図から入れた）",
+ "parts": {
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "黒いスキニーパンツ",
+   "label": "黒いスキニー",
+   "genre": "pants"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 5.9,
+   "name": "白いスニーカー",
+   "label": "白いスニーカー",
+   "genre": "sneaker",
+   "note": "パンツのすそがかぶさるように、パンツ（z6）の下にもぐらせた（−0.1）"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "グレーのむねポケットつきクルーネックの半袖Tシャツ（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "グレーのポケットT"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "半そでの布だけ（肌も手もなし）。上げるは、そでを前腕（z15）より後ろにするため、ぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の _fore（z16、y304 から下）は、そでが y304 より上で終わるので空"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。半そでなので、消すのはそでの布の下の二の腕だけ（そで口から下のうで・前腕は消さない）"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（アノラックと同じ）。いまは中身が空（消す所 0）"
+ },
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "パンツ（pants）をはいているときは、どのポーズでも・トップスがなくても sotai/body からこの絵の不透明な所を消す（スキニー・くつの外に出る素体のふくらはぎ・足首・足のすじ。ニット F2 と同じしくみ）"
+ },
+ "label": "グレーのポケットTと黒いスキニー",
+ "genre": "tee",
+ "seasons": [
+  "夏"
+ ]
+}
