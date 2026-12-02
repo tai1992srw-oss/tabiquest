@@ -769,7 +769,8 @@ function composeD2(P, L) {
     const q = it.d2, OG = q.catalog ? { dir: '', headOffset: { dy: 0 } } : d2Of(P, q.owner); if (!OG || (q.standOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) continue;   // standOnly（手首の小物）：両うでが立ちのときだけ。catalog：小物カタログの物（1-1 の場所で作ってある）
     let im = q.catalog ? D[q.file] : D[`${OG.dir}/${q.file}`]; const dy = q.head ? (G.headOffset?.dy || 0) - (OG.headOffset?.dy || 0) : 0, dx = q.head ? (G.headOffset?.dx || 0) - (OG.headOffset?.dx || 0) : 0;
     if (im && (dy || dx)) { const k = `${OG.dir}|${dir}|item|${q.file}`; if (!D[k]) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, dx, dy); D[k] = c; } im = D[k]; }
-    if (q.hat) im = d2HairFx(D, im, hatAdj(L, it.id), HGEO, 0, 0);   // 帽子の位置・大きさ（look.hat15。2026-12-02 くりた「帽子は位置とサイズ変更できるようにしておいた方がよさそう」）：髪の調整と同じく、頭のてっぺんのまん中を軸に、ドットがくずれないようにのばす。かしげは頭といっしょ
+    if (q.hat) im = d2HairFx(D, im, hatAdj(L, it.id), HGEO, 0, 0);
+    else if (adjKind15(it) === 'glasses') im = d2LineFx(D, im, hatAdj(L, it.id), d2CenterGeo(D, im));   // メガネの位置・大きさ（look.hat15 に入れる。2026-12-02 くりた「眼鏡もサイズと位置変えられるようにした方が良さそうだね」）：メガネのまん中（ブリッジ）を軸に   // 帽子の位置・大きさ（look.hat15。2026-12-02 くりた「帽子は位置とサイズ変更できるようにしておいた方がよさそう」）：髪の調整と同じく、頭のてっぺんのまん中を軸に、ドットがくずれないようにのばす。かしげは頭といっしょ
     (q.head ? hput : put)(/(^|\/)acc_AG$/.test(q.file) && zOf15(P, L, 'eyeZ15') !== 'under' ? D2Z.face + .1 : q.z, im); }   // めがね（acc_AG、4-2 は 11.97＝目と前髪のあいだ）：目が前髪の上の子がかけるときは、顔の上（13.1）にして目でふちが切れないように
   const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
   for (let [, , im, o] of Z.sort((a, b) => a[0] - b[0] || a[1] - b[1])) { if (tilt && HEADS.has(im)) im = d2Rot(D, im, tilt, HGEO);
@@ -1047,7 +1048,7 @@ function fixBig(P, L) {
   { const bw = Math.round(+L.bw15 || 0); if (bw > 0 && o.p15?.bottom) o.bw15 = Math.min(BW15_MAX, bw); }   // ボトムスのはば（左右に何ドット広げるか）
   if (Array.isArray(L.items15)) { let its = L.items15.filter(q => B.J.items.some(x => x.id === q)); const of = its.filter(q => B.J.items.find(x => x.id === q).overFace); if (of.length > 1) its = its.filter(q => !of.includes(q) || q === of[of.length - 1]); o.items15 = its; }   // 小物（はずした物は入らない。メガネは1つだけ）
   const hv = {}; for (const [k, , mn, mx] of HAIR15_VALS) { const v = Math.round(+L.hv15?.[k] || 0); if (v) hv[k] = Math.max(mn, Math.min(mx, v)); } if (Object.keys(hv).length) o.hv15 = hv;   // 髪の調整
-  if (L.hat15 && typeof L.hat15 === 'object') { const ht = {}; for (const [id, v] of Object.entries(L.hat15)) { if (!B.J.items.some(x => x.id === id && x.d2?.hat)) continue; const h = {}; for (const [k, , mn, mx] of HAT15_VALS) { const n = Math.round(+v?.[k] || 0); if (n) h[k] = Math.max(mn, Math.min(mx, n)); } if (Object.keys(h).length) ht[id] = h; } if (Object.keys(ht).length) o.hat15 = ht; }   // 帽子の位置・大きさ（帽子ごと。はずしても残す）
+  if (L.hat15 && typeof L.hat15 === 'object') { const ht = {}; for (const [id, v] of Object.entries(L.hat15)) { const kd = adjKind15(B.J.items.find(x => x.id === id)); if (!kd) continue; const h = {}; for (const [k, , mn, mx] of kd === 'glasses' ? GLASS15_VALS : HAT15_VALS) { const n = Math.round(+v?.[k] || 0); if (n) h[k] = Math.max(mn, Math.min(mx, n)); } if (Object.keys(h).length) ht[id] = h; } if (Object.keys(ht).length) o.hat15 = ht; }   // 帽子の位置・大きさ（帽子ごと。はずしても残す）
   for (const k of ['face', 'blink']) if (L[k]) o[k] = L[k];
   return o;
 }
@@ -1064,6 +1065,26 @@ export const HAIR15 = { c1b: { s: 0, dy: 0, dx: 0 }, c2b: { s: 0, dy: 0, dx: 0 }
 export const HAIR15_VALS = [['s', '髪の大きさ', -15, 15, '％。頭に合わせた大きさから'], ['dy', '髪の高さ', -12, 12, 'ドット。小さいほど上'], ['dx', '髪の横の位置', -8, 8, 'ドット。小さいほど左']];
 // 帽子の位置・大きさ（look.hat15 = { <小物の id>: { s, dy, dx } }。帽子ごと）
 export const HAT15_VALS = [['s', '帽子の大きさ', -15, 15, '％。頭のてっぺんのまん中を軸に'], ['dy', '帽子の高さ', -12, 12, 'ドット。小さいほど上'], ['dx', '帽子の横の位置', -8, 8, 'ドット。小さいほど左']];
+export const GLASS15_VALS = [['s', 'メガネの大きさ', -15, 15, '％。メガネのまん中を軸に'], ['dy', 'メガネの高さ', -6, 6, 'ドット。小さいほど上'], ['dx', 'メガネの横の位置', -6, 6, 'ドット。小さいほど左']];
+// 位置と大きさを変えられる小物か：'hat'（帽子）・'glasses'（顔のメガネ acc_AG。カタログの物も 4-2 の物も）・null
+export const adjKind15 = it => (it?.d2?.hat ? 'hat' : /(^|\/)acc_AG$/.test(it?.d2?.file || '') ? 'glasses' : null);
+// 細い線の物（メガネ）の大きさ・位置：1マスの線が、のばしてもふくらまず、ちぢめてもとぎれないように、
+//   点を1つずつ新しい場所へ写し、となりあう点どうしを線でつなぐ（d2HairFx のやり方だと、±15％ で線が2マスになったり点々になったりした）
+function d2LineFx(D, im, a, g) {
+  if (!im || (!a.s && !a.dx && !a.dy)) return im;
+  const k = `lfx|${a.s}|${a.dx}|${a.dy}|${d2Key(im)}`; if (D[k]) return D[k];
+  const c = d2Cv(im), W = c.width, H = c.height, S = new Uint32Array(c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data.buffer), out = new ImageData(W, H), O = new Uint32Array(out.data.buffer), sc = 1 + (a.s || 0) / 100, dx = a.dx | 0, dy = a.dy | 0;
+  const mx = x => Math.round((x + .5 - g.cx) * sc + g.cx - .5) + dx, my = y => Math.round((y + .5 - g.top) * sc + g.top - .5) + dy;
+  const set = (x, y, v) => { if (x >= 0 && x < W && y >= 0 && y < H) O[y * W + x] = v; };
+  const line = (x0, y0, x1, y1, v) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let i = 0; i <= n; i++) set(Math.round(x0 + (x1 - x0) * i / (n || 1)), Math.round(y0 + (y1 - y0) * i / (n || 1)), v); };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const v = S[y * W + x]; if ((v >>> 24) < 128) continue; const X = mx(x), Y = my(y); set(X, Y, v);
+    if (sc > 1) for (const [ox, oy] of [[1, 0], [0, 1], [1, 1], [-1, 1]]) { const u = x + ox, w = y + oy; if (u < 0 || u >= W || w >= H || (S[w * W + u] >>> 24) < 128) continue; line(X, Y, mx(u), my(w), v); } }
+  const t = document.createElement('canvas'); t.width = W; t.height = H; t.getContext('2d').putImageData(out, 0, 0); return D[k] = t;
+}
+// 絵の中の物の外わくのまん中（メガネの軸）。絵ごとに1回だけはかる
+function d2CenterGeo(D, im) { const k = `cgeo|${d2Key(im)}`; if (D[k]) return D[k]; const c = d2Cv(im), W = c.width, H = c.height, q = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data; let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (q[(y * W + x) * 4 + 3] > 127) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; y1 = y; }
+  return D[k] = x1 < 0 ? { cx: W / 2, top: H / 2 } : { cx: (x0 + x1 + 1) / 2, top: (y0 + y1 + 1) / 2 }; }
 export const hatAdj = (L, id) => { const a = L.hat15?.[id] || {}; return { s: a.s || 0, dy: a.dy || 0, dx: a.dx || 0 }; };
 export const hairAdj = L => { const p = HAIR15[L.big] || {}, a = L.hv15 || {}; return { s: (p.s || 0) + (a.s || 0), dy: (p.dy || 0) + (a.dy || 0), dx: (p.dx || 0) + (a.dx || 0) }; };
 // 髪の絵（持ち主の頭の位置 oO で描かれた物）を、かぶる子の頭（oW の位置）に合わせる。返り値：[絵, 置く位置]

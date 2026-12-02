@@ -3,7 +3,7 @@
 //   見た目（look）と、絵の組み立ては chara2.js。絵は描き足さない
 //   輪郭を替えると、バランスはその輪郭のプリセットになる（そこから自由に動かせる）
 import { settings, saveSettings, hasItem } from './store.js';
-import { compose, loadPartsFull, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, HAT15_VALS, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
+import { compose, loadPartsFull, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, HAT15_VALS, GLASS15_VALS, adjKind15, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
 import { esc, toast } from './ui.js';
 
 const ICON = { rin: '◯', eye: '◉', brow: '⌒', mouth: '◡', cheek: '❀', hairF: '✂', hairB: '≋', wear: '♥' };
@@ -26,7 +26,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
   document.querySelector('.dressup')?.remove();
   let wf = 'set';   // 服の絞りこみ
   let wg = '', wc = null;   // 服のジャンルの絞りこみ（'' ＝ すべて）・「キャラの服」をひらいているか（null ＝ えらんでいる服があればひらく）
-  let hatOpen = false;   // 帽子の位置と大きさの欄をひらいているか（2026-12-02 くりた「Aなんだけど、プルダウン的に閉じれるようにしたい」）
+  let hatOpen = false, glassOpen = false;   // glassOpen：メガネの位置と大きさの欄（2026-12-02 くりた「眼鏡もサイズと位置変えられるようにした方が良さそうだね」）   // 帽子の位置と大きさの欄をひらいているか（2026-12-02 くりた「Aなんだけど、プルダウン的に閉じれるようにしたい」）
   let hc = '';   // 髪型の絞りこみ（'' ＝ キャラの髪。ほかは髪型カタログのカテゴリの字 S・B・M・L・T・A）
   let P = null, first = null, L = null, homeL = null, TABS = DRESS, tab = TABS[0], hist = [], whole = false, faceMode = false;
   // タブの組：ふつうのキャラか 1.5倍のキャラか、「顔をつくる」か で変わる
@@ -79,7 +79,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     } else if (tab.kind === 'items15') {   // b版の小物・装飾品：押すと付ける・はずす
       if (full) { const its = bigItems(P).filter(q => !q[3] || hasItem('r_' + q[3])), slots = [...new Set(its.map(q => q[2]))], cell = ([id, n]) => `<button class="du-item" data-it15="${esc(id)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`;   // 付ける場所ごとに分ける（2026-12-01 くりた「小物はつける場所によってカテゴリ分け」）
         body.innerHTML = `<p class="du-hint">押すと付けたり、はずしたりできます。同じ所に付く物は入れかわります</p><div class="du-grid face"><button class="du-item" data-it15=""><canvas></canvas><span class="du-nm">ぜんぶはずす</span></button></div>`
-          + slots.map(sl => `${sl ? `<p class="du-lab du-slot">${esc(sl)}</p>` : ''}${sl === '頭' ? '<div class="du-hatadj"></div>' : ''}<div class="du-grid ${sl === '頭' || sl === '顔' ? 'face' : 'body'}">${its.filter(q => q[2] === sl).map(cell).join('')}</div>`).join(''); }
+          + slots.map(sl => `${sl ? `<p class="du-lab du-slot">${esc(sl)}</p>` : ''}${sl === '頭' ? '<div class="du-hatadj" data-kind="hat"></div>' : sl === '顔' ? '<div class="du-hatadj" data-kind="glasses"></div>' : ''}<div class="du-grid ${sl === '頭' || sl === '顔' ? 'face' : 'body'}">${its.filter(q => q[2] === sl).map(cell).join('')}</div>`).join(''); }
       hatAdjUi();   // 帽子の位置と大きさ（かぶっているときだけ。たためる）
       const on15 = itemsOn15(P, L); body.querySelectorAll('[data-it15]').forEach(b => { const id = b.dataset.it15, on = id ? on15.includes(id) : !on15.length; b.setAttribute('aria-pressed', String(on)); const t = clone(L); if (id) { if (!on) toggleItem15(P, t, id); } else t.items15 = []; drawLook(b.querySelector('canvas'), P, t, b.closest('.du-grid')?.classList.contains('body') ? 'body' : 'face'); });
     } else if (tab.kind === 'skin15') {   // b版の肌の色：体と頭の肌を、えらんだ色に寄せる
@@ -112,9 +112,10 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     }
   }
   // 帽子の位置と大きさの欄（案A：小物のタブの「頭」の列の上。たためる）。かぶっている帽子ごとに、大きさ・高さ・横の位置（look.hat15）
-  const hatAdjUi = () => { const box = body.querySelector('.du-hatadj'); if (!box) return; const on = itemsOn15(P, L), hats = bigItems(P).filter(([id]) => on.includes(id) && P.big.J.items.find(q => q.id === id)?.d2?.hat);
-    const sig = hats.map(([id]) => id).join(',') + '|' + hatOpen; if (box.dataset.sig !== sig) { box.dataset.sig = sig;
-      box.innerHTML = hats.length ? `<button class="du-fold" data-a="hatfold" aria-expanded="${hatOpen}"><b>${hatOpen ? '▾' : '▸'} 帽子の位置と大きさ</b><span>${hatOpen ? 'たたむ' : 'ひらく'}</span></button>${hatOpen ? hats.map(([id, n]) => `<div class="du-hatbox">${hats.length > 1 ? `<p class="du-hint">${esc(n)}</p>` : ''}${sliders(HAT15_VALS.map(([k, nm, mn, mx, h]) => [`hat:${id}:${k}`, nm.replace('帽子の', ''), mn, mx, h]))}<div class="du-shape"><button data-a="hat15_0" data-id="${esc(id)}">帽子の大きさと位置をもどす</button></div></div>`).join('') + '<p class="du-hint">帽子ごとに覚えます（±0＝そのままの所）</p>' : ''}` : ''; }
+  //   メガネ（顔の AG）も同じ形で「顔」の列の上に。値は look.hat15 に小物の id ごとに入れる（帽子と同じ入れ物）
+  const hatAdjUi = () => { for (const box of body.querySelectorAll('.du-hatadj')) { const g = box.dataset.kind === 'glasses', nm0 = g ? 'メガネ' : '帽子', open = g ? glassOpen : hatOpen, V = g ? GLASS15_VALS : HAT15_VALS, on = itemsOn15(P, L), hats = bigItems(P).filter(([id]) => on.includes(id) && adjKind15(P.big.J.items.find(q => q.id === id)) === (g ? 'glasses' : 'hat'));
+    const sig = hats.map(([id]) => id).join(',') + '|' + open; if (box.dataset.sig !== sig) { box.dataset.sig = sig;
+      box.innerHTML = hats.length ? `<button class="du-fold" data-a="${g ? 'glassfold' : 'hatfold'}" aria-expanded="${open}"><b>${open ? '▾' : '▸'} ${nm0}の位置と大きさ</b><span>${open ? 'たたむ' : 'ひらく'}</span></button>${open ? hats.map(([id, n]) => `<div class="du-hatbox">${hats.length > 1 ? `<p class="du-hint">${esc(n)}</p>` : ''}${sliders(V.map(([k, nm, mn, mx, h]) => [`hat:${id}:${k}`, nm.replace(nm0 + 'の', ''), mn, mx, h]))}<div class="du-shape"><button data-a="hat15_0" data-id="${esc(id)}">${nm0}の大きさと位置をもどす</button></div></div>`).join('') + `<p class="du-hint">${nm0}ごとに覚えます（±0＝そのままの所）</p>` : ''}` : ''; } }
     setSliders(); };
   // 色の列：元の色・候補・自由にえらぶ
   // 服だけの絵：体・頭をぬいて組み、服のあるはんいだけを切りぬいてカードいっぱいに。なにもない（服なし・なし）ときは ✕
@@ -169,6 +170,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     else if (a === 'tuck15') change(x => { if (x.tuck15) delete x.tuck15; else x.tuck15 = true; });
     else if (a === 'browZ15' || a === 'eyeZ15') change(x => { x[a] = zOf15(P, x, a) === 'under' ? 'over' : 'under'; });
     else if (a === 'hatfold') { hatOpen = !hatOpen; hatAdjUi(); }
+    else if (a === 'glassfold') { glassOpen = !glassOpen; hatAdjUi(); }
     else if (a === 'hat15_0') { const id = b.dataset.id; if (L.hat15?.[id]) change(x => { const H = { ...x.hat15 }; delete H[id]; if (Object.keys(H).length) x.hat15 = H; else delete x.hat15; }); }
     else if (a === 'hair15_0') { if (L.hv15) change(x => { delete x.hv15; }); }
     else if (a === 'preset') { const pv = presetOf(P, L.rin, L.v); if (!same(pv, L.v)) change(x => { x.v = pv; }); }
