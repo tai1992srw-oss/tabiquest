@@ -11,6 +11,7 @@
 //                  20＝雲の影が流れる（昼だけ。夜の窓のまたたきはなし。宮崎の草原・社殿・谷）
 //                  21＝水面のゆらぎ（映りこみ・水の色が横に小さくゆれる。昼も夜も。福岡の川・港） 22＝夜に色が変わるライトアップ（夜だけ、ゆっくり色が回る。福岡タワー）
 //                  23＝光の道（晴れた日の夕方、cfg.light の季節だけ、夕日の金色に光ってきらめく。宮地嶽神社の参道と海）
+//                  24＝灯りのゆらぎ 25＝ガラスにいまの空が映る（22 のタワーのガラスも、昼は空を映す）
 //   景色の B＝64：動く物（movers の clip）が見えてよいマス（水そうの中など）
 import { loadTextures, palTex, setPal, makeLayer, makeChara, makeParticles, charaLods } from '../card.js';
 import { loadParts, applyParts } from '../chara2.js';
@@ -19,10 +20,10 @@ const THREE = window.THREE;
 
 // 海のマス（B＝128。寄せる波の印12のマスも海）：空の差分を使うとき、空を上下に反転して映す（uRefl＝水面の行。0なら映さない）
 // 夕焼け（uReflE＝水面の行）：波の暗い所はすみれ色、明るい所は空の色（オレンジを暗くすると、にごった緑に見えるため）
-const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSway,uLight; uniform vec2 uSkyOff;
+const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSway,uLight,uGlass; uniform vec2 uSkyOff;
   void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; if(hidden(px)) discard; vec2 s=px-uOff; vec4 t=smp(s); if(t.a<.5) discard;
   vec3 c=pal(t.r); float fl=floor(t.g*255.+.5), ph=hash(s);
-  if((uRefl>.5 || uReflE>.5) && (abs(t.b*255.-128.)<2. || (fl>11.5 && fl<12.5))){ vec2 q=vec2(px.x-uSkyOff.x+floor(sin(px.y*1.7+uF*.3)*2.), 2.*max(uRefl,uReflE)-px.y);
+  if((uRefl>.5 || uReflE>.5) && (abs(t.b*255.-128.)<2. || (fl>11.5 && fl<12.5) || (fl>13.5 && fl<14.5 && uSway>-1.))){ vec2 q=vec2(px.x-uSkyOff.x+floor(sin(px.y*1.7+uF*.3)*2.), 2.*max(uRefl,uReflE)-px.y);
     vec4 k=texture2D(tSky,clamp((q+.5)/uSize,0.,1.)*vec2(1.,-1.)+vec2(0.,1.)); vec3 r=texture2D(tSkyPal,vec2((floor(k.r*255.+.5)+.5)/256.,.5)).rgb;
     c=uReflE>.5 ? mix(vec3(.227,.173,.408), r*1.04, clamp((lum(c)-.2)*1.9,0.,1.)) : r*(.72+.9*(lum(c)-.45)); }
   if(fl>.5 && fl<1.5 && uStretch>.5){ float q=mod(ph*14.+uF,14.); if(q<2.) c=mix(c,uNight>.25&&uNight<.75?vec3(1.,.82,.5):vec3(1.),uNight>.75?.35:.7); else if(q<4.) c*=.9; }
@@ -49,8 +50,9 @@ const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSw
   if(fl>18.5 && fl<19.5){ if(uNight<.25 && uStretch>.5){ float b=sin((s.x+s.y*.5)*.045-uF*.012)+.6*sin((s.x-s.y*.3)*.09-uF*.02); if(b>.9) c*=.8; }
     if(uNight>.75 && fract(ph*7.)<.15 && mod(ph*50.+uF,50.)<4.) c*=.45; }
   if(fl>19.5 && fl<20.5 && uNight<.25 && uStretch>.5){ float b=sin(s.x*.018+s.y*.011-uF*.006)+.55*sin(s.x*.031-s.y*.017-uF*.009+1.3)+.3*sin(s.x*.07+s.y*.05-uF*.013); c*=1.-.13*smoothstep(.55,1.25,b)-.04*step(1.25,b)*step(.5,hash(s)); }
-  if(fl>20.5 && fl<21.5){ float dx=floor(sin(s.y*.9+uF*.11)*sin(s.y*.13-uF*.05+s.x*.02)*2.2+.5); vec4 t2=smp(s+vec2(dx,0.)); if(abs(t2.g*255.-21.)<.5) c=pal(t2.r); if(uNight<.25 && uStretch>.5 && mod(ph*40.+uF*.5,40.)<1.5 && lum(c)>.5) c=mix(c,vec3(1.),.45); }
+  if(fl>20.5 && fl<21.5 && uRefl<.5 && uReflE<.5){ float dx=floor(sin(s.y*.9+uF*.11)*sin(s.y*.13-uF*.05+s.x*.02)*2.2+.5); vec4 t2=smp(s+vec2(dx,0.)); if(abs(t2.g*255.-21.)<.5) c=pal(t2.r); if(uNight<.25 && uStretch>.5 && mod(ph*40.+uF*.5,40.)<1.5 && lum(c)>.5) c=mix(c,vec3(1.),.45); }
   if(fl>22.5 && fl<23.5 && uLight>.5){ c=mix(c,vec3(1.,.74,.38)*(.55+.75*lum(c)),.62); if(mod(ph*30.+uF*.4,30.)<1.5) c=mix(c,vec3(1.,.95,.8),.5); }
+  if(uGlass>.5 && ((fl>21.5 && fl<22.5) || (fl>24.5 && fl<25.5))){ vec4 k=texture2D(tSky,clamp((vec2(px.x-uSkyOff.x,px.y)+.5)/uSize,0.,1.)*vec2(1.,-1.)+vec2(0.,1.)); vec3 r=texture2D(tSkyPal,vec2((floor(k.r*255.+.5)+.5)/256.,.5)).rgb; c=mix(c,r*(.62+.5*lum(c)),.82); }   // 25（と22）：ガラスにいまの空が映る（昼・雪の絵のとき）
   if(fl>23.5 && fl<24.5){ c*=1.+.08*sin(uF*.21+s.y*.25+s.x*.04); }   // 24：灯りのゆらぎ（いつも。関門トンネルの照明）
   if(fl>21.5 && fl<22.5 && uNight>.75){ float h=fract(uF/900.+s.y*.004); vec3 pc=h<.25?vec3(.45,.6,1.):h<.5?vec3(.75,.45,1.):h<.75?vec3(1.,.5,.7):vec3(.4,.95,.9); c=mix(c,pc*(.55+.7*lum(c)),.55); }
   if(uWet>.5 && s.y>uSize.y*.72 && lum(c)<.62 && mod(ph*26.+uF*.5,26.)<1.) c=mix(c,vec3(.78,.82,.92),.4);
@@ -112,7 +114,7 @@ export async function buildDot(cfg) {
   sky.material.uniforms.uStars = { value: 0 }; sky.material.needsUpdate = true;
   const scn = makeLayer(scene, 1, FRAG);
   const front = makeLayer(scene, 3, FRAG);
-  for (const m of [scn, front]) { Object.assign(m.material.uniforms, { tSky: { value: null }, tSkyPal: { value: null }, uRefl: { value: 0 }, uReflE: { value: 0 }, uGo: { value: 0 }, uSway: { value: 0 }, uLight: { value: 0 }, uSkyOff: { value: new THREE.Vector2() } }); m.material.needsUpdate = true; }
+  for (const m of [scn, front]) { Object.assign(m.material.uniforms, { tSky: { value: null }, tSkyPal: { value: null }, uRefl: { value: 0 }, uReflE: { value: 0 }, uGo: { value: 0 }, uSway: { value: 0 }, uLight: { value: 0 }, uGlass: { value: 0 }, uSkyOff: { value: new THREE.Vector2() } }); m.material.needsUpdate = true; }
   let boat = null, BW = 0, BH = 0, boatWin = [];
   if (D.sprites?.boat) { [BW, BH] = D.sprites.boat; boat = makeLayer(scene, 2, SPRITE, BW, BH); boat.material.uniforms.tIdx.value = tex.boat;
     boatWin = D.pal.boat.map(([r, g, b]) => b > r + 30 && r * .3 + g * .59 + b * .11 > 130); }
@@ -183,6 +185,7 @@ export async function buildDot(cfg) {
       if (haze) { const h = cfg.haze; self.hazeOn = (!h.times || h.times.includes(st.time)) && (!h.seasons || h.seasons.includes(st.season)) && st.weather !== 'rain' && st.weather !== 'snow'; haze.visible = self.hazeOn; setPal(haze, palTex(D.pal.haze, c => tint(c, tw))); }
       for (const m of movers) m.meshes.forEach((me, i) => setPal(me, palTex(D.pal['sp_' + m.sprites[i]], c => tint(c, tw))));
       for (const m of [scn, front]) m.material.uniforms.uSway.value = cfg.sway && (cfg.swayAll || st.season !== 'winter') && st.weather !== 'snow' && v === 'day' ? 1 : 0;   // swayAll：一年じゅう葉のある木（ヤシ・松）は冬もゆれる
+      for (const m of [scn, front]) m.material.uniforms.uGlass.value = v === 'day' || v === 'snow' ? 1 : 0;
       for (const m of [scn, front]) m.material.uniforms.uLight.value = cfg.light && st.time === 'evening' && st.weather === 'clear' && v === 'day' && cfg.light.includes(st.season) ? 1 : 0;   // light：光の道の季節
       sky.material.uniforms.uStars.value = cfg.stars && st.time === 'night' && st.weather === 'clear' ? 1 : 0;
       self.night = night; self.planeOK = st.weather !== 'rain' && st.weather !== 'snow';
