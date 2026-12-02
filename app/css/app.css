@@ -629,6 +629,10 @@ main.homemode{max-width:none;padding:0}
 .hh-menu span{background:var(--paper);border-radius:999px;padding:1px 8px}
 .hh-menu .big i{width:70px;height:70px;background:var(--teal);color:var(--paper);box-shadow:0 8px 20px rgba(138,108,224,.5)}
 .hh-menu .big span{font-size:13px}
+/* ホームの「実写」の入口（2026-12-02。K-18）。右のメニューはもういっぱいなので、「近くの名所へ」の左に置く */
+.hh-jz{position:absolute;left:12px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 12px);z-index:3;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font:700 12px var(--sans);text-decoration:none}
+.hh-jz i{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--paper);box-shadow:0 6px 16px rgba(40,30,90,.22)}
+.hh-jz span{background:var(--paper);border-radius:999px;padding:1px 8px}
 .hh-go{position:absolute;left:50%;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 26px);z-index:3;width:min(240px,calc(100% - 140px));transform:translateX(-50%);box-shadow:0 8px 22px rgba(40,30,90,.3)}
 .hm-pick.light{background:transparent}
 .hh-blur label{display:flex;align-items:center;gap:12px;font:700 14px var(--sans)}

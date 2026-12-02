@@ -1,0 +1,429 @@
+// 実写で推しと撮る（R2）のはじめの形（2026-12-02）。
+//   ホームの「実写」→ カメラがそのまま画面に映る → 推しを置いて「撮影」→ 撮れた1枚を見て、保存するかをえらぶ。
+//   スマホのアルバムの写真を入れて、その上に推しを置くこともできる（編集）。
+//   決まっていること（design/ゲームの構成.md の K-12〜K-27、2026-12-02 のボードとくりたの言葉）
+//     ・置く操作は、いまの撮影（カメラの形）と同じ見た目。まん中の丸いボタンはシャッター（「撮影」）。押したあとに、保存するかをえらぶ
+//     ・インカメ・外カメの切りかえボタンと、外から写真を入れるボタンを置く
+//     ・使い方は3つ：立つ（置く）・すわる（ごはん）・肩ごし（自撮り）。はじめの合わせ方は AI がえらぶ（ボードの案3）。下の「合わせ方」で変えられる
+//     ・AI がえらんだ知らせは、写真にかぶらない所（下の列の上）に小さく出す
+//     ・推しの奥行き（前後）は、下の列の「奥行き」で動かす（ボードの案A）。はじめは自動
+//     ・推しの色は明るいまま（K-26）、大きさは指で自由（K-27）、白いふちなし（K-21）
+//   画面のようす（phase）
+//     live  ：カメラが映っている。推しは写真の前に置くだけ（奥行きは、撮ってから当てる）
+//     edit  ：止まった1枚（入れた写真・「直す」をえらんだ1枚）の上で、合わせ方や奥行きを直す
+//     review：撮れた1枚を見て、保存する・直す・撮りなおす をえらぶ
+//     nocam ：カメラがひらけなかった。写真を入れるか、スマホのカメラアプリで撮る
+//   まだ入れていない物（決まってはいる）：アプリの中にためる（K-13）・旅の記録と名所のページ（K-15）・名所の札（K-14）・
+//     名所のページの入口（K-17）・見た目のドットと雰囲気（K-20）・「置く」の影（K-22）・線でかくす形（K-23 の D1）・光と風
+//   写真は、スマホの外に送らない。奥行きの AI は js/depth.js（使うときだけ読みこむ）
+import { loadPartsFull, fixLook, compose, drawLook, bigPoses, facesOf } from './chara2.js';
+import { settings, defaultLook } from './store.js';
+import { icon, toast, esc } from './ui.js';
+import { openDress } from './dress.js';
+import { estimateDepth, loadDepth, fitDepth, cutFront, frontCenterX, farEdgeY, personCenterX, depthSizeMB, depthCached } from './depth.js';
+
+const WORK = 1920;      // 写真の長い辺（K-13 の「小さく」の目安と同じ）
+const SOFT = 0.01;      // 手前の物のふちのやわらかさ
+const MODES = [['fit', '合わせ方'], ['depth', '奥行き'], ['pose', 'ポーズ'], ['face', '表情'], ['tilt', 'かしげ']];
+const line = (d, s = 30, w = 1.9) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const FITS = [   // 合わせ方の絵（線だけ）：立つ＝人と地面／すわる＝人とテーブル／肩ごし＝手前の人と、その後ろの人
+  ['stand', '立つ', line('<circle cx="12" cy="6" r="2.6"/><path d="M12 8.6v7.4M12 16l-2.6 4M12 16l2.6 4M8.6 11.6h6.8"/><path d="M4 21.4h16"/>')],
+  ['sit', 'すわる', line('<circle cx="12" cy="6.4" r="2.6"/><path d="M12 9v4.2M8.6 11.4h6.8"/><path d="M3 14.4h18M5.6 14.4v6.2M18.4 14.4v6.2"/>')],
+  ['kata', '肩ごし', line('<circle cx="15.6" cy="6" r="2.4"/><path d="M15.6 8.4v3.4"/><circle cx="9" cy="11.4" r="4"/><path d="M2.6 21.4c.6-3.6 3-5.6 6.4-5.6s5.8 2 6.4 5.6"/>')],
+];
+const IC_FLIP = line('<path d="M4.5 9.5a8 8 0 0 1 13.6-3.2L20 8"/><path d="M20 4v4h-4"/><path d="M19.5 14.5a8 8 0 0 1-13.6 3.2L4 16"/><path d="M4 20v-4h4"/>', 21, 2.1);
+const TILTS = [[-10, '左に大きく', 't-2'], [-5, '左に', 't-1'], [0, 'まっすぐ', 't0'], [5, '右に', 't1'], [10, '右に大きく', 't2']];
+const WHY = { kata: '人が大きく写っているので「肩ごし」にしました', sit: 'テーブルが見えたので「すわる」にしました', stand: '「立つ」にしました' };
+const AI_OK = 'tabiquest:depthOk';   // 「奥行きの AI を読みこんでよい」と答えたか（スマホに覚えておく）
+
+// この画面だけのスタイル（ほかは css/app.css の撮影のスタイルをそのまま使う）
+function css() {
+  if (document.getElementById('jissha-css')) return;
+  const s = document.createElement('style'); s.id = 'jissha-css';
+  s.textContent = `
+.viewer.story.jissha .stage canvas{position:absolute;display:block;touch-action:none}
+.viewer.jissha [hidden]{display:none!important}
+.viewer.jissha .jz-msg,.viewer.jissha .jz-ask{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;color:#FFFDF8;text-align:center;font-family:var(--sans)}
+.viewer.jissha .jz-ask{z-index:10;background:rgba(20,19,41,.78)}
+.viewer.jissha .jz-msg b,.viewer.jissha .jz-ask b{font:900 20px var(--sans)}
+.viewer.jissha .jz-msg p,.viewer.jissha .jz-ask p{margin:0;max-width:21em;font:500 13px/1.7 var(--sans);opacity:.9}
+.viewer.jissha .jz-msg button,.viewer.jissha .jz-ask button,.viewer.jissha .jz-review button{min-height:50px;padding:0 22px;border:0;border-radius:16px;font:900 15px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.viewer.jissha .go{background:#FFFDF8;color:#2B2A4C}
+.viewer.jissha .sub{background:rgba(255,253,248,.16);color:#FFFDF8;box-shadow:0 0 0 1px rgba(255,253,248,.35);font-weight:700}
+.viewer.jissha .cam .jz-line{min-height:18px;margin:-6px 16px -2px;text-align:center;font:700 12px/1.5 var(--sans);color:rgba(255,253,248,.9)}
+.viewer.jissha .cam .jz-line i{display:block;height:3px;margin:5px auto 0;max-width:220px;border-radius:2px;background:rgba(255,253,248,.25);overflow:hidden}
+.viewer.jissha .cam .jz-line i b{display:block;height:100%;width:0;background:#FFD66B;transition:width .15s}
+.viewer.jissha .cam .modes{gap:0}
+.viewer.jissha .cam .modes button{padding:0 8px;white-space:nowrap}
+.viewer.jissha .cam .strip.mid{justify-content:center;gap:22px}
+.viewer.jissha .cam .opt.fit{width:60px}
+.viewer.jissha .cam .opt.fit i{display:grid;place-items:center;width:56px;height:56px;color:#FFFDF8;background:rgba(255,253,248,.16)}
+.viewer.jissha .cam .opt.fit[aria-pressed="true"] i{background:rgba(255,253,248,.92);color:#2B2A4C}
+.viewer.jissha .cam .jz-note{align-self:center;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;font:700 12px var(--sans);color:rgba(255,253,248,.85)}
+.viewer.jissha .cam .jz-note button,.viewer.jissha .cam .jz-depth button{min-height:28px;padding:0 12px;border-radius:999px;background:#FFD66B;color:#2B2A4C;text-shadow:none;font:900 12px var(--sans)}
+.viewer.jissha .cam .jz-depth{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:4px 6px 0}
+.viewer.jissha .cam .jz-depth input{width:100%;height:36px;margin:0;accent-color:#FFD66B;touch-action:none}
+.viewer.jissha .cam .jz-depth div{display:flex;justify-content:space-between;align-items:center;font:700 12px var(--sans);color:rgba(255,253,248,.85)}
+.viewer.jissha .cam .jz-depth button[disabled]{opacity:.45}
+.viewer.jissha .cam.wait .strip,.viewer.jissha .cam.wait .modes,.viewer.jissha .cam.wait .cbar{opacity:.4;pointer-events:none}
+.viewer.jissha .jz-review{position:absolute;left:50%;bottom:0;z-index:7;width:min(100vw,calc(100dvh * .5625));transform:translateX(-50%);padding:54px 16px calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-direction:column;align-items:center;gap:12px;
+  background:linear-gradient(rgba(20,19,41,0),rgba(20,19,41,.72) 60px,rgba(20,19,41,.8));color:#FFFDF8;font-family:var(--sans);text-align:center}
+.viewer.jissha .jz-review b{font:900 17px var(--sans)}
+.viewer.jissha .jz-review p{margin:0;font:700 12px/1.6 var(--sans);opacity:.85}
+.viewer.jissha .jz-review div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.viewer.jissha .jz-review .go{min-width:132px}
+`;
+  document.head.append(s);
+}
+
+// 画面をかきかえるタイミング（画面がかくれていて rAF が来ないときも、0.15秒で進む）
+const raf = fn => { let done = false; const go = () => { if (!done) { done = true; fn(); } }; requestAnimationFrame(go); setTimeout(go, 150); };
+
+// 写真（File）を読む（向きは、ブラウザが写真の情報を見て直す）
+async function loadImage(file) {
+  const url = URL.createObjectURL(file), img = new Image();
+  try { await new Promise((ok, ng) => { img.onload = ok; img.onerror = () => ng(new Error('この写真は開けませんでした')); img.src = url; }); }
+  finally { setTimeout(() => URL.revokeObjectURL(url), 5000); }
+  return img;
+}
+
+// 実写の画面をひらく。戻り値：とじる関数
+export function openJissha({ onClose } = {}) {
+  css();
+  document.querySelector('.viewer.jissha')?.remove();
+  const root = document.createElement('div'); root.className = 'viewer story jissha posing'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', '実写で撮る');
+  const sb = (a, ic, name) => `<button class="sb" data-a="${a}"><i aria-hidden="true">${ic}</i>${name}</button>`;
+  root.innerHTML = `<div class="bgblur"></div><div class="frame">
+      <div class="stage"><canvas hidden></canvas></div>
+      <div class="camf">
+        <i class="mk tl"></i><i class="mk tr"></i><i class="mk bl"></i><i class="mk br"></i>
+        <button class="cx" data-a="quit" aria-label="実写をとじる">${icon('close', 20)}</button>
+      </div>
+      <div class="jz-msg" hidden>
+        <b>カメラをひらけませんでした</b>
+        <p>カメラを使うことを、ゆるしてください。写真を入れて、推しを置くこともできます。</p>
+        <button class="go" data-a="pick">${icon('photo', 20)}写真を入れる</button>
+        <button class="sub" data-a="shootapp">${icon('camera', 20)}カメラアプリで撮る</button>
+        <button class="sub" data-a="retry">もう一度カメラをひらく</button>
+      </div>
+      <div class="jz-ask" hidden role="alertdialog" aria-label="奥行きの AI を読みこみます">
+        <b>奥行きの AI を読みこみます</b>
+        <p class="jz-size">はじめの1回だけです。Wi-Fi がおすすめです。<br>テーブルや人の向こうに、推しを置けるようになります。写真は、このスマホの外に送りません。</p>
+        <button class="go" data-ai="yes">読みこむ</button>
+        <button class="sub" data-ai="no">AI なしで続ける</button>
+      </div>
+    </div>
+    <div class="cam" hidden>
+      <p class="jz-line" role="status"><span></span><i hidden><b></b></i></p>
+      <div class="strip" role="group"></div>
+      <div class="modes" role="group" aria-label="えらぶもの"></div>
+      <div class="cbar"></div>
+    </div>
+    <div class="jz-review" hidden>
+      <p></p>
+      <b>この1枚を保存しますか？</b>
+      <div><button class="sub" data-a="redo">撮りなおす</button><button class="sub" data-a="fix">直す</button><button class="go" data-a="keep">${icon('down', 20)}保存する</button></div>
+    </div>
+    <div class="cflash"></div>
+    <video playsinline muted hidden></video>
+    <input type="file" accept="image/*" hidden data-in="pick"><input type="file" accept="image/*" capture="environment" hidden data-in="shootapp">`;
+  document.body.append(root);
+  const $ = q => root.querySelector(q);
+  const frame = $('.frame'), stage = $('.stage'), cv = $('.stage canvas'), g = cv.getContext('2d'), cam = $('.cam'), strip = $('.strip'), modes = $('.modes'), cbar = $('.cbar'), msg = $('.jz-msg'), ask = $('.jz-ask'), review = $('.jz-review'), lineEl = $('.jz-line'), video = $('video');
+  const photo = document.createElement('canvas'), pg = photo.getContext('2d', { willReadFrequently: true });   // いまの写真（カメラが映っている間は、毎コマ書きかえる）
+  const layer = document.createElement('canvas'), lg = layer.getContext('2d'), mc = document.createElement('canvas'), mg = mc.getContext('2d');
+
+  let alive = true, P = null, cur = null, mask = null, d = null, depthErr = false, busy = false, mode = 'pose', lineT = 0, drawQ = false;
+  let phase = '', stream = null, facing = 'environment', liveId = 0, hasPhoto = false, fromLive = false, bgT = 0;
+  // st：推しの置き方。x・y＝絵のまん中（写真の中の割合）、size＝絵の高さ（写真の高さの割合）、r＝かたむき（ラジアン）、c＝奥行き（0〜1。1が手前）、auto＝奥行きを自動で合わせるか、moved＝指で動かしたか
+  const st = { x: 0.5, y: 0.5, size: 0.6, r: 0, pose15: settings.homePose || '', face: settings.homeFace || '', tilt: 0, fit: 'stand', c: 1, auto: true, moved: false };
+  const partsP = loadPartsFull().then(p => { P = p; return p; });   // キャラは、ひらいたらすぐ読みはじめる
+  partsP.then(() => { if (alive && hasPhoto) { if (!st.moved) place('stand'); fillStrip(); redraw(); } }).catch(() => { if (alive) toast('キャラを読みこめませんでした'); });
+  depthCached().then(ok => { if (ok && alive) loadDepth().catch(() => {}); });   // AI がもうスマホにあれば、裏で用意しておく（撮ってすぐ当てられるように）
+
+  // いまの見た目（ホームの服のまま。「着替え」で、この1枚だけ変えられる）
+  const look = () => ({ ...fixLook(P, cur && Object.keys(cur).length ? cur : settings.chara2), pose15: st.pose15 || undefined, face: st.face || undefined, tilt: st.tilt || undefined });
+  // 絵の中で、キャラのいる所（0〜1）。小さくして、すけていない所をさがす
+  const boxes = new WeakMap();
+  function boxOf(im) {
+    let b = boxes.get(im); if (b) return b;
+    const w = 64, h = Math.round(64 * im.height / im.width), c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h);
+    const a = x.getImageData(0, 0, w, h).data; let x0 = w, y0 = h, x1 = 0, y1 = 0;
+    for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) if (a[(yy * w + xx) * 4 + 3] > 40) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+    b = x1 >= x0 ? { x0: x0 / w, y0: y0 / h, x1: (x1 + 1) / w, y1: (y1 + 1) / h } : { x0: 0.3, y0: 0.05, x1: 0.7, y1: 0.98 };
+    boxes.set(im, b); return b;
+  }
+  // 推しの絵と、写真の中での大きさ・場所
+  function chara() {
+    const im = compose(P, look()), W = cv.width, H = cv.height, dh = st.size * H, dw = dh * im.width / im.height, b = boxOf(im);
+    const dx = st.x * W - dw / 2, dy = st.y * H - dh / 2;
+    return { im, b, dw, dh, dx, dy, box: { x0: dx + b.x0 * dw, y0: dy + b.y0 * dh, x1: dx + b.x1 * dw, y1: dy + b.y1 * dh } };
+  }
+
+  // ---- 絵を作る ----
+  function draw() {
+    drawQ = false; if (!alive || !hasPhoto) return;
+    const W = cv.width, H = cv.height;
+    g.globalCompositeOperation = 'source-over'; g.drawImage(photo, 0, 0);
+    if (!P) return;
+    const { im, dw, dh } = chara(), cx = st.x * W, cy = st.y * H, cs = Math.abs(Math.cos(st.r)), sn = Math.abs(Math.sin(st.r)), bw = dw * cs + dh * sn, bh = dw * sn + dh * cs;
+    const rx = Math.max(0, Math.floor(cx - bw / 2)), ry = Math.max(0, Math.floor(cy - bh / 2)), rw = Math.min(W, Math.ceil(cx + bw / 2)) - rx, rh = Math.min(H, Math.ceil(cy + bh / 2)) - ry;
+    if (rw <= 0 || rh <= 0) return;
+    lg.setTransform(1, 0, 0, 1, 0, 0); lg.globalCompositeOperation = 'source-over'; lg.clearRect(0, 0, W, H);
+    lg.imageSmoothingEnabled = dh < im.height; lg.imageSmoothingQuality = 'high';   // 大きくするときは、ドットをくっきり。小さくするときは、なめらかに（ドットがとばないように）
+    lg.translate(cx, cy); lg.rotate(st.r); lg.drawImage(im, -dw / 2, -dh / 2, dw, dh); lg.setTransform(1, 0, 0, 1, 0, 0);
+    if (d) {   // 推しより手前の所を、推しからけずる
+      cutFront(d, st.c, mask.data, rx, ry, rw, rh, SOFT); mg.putImageData(mask, 0, 0, rx, ry, rw, rh);
+      lg.globalCompositeOperation = 'destination-out'; lg.drawImage(mc, rx, ry, rw, rh, rx, ry, rw, rh); lg.globalCompositeOperation = 'source-over';
+    }
+    g.drawImage(layer, rx, ry, rw, rh, rx, ry, rw, rh);
+  }
+  const redraw = () => { if (phase === 'live') return; if (!drawQ) { drawQ = true; raf(draw); } };   // カメラが映っている間は、毎コマかいている
+  // 写真の大きさを決める（canvas をそろえる）。変わったときだけ作りなおす
+  function sizeTo(w, h) {
+    if (photo.width === w && photo.height === h && mask) return;
+    for (const c of [photo, cv, layer, mc]) { c.width = w; c.height = h; }
+    mask = mg.createImageData(w, h); layout();
+  }
+  // 写真を、わくの中にぴったり入れる。たてが短い写真は、操作の上のあいた所のまん中に
+  function layout() {
+    if (!photo.width) return;
+    const f = frame.getBoundingClientRect(), k = Math.min(f.width / photo.width, f.height / photo.height), w = photo.width * k, h = photo.height * k, free = f.height - 190;
+    cv.style.width = w + 'px'; cv.style.height = h + 'px'; cv.style.left = (f.width - w) / 2 + 'px'; cv.style.top = (h < free ? (free - h) / 2 : 0) + 'px';
+  }
+  function blurBg() {   // まわりの色（写真をぼかした物）
+    const t = document.createElement('canvas'), k = 96 / Math.max(photo.width, photo.height); t.width = Math.max(1, Math.round(photo.width * k)); t.height = Math.max(1, Math.round(photo.height * k));
+    t.getContext('2d').drawImage(photo, 0, 0, t.width, t.height); $('.bgblur').style.backgroundImage = `url(${t.toDataURL('image/jpeg', 0.7)})`;
+  }
+
+  // ---- 下の列の上の、小さい知らせ（AI がえらんだ合わせ方・読みこみの進みぐあい）。写真にはかぶせない ----
+  function say(text, ms = 6000) { clearTimeout(lineT); lineEl.querySelector('span').textContent = text || ''; lineEl.querySelector('i').hidden = true; if (text && ms) lineT = setTimeout(() => { if (alive) lineEl.querySelector('span').textContent = ''; }, ms); }
+  function progress(text, frac) { clearTimeout(lineT); lineEl.querySelector('span').textContent = text || ''; const i = lineEl.querySelector('i'); i.hidden = !text; i.querySelector('b').style.width = Math.round((frac || 0) * 100) + '%'; }
+
+  // ---- 画面のようすを切りかえる ----
+  function show(p) {
+    phase = p; root.classList.remove('camhide');
+    msg.hidden = p !== 'nocam'; review.hidden = p !== 'review'; cam.hidden = !(p === 'live' || p === 'edit'); cv.hidden = !hasPhoto || p === 'nocam';
+    if (p === 'live' || p === 'edit') {
+      const list = p === 'live' ? MODES.filter(m => m[0] !== 'fit' && m[0] !== 'depth') : MODES;   // 合わせ方と奥行きは、撮ってから（止まった1枚で）
+      if (!list.some(m => m[0] === mode)) mode = p === 'edit' ? 'fit' : 'pose';
+      modes.innerHTML = list.map(([k, n]) => `<button data-mode="${k}" aria-pressed="false">${n}</button>`).join('') + '<button data-a="dress">着替え</button>';
+      cbar.innerHTML = (p === 'live' ? sb('pick', icon('photo', 21), '写真を入れる') : sb('live', icon('camera', 21), 'カメラへ'))
+        + `<button class="shut" data-a="shot" aria-label="撮影する"><span>撮影</span></button>`
+        + (p === 'live' ? sb('flip', IC_FLIP, '切りかえ') : sb('center', icon('undo', 21), '位置を戻す'));
+      fillStrip();
+    }
+  }
+
+  // ---- カメラ（画面にそのまま映す） ----
+  function stopCam() { liveId++; if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } video.srcObject = null; }
+  async function startCam() {
+    if (busy || !alive) return; stopCam(); d = null; depthErr = false; fromLive = false; say('');
+    if (!navigator.mediaDevices?.getUserMedia) { show('nocam'); return; }
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: facing }, width: { ideal: 1920 }, height: { ideal: 1440 } } }); }
+    catch (e) { console.warn('[jissha] カメラがひらけません', e); if (alive) show('nocam'); return; }
+    if (!alive) { stream.getTracks().forEach(t => t.stop()); return; }
+    video.srcObject = stream; try { await video.play(); } catch (e) {}
+    if (!alive || !stream) return;
+    st.auto = true; st.c = 1; if (!st.moved && P) place('stand');
+    show('live'); const id = ++liveId; raf(() => tick(id));
+  }
+  function tick(id) {   // カメラの絵を、毎コマ写真にうつして、推しを重ねる。インカメは、鏡のように左右を返す（見たままが撮れるように）
+    if (!alive || phase !== 'live' || id !== liveId) return;
+    const vw = video.videoWidth, vh = video.videoHeight;
+    if (vw && vh && video.readyState >= 2) {
+      const k = Math.min(1, WORK / Math.max(vw, vh)), w = Math.round(vw * k), h = Math.round(vh * k), first = !hasPhoto || photo.width !== w || photo.height !== h;
+      sizeTo(w, h);
+      if (facing === 'user') { pg.setTransform(-1, 0, 0, 1, w, 0); pg.drawImage(video, 0, 0, w, h); pg.setTransform(1, 0, 0, 1, 0, 0); } else pg.drawImage(video, 0, 0, w, h);
+      if (first) { hasPhoto = true; cv.hidden = false; if (P && !st.moved) place('stand'); }
+      const now = performance.now(); if (now - bgT > 1500) { bgT = now; blurBg(); }
+      draw();
+    }
+    raf(() => tick(id));
+  }
+
+  // ---- 合わせ方と置き場所 ----
+  function applyFit() {   // 推しの奥行きを、置いた所に合わせる（自動のときだけ）
+    if (!d || !P || !st.auto) return;
+    const c = fitDepth(st.fit, d, chara().box); if (c != null) st.c = c;
+    syncDepth();
+  }
+  function place(fit) {   // はじめの置き場所。立つ：足を下のほうに／すわる：こしをテーブルのふちに／肩ごし：大きくして、下を画面の外に
+    if (!P || !cv.width) return;
+    const { b } = chara(), W = cv.width, H = cv.height, tall = H >= W;
+    st.r = 0;
+    if (fit === 'kata' && d) {
+      st.size = 1.25; const fx = frontCenterX(d, fitDepth('kata', d, null));
+      st.x = fx < 0.5 ? Math.min(0.88, fx + 0.35) : Math.max(0.12, fx - 0.35);
+      st.y = 0.09 + st.size / 2 - b.y0 * st.size;                 // 頭のてっぺんを、上から 9% の所に
+    } else if (fit === 'sit' && d) {
+      st.size = tall ? 0.7 : 1.0; const px = personCenterX(d);     // 向かいに人がいたら、そのとなりに
+      st.x = px == null ? 0.5 : px < 0.5 ? Math.min(0.85, px + 0.33) : Math.max(0.15, px - 0.33);
+      const ey = farEdgeY(d, st.x), waist = b.y0 + (b.y1 - b.y0) * 0.48;   // こしの高さ（絵の中の割合）
+      st.y = ey != null ? ey - (waist - 0.5) * st.size : 0.06 + st.size / 2 - b.y0 * st.size;
+    } else {
+      st.size = tall ? 0.55 : 0.75; st.x = 0.5; st.y = 0.93 - (b.y1 - 0.5) * st.size;   // 足を、下から 7% の所に
+    }
+  }
+  // 「奥行きの AI を読みこんでよいか」を聞く（はじめの1回だけ。もうスマホにあれば聞かない）
+  async function askAI() {
+    if (await depthCached()) return true;
+    try { if (localStorage.getItem(AI_OK) === '1') return true; } catch (e) {}
+    depthSizeMB().then(mb => { const p = $('.jz-size'); if (p) p.innerHTML = `はじめの1回だけ、約${Math.round(mb)}MB。Wi-Fi がおすすめです。<br>テーブルや人の向こうに、推しを置けるようになります。写真は、このスマホの外に送りません。`; }).catch(() => {});
+    ask.hidden = false;
+    const yes = await new Promise(r => { ask.onclick = e => { const b = e.target.closest('button[data-ai]'); if (b) r(b.dataset.ai === 'yes'); }; });
+    ask.hidden = true; ask.onclick = null;
+    if (yes) { try { localStorage.setItem(AI_OK, '1'); } catch (e) {} }
+    return yes;
+  }
+  // 止まった1枚の奥行きを当てて、合わせ方をえらぶ。keep：推しの置き場所は変えない（カメラで自分で置いたとき）
+  async function analyze(keep) {
+    d = null; depthErr = false; st.auto = true; st.c = 1;
+    cam.classList.add('wait');
+    try {
+      await partsP; if (!alive) return;
+      if (!(await askAI())) { depthErr = true; return; }
+      d = await estimateDepth(photo, p => { if (alive) progress(p.text, p.frac); });
+      if (!alive) return;
+      st.fit = d.fit; if (!keep) place(st.fit); applyFit();
+    } catch (e) { console.warn('[jissha] 奥行きが使えません', e); d = null; depthErr = true; if (alive) toast('奥行きの AI が使えませんでした。かくさずに置きます', 4200); }
+    finally { cam.classList.remove('wait'); progress(''); }
+  }
+
+  // ---- 撮影：シャッター。カメラの1枚を止めて奥行きを当てる → 撮れた1枚を見せる ----
+  async function shot() {
+    if (busy || !hasPhoto || !P) return; busy = true;
+    try {
+      const fl = $('.cflash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); setTimeout(() => fl.classList.remove('on'), 400);
+      if (phase === 'live') {
+        stopCam(); fromLive = true; blurBg(); draw();          // いま映っている1枚で止める
+        cam.hidden = false; await analyze(st.moved); if (!alive) return;
+        draw();
+      } else draw();
+      review.querySelector('p').textContent = d && fromLive ? WHY[st.fit] + '。ちがうときは「直す」で変えられます' : '';
+      review.querySelector('[data-a="redo"]').textContent = fromLive ? '撮りなおす' : 'カメラへ';
+      show('review');
+    } finally { busy = false; }
+  }
+  // ---- 外から写真を入れる（編集） ----
+  async function usePhoto(file) {
+    if (busy || !alive) return; busy = true;
+    try {
+      const img = await loadImage(file); if (!alive) return;
+      stopCam(); fromLive = false; cur = cur || null;
+      const k = Math.min(1, WORK / Math.max(img.naturalWidth, img.naturalHeight));
+      sizeTo(Math.round(img.naturalWidth * k), Math.round(img.naturalHeight * k));
+      pg.imageSmoothingQuality = 'high'; pg.drawImage(img, 0, 0, photo.width, photo.height);
+      hasPhoto = true; d = null; st.moved = false; blurBg();
+      await partsP; if (!alive) return;
+      place('stand'); mode = 'fit'; show('edit'); draw();
+      await analyze(false); if (!alive) return;
+      if (d) say(WHY[st.fit]);
+      fillStrip(); draw();
+    } catch (e) { toast(e.message || '写真を開けませんでした'); if (!hasPhoto) show('nocam'); }
+    finally { busy = false; }
+  }
+
+  // ---- 下の列 ----
+  const opt = (attr, v, name, inner, cls = '') => `<button class="opt ${cls}" data-${attr}="${esc(v)}" aria-pressed="false"><i aria-hidden="true">${inner}</i>${esc(name)}</button>`;
+  function fillStrip() {
+    modes.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    strip.setAttribute('aria-label', MODES.find(m => m[0] === mode)[1]); strip.classList.toggle('mid', mode === 'fit');
+    if (!P) { strip.innerHTML = '<span class="jz-note">読みこみ中…</span>'; return; }
+    if ((mode === 'fit' || mode === 'depth') && !d) { strip.innerHTML = `<span class="jz-note">${depthErr ? '奥行きの AI を使っていません<button data-a="ai">奥行きの AI を使う</button>' : '奥行きを当てています…'}</span>`; return; }
+    const base = look();
+    if (mode === 'fit') strip.innerHTML = FITS.map(([v, n, s]) => opt('fit', v, n, s, 'fit')).join('');
+    else if (mode === 'depth') strip.innerHTML = `<div class="jz-depth"><input type="range" min="0" max="1000" step="1" aria-label="推しの奥行き（左が手前、右が奥）"><div><span>← 手前</span><button data-a="auto">自動に戻す</button><span>奥 →</span></div></div>`;
+    else if (mode === 'pose') {
+      const list = bigPoses(P, base);
+      strip.innerHTML = list.length ? list.map(([v, n]) => opt('pose15', v, n, '<canvas></canvas>', 'pose')).join('') : '<span class="jz-note">この服では、ポーズはまだえらべません</span>';
+      strip.querySelectorAll('.opt.pose').forEach(b => { try { drawLook(b.querySelector('canvas'), P, { ...base, pose15: b.dataset.pose15 || undefined }, 'bust'); } catch (e) {} });
+    } else if (mode === 'face') {
+      strip.innerHTML = facesOf(P, base).map(([id, n]) => opt('face', id, n, '<canvas></canvas>', 'face')).join('');
+      strip.querySelectorAll('.opt.face').forEach(b => { try { drawLook(b.querySelector('canvas'), P, { ...base, face: b.dataset.face || undefined }, 'face'); } catch (e) {} });
+    } else strip.innerHTML = `<span class="gl">首</span>${TILTS.map(([v, n, c]) => opt('tilt', v, n, `<b class="orb tilt ${c}"></b>`)).join('')}`;
+    strip.scrollLeft = 0; marks(); syncDepth();
+  }
+  function marks() {   // えらんでいるものに印
+    const on = (sel, f) => strip.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(f(b.dataset))));
+    on('[data-fit]', q => q.fit === st.fit); on('[data-pose15]', q => q.pose15 === (st.pose15 || '')); on('[data-face]', q => q.face === (st.face || '')); on('[data-tilt]', q => +q.tilt === (+st.tilt || 0));
+  }
+  function syncDepth() {   // 奥行きのスライダーを、いまの数字に合わせる（左＝手前、右＝奥）
+    const r = strip.querySelector('.jz-depth input'); if (!r) return;
+    r.value = Math.round((1 - st.c) * 1000); strip.querySelector('[data-a="auto"]').disabled = st.auto;
+  }
+  strip.addEventListener('input', e => { if (!e.target.matches('.jz-depth input')) return; st.c = 1 - e.target.value / 1000; st.auto = false; strip.querySelector('[data-a="auto"]').disabled = false; redraw(); });
+
+  // ---- 指の操作：一本指で動かす、二本指で大きさとかたむき。動かさずにたたくと、操作をかくす ----
+  const pts = new Map(); let pinch = null, moved = 0;
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, cx: e.clientX, cy: e.clientY }; };
+  stage.addEventListener('pointerdown', e => { if (!hasPhoto || !P || cam.hidden) return; stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, pos(e)); pinch = null; if (pts.size === 1) moved = 0; e.preventDefault(); });
+  stage.addEventListener('pointermove', e => {
+    const prev = pts.get(e.pointerId); if (!prev) return; const now = pos(e);
+    moved += Math.hypot(now.cx - prev.cx, now.cy - prev.cy);
+    if (pts.size === 1) { st.x += now.x - prev.x; st.y += now.y - prev.y; pts.set(e.pointerId, now); }
+    else if (pts.size === 2) {
+      pts.set(e.pointerId, now); const [a, b] = [...pts.values()], dist = Math.hypot(a.cx - b.cx, a.cy - b.cy), ang = Math.atan2(b.cy - a.cy, b.cx - a.cx), mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      if (pinch) { st.size = Math.min(3, Math.max(0.08, st.size * dist / pinch.dist)); st.r += ang - pinch.ang; st.x += mid.x - pinch.mid.x; st.y += mid.y - pinch.mid.y; }
+      pinch = { dist, ang, mid };
+    }
+    st.x = Math.min(1.4, Math.max(-0.4, st.x)); st.y = Math.min(1.8, Math.max(-0.8, st.y)); if (moved >= 8) st.moved = true; redraw();
+  });
+  const up = e => {
+    if (!pts.delete(e.pointerId)) return; pinch = null; if (pts.size) return;
+    if (moved < 8) { root.classList.toggle('camhide'); return; }
+    applyFit(); redraw();
+  };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('wheel', e => { if (!hasPhoto || !P || cam.hidden) return; e.preventDefault(); st.moved = true; if (e.shiftKey) st.r += e.deltaY < 0 ? 0.04 : -0.04; else st.size = Math.min(3, Math.max(0.08, st.size * (e.deltaY < 0 ? 1.06 : 1 / 1.06))); applyFit(); redraw(); }, { passive: false });
+
+  // ---- 保存：スマホに出す（共有できれば共有、できなければダウンロード。いまの撮影と同じ）。戻り値：出せたか ----
+  async function save() {
+    draw();
+    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.92)); if (!blob) { toast('保存できませんでした'); return false; }
+    const t = new Date(), z = n => String(n).padStart(2, '0'), name = `tabiquest-jissha-${t.getFullYear()}${z(t.getMonth() + 1)}${z(t.getDate())}-${z(t.getHours())}${z(t.getMinutes())}${z(t.getSeconds())}.jpg`;
+    const file = new File([blob], name, { type: 'image/jpeg' });
+    if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], title: '実写' }); return true; } catch (e) { if (e.name === 'AbortError') return false; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    return true;
+  }
+
+  // ---- 押したとき ----
+  root.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.dataset.ai) return; const q = b.dataset;
+    if (q.a === 'quit') { close(); onClose?.(); }
+    else if (q.a === 'pick' || q.a === 'shootapp') root.querySelector(`input[data-in="${q.a}"]`).click();
+    else if (q.a === 'retry' || q.a === 'live' || q.a === 'redo') startCam();
+    else if (q.a === 'flip') { facing = facing === 'user' ? 'environment' : 'user'; startCam(); }
+    else if (q.a === 'shot') shot().catch(err => { console.warn(err); toast('撮れませんでした'); });
+    else if (q.a === 'fix') { mode = 'fit'; show('edit'); if (d) say(WHY[st.fit]); redraw(); }
+    else if (q.a === 'keep') { if (busy) return; busy = true; save().then(ok => { busy = false; if (ok && alive) { toast('保存しました'); startCam(); } }).catch(() => { busy = false; toast('保存できませんでした'); }); }
+    else if (q.a === 'center') { place(st.fit); st.moved = false; st.auto = true; applyFit(); redraw(); }
+    else if (q.a === 'auto') { st.auto = true; applyFit(); redraw(); }
+    else if (q.a === 'ai') { if (busy) return; busy = true; try { localStorage.removeItem(AI_OK); } catch (err) {} analyze(false).then(() => { busy = false; if (alive) { if (d) say(WHY[st.fit]); fillStrip(); redraw(); } }); }
+    else if (q.a === 'dress') {   // この1枚だけのお着替え
+      openDress({ look: cur && Object.keys(cur).length ? cur : defaultLook(), home: defaultLook(), title: 'お着替え', note: 'この1枚だけの見た目です',
+        onSave: L => { cur = L; if (st.pose15 && !bigPoses(P, look()).some(([v]) => v === st.pose15)) st.pose15 = ''; fillStrip(); applyFit(); redraw(); } });
+    }
+    else if (q.mode) { mode = q.mode; fillStrip(); }
+    else if (q.fit !== undefined) { st.fit = q.fit; st.auto = true; st.moved = false; place(st.fit); applyFit(); marks(); redraw(); }
+    else if (q.pose15 !== undefined) { st.pose15 = q.pose15; marks(); applyFit(); redraw(); }
+    else if (q.face !== undefined) { st.face = q.face; marks(); redraw(); }
+    else if (q.tilt !== undefined) { st.tilt = +q.tilt; marks(); redraw(); }
+  });
+  root.querySelectorAll('input[type=file]').forEach(i => i.addEventListener('change', () => { const f = i.files[0]; i.value = ''; if (f) usePhoto(f); }));
+  const onKey = e => { if (e.key === 'Escape' && !document.querySelector('.dressup')) { close(); onClose?.(); } };
+  const onResize = () => { layout(); };
+  const onHide = () => { if (document.hidden && phase === 'live') { stopCam(); } else if (!document.hidden && phase === 'live' && !stream && !busy) startCam(); };   // ほかのアプリに移ったら、カメラを止める
+  document.addEventListener('keydown', onKey); addEventListener('resize', onResize); document.addEventListener('visibilitychange', onHide);
+
+  function close() {
+    if (!alive) return; alive = false; clearTimeout(lineT); stopCam();
+    document.removeEventListener('keydown', onKey); removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onHide); root.remove();
+  }
+  // 確かめ用（?debug のときだけ）：外から写真をわたす・中の数字を見る
+  if (new URLSearchParams(location.search).has('debug') || new URLSearchParams(location.search).has('debug2')) root._jz = { usePhoto, st, get d() { return d; }, get phase() { return phase; }, redraw, cv };
+  startCam();   // ひらいたら、すぐカメラ
+  return close;
+}

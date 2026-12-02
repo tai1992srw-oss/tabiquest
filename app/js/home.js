@@ -94,6 +94,7 @@ export function renderHome(view, { header } = {}) {
         <a href="#/goals"><i>${icon('star', 22)}</i><span>目標</span></a>
         <button data-a="blur"><i>${icon('drop', 22)}</i><span>ぼかし</span></button>
       </div>
+      <a class="hh-jz" href="#/jissha"><i>${icon('camera', 22)}</i><span>実写</span></a>
       <a class="cta hh-go" href="#/">${icon('place', 22)}近くの名所へ</a>
     </div>`;
   const root = view.querySelector('.hh'), meEl = view.querySelector('.hh-me'), cv = meEl.querySelector('canvas'), say = view.querySelector('.hh-say');
