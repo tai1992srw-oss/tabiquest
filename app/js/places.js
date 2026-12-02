@@ -561,6 +561,426 @@ const DOT = [
     item: { id: 'miyazaki-023-omiyage', name: '生駒高原の花のしおり（仮）' },
     alt: '生駒高原の花畑の上の小道に分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。太宰府天満宮の本殿。檜皮ぶきの大屋根と朱塗りの正面、右に飛梅、うしろに楠の大木
+    id: 'fukuoka-001', kind: 'dot', no: '040-01', name: '太宰府天満宮', pref: '福岡県', city: '太宰府市',
+    lat: 33.521433, lng: 130.535002, radius: 400, categories: ['神社・寺'],
+    scene: 'dazaifu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '菅原道真をまつる学問の神さま。梅の名所',
+    welcome: 'ようこそ、太宰府天満宮へ！',
+    item: { id: 'fukuoka-001-omiyage', name: '飛梅の枝' },
+    alt: '太宰府天満宮の本殿の前の玉砂利に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。門司港レトロ。赤れんがの旧門司税関と港、跳ね橋ブルーウィングもじ、遠くに関門橋
+    id: 'fukuoka-002', kind: 'dot', no: '040-02', name: '門司港レトロ', pref: '福岡県', city: '北九州市門司区',
+    lat: 33.948432, lng: 130.964143, radius: 400, categories: ['街並み・港', '夜景'],
+    scene: 'mojiko', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '明治・大正のレンガや木造の建物が残る港町。木造の門司港駅',
+    welcome: 'ようこそ、門司港レトロへ！',
+    item: { id: 'fukuoka-002-omiyage', name: '駅舎のポーチ' },
+    alt: '門司港の岸の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。那珂川ぞいの中洲の歩道。夜は屋台がならび、ネオンが川に映る
+    id: 'fukuoka-003', kind: 'dot', no: '040-03', name: '中洲の屋台', pref: '福岡県', city: '福岡市博多区',
+    lat: 33.592194, lng: 130.40675, radius: 250, categories: ['食・市場', '夜景'],
+    scene: 'nakasu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '那珂川ぞいに屋台が並ぶ。ラーメンや焼き鳥',
+    welcome: 'ようこそ、中洲の屋台へ！',
+    item: { id: 'fukuoka-003-omiyage', name: '屋台のとんこつラーメン' },
+    alt: '中洲の那珂川ぞいの歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。シーサイドももちの浜と、鏡ばりの福岡タワー
+    id: 'fukuoka-005', kind: 'dot', no: '040-05', name: '福岡タワー', pref: '福岡県', city: '福岡市早良区',
+    lat: 33.593306, lng: 130.3515, radius: 250, categories: ['夜景'],
+    scene: 'fukuokatower', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '高さ234mの、鏡張りの海ぞいのタワー',
+    welcome: 'ようこそ、福岡タワーへ！',
+    item: { id: 'fukuoka-005-omiyage', name: '鏡のタワーのペンライト' },
+    alt: 'シーサイドももちの浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。福岡城跡（舞鶴公園）。高い石垣と白い櫓、お堀
+    id: 'fukuoka-008', kind: 'dot', no: '040-08', name: '福岡城跡（舞鶴公園）', pref: '福岡県', city: '福岡市中央区',
+    lat: 33.58438, lng: 130.3831, radius: 500, categories: ['城・史跡'],
+    scene: 'fukuokajo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '黒田長政が築いた城の跡。高い石垣と櫓が残る',
+    welcome: 'ようこそ、福岡城跡（舞鶴公園）へ！',
+    item: { id: 'fukuoka-008-omiyage', name: '舞鶴の扇' },
+    alt: '福岡城跡のお堀ばたの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。能古島アイランドパークの花畑と博多湾、むこうに福岡の街
+    id: 'fukuoka-009', kind: 'dot', no: '040-09', name: '能古島（アイランドパーク）', pref: '福岡県', city: '福岡市西区',
+    lat: 33.62083, lng: 130.30333, radius: 800, categories: ['自然・絶景'],
+    scene: 'nokonoshima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '博多湾に浮かぶ島。丘の上の公園から海と街を見わたす花畑',
+    welcome: 'ようこそ、能古島（アイランドパーク）へ！',
+    item: { id: 'fukuoka-009-omiyage', name: '花畑の麦わら帽子' },
+    alt: '能古島アイランドパークの花畑の上の小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。志賀島の金印公園。金印の記念碑と、博多湾と能古島
+    id: 'fukuoka-010', kind: 'dot', no: '040-10', name: '志賀島（金印公園）', pref: '福岡県', city: '福岡市東区',
+    lat: 33.675, lng: 130.3, radius: 600, categories: ['城・史跡', '自然・絶景'],
+    scene: 'shikanoshima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「漢委奴国王」の金印が見つかった島。海の中道で陸とつながる',
+    welcome: 'ようこそ、志賀島（金印公園）へ！',
+    item: { id: 'fukuoka-010-omiyage', name: '金印のペンダント' },
+    alt: '金印公園の石のテラスに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。海の中道海浜公園の花畑と大観覧車
+    id: 'fukuoka-011', kind: 'dot', no: '040-11', name: '海の中道海浜公園', pref: '福岡県', city: '福岡市東区',
+    lat: 33.65922, lng: 130.35347, radius: 800, categories: ['テーマパーク・施設', '自然・絶景'],
+    scene: 'uminonakamichi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '博多湾と玄界灘の間の砂州にある大きな公園。花畑と動物の森',
+    welcome: 'ようこそ、海の中道海浜公園へ！',
+    item: { id: 'fukuoka-011-omiyage', name: 'ひまわりの一輪' },
+    alt: '海の中道海浜公園の花畑の小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。宮地嶽神社の石段の上から、海へまっすぐのびる参道（光の道）
+    id: 'fukuoka-012', kind: 'dot', no: '040-12', name: '宮地嶽神社', pref: '福岡県', city: '福津市',
+    lat: 33.77972, lng: 130.48611, radius: 300, categories: ['神社・寺'],
+    scene: 'miyajidake', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '参道の先の海に夕日が沈む「光の道」と、大きなしめ縄',
+    welcome: 'ようこそ、宮地嶽神社へ！',
+    item: { id: 'fukuoka-012-omiyage', name: '光の道のスカーフ' },
+    alt: '宮地嶽神社の石段の上に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。柳川の掘割。柳と白かべの蔵、むこうに御花の洋館
+    id: 'fukuoka-004', kind: 'dot', no: '040-04', name: '柳川（御花・川下り）', pref: '福岡県', city: '柳川市',
+    lat: 33.157969, lng: 130.398292, radius: 500, categories: ['街並み・港'],
+    scene: 'yanagawa', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '城下町の掘割を「どんこ舟」でめぐる',
+    welcome: 'ようこそ、柳川（御花・川下り）へ！',
+    item: { id: 'fukuoka-004-omiyage', name: 'さげもんの飾り' },
+    alt: '柳川の掘割ぞいの石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。櫛田神社の拝殿と大銀杏、右に飾り山笠
+    id: 'fukuoka-006', kind: 'dot', no: '040-06', name: '櫛田神社', pref: '福岡県', city: '福岡市博多区',
+    lat: 33.59311, lng: 130.41069, radius: 300, categories: ['神社・寺'],
+    scene: 'kushida', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '博多の総鎮守。境内に博多祇園山笠の飾り山が一年じゅう立つ',
+    welcome: 'ようこそ、櫛田神社へ！',
+    item: { id: 'fukuoka-006-omiyage', name: '山笠のねじりはちまき' },
+    alt: '櫛田神社の拝殿の前の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大濠公園の大きな池と、浮見堂・島の橋
+    id: 'fukuoka-007', kind: 'dot', no: '040-07', name: '大濠公園', pref: '福岡県', city: '福岡市中央区',
+    lat: 33.58586, lng: 130.37625, radius: 500, categories: ['自然・絶景'],
+    scene: 'ohori', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '福岡城の外堀だった大きな池の公園。池の中の島を橋でわたる',
+    welcome: 'ようこそ、大濠公園へ！',
+    item: { id: 'fukuoka-007-omiyage', name: '白鳥ボートのリュック' },
+    alt: '大濠公園の池のほとりの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。世界遺産・宗像大社の辺津宮の拝殿と本殿、神宿る森
+    id: 'fukuoka-013', kind: 'dot', no: '040-13', name: '宗像大社（辺津宮）', pref: '福岡県', city: '宗像市',
+    lat: 33.83083, lng: 130.51417, radius: 400, categories: ['神社・寺'],
+    scene: 'munakata', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '世界遺産「神宿る島」宗像・沖ノ島の神社。本土にある辺津宮',
+    welcome: 'ようこそ、宗像大社（辺津宮）へ！',
+    item: { id: 'fukuoka-013-omiyage', name: '大漁旗の小旗' },
+    alt: '宗像大社の拝殿の前の玉砂利に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。小倉城の天守（唐造り）と石垣、庭の池
+    id: 'fukuoka-014', kind: 'dot', no: '040-14', name: '小倉城', pref: '福岡県', city: '北九州市小倉北区',
+    lat: 33.88444, lng: 130.87426, radius: 400, categories: ['城・史跡'],
+    scene: 'kokura', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '細川忠興が築いた城。天守は昭和の再建',
+    welcome: 'ようこそ、小倉城へ！',
+    item: { id: 'fukuoka-014-omiyage', name: '小倉織のマフラー' },
+    alt: '小倉城の庭の池ぞいの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。「北九州の台所」旦過市場の、屋根のある古い市場の通り
+    id: 'fukuoka-015', kind: 'dot', no: '040-15', name: '旦過市場', pref: '福岡県', city: '北九州市小倉北区',
+    lat: 33.88139, lng: 130.87944, radius: 200, categories: ['食・市場'],
+    scene: 'tanga', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「北九州の台所」とよばれる、川ぞいの古い市場',
+    welcome: 'ようこそ、旦過市場へ！',
+    item: { id: 'fukuoka-015-omiyage', name: '市場の大学丼' },
+    alt: '旦過市場の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。皿倉山の山頂から、北九州の街と洞海湾、若戸大橋を見下ろす
+    id: 'fukuoka-016', kind: 'dot', no: '040-16', name: '皿倉山（展望台）', pref: '福岡県', city: '北九州市八幡東区',
+    lat: 33.84639, lng: 130.79639, radius: 300, categories: ['夜景', '自然・絶景'],
+    scene: 'sarakura', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ケーブルカーで登れる山。北九州の街と洞海湾の夜景',
+    welcome: 'ようこそ、皿倉山（展望台）へ！',
+    item: { id: 'fukuoka-016-omiyage', name: 'ケーブルカーのポシェット' },
+    alt: '皿倉山の山頂の展望デッキに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。河内藤園の藤のトンネル（4月下旬〜5月上旬に満開）
+    id: 'fukuoka-017', kind: 'dot', no: '040-17', name: '河内藤園', pref: '福岡県', city: '北九州市八幡東区',
+    lat: 33.83222, lng: 130.79222, radius: 300, categories: ['自然・絶景'],
+    scene: 'kawachi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '藤の花のトンネルで知られる私営の庭園',
+    welcome: 'ようこそ、河内藤園へ！',
+    item: { id: 'fukuoka-017-omiyage', name: '藤の花房' },
+    alt: '河内藤園の藤のトンネルの入口に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。秋月城跡の黒門と石段、もみじのトンネル
+    id: 'fukuoka-018', kind: 'dot', no: '040-18', name: '秋月（秋月城跡）', pref: '福岡県', city: '朝倉市',
+    lat: 33.46556, lng: 130.69556, radius: 500, categories: ['城・史跡', '街並み・港'],
+    scene: 'akizuki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「筑前の小京都」とよばれる城下町。桜と紅葉の杉の馬場',
+    welcome: 'ようこそ、秋月（秋月城跡）へ！',
+    item: { id: 'fukuoka-018-omiyage', name: '紅葉の和傘' },
+    alt: '秋月城跡の黒門の石段の下に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。筑後川と原鶴温泉の宿
+    id: 'fukuoka-019', kind: 'dot', no: '040-19', name: '原鶴温泉', pref: '福岡県', city: '朝倉市',
+    lat: 33.35173, lng: 130.78125, radius: 600, categories: ['温泉'],
+    scene: 'harazuru', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '筑後川ぞいの温泉地。夏は鵜飼い',
+    welcome: 'ようこそ、原鶴温泉へ！',
+    item: { id: 'fukuoka-019-omiyage', name: '鵜のぬいぐるみ' },
+    alt: '筑後川の川原の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。九州国立博物館の、波の形の屋根のガラスの建物
+    id: 'fukuoka-020', kind: 'dot', no: '040-20', name: '九州国立博物館', pref: '福岡県', city: '太宰府市',
+    lat: 33.51836, lng: 130.5383, radius: 300, categories: ['テーマパーク・施設'],
+    scene: 'kyuhaku', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '太宰府天満宮の裏手の、波の形のガラス張りの博物館',
+    welcome: 'ようこそ、九州国立博物館へ！',
+    item: { id: 'fukuoka-020-omiyage', name: '波屋根のカチューシャ' },
+    alt: '九州国立博物館の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。竈門神社の鳥居と石段、もみじと楠の大木
+    id: 'fukuoka-021', kind: 'dot', no: '040-21', name: '竈門神社', pref: '福岡県', city: '太宰府市',
+    lat: 33.52883, lng: 130.55245, radius: 300, categories: ['神社・寺'],
+    scene: 'kamado', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '宝満山のふもとの、縁結びの神社',
+    welcome: 'ようこそ、竈門神社へ！',
+    item: { id: 'fukuoka-021-omiyage', name: 'もみじ参道のヘアピン' },
+    alt: '竈門神社の鳥居の前の参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。海に立つ白い鳥居と、しめ縄で結ばれた夫婦岩
+    id: 'fukuoka-022', kind: 'dot', no: '040-22', name: '桜井二見ヶ浦（夫婦岩）', pref: '福岡県', city: '糸島市',
+    lat: 33.63814, lng: 130.19617, radius: 300, categories: ['自然・絶景'],
+    scene: 'futamigaura', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海に立つ夫婦岩と白い鳥居。夕日の名所',
+    welcome: 'ようこそ、桜井二見ヶ浦（夫婦岩）へ！',
+    item: { id: 'fukuoka-022-omiyage', name: '夕日の夫婦岩ペンダント' },
+    alt: '桜井二見ヶ浦の砂浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。修験の山・英彦山神宮の奉幣殿と杉の大木
+    id: 'fukuoka-023', kind: 'dot', no: '040-23', name: '英彦山神宮（奉幣殿）', pref: '福岡県', city: '添田町',
+    lat: 33.48017, lng: 130.92622, radius: 400, categories: ['神社・寺', '自然・絶景'],
+    scene: 'hikosan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '修験道の山・英彦山の神社。奉幣殿までスロープカーで行ける',
+    welcome: 'ようこそ、英彦山神宮（奉幣殿）へ！',
+    item: { id: 'fukuoka-023-omiyage', name: '英彦山の土鈴' },
+    alt: '英彦山神宮の奉幣殿の前の玉砂利に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。和布刈公園から見下ろす関門海峡と関門橋
+    id: 'fukuoka-024', kind: 'dot', no: '040-24', name: '和布刈公園（関門海峡）', pref: '福岡県', city: '北九州市門司区',
+    lat: 33.95833, lng: 130.96861, radius: 400, categories: ['自然・絶景', '夜景'],
+    scene: 'mekari', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '関門海峡と関門橋を上から見下ろす公園',
+    welcome: 'ようこそ、和布刈公園（関門海峡）へ！',
+    item: { id: 'fukuoka-024-omiyage', name: 'わかめのかんざし' },
+    alt: '和布刈公園の展望広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。キャナルシティ博多の運河と噴水、曲線の建物
+    id: 'fukuoka-025', kind: 'dot', no: '040-25', name: 'キャナルシティ博多', pref: '福岡県', city: '福岡市博多区',
+    lat: 33.59111, lng: 130.41056, radius: 300, categories: ['テーマパーク・施設'],
+    scene: 'canalcity', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '建物の間に運河が流れる大きな商業施設。噴水のショー',
+    welcome: 'ようこそ、キャナルシティ博多へ！',
+    item: { id: 'fukuoka-025-omiyage', name: '噴水のバトン' },
+    alt: 'キャナルシティ博多の運河ぞいのテラスに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。八女中央大茶園の、丘一面の茶畑と防霜ファン
+    id: 'fukuoka-026', kind: 'dot', no: '040-26', name: '八女中央大茶園', pref: '福岡県', city: '八女市',
+    lat: 33.21143, lng: 130.55815, radius: 400, categories: ['自然・絶景'],
+    scene: 'yame', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '丘一面の茶畑を見わたす展望所',
+    welcome: 'ようこそ、八女中央大茶園へ！',
+    item: { id: 'fukuoka-026-omiyage', name: '茶つみかご' },
+    alt: '八女中央大茶園の展望の丘に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。救世慈母大観音像と、龍の柱の開運門
+    id: 'fukuoka-027', kind: 'dot', no: '040-27', name: '成田山久留米分院', pref: '福岡県', city: '久留米市',
+    lat: 33.28494, lng: 130.53522, radius: 300, categories: ['神社・寺'],
+    scene: 'narita', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '高さ62mの白い救世慈母大観音像が立つ寺',
+    welcome: 'ようこそ、成田山久留米分院へ！',
+    item: { id: 'fukuoka-027-omiyage', name: '久留米絣のスカーフ' },
+    alt: '成田山久留米分院の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。三池炭鉱・宮原坑のれんがの巻揚機室と鉄のやぐら
+    id: 'fukuoka-028', kind: 'dot', no: '040-28', name: '宮原坑', pref: '福岡県', city: '大牟田市',
+    lat: 33.0137, lng: 130.45679, radius: 200, categories: ['城・史跡'],
+    scene: 'miyanohara', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '三池炭鉱の坑口の跡。れんがの建物と鉄のやぐら。世界遺産',
+    welcome: 'ようこそ、宮原坑へ！',
+    item: { id: 'fukuoka-028-omiyage', name: 'ヘッドランプのヘルメット' },
+    alt: '宮原坑の砂利の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。白い石灰岩が羊の群れのようにならぶ平尾台のカルスト台地
+    id: 'fukuoka-029', kind: 'dot', no: '040-29', name: '平尾台', pref: '福岡県', city: '北九州市小倉南区',
+    lat: 33.76583, lng: 130.90611, radius: 600, categories: ['自然・絶景'],
+    scene: 'hiraodai', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '白い石灰岩が羊の群れのように並ぶカルスト台地',
+    welcome: 'ようこそ、平尾台へ！',
+    item: { id: 'fukuoka-029-omiyage', name: 'ひつじ岩の耳あて' },
+    alt: '平尾台の草原の小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。「博多の台所」柳橋連合市場の、魚屋のならぶ通り
+    id: 'fukuoka-030', kind: 'dot', no: '040-30', name: '柳橋連合市場', pref: '福岡県', city: '福岡市中央区',
+    lat: 33.58306, lng: 130.40833, radius: 200, categories: ['食・市場'],
+    scene: 'yanagibashi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「博多の台所」とよばれる、魚屋の並ぶ市場',
+    welcome: 'ようこそ、柳橋連合市場へ！',
+    item: { id: 'fukuoka-030-omiyage', name: '明太子のおにぎり' },
+    alt: '柳橋連合市場の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。南蔵院の、ブロンズの大きな釈迦涅槃像
+    id: 'fukuoka-031', kind: 'dot', no: '040-31', name: '南蔵院', pref: '福岡県', city: '篠栗町',
+    lat: 33.61975, lng: 130.57283, radius: 250, categories: ['神社・寺'],
+    scene: 'nanzoin', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ブロンズ製では世界最大級の、ねている大仏（釈迦涅槃像）の寺',
+    welcome: 'ようこそ、南蔵院へ！',
+    item: { id: 'fukuoka-031-omiyage', name: '涅槃像の金のねまくら' },
+    alt: '南蔵院の涅槃像の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。山の斜面にならぶ朱色の鳥居と、筑後平野の眺め
+    id: 'fukuoka-032', kind: 'dot', no: '040-32', name: '浮羽稲荷神社', pref: '福岡県', city: 'うきは市',
+    lat: 33.32297, lng: 130.79168, radius: 200, categories: ['神社・寺', '自然・絶景'],
+    scene: 'ukiha', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山の斜面に赤い鳥居が続き、上から筑後平野とうきはの町を見わたす',
+    welcome: 'ようこそ、浮羽稲荷神社へ！',
+    item: { id: 'fukuoka-032-omiyage', name: '三本鳥居の朱のかんざし' },
+    alt: '浮羽稲荷神社の鳥居ぞいの石段に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。筑後川にかかる朱色の昇開橋（旧筑後川橋梁）
+    id: 'fukuoka-033', kind: 'dot', no: '040-33', name: '筑後川昇開橋', pref: '福岡県', city: '大川市',
+    lat: 33.21414, lng: 130.36337, radius: 250, categories: ['城・史跡', '街並み・港'],
+    scene: 'shokaikyo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'まん中の橋げたが上下する、国の重要文化財の鉄の橋。いまは歩いてわたれる',
+    welcome: 'ようこそ、筑後川昇開橋へ！',
+    item: { id: 'fukuoka-033-omiyage', name: '昇開橋の赤い肩かけかばん' },
+    alt: '筑後川の岸の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。筥崎宮の朱塗りの楼門（額は無地）
+    id: 'fukuoka-034', kind: 'dot', no: '040-34', name: '筥崎宮', pref: '福岡県', city: '福岡市東区',
+    lat: 33.61469, lng: 130.42289, radius: 200, categories: ['神社・寺'],
+    scene: 'hakozaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '日本三大八幡のひとつ。楼門の「敵国降伏」の額と、海へまっすぐのびる参道',
+    welcome: 'ようこそ、筥崎宮へ！',
+    item: { id: 'fukuoka-034-omiyage', name: '放生会のチャンポン' },
+    alt: '筥崎宮の楼門の前の参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。高さ24mの白糸の滝と滝つぼ、もみじの森
+    id: 'fukuoka-035', kind: 'dot', no: '040-35', name: '白糸の滝（糸島）', pref: '福岡県', city: '糸島市',
+    lat: 33.48008, lng: 130.17549, radius: 250, categories: ['自然・絶景'],
+    scene: 'shiraito', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '羽金山の中腹の高さ24mの滝。夏はそうめん流し、初夏はあじさい',
+    welcome: 'ようこそ、白糸の滝（糸島）へ！',
+    item: { id: 'fukuoka-035-omiyage', name: '白糸の滝のそうめん箸' },
+    alt: '白糸の滝の前の見物の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。玄武岩の柱がならぶ芥屋の大門の海の洞くつ
+    id: 'fukuoka-036', kind: 'dot', no: '040-36', name: '芥屋の大門', pref: '福岡県', city: '糸島市',
+    lat: 33.59652, lng: 130.10778, radius: 300, categories: ['自然・絶景'],
+    scene: 'keya', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '玄武岩の柱が並ぶ、日本一大きな海の洞くつ。遊覧船で入口まで行く',
+    welcome: 'ようこそ、芥屋の大門へ！',
+    item: { id: 'fukuoka-036-omiyage', name: '大門の六角柱のペン' },
+    alt: '芥屋の大門の岩の岸に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。素盞嗚神社の、樹齢600年の黒木の大藤
+    id: 'fukuoka-037', kind: 'dot', no: '040-37', name: '黒木の大藤', pref: '福岡県', city: '八女市',
+    lat: 33.21297, lng: 130.67325, radius: 200, categories: ['自然・絶景', '神社・寺'],
+    scene: 'kurogi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '素盞嗚神社の境内の、樹齢600年をこえる国の天然記念物の藤',
+    welcome: 'ようこそ、黒木の大藤へ！',
+    item: { id: 'fukuoka-037-omiyage', name: '六百年の藤のショール' },
+    alt: '黒木の大藤の藤棚の下に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。小石原焼の窯元の登り窯と、器のならぶ店
+    id: 'fukuoka-041', kind: 'dot', no: '040-41', name: '小石原焼の里', pref: '福岡県', city: '東峰村',
+    lat: 33.46975, lng: 130.81258, radius: 800, categories: ['街並み・港', 'テーマパーク・施設'],
+    scene: 'koishiwara', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山あいに窯元がならぶ焼き物の里。とびかんなの模様の器',
+    welcome: 'ようこそ、小石原焼の里へ！',
+    item: { id: 'fukuoka-041-omiyage', name: 'とびかんなの小鉢ポシェット' },
+    alt: '小石原焼の里の坂道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。ねこの島・相島の漁港と漁船
+    id: 'fukuoka-039', kind: 'dot', no: '040-39', name: '相島', pref: '福岡県', city: '新宮町',
+    lat: 33.76236, lng: 130.36514, radius: 1500, categories: ['自然・絶景', '街並み・港'],
+    scene: 'ainoshima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ねこの島として知られる玄界灘の島。港や路地でねこがくらす',
+    welcome: 'ようこそ、相島へ！',
+    item: { id: 'fukuoka-039-omiyage', name: '相島のねこ耳ずきん' },
+    alt: '相島の漁港の岸に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。海の下の関門トンネル人道と、床の県境の線
+    id: 'fukuoka-040', kind: 'dot', no: '040-40', name: '関門トンネル人道', pref: '福岡県', city: '北九州市門司区',
+    lat: 33.96129, lng: 130.96305, radius: 200, categories: ['テーマパーク・施設', '街並み・港'],
+    scene: 'kanmontunnel', times: ['day'],
+    blurb: '海の下を歩いて山口県へわたれるトンネル。まん中の床に県境の線',
+    welcome: 'ようこそ、関門トンネル人道へ！',
+    item: { id: 'fukuoka-040-omiyage', name: '県境またぎの記念スニーカー' },
+    alt: '関門トンネル人道の県境の線の前に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。星の文化館の白いドームと、山の茶畑
+    id: 'fukuoka-042', kind: 'dot', no: '040-42', name: '星野村（星の文化館）', pref: '福岡県', city: '八女市',
+    lat: 33.24394, lng: 130.76003, radius: 400, categories: ['自然・絶景', 'テーマパーク・施設'],
+    scene: 'hoshino', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '星空と玉露の村。大きな望遠鏡の天文台と、山の茶畑',
+    welcome: 'ようこそ、星野村（星の文化館）へ！',
+    item: { id: 'fukuoka-042-omiyage', name: '星野村の星座の髪どめ' },
+    alt: '星野村の展望所に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。石積みの棚田が谷に重なる、つづら棚田
+    id: 'fukuoka-038', kind: 'dot', no: '040-38', name: 'つづら棚田', pref: '福岡県', city: 'うきは市',
+    lat: 33.2678, lng: 130.82441, radius: 300, categories: ['自然・絶景'],
+    scene: 'tsuzura', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山の谷に石積みの棚田が300枚ほど重なる。秋はひがん花が赤くふちどる',
+    welcome: 'ようこそ、つづら棚田へ！',
+    item: { id: 'fukuoka-038-omiyage', name: '棚田の石積みのリュック' },
+    alt: 'つづら棚田の上の農道に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ

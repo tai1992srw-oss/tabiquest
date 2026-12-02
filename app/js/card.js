@@ -190,6 +190,10 @@ export function makeParticles(scene, splash) {
       pctx.fillStyle = ['#E07A2E', '#C9452B', '#E8B23A'][i % 3]; const flip = ((f >> 2) + i) & 1;
       pctx.fillRect(x, y, flip ? 2 : 1, flip ? 1 : 2); if (i % 2) pctx.fillRect(x + 1, y + 1, 1, 1);
     }
+    // 花びら（2026-12-02、福岡）：o.petals＝{ cols:[色...], n:数, x:[左,右], y:上の行 }。咲く季節だけ、木のあたりから、ゆれながらゆっくり舞い落ちる小さな花びら
+    if (o.petals) { const pt = o.petals, n = pt.n || 16, [xa, xb] = pt.x || [0, W], ytop = pt.y || 0; for (let i = 0; i < n; i++) {
+      const [x0, y0, q] = P[i + 200], sp = .3 + q * .35, span = H - ytop, y = Math.floor(ytop + (y0 / H * span + f * sp) % span), x = Math.floor(((xa + x0 / W * (xb - xa) + f * .18 * sp + Math.sin(f / 13 + q * 30) * 4) % W + W) % W);
+      pctx.fillStyle = pt.cols[i % pt.cols.length]; const flip = ((f >> 3) + i) & 1; pctx.fillRect(x, y, flip ? 2 : 1, 1); } }
     // 湯気（屋台の蒸し器など）：決まった場所から、ゆれながら上がって消える白い粒
     if (o.steam) for (const [sx, sy] of o.steam) for (let i = 0; i < 7; i++) {
       const age = (f * .6 + i * 4.3) % 30, x = Math.round(sx + Math.sin(age / 4 + i) * 2 + (i % 3) - 1), y = Math.round(sy - age);

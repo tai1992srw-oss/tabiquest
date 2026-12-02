@@ -9,6 +9,8 @@
 //                  （12・14 の B は 62〜66 と 126〜130 をさける：B＝64 は動く物の clip、B＝128 は水に空を映す印のため）
 //                  17＝水そうの光のゆらめき 18＝木もれ日の影（風でゆれる） 19＝街（雲の影が流れる・夜は窓がまたたく）
 //                  20＝雲の影が流れる（昼だけ。夜の窓のまたたきはなし。宮崎の草原・社殿・谷）
+//                  21＝水面のゆらぎ（映りこみ・水の色が横に小さくゆれる。昼も夜も。福岡の川・港） 22＝夜に色が変わるライトアップ（夜だけ、ゆっくり色が回る。福岡タワー）
+//                  23＝光の道（晴れた日の夕方、cfg.light の季節だけ、夕日の金色に光ってきらめく。宮地嶽神社の参道と海）
 //   景色の B＝64：動く物（movers の clip）が見えてよいマス（水そうの中など）
 import { loadTextures, palTex, setPal, makeLayer, makeChara, makeParticles, charaLods } from '../card.js';
 import { loadParts, applyParts } from '../chara2.js';
@@ -17,7 +19,7 @@ const THREE = window.THREE;
 
 // 海のマス（B＝128。寄せる波の印12のマスも海）：空の差分を使うとき、空を上下に反転して映す（uRefl＝水面の行。0なら映さない）
 // 夕焼け（uReflE＝水面の行）：波の暗い所はすみれ色、明るい所は空の色（オレンジを暗くすると、にごった緑に見えるため）
-const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSway; uniform vec2 uSkyOff;
+const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSway,uLight; uniform vec2 uSkyOff;
   void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; if(hidden(px)) discard; vec2 s=px-uOff; vec4 t=smp(s); if(t.a<.5) discard;
   vec3 c=pal(t.r); float fl=floor(t.g*255.+.5), ph=hash(s);
   if((uRefl>.5 || uReflE>.5) && (abs(t.b*255.-128.)<2. || (fl>11.5 && fl<12.5))){ vec2 q=vec2(px.x-uSkyOff.x+floor(sin(px.y*1.7+uF*.3)*2.), 2.*max(uRefl,uReflE)-px.y);
@@ -47,6 +49,10 @@ const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSw
   if(fl>18.5 && fl<19.5){ if(uNight<.25 && uStretch>.5){ float b=sin((s.x+s.y*.5)*.045-uF*.012)+.6*sin((s.x-s.y*.3)*.09-uF*.02); if(b>.9) c*=.8; }
     if(uNight>.75 && fract(ph*7.)<.15 && mod(ph*50.+uF,50.)<4.) c*=.45; }
   if(fl>19.5 && fl<20.5 && uNight<.25 && uStretch>.5){ float b=sin(s.x*.018+s.y*.011-uF*.006)+.55*sin(s.x*.031-s.y*.017-uF*.009+1.3)+.3*sin(s.x*.07+s.y*.05-uF*.013); c*=1.-.13*smoothstep(.55,1.25,b)-.04*step(1.25,b)*step(.5,hash(s)); }
+  if(fl>20.5 && fl<21.5){ float dx=floor(sin(s.y*.9+uF*.11)*sin(s.y*.13-uF*.05+s.x*.02)*2.2+.5); vec4 t2=smp(s+vec2(dx,0.)); if(abs(t2.g*255.-21.)<.5) c=pal(t2.r); if(uNight<.25 && uStretch>.5 && mod(ph*40.+uF*.5,40.)<1.5 && lum(c)>.5) c=mix(c,vec3(1.),.45); }
+  if(fl>22.5 && fl<23.5 && uLight>.5){ c=mix(c,vec3(1.,.74,.38)*(.55+.75*lum(c)),.62); if(mod(ph*30.+uF*.4,30.)<1.5) c=mix(c,vec3(1.,.95,.8),.5); }
+  if(fl>23.5 && fl<24.5){ c*=1.+.08*sin(uF*.21+s.y*.25+s.x*.04); }   // 24：灯りのゆらぎ（いつも。関門トンネルの照明）
+  if(fl>21.5 && fl<22.5 && uNight>.75){ float h=fract(uF/900.+s.y*.004); vec3 pc=h<.25?vec3(.45,.6,1.):h<.5?vec3(.75,.45,1.):h<.75?vec3(1.,.5,.7):vec3(.4,.95,.9); c=mix(c,pc*(.55+.7*lum(c)),.55); }
   if(uWet>.5 && s.y>uSize.y*.72 && lum(c)<.62 && mod(ph*26.+uF*.5,26.)<1.) c=mix(c,vec3(.78,.82,.92),.4);
   gl_FragColor=vec4(c,1.); }`;
 
@@ -77,6 +83,7 @@ const PLANE = `void main(){ float x=floor(vUv.x*uSize.x); float b=mod(uF,12.); i
 //        steam（湯気を出す場所 [[x,y],...]）, smoke（お線香のけむりを出す場所 [[x,y],...]）, fume（火山の噴気 [[x,y],...]）, bubbles（水そうの泡 [左, 右, 左の上の行, 右の上の行, 下の行]）, par（層ごとのずれの大きさ [空,景色,キャラ]）,
 //        movers（動く物の列 [{ sprites:[名前...], from:[x,y], to:[x,y]（足もと＝下のまん中。景色のマス）, s:[はじめの大きさ,おわりの大きさ], dur:通るコマ数, gap:次が出るまでのコマ数, t0:ずらし,
 //                   persp:true（遠近。from＝手前、to＝奥）, toward:true（奥から手前へ）, bob:true（車体が小さくゆれる）, go:true（信号が車の青のときだけ走りだす）, clip:true（B＝64 のマスだけ）, day:true（夜・雨・雪は出ない）, once:true（通るあいだにコマを1回だけ進める。しぶき）, fr:1コマのコマ数（ふつう4）, seq:[コマ番号の並び]（馬が首を上げ下げする順）, z:層 }]）,
+//        stars（晴れた夜に星がまたたく）, petals（花びら { seasons:[季節], cols:[色], n, x:[左,右], y }）, steamNight（湯気は夜だけ）, movers の pp:true（行って戻る。hold＝はしでとまるコマ数）,
 //        signal（信号 { cycle:1回りのコマ数, go:[車の青のはじめ,おわり] }）, sway（葉のゆれ）, swayAll（冬もゆれる）, clouds（雲がゆっくりゆれる）, planes（夜の飛行機の灯りの高さ [y0,y1]） }
 // 夕焼けの日の景色の色づけ：夕日の色（明るい所はオレンジ、かげは少し紫）。鎌倉高校前（kamakura.js）は look.js の TIME.evening のまま
 const EVENING = { mul: [1.1, .8, .6], add: [18, 6, 20], desat: .05 };
@@ -99,10 +106,13 @@ export async function buildDot(cfg) {
   const scene = new THREE.Scene(); scene.userData = { W, H };
   const kinds = D.kinds || D.pal.main.map(kindOf);   // kinds：色番号ごとの種類を名所の側で決めたいとき（芝生など）
 
-  const sky = makeLayer(scene, 0, `void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; if(hidden(px)) discard; vec2 s=px-uOff; vec4 t=smp(s); gl_FragColor=vec4(pal(t.r),1.); }`);
+  const sky = makeLayer(scene, 0, `uniform float uStars; void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; if(hidden(px)) discard; vec2 s=px-uOff; vec4 t=smp(s); vec3 c=pal(t.r);
+    if(uStars>.5 && lum(c)>.42){ float q=mod(hash(s)*90.+uF*.7,90.); if(q<5.) c=mix(c,vec3(1.),.6); else if(q<12.) c*=.55; }   // stars：星がまたたく（星空の名所の、晴れた夜だけ）
+    gl_FragColor=vec4(c,1.); }`);
+  sky.material.uniforms.uStars = { value: 0 }; sky.material.needsUpdate = true;
   const scn = makeLayer(scene, 1, FRAG);
   const front = makeLayer(scene, 3, FRAG);
-  for (const m of [scn, front]) { Object.assign(m.material.uniforms, { tSky: { value: null }, tSkyPal: { value: null }, uRefl: { value: 0 }, uReflE: { value: 0 }, uGo: { value: 0 }, uSway: { value: 0 }, uSkyOff: { value: new THREE.Vector2() } }); m.material.needsUpdate = true; }
+  for (const m of [scn, front]) { Object.assign(m.material.uniforms, { tSky: { value: null }, tSkyPal: { value: null }, uRefl: { value: 0 }, uReflE: { value: 0 }, uGo: { value: 0 }, uSway: { value: 0 }, uLight: { value: 0 }, uSkyOff: { value: new THREE.Vector2() } }); m.material.needsUpdate = true; }
   let boat = null, BW = 0, BH = 0, boatWin = [];
   if (D.sprites?.boat) { [BW, BH] = D.sprites.boat; boat = makeLayer(scene, 2, SPRITE, BW, BH); boat.material.uniforms.tIdx.value = tex.boat;
     boatWin = D.pal.boat.map(([r, g, b]) => b > r + 30 && r * .3 + g * .59 + b * .11 > 130); }
@@ -164,7 +174,8 @@ export async function buildDot(cfg) {
       self.noBoat = st.time === 'night' || ['rain', 'snow'].includes(st.weather);
       self.gullN = st.time === 'night' || ['rain', 'snow'].includes(st.weather) ? 0 : st.weather === 'cloudy' || st.season === 'winter' ? 1 : st.season === 'summer' ? 3 : 2;
       self.leaves = st.season === 'autumn' && st.weather !== 'snow' && cfg.leaves;
-      self.steam = cfg.steam && st.weather !== 'rain' ? cfg.steam : null;
+      self.steam = cfg.steam && st.weather !== 'rain' && (!cfg.steamNight || st.time === 'night') ? cfg.steam : null;   // steamNight：夜だけ（中洲の屋台は夜だけ出る）
+      self.petals = cfg.petals && cfg.petals.seasons.includes(st.season) && !['rain', 'snow'].includes(st.weather) ? cfg.petals : null;   // petals：花の咲く季節だけ、花びらが舞う
       self.smoke = cfg.smoke && st.weather !== 'rain' ? cfg.smoke : null;
       self.fume = cfg.fume && st.weather !== 'rain' ? cfg.fume : null;
       self.bubbles = cfg.bubbles || null;
@@ -172,6 +183,8 @@ export async function buildDot(cfg) {
       if (haze) { const h = cfg.haze; self.hazeOn = (!h.times || h.times.includes(st.time)) && (!h.seasons || h.seasons.includes(st.season)) && st.weather !== 'rain' && st.weather !== 'snow'; haze.visible = self.hazeOn; setPal(haze, palTex(D.pal.haze, c => tint(c, tw))); }
       for (const m of movers) m.meshes.forEach((me, i) => setPal(me, palTex(D.pal['sp_' + m.sprites[i]], c => tint(c, tw))));
       for (const m of [scn, front]) m.material.uniforms.uSway.value = cfg.sway && (cfg.swayAll || st.season !== 'winter') && st.weather !== 'snow' && v === 'day' ? 1 : 0;   // swayAll：一年じゅう葉のある木（ヤシ・松）は冬もゆれる
+      for (const m of [scn, front]) m.material.uniforms.uLight.value = cfg.light && st.time === 'evening' && st.weather === 'clear' && v === 'day' && cfg.light.includes(st.season) ? 1 : 0;   // light：光の道の季節
+      sky.material.uniforms.uStars.value = cfg.stars && st.time === 'night' && st.weather === 'clear' ? 1 : 0;
       self.night = night; self.planeOK = st.weather !== 'rain' && st.weather !== 'snow';
       // キャラ：その見た目の絵と色の表（chara2.js）。色の表に、時間帯・天気の色づけをかける
       setPal(ch.chara, palTex((CP && applyParts(CP, ch, st)) || D.pal.chara, c => gradeChara(c, st)));
@@ -209,7 +222,8 @@ export async function buildDot(cfg) {
         const T = f + (m.t0 || 0), k = Math.floor(T / m.gap), t = T % m.gap;
         if (t >= m.dur || (m.go && !goAt(f - t))) continue;
         const i = Math.floor(Math.abs(Math.sin(k * 12.9898 + (m.t0 || 0)) * 43758.5453)) % m.sprites.length, me = m.meshes[i], [w, h] = D.sprites[m.sprites[i]];
-        const p = t / m.dur; let x = m.from[0] + (m.to[0] - m.from[0]) * p, y = m.from[1] + (m.to[1] - m.from[1]) * p, sc = m.s ? m.s[0] + (m.s[1] - m.s[0]) * p : 1;
+        let p = t / m.dur; if (m.pp) { const hd = (m.hold || 0) / m.dur, mv = (1 - 2 * hd) / 2, q = p < hd ? 0 : p < hd + mv ? (p - hd) / mv : p < 2 * hd + mv ? 1 : 1 - (p - 2 * hd - mv) / mv; p = Math.max(0, Math.min(1, q)); p = p * p * (3 - 2 * p); }   // pp：行って戻る（昇開橋の橋げた）
+        let x = m.from[0] + (m.to[0] - m.from[0]) * p; let y = m.from[1] + (m.to[1] - m.from[1]) * p, sc = m.s ? m.s[0] + (m.s[1] - m.s[0]) * p : 1;
         if (m.persp) {   // 遠近：from＝手前（大きさ s[0]）、to＝奥（s[1]）。奥ほど小さく、ゆっくり動いて見える。toward＝奥から手前へ来る
           const u = m.toward ? 1 - p : p, [s0, s1] = m.s; sc = s0 / (1 + u * (s0 / s1 - 1)); const fr = (sc - s1) / (s0 - s1);
           x = m.to[0] + (m.from[0] - m.to[0]) * fr; y = m.to[1] + (m.from[1] - m.to[1]) * fr; }
@@ -228,8 +242,8 @@ export async function buildDot(cfg) {
       placeChara(ch, cx, cp.feet, cp.s, H, self.drop, cp.r, st);
       ch.chara.material.uniforms.uOff.value.set(0, rm ? 0 : (Math.floor(f / 9) & 1));
       if (newF) {
-        scn.material.uniforms.uF.value = front.material.uniforms.uF.value = rm ? 0 : f;
-        parts.draw(f, st.weather, { leaves: self.leaves && !rm, steam: !rm && self.steam, smoke: !rm && self.smoke, smokeCol: cfg.smokeCol, fume: !rm && self.fume, bubbles: !rm && self.bubbles });
+        scn.material.uniforms.uF.value = front.material.uniforms.uF.value = sky.material.uniforms.uF.value = rm ? 0 : f;
+        parts.draw(f, st.weather, { leaves: self.leaves && !rm, steam: !rm && self.steam, smoke: !rm && self.smoke, smokeCol: cfg.smokeCol, fume: !rm && self.fume, bubbles: !rm && self.bubbles, petals: !rm && self.petals });
       }
     },
   };
