@@ -1,0 +1,63 @@
+{
+ "id": "boa_leather_camel",
+ "name": "ボアのキャメルのレザー（えりとそで口にボアのついた、前を開けたキャメルのレザージャケット・クリームのケーブル編みのニット・こげ茶のコーデュロイのパンツ・茶色のローファー）",
+ "note": "1-1 の着せ替え服（レザーの冬服コンペ winter4 案 G）。しくみは 赤いマウンテンパーカー（mountain_parka_red）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスは 前を開けたジャケット＋中のニット の1つの部品（outer。inner なし。ニットのすそは外に出す）。タイツ（legs）はない（パンツがくるぶしまで）。作り方：research/style/roster/wear_boaleather_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "こげ茶のコーデュロイのまっすぐなロングパンツ",
+   "label": "こげ茶のコーデュロイパンツ",
+   "genre": "pants"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "茶色の革のローファー",
+   "label": "茶色のローファー",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "ボアのキャメルのレザージャケット（前を開ける）とクリームのケーブル編みのニット（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "ボアのキャメルのレザー"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口のボアの折り返しだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。服（胴・パンツ・そで）でかくれない所は消さない"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（宮崎の冬服 H と同じ）"
+ },
+ "label": "ボアのキャメルのレザー",
+ "genre": "jacket",
+ "seasons": [
+  "冬"
+ ]
+}
