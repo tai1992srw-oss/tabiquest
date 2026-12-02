@@ -1293,22 +1293,22 @@ const DOT = [
     alt: 'BONUS TRACK の通りに分身キャラが立つ、動くドット絵カード',
   },
   {
-    // 絵は Codex（昼・夜・雪の3枚）。東映アニメーションの大泉スタジオと、ミュージアムのガラスのかべ
-    id: 'tokyo-038', kind: 'dot', no: '013-38', name: '東映アニメーションミュージアム', pref: '東京都', city: '練馬区',
+    // 絵は Codex（昼・夜・雪の3枚）。大泉のアニメのスタジオと、ミュージアムのガラスのかべ
+    id: 'tokyo-038', kind: 'dot', no: '013-38', name: '大泉のアニメのミュージアム', pref: '東京都', city: '練馬区',
     lat: 35.75217, lng: 139.59425, radius: 250, categories: ['テーマパーク・施設'],
     scene: 'toeianime', times: ['day', 'morning', 'evening', 'night'],
-    blurb: '東映アニメーションの大泉スタジオにあるミュージアム（2023年〜）',
-    welcome: 'ようこそ、東映アニメーションミュージアムへ！',
+    blurb: 'アニメをつくるスタジオの中にある、アニメの展示の館（2023年〜）',
+    welcome: 'ようこそ、大泉のアニメのミュージアムへ！',
     item: { id: 'tokyo-038-omiyage', name: 'セル画のしおり' },
     alt: 'ミュージアムの前の道に分身キャラが立つ、動くドット絵カード',
   },
   {
     // 絵は Codex（昼・夜・雪の3枚）。としまえんのあとの、映画のスタジオツアーの大きな建物
-    id: 'tokyo-039', kind: 'dot', no: '013-39', name: 'ワーナー ブラザース スタジオツアー東京', pref: '東京都', city: '練馬区',
+    id: 'tokyo-039', kind: 'dot', no: '013-39', name: '豊島園の映画のスタジオツアー', pref: '東京都', city: '練馬区',
     lat: 35.74565, lng: 139.64504, radius: 400, categories: ['テーマパーク・施設'],
     scene: 'warner', times: ['day', 'morning', 'evening', 'night'],
     blurb: 'としまえんのあとにできた、映画のセットを歩くスタジオツアー（2023年〜）',
-    welcome: 'ようこそ、ワーナー ブラザース スタジオツアー東京へ！',
+    welcome: 'ようこそ、豊島園の映画のスタジオツアーへ！',
     item: { id: 'tokyo-039-omiyage', name: '映画のカチンコ' },
     alt: 'スタジオツアーの前の広場に分身キャラが立つ、動くドット絵カード',
   },
@@ -1551,6 +1551,36 @@ const DOT = [
     welcome: 'ようこそ、小笠原（父島）へ！',
     item: { id: 'tokyo-063-omiyage', name: 'クジラのしっぽの髪どめ' },
     alt: 'ウェザーステーション展望台に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。多摩の丘の、虹色のアーチの入口の白いお城のような建物
+    id: 'tokyo-064', kind: 'dot', no: '013-64', name: '多摩のキャラクターのテーマパーク', pref: '東京都', city: '多摩市',
+    lat: 35.62462, lng: 139.42932, radius: 300, categories: ['テーマパーク・施設'],
+    scene: 'puro', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'かわいいキャラクターたちに会える、屋根の下のテーマパーク',
+    welcome: 'ようこそ、多摩のキャラクターのテーマパークへ！',
+    item: { id: 'tokyo-064-omiyage', name: 'リボンのヘアクリップ' },
+    alt: 'テーマパークの入口の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。井の頭公園の森の中の、ツタのからむ色とりどりの美術館
+    id: 'tokyo-065', kind: 'dot', no: '013-65', name: '三鷹の森のアニメの美術館', pref: '東京都', city: '三鷹市',
+    lat: 35.69638, lng: 139.57002, radius: 200, categories: ['テーマパーク・施設'],
+    scene: 'ghibli', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '井の頭公園の森の中の、アニメ映画の美術館。ツタの家のような建物',
+    welcome: 'ようこそ、三鷹の森のアニメの美術館へ！',
+    item: { id: 'tokyo-065-omiyage', name: 'ステンドグラスのブローチ' },
+    alt: '美術館の前の小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。豊洲のデジタルアートの館の中の、水の床に虹色の光が広がる暗い部屋
+    id: 'tokyo-066', kind: 'dot', no: '013-66', name: '豊洲のデジタルアートの館', pref: '東京都', city: '江東区',
+    lat: 35.64888, lng: 139.79002, radius: 250, categories: ['テーマパーク・施設'],
+    scene: 'teamlab', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'はだしで水の中を歩く、虹色の光のデジタルアートの館',
+    welcome: 'ようこそ、豊洲のデジタルアートの館へ！',
+    item: { id: 'tokyo-066-omiyage', name: '光る花のヘアピン' },
+    alt: '水の床の部屋のはしに分身キャラが立つ、動くドット絵カード',
   },
 ];
 

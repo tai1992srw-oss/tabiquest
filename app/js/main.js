@@ -171,6 +171,9 @@ engine.register('hanayashiki', () => import('./scenes/hanayashiki.js').then(m =>
 engine.register('takahata', () => import('./scenes/takahata.js').then(m => m.build()));
 engine.register('hachijo', () => import('./scenes/hachijo.js').then(m => m.build()));
 engine.register('chichijima', () => import('./scenes/chichijima.js').then(m => m.build()));
+engine.register('puro', () => import('./scenes/puro.js').then(m => m.build()));
+engine.register('ghibli', () => import('./scenes/ghibli.js').then(m => m.build()));
+engine.register('teamlab', () => import('./scenes/teamlab.js').then(m => m.build()));
 engine.register('kamakura', () => import('./scenes/kamakura.js').then(m => m.build()));
 for (const p of PLACES) if (p.kind === 'photo') engine.register(p.scene, () => photo.build(p));
 // 絵のない名所は、写真の名所のしくみに空の絵を渡して使う

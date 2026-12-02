@@ -148,6 +148,7 @@ export async function buildDot(cfg) {
   const self = {
     scene, layers: [sky, scn], ch, drop: 0,
     apply(st) {
+      if (cfg.indoor) st = { ...st, time: 'day', weather: 'clear', season: 'summer' };   // indoor：屋内の名所は、時間・天気・季節で見た目を変えない（豊洲のデジタルアートの館）
       lastSt = st;
       const gray = ['cloudy', 'rain', 'snow'].includes(st.weather);
       const t = (st.time === 'evening' && !gray ? EVENING : (gray ? TIME_GRAY : TIME)[st.time]) || TIME.day, w = WEATHER[st.weather] || WEATHER.clear, tw = both(t, w);
@@ -199,6 +200,7 @@ export async function buildDot(cfg) {
       setPal(ch.chara, palTex((CP && applyParts(CP, ch, st)) || D.pal.chara, c => gradeChara(c, st)));
     },
     frame(par, f, newF, rm, st) {
+      if (cfg.indoor) st = { ...st, time: 'day', weather: 'clear', season: 'summer' };
       const off = v => Math.round(-par * v * k);
       const drift = cfg.clouds && !rm ? Math.round(Math.sin(f / 420) * 4) : 0;   // 雲：ゆっくり左右にゆれる
       sky.material.uniforms.uOff.value.set(off(P[0]) + drift, 0); scn.material.uniforms.uOff.value.set(off(P[1]), 0); front.material.uniforms.uOff.value.set(off(P[1]), 0);
