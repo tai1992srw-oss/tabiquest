@@ -1,6 +1,6 @@
 // オフライン対応：アプリ本体と絵を端末に保存して、電波がなくても開けるようにする
 // 版を上げるときは VERSION を変える（古い保存は消える）
-const VERSION = 'tabiquest-v0.10.403';
+const VERSION = 'tabiquest-v0.10.404';
 // 入れるときに保存するのは、アプリの本体（html・css・js・json）だけ（2026-12-02 アンドロイド版：名所の絵まで約2000こを毎回とり直して、install が105秒かかり、新しい版にならなかった）。
 // 絵は使ったときに 'tabiquest-img'（版の名前なし）に保存して、版を上げても消さない。変わった絵は、出したあとに裏で新しくする
 const IMG = 'tabiquest-img', FONTS = 'tabiquest-fonts';
