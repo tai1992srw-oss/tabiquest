@@ -1,0 +1,70 @@
+{
+ "id": "tee_over_black_wide",
+ "name": "黒いオーバーサイズTとワイドデニム（肩の落ちたひじまでの半そでの、黒い無地のオーバーサイズTシャツ・ライトブルーのワイドデニム・白いスニーカー）",
+ "note": "1-1 の服（半袖Tシャツのコンペ2回目 B）。白いオーバーサイズT（wear_tee_over_white_denim）と同じ流れで作った。しくみは素体のうで＋そでの布だけ（sotaiArms）。えりは首の付け根・肩はえりの横から水平ぎみで二の腕の上に落ちる（ドロップショルダー。肩の落ちた布は胴の部品）・胴はわきの下からすそへ少し開く形（くりたが OK を出した分解図の T のまま）。立ち・後ろのそでは分解図の T のそで（立ちは肩のつけねを中心に 6°回した）、上げる・むねの前のそではポーズの絵から切りぬいてぬった物（上げるはそで口が手前を向き、前腕がそで口から出る）。立ちの素体のうでは胴より上（sotaiArmsZ.down 9.5）で、そで口より上の二の腕は sotai_arm_cut_down で消す（そで口より下はそでにかくれる所だけ）。作り方：research/style/roster/wear_tee_overblack_line/（作業メモ.md）",
+ "parts": {
+  "shoes": {
+   "file": "shoes",
+   "z": 5.9,
+   "name": "白いスニーカー（ローカット）",
+   "label": "白いスニーカー",
+   "genre": "sneaker",
+   "note": "ワイドデニムのすそがかぶさるように、パンツ（z6）の下にもぐらせた（−0.1）"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "ライトブルーのワイドデニム（長ズボン・ハイウエスト）",
+   "label": "ライトブルーのワイドデニム",
+   "genre": "pants"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "黒い無地のオーバーサイズの半袖Tシャツ（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "黒いオーバーサイズT"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "半そでの布とそで口だけ（肌も手もなし。そで口はひじのあたり）。up・front の _fore は空（そではすべて z10）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "角度は down・up・front・back。立ちは、そで口のあたりにそでの下のはしがある列ではそでの下のはしより上、ほかの列はそで口の線より上の素体のうでを消す（そで口より下の前腕は胴の前にぜんぶ見せる）。どのポーズも、服にかくれない所は消さない"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "どのポーズでも sotai/body から消す（いまは中身が空）"
+ },
+ "label": "黒いオーバーサイズTとワイドデニム",
+ "genre": "tee",
+ "seasons": [
+  "春",
+  "夏",
+  "秋"
+ ],
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "デニム（pants）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（白いオーバーサイズT と同じしくみ）"
+ }
+}
