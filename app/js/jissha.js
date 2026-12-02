@@ -37,10 +37,13 @@ import { openDress } from './dress.js';
 import { estimateDepth, loadDepth, fitDepth, cutFront, frontCenterX, farEdgeY, personCenterX, depthSizeMB, depthCached } from './depth.js';
 import { addShot, updateShot, whereNow, tagOf, toPhone, shotName, photoDate } from './shots.js';
 import { placeById } from './places.js';
+import { FILMS, ADJ, ADJ0, isPlain, toneOf, gradedCopy, filmThumb, svgFilter, setFilter } from './tone.js';
 
 const WORK = 1920;      // 写真の長い辺（K-13 の「小さく」の目安と同じ）
 const SOFT = 0.01;      // 手前の物のふちのやわらかさ
-const MODES = [['fit', '合わせ方'], ['depth', '奥行き'], ['pose', 'ポーズ'], ['face', '表情'], ['tilt', 'かしげ']];
+// ためし（2026-12-02 夜）：「色」の調整のバーの出し方。?colorui=a（名前をえらんで、バーは1本）・?colorui=b（バーをぜんぶならべる）。つけなければ「色」は出さない（くりたがボードでえらぶまで）
+const COLOR_UI = new URLSearchParams(location.search).get('colorui');
+const MODES = [['fit', '合わせ方'], ['depth', '奥行き'], ...(COLOR_UI ? [['color', '色']] : []), ['pose', 'ポーズ'], ['face', '表情'], ['tilt', 'かしげ']];
 // 奥のぼかしのバーは、「奥行き」の中の2本め（2026-12-02 夜 くりたがボードでえらんだ：案A。列に「ぼかし」を足す案B は、えらばれなかった）
 const BLUR_ROW = '<label class="jz-blur"><span>奥のぼかし</span><input type="range" data-blur min="0" max="100" step="1" aria-label="奥のぼかし（右ほど強い）"></label>';
 const line = (d, s = 30, w = 1.9) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -87,6 +90,26 @@ function css() {
 .viewer.jissha .cam .jz-depth .jz-blur input{flex:1;min-width:0;width:auto}
 .viewer.jissha .stage .jz-focus{position:absolute;z-index:2;width:68px;height:68px;margin:-34px 0 0 -34px;border:2px solid #FFD66B;border-radius:50%;box-shadow:0 0 0 1px rgba(20,19,41,.35);pointer-events:none;opacity:0}
 .viewer.jissha .stage .jz-focus.on{animation:jzfocus 1.2s ease-out}
+.viewer.jissha .cam .strip.col{display:block;overflow:visible;padding:0;min-height:0}
+.viewer.jissha .cam .jz-films{display:flex;gap:10px;padding:3px 18px 6px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
+.viewer.jissha .cam .jz-films::-webkit-scrollbar{display:none}
+.viewer.jissha .cam .opt.film{flex:none;width:58px}
+.viewer.jissha .cam .opt.film i{width:54px;height:54px;border-radius:12px;overflow:hidden;padding:0}
+.viewer.jissha .cam .opt.film i canvas{display:block;width:100%;height:100%}
+.viewer.jissha .cam .jz-chips{display:flex;gap:6px;padding:0 14px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
+.viewer.jissha .cam .jz-chips::-webkit-scrollbar{display:none}
+.viewer.jissha .cam .jz-chips button{flex:none;position:relative;min-height:30px;padding:0 11px;border-radius:999px;font:700 12px var(--sans);color:rgba(255,253,248,.82);background:rgba(255,253,248,.12);white-space:nowrap}
+.viewer.jissha .cam .jz-chips button[aria-pressed="true"]{background:rgba(255,253,248,.92);color:#2B2A4C;font-weight:900}
+.viewer.jissha .cam .jz-chips button.set::after{content:"";position:absolute;right:5px;top:4px;width:5px;height:5px;border-radius:50%;background:#FFD66B}
+.viewer.jissha .cam .jz-adj{display:flex;align-items:center;gap:8px;padding:2px 18px 0;font:700 12px var(--sans);color:rgba(255,253,248,.85)}
+.viewer.jissha .cam .jz-adj input{flex:1;min-width:0;height:34px;margin:0;accent-color:#FFD66B;touch-action:none}
+.viewer.jissha .cam .jz-adj b{width:2.6em;text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.viewer.jissha .cam .jz-adj span{width:5.4em;white-space:nowrap}
+.viewer.jissha .cam .jz-adj button{min-height:26px;padding:0 10px;border-radius:999px;background:#FFD66B;color:#2B2A4C;text-shadow:none;font:900 11px var(--sans);white-space:nowrap}
+.viewer.jissha .cam .jz-adj button[disabled]{opacity:.4}
+.viewer.jissha .cam .jz-adjs{max-height:106px;overflow-y:auto;scrollbar-width:thin;touch-action:pan-y}
+.viewer.jissha .cam .jz-adjs .jz-adj input{height:30px}
+.viewer.jissha .cam .jz-adjs .jz-all{display:flex;justify-content:flex-end;padding:2px 18px 4px}
 @keyframes jzfocus{0%{opacity:1;transform:scale(1.5)}25%{opacity:1;transform:scale(1)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 .viewer.jissha .cam.wait .strip,.viewer.jissha .cam.wait .modes,.viewer.jissha .cam.wait .cbar{opacity:.4;pointer-events:none}
 .viewer.jissha .cam .cbar.edit{align-items:center;gap:18px}
@@ -140,6 +163,7 @@ export function openJissha({ onClose } = {}) {
       <div class="cbar"></div>
     </div>
     <div class="cflash"></div>
+    ${svgFilter('jz-tone')}
     <video playsinline muted hidden></video>
     <input type="file" accept="image/*" hidden data-in="pick"><input type="file" accept="image/*" capture="environment" hidden data-in="shootapp">`;
   document.body.append(root);
@@ -153,7 +177,9 @@ export function openJissha({ onClose } = {}) {
   let phase = '', stream = null, facing = 'environment', liveId = 0, hasPhoto = false, fromLive = false, via = '', photoAt = null, bgT = 0;   // via：止まった1枚の入れ方（'pick'＝写真を入れる、'app'＝カメラアプリで撮る）。photoAt：その写真に入っていた撮影の日時（あれば、旅の記録に入れる）
   // st：推しの置き方。x・y＝絵のまん中（写真の中の割合）、size＝絵の高さ（写真の高さの割合）、r＝かたむき（ラジアン）、c＝奥行き（0〜1。1が手前）、auto＝奥行きを自動で合わせるか、moved＝指で動かしたか
   //   blur＝奥のぼかしの強さ（0〜1。0＝なし）。推しより奥の所を、遠いほど強くぼかす（撮ったあとの調整で）
-  const st = { x: 0.5, y: 0.5, size: 0.6, r: 0, pose15: settings.homePose || '', face: settings.homeFace || '', tilt: 0, fit: 'stand', c: 1, auto: true, moved: false, blur: 0 };
+  const st = { x: 0.5, y: 0.5, size: 0.6, r: 0, pose15: settings.homePose || '', face: settings.homeFace || '', tilt: 0, fit: 'stand', c: 1, auto: true, moved: false, blur: 0, film: '', adj: ADJ0() };
+  //   film＝フィルム風の色（''＝そのまま）、adj＝色の調整（露光・コントラスト・ハイライト・シャドウ・彩度・色温度。どれも −1〜1）。写真にも推しにも、同じようにかかる
+  let adjKey = 'exp', tone = null, toneQ = false;   // adjKey：いまバーで動かしている調整。tone：いまの色の計算（何もかけないときは null）
   let track = null, focusModes = [], focusT = 0, toldFocus = false;   // ピント：いまのカメラと、そのカメラでえらべるピントの合わせ方（なければ空）
   const blurCv = document.createElement('canvas'), bokeh = document.createElement('canvas'), mk = document.createElement('canvas');   // 奥のぼかし：ぼかした写真・奥だけ残した層・その型
   let photoV = 0, blurKey = '';   // photoV：止まった1枚が変わるたびに1つ増える
@@ -242,6 +268,13 @@ export function openJissha({ onClose } = {}) {
     return bokeh;
   }
   const redraw = () => { if (phase === 'live') return; if (!drawQ) { drawQ = true; raf(draw); } };   // カメラが映っている間は、毎コマかいている
+  // 色：画面では、canvas に SVG のフィルターをかけて見せる（絵そのものは、色をかける前のまま）。保存のときに、同じ計算を絵にかける
+  function applyTone() {
+    toneQ = false; if (!alive) return;
+    tone = isPlain(st.film, st.adj) ? null : toneOf(st.film, st.adj);
+    if (tone) { setFilter($('#jz-tone'), tone); cv.style.filter = 'url(#jz-tone)'; } else cv.style.filter = '';
+  }
+  const toneSoon = () => { if (!toneQ) { toneQ = true; raf(applyTone); } };
   // 写真の大きさを決める（canvas をそろえる）。変わったときだけ作りなおす
   function sizeTo(w, h) {
     if (photo.width === w && photo.height === h && mask) return;
@@ -321,7 +354,7 @@ export function openJissha({ onClose } = {}) {
       const k = Math.min(1, WORK / Math.max(vw, vh)), w = Math.round(vw * k), h = Math.round(vh * k), first = !hasPhoto || photo.width !== w || photo.height !== h;
       sizeTo(w, h);
       if (facing === 'user') { pg.setTransform(-1, 0, 0, 1, w, 0); pg.drawImage(video, 0, 0, w, h); pg.setTransform(1, 0, 0, 1, 0, 0); } else pg.drawImage(video, 0, 0, w, h);
-      if (first) { hasPhoto = true; cv.hidden = false; if (P && !st.moved) place(pre || 'stand'); }
+      if (first) { hasPhoto = true; cv.hidden = false; if (P && !st.moved) place(pre || 'stand'); if (mode === 'color') { draw(); fillStrip(); } }
       const now = performance.now(); if (now - bgT > 1500) { bgT = now; blurBg(); }
       draw();
     }
@@ -414,7 +447,16 @@ export function openJissha({ onClose } = {}) {
   const opt = (attr, v, name, inner, cls = '') => `<button class="opt ${cls}" data-${attr}="${esc(v)}" aria-pressed="false"><i aria-hidden="true">${inner}</i>${esc(name)}</button>`;
   function fillStrip() {
     modes.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
-    strip.setAttribute('aria-label', MODES.find(m => m[0] === mode)[1]); strip.classList.toggle('mid', mode === 'fit');
+    strip.setAttribute('aria-label', MODES.find(m => m[0] === mode)[1]); strip.classList.toggle('mid', mode === 'fit'); strip.classList.toggle('col', mode === 'color');
+    if (mode === 'color') {   // 色：上にフィルム風の色、下に調整。カメラが映っている間も、撮ったあとも使える
+      const row = ([k, n]) => `<label class="jz-adj"><span>${n}</span><input type="range" data-adj="${k}" min="-100" max="100" step="1" aria-label="${n}"><b></b></label>`;
+      strip.innerHTML = `<div class="jz-films" role="group" aria-label="フィルム風の色">${FILMS.map(f => opt('film', f.id, f.name, '<canvas></canvas>', 'film')).join('')}</div>`
+        + (COLOR_UI === 'b'
+          ? `<div class="jz-adjs">${ADJ.map(row).join('')}<div class="jz-all"><button data-a="adj0all">調整をぜんぶ 0 に戻す</button></div></div>`
+          : `<div class="jz-chips" role="group" aria-label="調整する物">${ADJ.map(([k, n]) => `<button data-adjk="${k}" aria-pressed="false">${n}</button>`).join('')}</div><div class="jz-adj"><input type="range" data-adj="" min="-100" max="100" step="1"><b></b><button data-a="adj0">0 に戻す</button></div>`);
+      strip.querySelectorAll('.opt.film').forEach(b => { try { filmThumb(b.querySelector('canvas'), hasPhoto ? cv : null, b.dataset.film); } catch (e) {} });
+      marks(); syncColor(); return;
+    }
     if (!P) { strip.innerHTML = '<span class="jz-note">読みこみ中…</span>'; return; }
     if (phase === 'live' && mode === 'fit') { strip.innerHTML = FITS.map(([v, n, s]) => opt('fit', v, n, s, 'fit')).join(''); marks(); return; }   // カメラが映っている間：先にえらんでおける（もう一度押すと、えらびを外す）
     if (phase === 'live' && mode === 'depth') { strip.innerHTML = '<span class="jz-note">奥行きと、奥のぼかしは、撮ったあとに動かせます</span>'; return; }
@@ -432,9 +474,15 @@ export function openJissha({ onClose } = {}) {
     } else strip.innerHTML = `<span class="gl">首</span>${TILTS.map(([v, n, c]) => opt('tilt', v, n, `<b class="orb tilt ${c}"></b>`)).join('')}`;
     strip.scrollLeft = 0; marks(); syncDepth();
   }
+  function syncColor() {   // 色のバーと名前を、いまの数字に合わせる
+    strip.querySelectorAll('.jz-adj input').forEach(r => { const k = r.dataset.adj || adjKey, v = Math.round((st.adj[k] || 0) * 100); r.value = v; r.setAttribute('aria-label', ADJ.find(a => a[0] === k)[1]); const b = r.parentElement.querySelector('b'); if (b) b.textContent = (v > 0 ? '+' : '') + v; });
+    strip.querySelectorAll('[data-adjk]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.adjk === adjKey)); b.classList.toggle('set', !!st.adj[b.dataset.adjk]); });
+    const z = strip.querySelector('[data-a="adj0"]'); if (z) z.disabled = !st.adj[adjKey];
+    const za = strip.querySelector('[data-a="adj0all"]'); if (za) za.disabled = ADJ.every(([k]) => !st.adj[k]);
+  }
   function marks() {   // えらんでいるものに印
     const on = (sel, f) => strip.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(f(b.dataset))));
-    on('[data-fit]', q => q.fit === (phase === 'live' ? pre : st.fit)); on('[data-pose15]', q => q.pose15 === (st.pose15 || '')); on('[data-face]', q => q.face === (st.face || '')); on('[data-tilt]', q => +q.tilt === (+st.tilt || 0));
+    on('[data-fit]', q => q.fit === (phase === 'live' ? pre : st.fit)); on('[data-pose15]', q => q.pose15 === (st.pose15 || '')); on('[data-face]', q => q.face === (st.face || '')); on('[data-tilt]', q => +q.tilt === (+st.tilt || 0)); on('[data-film]', q => q.film === (st.film || ''));
   }
   function syncDepth() {   // 奥行きのスライダーを、いまの数字に合わせる（左＝手前、右＝奥）
     const r = strip.querySelector('.jz-depth input[data-c]'), b = strip.querySelector('.jz-depth input[data-blur]');
@@ -442,7 +490,9 @@ export function openJissha({ onClose } = {}) {
     if (b) b.value = Math.round(st.blur * 100);
   }
   strip.addEventListener('input', e => {
-    const t = e.target; if (!t.matches('.jz-depth input')) return;
+    const t = e.target;
+    if (t.matches('.jz-adj input')) { const k = t.dataset.adj || adjKey; st.adj[k] = t.value / 100; syncColor(); toneSoon(); return; }   // 色の調整
+    if (!t.matches('.jz-depth input')) return;
     if (t.dataset.blur !== undefined) { st.blur = t.value / 100; redraw(); return; }   // 奥のぼかし
     st.c = 1 - t.value / 1000; st.auto = false; strip.querySelector('[data-a="auto"]').disabled = false; redraw();
   });
@@ -482,25 +532,26 @@ export function openJissha({ onClose } = {}) {
   // ---- 保存：アプリの中にためて（カメラで撮った1枚と、撮った日時の入った写真。K-13・K-16）、スマホにも出す（共有できれば共有、できなければダウンロード） ----
   const toBlob = (c, q) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
   // アプリの中にためる。view：推しを置いた1枚（スマホに出すのと同じ物）。いっしょに、置く前の写真（photo）・置き方・見た目・札もためる
-  async function keepInApp(view, at) {
+  async function keepInApp(view, at, out) {   // out：保存する絵（色をかけたあとの canvas）
     const W = cv.width, H = cv.height, k = Math.min(1, 432 / H), t = document.createElement('canvas');   // 一覧用の小さい絵（高さ 432）
     t.width = Math.max(1, Math.round(W * k)); t.height = Math.max(1, Math.round(H * k));
-    const x = t.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cv, 0, 0, t.width, t.height);
+    const x = t.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(out, 0, 0, t.width, t.height);
     const [thumb, raw] = await Promise.all([toBlob(t, 0.82), toBlob(photo, 0.9)]);
     if (!thumb) throw new Error('小さい絵が作れませんでした');
     // 名所と空の札は、いま撮った1枚だけ（入れた写真は、入っていた日時が5分以内のとき）。前の写真は、時間帯だけ（名所と空は確かめられないので）
     const fresh = fromLive || Math.abs(Date.now() - at.getTime()) <= 5 * 60000, { moved, ...put } = st, w = fresh ? where : null;
     const m = await addShot({ at: at.toISOString(), src: fromLive ? 'live' : via || 'pick', w: W, h: H, tw: t.width, th: t.height, ...(fresh ? tagOf(w, at) : { ...tagOf(null, at), tagged: true }), st: put,
-      look: JSON.parse(JSON.stringify(cur && Object.keys(cur).length ? cur : settings.chara2 || {})), facing: fromLive ? facing : null, ai: { used: !!d, kind: d?.kind || null }, style: 'plain', mood: 'none' }, { thumb, view, raw });
+      look: JSON.parse(JSON.stringify(cur && Object.keys(cur).length ? cur : settings.chara2 || {})), facing: fromLive ? facing : null, ai: { used: !!d, kind: d?.kind || null }, style: 'plain', mood: st.film || 'none' }, { thumb, view, raw });
     if (fresh && !w) { if (where) updateShot(m.id, tagOf(where, at)).catch(() => {}); else waitTag.push([m.id, m.at]); }   // 札が分かる前にためた：ためている間に分かっていたら、すぐ足す。まだなら、分かったときに足す
     return m;
   }
   // 戻り値：{ phone：スマホに出せたか（共有をやめたら false）, kept：アプリの中にためた記録（ためていなければ null） }。絵が作れなかったら null
   async function save() {
     draw();
-    const blob = await toBlob(cv, 0.92); if (!blob) { toast('保存できませんでした'); return null; }
+    const out = tone ? gradedCopy(cv, tone) : cv;   // 色をかけるのは、ここで1回（画面では、フィルターで見せているだけ）
+    const blob = await toBlob(out, 0.92); if (!blob) { toast('保存できませんでした'); return null; }
     const now = new Date(), at = fromLive ? now : photoAt;   // ためるのは、カメラで撮った1枚と、撮った日時の入った写真（入れた写真・カメラアプリの1枚）
-    const keepP = at ? keepInApp(blob, at).catch(e => { console.warn('[jissha] アプリの中に残せませんでした', e); return null; }) : Promise.resolve(null);   // 待たずに始める（共有は、押してすぐでないとひらけないことがあるので）
+    const keepP = at ? keepInApp(blob, at, out).catch(e => { console.warn('[jissha] アプリの中に残せませんでした', e); return null; }) : Promise.resolve(null);   // 待たずに始める（共有は、押してすぐでないとひらけないことがあるので）
     const phone = await toPhone(blob, shotName(now));
     return { phone, kept: await keepP };
   }
@@ -539,6 +590,10 @@ export function openJissha({ onClose } = {}) {
     else if (q.pose15 !== undefined) { st.pose15 = q.pose15; marks(); applyFit(); redraw(); }
     else if (q.face !== undefined) { st.face = q.face; marks(); redraw(); }
     else if (q.tilt !== undefined) { st.tilt = +q.tilt; marks(); redraw(); }
+    else if (q.film !== undefined) { st.film = q.film; marks(); applyTone(); }
+    else if (q.adjk) { adjKey = q.adjk; syncColor(); }
+    else if (q.a === 'adj0') { st.adj[adjKey] = 0; syncColor(); applyTone(); }
+    else if (q.a === 'adj0all') { st.adj = ADJ0(); syncColor(); applyTone(); }
   });
   root.querySelectorAll('input[type=file]').forEach(i => i.addEventListener('change', () => { const f = i.files[0]; i.value = ''; if (f) usePhoto(f, i.dataset.in === 'shootapp' ? 'app' : 'pick'); }));
   const onKey = e => { if (e.key === 'Escape' && !document.querySelector('.dressup')) { close(); onClose?.(); } };
