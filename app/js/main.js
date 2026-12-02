@@ -16,7 +16,7 @@ import { renderHome } from './home.js';
 import { PERSONAS, charaPersona, setCharaPersona, loadSerifu, pick } from './serifu.js';
 import * as photo from './scenes/photo.js';
 
-export const VERSION = '0.10.382';
+export const VERSION = '0.10.383';
 // 名所の絵は、出すときに読む（2026-12-02 アンドロイド版：はじめに98この scenes をぜんぶ読んで、起動が遅かった）
 engine.register('minatomirai', () => import('./scenes/minatomirai.js').then(m => m.build()));
 engine.register('chukagai', () => import('./scenes/chukagai.js').then(m => m.build()));
@@ -147,6 +147,13 @@ function route() {
     header(); view.classList.remove('mapmode');
     closeViewer = renderHome(view, { header });
     window.scrollTo(0, 0); return;
+  }
+  if (name === 'jissha') {   // 実写で撮る（ホームの「実写」から。全画面）。とじたらホームへ。画面のコードと奥行きの AI は、使うときだけ読みこむ
+    document.querySelectorAll('nav.tabs a').forEach(a => { if (a.dataset.tab === 'home') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    header(); view.classList.remove('mapmode');
+    import('./jissha.js').then(m => { if (location.hash.replace(/^#\/?/, '').split('/')[0] !== 'jissha') return; closeViewer?.(); closeViewer = m.openJissha({ onClose: () => { closeViewer = null; location.hash = '#/home'; } }); })
+      .catch(() => { toast('実写をひらけませんでした'); location.hash = '#/home'; });
+    return;
   }
   const tab = ['zukan', 'place', 'card', 'preview', 'goals', 'calendar', 'timeline'].includes(name) ? 'zukan' : ['settings', 'map'].includes(name) ? name : name === 'mihon' && DEBUG ? 'settings' : 'list';
   document.querySelectorAll('nav.tabs a').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
