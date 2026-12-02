@@ -327,6 +327,51 @@
    "file": "acc_AG",
    "z": 11.97,
    "compe": "glasses2/W3"
+  },
+  {
+   "id": "a_AG06",
+   "no": "AG-06",
+   "name": "黒セルの四角メガネ",
+   "slot": "AG",
+   "file": "acc_AG",
+   "z": 11.97,
+   "compe": "glasses3/V1"
+  },
+  {
+   "id": "a_AG07",
+   "no": "AG-07",
+   "name": "黒セルの丸メガネ",
+   "slot": "AG",
+   "file": "acc_AG",
+   "z": 11.97,
+   "compe": "glasses3/V2"
+  },
+  {
+   "id": "a_AG08",
+   "no": "AG-08",
+   "name": "銀の細い四角メガネ",
+   "slot": "AG",
+   "file": "acc_AG",
+   "z": 11.97,
+   "compe": "glasses3/V5"
+  },
+  {
+   "id": "a_AG09",
+   "no": "AG-09",
+   "name": "金のティアドロップのメガネ",
+   "slot": "AG",
+   "file": "acc_AG",
+   "z": 11.97,
+   "compe": "glasses3/O2"
+  },
+  {
+   "id": "a_AG10",
+   "no": "AG-10",
+   "name": "反射で目が見えない銀の丸メガネ",
+   "slot": "AG",
+   "file": "acc_AG",
+   "z": 11.97,
+   "compe": "glasses4/R4"
   }
  ]
 }
