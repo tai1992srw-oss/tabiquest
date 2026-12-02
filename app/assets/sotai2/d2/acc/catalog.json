@@ -180,6 +180,42 @@
    "compe": "hat1/H"
   },
   {
+   "id": "a_AF07",
+   "no": "AF-07",
+   "name": "スケーターの黒いビーニー",
+   "slot": "AF",
+   "file": "acc_AF",
+   "z": 14.5,
+   "compe": "winter9/A"
+  },
+  {
+   "id": "a_AF08",
+   "no": "AF-08",
+   "name": "オレンジのビーニー",
+   "slot": "AF",
+   "file": "acc_AF",
+   "z": 14.5,
+   "compe": "winter9/G"
+  },
+  {
+   "id": "a_AF09",
+   "no": "AF-09",
+   "name": "後ろ向きの赤いキャップ",
+   "slot": "AF",
+   "file": "acc_AF",
+   "z": 14.5,
+   "compe": "winter9/B"
+  },
+  {
+   "id": "a_AF10",
+   "no": "AF-10",
+   "name": "黒いキャップ",
+   "slot": "AF",
+   "file": "acc_AF",
+   "z": 14.5,
+   "compe": "winter9/H"
+  },
+  {
    "id": "r_miyazaki-025",
    "no": "R-miyazaki-025",
    "name": "チキン南蛮",
