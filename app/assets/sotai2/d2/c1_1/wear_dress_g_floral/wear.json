@@ -1,0 +1,60 @@
+{
+ "id": "dress_g_floral",
+ "name": "緑の小花柄のワンピース（セージグリーンに白とピンクの小花・生成りのレースの丸えり・くるみボタン・ウエストのリボン・すそにフリルのパフそで・ひざ下丈・生成りのストラップぐつ）",
+ "note": "1-1 の着せ替え服（ワンピースのコンペ dress3 案 G）。ワンピースは上下を分けない（くりた 2026-12-03）：えり〜すそを1つの部品（outer。inner・ボトムスなし）。浴衣と同じ形。そでは半そで（くすみピンクTと同じしくみ）。作り方：research/style/roster/wear_dress_g_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "生成りのストラップぐつ（金色のバックル）",
+   "label": "生成りのストラップぐつ",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "緑の小花柄のワンピース（胴。えりからすそまで1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "緑の小花柄のワンピース",
+   "genre": "onepiece"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "パフそで（半そで）の布だけ（肌も手もなし）。上げるは、そでを前腕（z15）より後ろにするため、ぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の _fore も空（そでは y304 より上で終わる）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down だけ 9.5：立ちの素体のうでと手を、ワンピースのスカートの上に出す（浴衣・コートと同じ）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。半そでなので、消すのはそでの布の下の二の腕だけ"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（こしの横・くつのすぐ外に出る素体。消す所 451）"
+ },
+ "label": "緑の小花柄のワンピース",
+ "genre": "onepiece",
+ "kind": "onepiece",
+ "seasons": [
+  "春",
+  "夏"
+ ]
+}
