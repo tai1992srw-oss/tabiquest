@@ -53,7 +53,8 @@ const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSw
   if(fl>20.5 && fl<21.5 && uRefl<.5 && uReflE<.5){ float dx=floor(sin(s.y*.9+uF*.11)*sin(s.y*.13-uF*.05+s.x*.02)*2.2+.5); vec4 t2=smp(s+vec2(dx,0.)); if(abs(t2.g*255.-21.)<.5) c=pal(t2.r); if(uNight<.25 && uStretch>.5 && mod(ph*40.+uF*.5,40.)<1.5 && lum(c)>.5) c=mix(c,vec3(1.),.45); }
   if(fl>22.5 && fl<23.5 && uLight>.5){ c=mix(c,vec3(1.,.74,.38)*(.55+.75*lum(c)),.62); if(mod(ph*30.+uF*.4,30.)<1.5) c=mix(c,vec3(1.,.95,.8),.5); }
   if(uGlass>.5 && ((fl>21.5 && fl<22.5) || (fl>24.5 && fl<25.5))){ vec4 k=texture2D(tSky,clamp((vec2(px.x-uSkyOff.x,px.y)+.5)/uSize,0.,1.)*vec2(1.,-1.)+vec2(0.,1.)); vec3 r=texture2D(tSkyPal,vec2((floor(k.r*255.+.5)+.5)/256.,.5)).rgb; c=mix(c,r*(.62+.5*lum(c)),.82); }   // 25（と22）：ガラスにいまの空が映る（昼・雪の絵のとき）
-  if(fl>23.5 && fl<24.5){ c*=1.+.08*sin(uF*.21+s.y*.25+s.x*.04); }   // 24：灯りのゆらぎ（いつも。関門トンネルの照明）
+  if(fl>23.5 && fl<24.5){ c*=1.+.07*sin(uF*.045); }   // 24：灯りがそろってゆっくり明るくなる（いつも。関門トンネルの照明と、床・天井に映った光）
+  if(fl>25.5 && fl<26.5){ float w=sin(s.x*.05-uF*.025); c*=1.+.1*smoothstep(.3,1.,w); }   // 26：光の波が横に流れる（関門トンネルの海の色の帯）
   if(fl>21.5 && fl<22.5 && uNight>.75){ float h=fract(uF/900.+s.y*.004); vec3 pc=h<.25?vec3(.45,.6,1.):h<.5?vec3(.75,.45,1.):h<.75?vec3(1.,.5,.7):vec3(.4,.95,.9); c=mix(c,pc*(.55+.7*lum(c)),.55); }
   if(uWet>.5 && s.y>uSize.y*.72 && lum(c)<.62 && mod(ph*26.+uF*.5,26.)<1.) c=mix(c,vec3(.78,.82,.92),.4);
   gl_FragColor=vec4(c,1.); }`;
