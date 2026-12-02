@@ -781,6 +781,7 @@ body.du-open{overflow:hidden}
 .du-gh{margin:10px 2px 4px;font-size:12px;font-weight:700;color:var(--ink2,var(--ink));opacity:.75}
 .du-fold{display:flex;justify-content:space-between;align-items:center;width:100%;margin:14px 0 6px;padding:10px 6px 4px;border-top:1px dashed var(--line);background:none;color:var(--ink);font-size:13px}
 .du-fold span{font-size:12px;opacity:.7}
+.du-hatbox{background:var(--paper2);border-radius:14px;padding:6px 10px 8px;margin:0 0 8px}.du-hatadj .du-hint{margin:2px 0 4px}
 .cam .opt.face canvas{width:52px;height:auto;top:-1px}
 .mh-turn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 12px}
 .mh-turn canvas{width:100%;height:auto;image-rendering:pixelated;background:var(--paper);border-radius:10px}

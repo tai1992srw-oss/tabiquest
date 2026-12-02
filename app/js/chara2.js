@@ -746,6 +746,7 @@ function composeD2(P, L) {
     const q = it.d2, OG = q.catalog ? { dir: '', headOffset: { dy: 0 } } : d2Of(P, q.owner); if (!OG || (q.standOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) continue;   // standOnly（手首の小物）：両うでが立ちのときだけ。catalog：小物カタログの物（1-1 の場所で作ってある）
     let im = q.catalog ? D[q.file] : D[`${OG.dir}/${q.file}`]; const dy = q.head ? (G.headOffset?.dy || 0) - (OG.headOffset?.dy || 0) : 0, dx = q.head ? (G.headOffset?.dx || 0) - (OG.headOffset?.dx || 0) : 0;
     if (im && (dy || dx)) { const k = `${OG.dir}|${dir}|item|${q.file}`; if (!D[k]) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, dx, dy); D[k] = c; } im = D[k]; }
+    if (q.hat) im = d2HairFx(D, im, hatAdj(L, it.id), HGEO, 0, 0);   // 帽子の位置・大きさ（look.hat15。2026-12-02 くりた「帽子は位置とサイズ変更できるようにしておいた方がよさそう」）：髪の調整と同じく、頭のてっぺんのまん中を軸に、ドットがくずれないようにのばす。かしげは頭といっしょ
     (q.head ? hput : put)(q.file === 'acc_AG' && zOf15(P, L, 'eyeZ15') !== 'under' ? D2Z.face + .1 : q.z, im); }   // めがね（acc_AG、4-2 は 11.97＝目と前髪のあいだ）：目が前髪の上の子がかけるときは、顔の上（13.1）にして目でふちが切れないように
   const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
   for (let [, , im, o] of Z.sort((a, b) => a[0] - b[0] || a[1] - b[1])) { if (tilt && HEADS.has(im)) im = d2Rot(D, im, tilt, HGEO);
@@ -943,7 +944,7 @@ async function loadBig() {
       add('acc_AF', D2Z.headItem); if (G.zAB != null) add('acc_AB', G.zAB, { standOnly: G.abStandOnly, name: G.abName }); for (const q of G.acc || []) add(q.file, q.z, q);
       for (const [w, O] of Object.entries(G.outfits && !Array.isArray(G.outfits) ? G.outfits : {})) for (const q of O.items || []) add(q.file, q.z, { ...q, iid: `${id}_${w}_${q.file.split('_').pop()}`, outfit: true });   // 2着目からの服の小物（宮崎の冬服 H のマフラー）。はじめは付けない
     }
-    for (const a of D2.accs || []) { if (!D2[a.path] || d2items.some(q => q.id === a.id)) continue; const sl = D2_SLOT[a.slot]; d2items.push({ id: a.id, name: a.name || a.id, slot: sl[0], catalog: true, d2: { owner: '', catalog: true, file: a.path, z: a.z ?? 9.2, head: !!(sl[1] && a.head !== false && a.slot !== 'AN'), standOnly: false } }); }   // 小物カタログの物：はじめはだれにも付けない
+    for (const a of D2.accs || []) { if (!D2[a.path] || d2items.some(q => q.id === a.id)) continue; const sl = D2_SLOT[a.slot]; d2items.push({ id: a.id, name: a.name || a.id, slot: sl[0], catalog: true, d2: { owner: '', catalog: true, file: a.path, z: a.z ?? 9.2, head: !!(sl[1] && a.head !== false && a.slot !== 'AN'), hat: a.slot === 'AF', standOnly: false } }); }   // hat：頭にかぶる物（帽子）。look.hat15 で位置・大きさを直せる   // 小物カタログの物：はじめはだれにも付けない
     J.items = d2items; for (const id of Object.keys(cfg)) if (J.chars[id]) J.chars[id].items = d2items.filter(q => q.d2.owner === id && !q.outfit).map(q => q.id); }
   const SC = J.shared?.cheek; if (SC) for (const k of Object.keys(SC.kinds)) files.add(SC.path.replace('{kind}', k));
   J.items = J.items || []; for (const it of J.items) for (const k of ['front', 'back']) if (it[k]) files.add(it[k]);   // 小物・装飾品
@@ -1008,6 +1009,7 @@ function fixBig(P, L) {
   { const bw = Math.round(+L.bw15 || 0); if (bw > 0 && o.p15?.bottom) o.bw15 = Math.min(BW15_MAX, bw); }   // ボトムスのはば（左右に何ドット広げるか）
   if (Array.isArray(L.items15)) { let its = L.items15.filter(q => B.J.items.some(x => x.id === q)); const of = its.filter(q => B.J.items.find(x => x.id === q).overFace); if (of.length > 1) its = its.filter(q => !of.includes(q) || q === of[of.length - 1]); o.items15 = its; }   // 小物（はずした物は入らない。メガネは1つだけ）
   const hv = {}; for (const [k, , mn, mx] of HAIR15_VALS) { const v = Math.round(+L.hv15?.[k] || 0); if (v) hv[k] = Math.max(mn, Math.min(mx, v)); } if (Object.keys(hv).length) o.hv15 = hv;   // 髪の調整
+  if (L.hat15 && typeof L.hat15 === 'object') { const ht = {}; for (const [id, v] of Object.entries(L.hat15)) { if (!B.J.items.some(x => x.id === id && x.d2?.hat)) continue; const h = {}; for (const [k, , mn, mx] of HAT15_VALS) { const n = Math.round(+v?.[k] || 0); if (n) h[k] = Math.max(mn, Math.min(mx, n)); } if (Object.keys(h).length) ht[id] = h; } if (Object.keys(ht).length) o.hat15 = ht; }   // 帽子の位置・大きさ（帽子ごと。はずしても残す）
   for (const k of ['face', 'blink']) if (L[k]) o[k] = L[k];
   return o;
 }
@@ -1022,6 +1024,9 @@ function bbox(im) {
 //   プリセットは「その子に、どの髪をかぶせても、こう直す」値。ここに数字を書く
 export const HAIR15 = { c1b: { s: 0, dy: 0, dx: 0 }, c2b: { s: 0, dy: 0, dx: 0 }, c0: { s: 0, dy: 0, dx: 0 } };
 export const HAIR15_VALS = [['s', '髪の大きさ', -15, 15, '％。頭に合わせた大きさから'], ['dy', '髪の高さ', -12, 12, 'ドット。小さいほど上'], ['dx', '髪の横の位置', -8, 8, 'ドット。小さいほど左']];
+// 帽子の位置・大きさ（look.hat15 = { <小物の id>: { s, dy, dx } }。帽子ごと）
+export const HAT15_VALS = [['s', '帽子の大きさ', -15, 15, '％。頭のてっぺんのまん中を軸に'], ['dy', '帽子の高さ', -12, 12, 'ドット。小さいほど上'], ['dx', '帽子の横の位置', -8, 8, 'ドット。小さいほど左']];
+export const hatAdj = (L, id) => { const a = L.hat15?.[id] || {}; return { s: a.s || 0, dy: a.dy || 0, dx: a.dx || 0 }; };
 export const hairAdj = L => { const p = HAIR15[L.big] || {}, a = L.hv15 || {}; return { s: (p.s || 0) + (a.s || 0), dy: (p.dy || 0) + (a.dy || 0), dx: (p.dx || 0) + (a.dx || 0) }; };
 // 髪の絵（持ち主の頭の位置 oO で描かれた物）を、かぶる子の頭（oW の位置）に合わせる。返り値：[絵, 置く位置]
 function fitHair15(P, img, owner, wearer, oO, oW, adj, key) {
