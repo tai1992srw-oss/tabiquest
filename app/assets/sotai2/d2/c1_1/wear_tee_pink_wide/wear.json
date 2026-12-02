@@ -1,0 +1,70 @@
+{
+ "id": "tee_pink_wide",
+ "name": "くすみピンクのTシャツとワイドパンツ（むねにクリーム色のハートの、くすみピンクのゆるっとした半袖Tシャツ・ベージュのワイドパンツ・白いサンダル）",
+ "note": "1-1 の着せ替え服（半袖Tシャツのコンペ1回目 案 C）。しくみは 1-1 の白いTシャツと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはTの胴1つ（outer。inner なし。すそは外に出す）。えりは首の付け根・肩はほぼ水平・わきはしぼらない（ほかのボトムスがわきから出ない）を分解図の頼み文から入れた（あとで下げる・横に広げるはしていない）。作り方：research/style/roster/wear_tee_pink_line/（作業メモ.md、線つきの流れ）",
+ "parts": {
+  "shoes": {
+   "file": "shoes",
+   "z": 5.9,
+   "name": "白いサンダル（足首のベルトに金色のバックル）",
+   "label": "白いサンダル",
+   "genre": "sandal",
+   "note": "ワイドパンツのすそがかぶさるように、パンツ（z6）の下にもぐらせた（−0.1）"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "ベージュのワイドパンツ（くるぶし丈）",
+   "label": "ベージュのワイドパンツ",
+   "genre": "pants"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "むねにハートの、くすみピンクの半袖Tシャツ（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "くすみピンクのハートT"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "半そでの布だけ（肌も手もなし）。上げるは、そでを前腕（z15）より後ろにするため、ぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の _fore も空（白いTと同じ）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。半そでなので、消すのはそでの布の下の二の腕だけ（そで口から下のうで・前腕は消さない）"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す。いまは中身が空（消す所 0）"
+ },
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "ワイドパンツ（pants）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（こしの横から出る素体の白い下着とその線。白いオーバーサイズT と同じしくみ）"
+ },
+ "label": "くすみピンクのTシャツとワイドパンツ",
+ "genre": "tee",
+ "seasons": [
+  "春",
+  "夏",
+  "秋"
+ ]
+}
