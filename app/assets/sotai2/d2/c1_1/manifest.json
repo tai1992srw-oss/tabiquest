@@ -219,6 +219,31 @@
     "uttori",
     "wink"
    ]
+  },
+  {
+   "id": "onee",
+   "name": "お姉さん",
+   "dir": "eyes/onee",
+   "faces": [
+    "angry",
+    "close",
+    "doya",
+    "egao",
+    "hokkori",
+    "jito",
+    "kanpai",
+    "kirakira",
+    "nishishi",
+    "normal",
+    "oishii",
+    "samui",
+    "shy",
+    "smile",
+    "surprise",
+    "trouble",
+    "uttori",
+    "wink"
+   ]
   }
  ]
 }

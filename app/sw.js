@@ -6,7 +6,7 @@
 //   ・ネットから読むときは「?h=<ハッシュ>」をつけて、GitHub Pages の CDN の古い写しをさける
 //   ・本体（html・css・js）が変わったら、画面に知らせて読みなおす（main.js）
 // VERSION は画面に出す版。いまは保存の名前には使わない
-const VERSION = 'tabiquest-v0.10.435';
+const VERSION = 'tabiquest-v0.10.436';
 const APP = 'tabiquest-app', FONTS = 'tabiquest-fonts', LIST = '__files.json';
 const CORE = [
   './', 'index.html', 'manifest.json', 'css/app.css', 'vendor/three.r128.min.js', 'js/main.js', 'js/jissha.js', 'js/depth.js', 'js/tone.js', 'js/card.js', 'js/places.js', 'js/photo_places.js', 'js/plain_places.js', 'js/rewards.js', 'js/store.js', 'js/geo.js', 'js/conditions.js', 'js/ui.js', 'js/arrival.js', 'js/zukan.js', 'js/debug.js', 'js/mihon.js', 'js/map.js', 'js/goals.js', 'js/calendar.js', 'js/shots.js', 'js/home.js', 'js/serifu.js', 'serifu/futsuu.json', 'js/dress.js', 'js/chara2.js', 'assets/chara15/parts15.json', 'assets/map/dot/levels.json', 'js/scenes/photo.js', 'js/scenes/look.js', 'js/scenes/dotscene.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'ui/chara_wave.png', 'ui/chara_shoot.png', 'ui/chara_heart.png'
