@@ -45,7 +45,7 @@ const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSw
     if(w<.22) c=mix(c,vec3(.96,.99,1.)*(uNight>.75?.55:1.),lum(c)>.45?.55:.25); }
   if(fl>14.5 && fl<15.5){ if(uNight>.25 && uNight<.75) c=mix(c,c*1.45+.12,.6); if(uNight>.75 && hash(vec2(t.b*255.,floor(uF/22.)))<.14) c*=.38; }
   if(fl>15.5 && fl<16.5){ float dx=floor(sin(uF*.09+s.x*.05)*1.3+.5); vec4 t2=smp(s+vec2(dx,0.)); if(abs(t2.g*255.-16.)<.5) c=pal(t2.r); if(uNight>.25) c=mix(c,vec3(1.,.55,.3),uNight>.75?.12:.3)*(1.+.08*sin(uF*.7+ph*9.)); }
-  if(fl>16.5 && fl<17.5){ float w=sin(s.x*.18+s.y*.07-uF*.15)+sin(s.x*.07-s.y*.21-uF*.09); c*=1.+.09*w; if(w>1.55) c=mix(c,vec3(.85,.97,1.),.35); }
+  if(fl>16.5 && fl<17.5){ float w=sin(s.x*.06+s.y*.03-uF*.05)+.5*sin(s.x*.025-s.y*.05-uF*.03); c*=1.+.06*w; }   // 17：水そうの光のゆらめき（2026-12-02 くりた「おっきなドットがダサい」で、丸い光のかたまりをやめ、なめらかな明るさの波だけに）
   if(fl>17.5 && fl<18.5 && uSway>.5){ float dx=floor(sin(s.y*.37+s.x*.05-uF*.31)*sin(s.x*.13+uF*.09)*1.8+.5); vec4 t2=smp(s+vec2(dx,0.)); if(abs(t2.g*255.-18.)<.5) c=pal(t2.r); }
   if(fl>18.5 && fl<19.5){ if(uNight<.25 && uStretch>.5){ float b=sin((s.x+s.y*.5)*.045-uF*.012)+.6*sin((s.x-s.y*.3)*.09-uF*.02); if(b>.9) c*=.8; }
     if(uNight>.75 && fract(ph*7.)<.15 && mod(ph*50.+uF,50.)<4.) c*=.45; }
