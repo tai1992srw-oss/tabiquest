@@ -3,7 +3,7 @@
 //   見た目（look）と、絵の組み立ては chara2.js。絵は描き足さない
 //   輪郭を替えると、バランスはその輪郭のプリセットになる（そこから自由に動かせる）
 import { settings, saveSettings, hasItem } from './store.js';
-import { compose, loadPartsFull, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, HAT15_VALS, GLASS15_VALS, adjKind15, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
+import { compose, loadParts, loadPartsFull, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, HAT15_VALS, GLASS15_VALS, adjKind15, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
 import { esc, toast } from './ui.js';
 
 const ICON = { rin: '◯', eye: '◉', brow: '⌒', mouth: '◡', cheek: '❀', hairF: '✂', hairB: '≋', wear: '♥' };
@@ -22,6 +22,8 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // お着替えの画面をひらく
 //   look：はじめの見た目（空なら、はじめの見た目）。home：ふだんの見た目（「ホームに合わせる」ボタン用。ホームからひらくときは渡さない）
 //   title・note：上に出す言葉。onChange(look)：えらぶたび。onSave(look)：決定。onClose()：とじたとき（決定でも取り消しでも）
+// 服だけの絵（一覧の小さな絵）は、一度作ったら覚えておく（2026-12-02 くりた「お着替えにはいるの動作重いね」：開くたびに37着ぶん作り直して、約5秒かかっていた）
+const WEAR_THUMBS = new Map();
 export function openDress({ look, home = null, title = 'お着替え', note = '', onChange, onSave, onClose } = {}) {
   document.querySelector('.dressup')?.remove();
   let wf = 'set';   // 服の絞りこみ
@@ -66,7 +68,9 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
       const charaHtml = G.chara.length ? `<button class="du-fold" data-a="wfold" aria-expanded="${open}"><b>${open ? '▾' : '▸'} キャラの服</b><span>${G.chara.length}${f === 'set' ? '着' : 'こ'}</span></button>${open ? `<div class="du-grid body">${G.chara.map(item).join('')}</div>` : ''}` : '';
       if (full) body.innerHTML = `<div class="du-chips">${[['set', 'セット'], ...WEAR15_PARTS.filter(([k]) => bigParts(P, k).length)].map(([k, n]) => `<button data-wf="${k}" aria-pressed="${k === f}">${n}</button>`).join('')}</div>${genres.length ? `<div class="du-chips du-genre">${[['', 'すべて'], ...genres.map(g => [g, g])].map(([k, n]) => `<button data-wg="${esc(k)}" aria-pressed="${k === wg}">${esc(n)}</button>`).join('')}</div>` : ''}${mainHtml}${charaHtml}`;
       cpanel();   // 服の色・トップスを中に入れる・ボトムスのはば は、上のキャラの横の「色」の板（2026-12-01 くりた「服の色設定、一番上にあると邪魔」→ 案A）
-      body.querySelectorAll('[data-w15]').forEach(b => { const v = b.dataset.w15; b.setAttribute('aria-pressed', String(bigWearOn(P, L, f, v))); if (!full) return; const t = f === 'set' ? clone(L) : { big: L.big, w15: 'parts', p15: v ? { [f]: v } : {} }; if (f === 'set') bigPickWear(P, t, f, v); delete t.colors; wearThumb(b, t); });   // 服の一覧は服だけの絵（2026-12-01 くりた「服一覧、キャラクターいらない」）
+      const jobs = [];
+      body.querySelectorAll('[data-w15]').forEach(b => { const v = b.dataset.w15; b.setAttribute('aria-pressed', String(bigWearOn(P, L, f, v))); if (!full) return; const t = f === 'set' ? clone(L) : { big: L.big, w15: 'parts', p15: v ? { [f]: v } : {} }; if (f === 'set') bigPickWear(P, t, f, v); delete t.colors; jobs.push([b, t, `${L.big}|${f}|${v}|${f === 'set' ? `${L.tuck15 ? 1 : 0}|${L.bw15 || 0}` : ''}`]); });
+      if (full && fullReady) { const my = ++thumbRun; const step = () => { if (my !== thumbRun) return; const t0 = performance.now(); while (jobs.length && performance.now() - t0 < 12) { const [b, t, k] = jobs.shift(); if (b.isConnected) wearThumb(b, t, k); } if (jobs.length) requestAnimationFrame(step); }; step(); }   // 絵は少しずつ描く（画面を先に出す）   // 服の一覧は服だけの絵（2026-12-01 くりた「服一覧、キャラクターいらない」）
     } else if (tab.kind === 'h15') {   // b版の髪：髪型（みんなの髪）と、髪の色（プリセット）
       if (full) body.innerHTML = `<div class="du-colors"><span class="du-lab">髪の色</span><div class="du-sws"><button class="du-sw none" data-h15="" aria-label="髪の色を元の色に">元</button>${bigHairs(P).map(([k, c]) => `<button class="du-sw" data-h15="${esc(k)}" style="background:${c}" aria-label="${esc(k)}" title="${esc(k)}"></button>`).join('')}</div></div>${bigHairCats(P).length ? `<div class="du-chips">${[['', 'キャラの髪'], ...bigHairCats(P)].map(([k, n]) => `<button data-hc="${k}" aria-pressed="${k === hc}">${esc(n)}</button>`).join('')}</div>` : ''}<div class="du-grid face">${(hc ? bigHairCatalog(P, hc).map(([c, no, n]) => [c, `${no} ${n}`]) : bigHairStyles(P)).map(([c, n]) => `<button class="du-item" data-hs15="${c}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`).join('')}</div>`;   // 髪型カタログ（2026-12-01）：カテゴリで絞りこむ。名前の前に番号（B-01 など）
       if (full) body.insertAdjacentHTML('beforeend', swatches('brow'));   // まゆの色（2026-12-01）
@@ -119,12 +123,16 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     setSliders(); };
   // 色の列：元の色・候補・自由にえらぶ
   // 服だけの絵：体・頭をぬいて組み、服のあるはんいだけを切りぬいてカードいっぱいに。なにもない（服なし・なし）ときは ✕
-  const wearThumb = (b, t) => { const cv = b.querySelector('canvas'); let im = null; try { im = compose(P, { ...fixLook(P, t), wearOnly: true }); } catch { im = null; }
+  let thumbRun = 0, fullReady = false;
+  const wearThumb = (b, t, key) => { const cv = b.querySelector('canvas'), hit = key && WEAR_THUMBS.get(key);
+    if (hit !== undefined && hit !== false) { b.classList.toggle('wnone', !hit); if (!hit) { cv.width = cv.height = 1; return; } cv.width = hit.width; cv.height = hit.height; const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(hit, 0, 0); return; }
+    let im = null; try { im = compose(P, { ...fixLook(P, t), wearOnly: true }); } catch { im = null; }
     const s = document.createElement('canvas'), q = 8; if (im) { s.width = Math.ceil(im.width / q); s.height = Math.ceil(im.height / q); s.getContext('2d').drawImage(im, 0, 0, s.width, s.height); }
     let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1; if (im) { const d = s.getContext('2d').getImageData(0, 0, s.width, s.height).data; for (let y = 0; y < s.height; y++) for (let x = 0; x < s.width; x++) if (d[(y * s.width + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
-    b.classList.toggle('wnone', x1 < 0); if (x1 < 0) { cv.width = cv.height = 1; return; }
+    b.classList.toggle('wnone', x1 < 0); if (x1 < 0) { if (key) WEAR_THUMBS.set(key, null); cv.width = cv.height = 1; return; }
     const sx = Math.max(0, (x0 - 1) * q), sy = Math.max(0, (y0 - 1) * q), sw = Math.min(im.width - sx, (x1 - x0 + 3) * q), sh = Math.min(im.height - sy, (y1 - y0 + 3) * q), k = im.d2 || 1;
-    cv.width = Math.round(sw / k); cv.height = Math.round(sh / k); const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height); };
+    cv.width = Math.round(sw / k); cv.height = Math.round(sh / k); const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+    if (key) { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0); WEAR_THUMBS.set(key, c); } };
   // 色の板（上のキャラの横の「色」）：服の色・トップスを中に入れる・ボトムスのはば
   const cpEl = root.querySelector('.du-cpanel'), cpBtn = root.querySelector('[data-a=cpanel]'); let cpOpen = false;
   const cpanel = (build = false) => { const on = !!L?.big && !faceMode; cpBtn.hidden = !on; if (!on) cpOpen = false; cpBtn.setAttribute('aria-pressed', String(cpOpen)); cpEl.hidden = !cpOpen; if (!cpOpen) return;
@@ -207,7 +215,8 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
   const pu = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; }; stage.addEventListener('pointerup', pu); stage.addEventListener('pointercancel', pu);
   stage.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); zs = Math.max(1, Math.min(4, zs * Math.exp(-e.deltaY * .01))); applyZ(); }, { passive: false });
   addEventListener('resize', paint); document.addEventListener('keydown', onKey);
-  loadPartsFull().then(v => { P = v; L = fixLook(P, look); first = clone(L); homeL = home ? fixLook(P, home) : null; syncTabs(); paint(); renderBody(); cpanel(); }).catch(() => { body.innerHTML = '<p class="du-load">キャラの絵を読みこめませんでした</p>'; });
+  // 開くのを速く（2026-12-02）：いまの見た目の絵だけで先に画面を出し、ぜんぶの絵がそろったら、一覧の絵を描きなおす
+  loadParts().then(v => { P = v; L = fixLook(P, look); first = clone(L); homeL = home ? fixLook(P, home) : null; syncTabs(); paint(); renderBody(); cpanel(); return loadPartsFull(); }).then(() => { fullReady = true; if (root.isConnected) { paint(); renderBody(); } }).catch(() => { body.innerHTML = '<p class="du-load">キャラの絵を読みこめませんでした</p>'; });
   root.querySelector('.du-ok').focus({ preventScroll: true });
   return close;
 }

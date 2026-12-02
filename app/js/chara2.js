@@ -84,7 +84,7 @@ const image = (src, retry = 1) => new Promise((ok, ng) => { const i = new Image(
 //   前の版は git のタグ chara2-small（絵は dot/chara_parts/）。下の組み立ては残してあるが、SMALL が false のあいだは読みこまない
 const SMALL = false;
 // ぜんぶの絵を読み終えてから（お着替え・写真・見本帳など、ほかの子や服も出す所）
-export const loadPartsFull = () => loadParts().then(P => (P.big?.full || Promise.resolve()).then(() => P));
+export const loadPartsFull = () => loadParts().then(P => (P.big?.full || Promise.resolve()).then(() => { if (!P._fullDone) { P._fullDone = true; P.cache.clear(); } return P; }));   // 全部そろったら、それまでに組んだ絵の覚え（足りない絵のまま組んだかもしれない）を消す
 // その見た目に使う絵の名前（デバッグ2版の子のときだけ。ほかの子は null ＝ ぜんぶ読む）
 function d2KeysForLook(P, L) {
   const D2 = P.big.D2, N = D2._names, cfg = D2.cfg, G = cfg[L.big]; if (!G) return null;
