@@ -1,5 +1,5 @@
 {
- "note": "小物カタログ（2026-12-02）。キャラからはなした小物。絵は 1-1 の場所（512×768、headOffset 0）。首（AN）の小物は体に付くので、どの子もずらさない。作り方は research/style/acc_1_1/。z：チョーカーは 3.5（体の上・服の下＝えりの下）、ネックレスは 9.2（アウターとリボンタイ 9.1 の上、うで 10 と前髪 12 の下）。マフラーは 12.9（前髪 12 の上・顔 13 の下。髪はマフラーの後ろ）、手前側だけ（首の後ろを回る所は作らない）・上のはしはあごの先に少しかかる高さ、巻きのはしは肩にのせる（AN-09・10 は 2026-12-02 くりた「寒そう」→ 縦にのばして 13ドット下げた）。AN-11 スヌードは没。作り方は research/style/acc_scarf/。帽子（頭 AF）は 14.5（前髪 12・目 13・ヘアピン 14 の上、手 15 の下。ヘアピンは帽子にかくれる所はかくれる）。作り方は research/style/acc_hat/",
+ "note": "小物カタログ（2026-12-02）。キャラからはなした小物。絵は 1-1 の場所（512×768、headOffset 0）。首（AN）の小物は体に付くので、どの子もずらさない。作り方は research/style/acc_1_1/。z：チョーカーは 3.5（体の上・服の下＝えりの下）、ネックレスは 9.2（アウターとリボンタイ 9.1 の上、うで 10 と前髪 12 の下）。マフラーは 12.9（前髪 12 の上・顔 13 の下。髪はマフラーの後ろ）、手前側だけ（首の後ろを回る所は作らない）・上のはしはあごの先に少しかかる高さ、巻きのはしは肩にのせる（AN-09・10 は 2026-12-02 くりた「寒そう」→ 縦にのばして 13ドット下げた）。AN-11 スヌードは没。作り方は research/style/acc_scarf/。帽子（頭 AF）は 14.5（前髪 12・目 13・ヘアピン 14 の上、手 15 の下。ヘアピンは帽子にかくれる所はかくれる）。作り方は research/style/acc_hat/。到着ボーナスの品（2026-12-02）：id r_<名所の id>・reward に名所の id。持っている人だけお着替えに出る。片手 H1（hand_up_R＝右手を上げる手＋品）・両手 H2（hand_front_RL＝両手＋品、そでの前 16.1）。作り方は research/style/reward_items/",
  "slots": [
   [
    "AF",
@@ -178,6 +178,110 @@
    "file": "acc_AF",
    "z": 14.5,
    "compe": "hat1/H"
+  },
+  {
+   "id": "r_miyazaki-025",
+   "no": "R-miyazaki-025",
+   "name": "チキン南蛮",
+   "slot": "H2",
+   "file": "hand_front_RL",
+   "z": 16.1,
+   "reward": "miyazaki-025"
+  },
+  {
+   "id": "r_miyazaki-010",
+   "no": "R-miyazaki-010",
+   "name": "フェニックスのサンバイザー",
+   "slot": "AF",
+   "file": "acc_AF",
+   "z": 14.5,
+   "reward": "miyazaki-010"
+  },
+  {
+   "id": "r_miyazaki-002",
+   "no": "R-miyazaki-002",
+   "name": "ビロウ葉のうちわ",
+   "slot": "H1",
+   "file": "hand_up_R",
+   "z": 15,
+   "reward": "miyazaki-002"
+  },
+  {
+   "id": "r_kumamoto-027",
+   "no": "R-kumamoto-027",
+   "name": "天空の鳥居のブローチ",
+   "slot": "AN",
+   "file": "acc_AN",
+   "z": 9.2,
+   "reward": "kumamoto-027"
+  },
+  {
+   "id": "r_miyazaki-017",
+   "no": "R-miyazaki-017",
+   "name": "岩柱のマリン帽",
+   "slot": "AF",
+   "file": "acc_AF",
+   "z": 14.5,
+   "reward": "miyazaki-017"
+  },
+  {
+   "id": "r_miyazaki-007",
+   "no": "R-miyazaki-007",
+   "name": "太陽の髪かざり",
+   "slot": "AP",
+   "file": "acc_AP",
+   "z": 14.2,
+   "reward": "miyazaki-007"
+  },
+  {
+   "id": "r_fukuoka-014",
+   "no": "R-fukuoka-014",
+   "name": "小倉織のマフラー",
+   "slot": "AN",
+   "file": "acc_AN",
+   "z": 12.9,
+   "reward": "fukuoka-014"
+  },
+  {
+   "id": "r_miyazaki-024",
+   "no": "R-miyazaki-024",
+   "name": "さざれ石の髪かざり",
+   "slot": "AP",
+   "file": "acc_AP",
+   "z": 14.2,
+   "reward": "miyazaki-024"
+  },
+  {
+   "clear": [
+    "AF",
+    "AP",
+    "AG"
+   ],
+   "id": "r_kumamoto-001",
+   "no": "R-kumamoto-001",
+   "name": "長えぼしのかぶと",
+   "slot": "AF",
+   "file": "acc_AF",
+   "z": 14.5,
+   "reward": "kumamoto-001"
+  },
+  {
+   "id": "r_miyazaki-001",
+   "no": "R-miyazaki-001",
+   "name": "ボートのポシェット",
+   "slot": "AB",
+   "file": "acc_AB",
+   "z": 10.5,
+   "reward": "miyazaki-001"
+  },
+  {
+   "id": "r_kumamoto-014",
+   "no": "R-kumamoto-014",
+   "name": "海の天主堂のロザリオ",
+   "slot": "AN",
+   "file": "acc_AN",
+   "z": 9.2,
+   "reward": "kumamoto-014"
   }
  ]
 }

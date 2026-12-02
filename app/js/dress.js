@@ -2,7 +2,7 @@
 //   上＝キャラ（いつも見える）／下＝ふだんは「服・髪・コーデ」のタブ → 絵つきの一覧。「顔をつくる」で、輪郭・目・まゆ・口・ほおと、「バランス」→ 1ドットずつ動かすスライダー、「コーデ」→ 残した組み合わせ
 //   見た目（look）と、絵の組み立ては chara2.js。絵は描き足さない
 //   輪郭を替えると、バランスはその輪郭のプリセットになる（そこから自由に動かせる）
-import { settings, saveSettings } from './store.js';
+import { settings, saveSettings, hasItem } from './store.js';
 import { compose, loadPartsFull, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, HAT15_VALS, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
 import { esc, toast } from './ui.js';
 
@@ -77,7 +77,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
       body.querySelectorAll('[data-h15]').forEach(b => b.setAttribute('aria-pressed', String((L.h15 || '') === b.dataset.h15))); markColors('brow');
       body.querySelectorAll('[data-hs15]').forEach(b => { const c = b.dataset.hs15; b.setAttribute('aria-pressed', String((L.hair15 || L.big) === c)); drawLook(b.querySelector('canvas'), P, fixLook(P, { ...L, hair15: c }), 'face'); });
     } else if (tab.kind === 'items15') {   // b版の小物・装飾品：押すと付ける・はずす
-      if (full) { const its = bigItems(P), slots = [...new Set(its.map(q => q[2]))], cell = ([id, n]) => `<button class="du-item" data-it15="${esc(id)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`;   // 付ける場所ごとに分ける（2026-12-01 くりた「小物はつける場所によってカテゴリ分け」）
+      if (full) { const its = bigItems(P).filter(q => !q[3] || hasItem('r_' + q[3])), slots = [...new Set(its.map(q => q[2]))], cell = ([id, n]) => `<button class="du-item" data-it15="${esc(id)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`;   // 付ける場所ごとに分ける（2026-12-01 くりた「小物はつける場所によってカテゴリ分け」）
         body.innerHTML = `<p class="du-hint">押すと付けたり、はずしたりできます。同じ所に付く物は入れかわります</p><div class="du-grid face"><button class="du-item" data-it15=""><canvas></canvas><span class="du-nm">ぜんぶはずす</span></button></div>`
           + slots.map(sl => `${sl ? `<p class="du-lab du-slot">${esc(sl)}</p>` : ''}${sl === '頭' ? '<div class="du-hatadj"></div>' : ''}<div class="du-grid ${sl === '頭' || sl === '顔' ? 'face' : 'body'}">${its.filter(q => q[2] === sl).map(cell).join('')}</div>`).join(''); }
       hatAdjUi();   // 帽子の位置と大きさ（かぶっているときだけ。たためる）

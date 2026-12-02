@@ -16,7 +16,7 @@ export function playArrival(place, v, result, { onZukan } = {}) {
     const headText = result.first ? 'カードを手に入れた！' : `${result.count}回目の到着！`;
     const kind = [LABEL.time[v.time], LABEL.weather[v.weather], LABEL.season[v.season || seasonOf(new Date(v.at || Date.now()))]].filter(Boolean).join('・');
     const subs = [`${esc(kind)}のカード${result.points ? '' : '（きょうの到着は記録ずみ）'}`];
-    if (result.item) subs.push(`ご当地アイテム「${esc(result.item.name)}」も手に入れた`);
+    if (result.item) subs.push(`到着ボーナス「${esc(result.item.name)}」を手に入れた！${result.item.slot ? `<small>（${esc(result.item.slot)}に着ける品。お着替えの「小物」で着けられます）</small>` : ''}`);
     root.innerHTML = `<div class="bgblur"></div><div class="stage"></div><canvas class="confetti" width="120" height="214"></canvas><div class="flash"></div>
       <div class="after"><div class="got"><b>${esc(headText)}</b>${result.points ? `<span class="pt">+${result.points}pt</span>` : ''}</div>
         ${subs.map(t => `<p class="gsub">${t}</p>`).join('')}

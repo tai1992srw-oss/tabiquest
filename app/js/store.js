@@ -2,6 +2,7 @@
 // v2：カードは「到着ごとに撮る1枚」。そのときの時間帯・天気・季節・日時・位置を固定して持つ
 // デバッグ版：アドレスの最後に ?debug を付けて開いたときだけ（例：…/tabiquest/?debug）。ふつうに開いた通常版には、デバッグの物は何も出ない
 //   記録（カード・ポイント）も設定（お着替え・時間帯の上書きなど）も、通常版とは別の場所に保存する。おたがいに影響しない
+import { PLACES } from './places.js';
 export const DEBUG = new URLSearchParams(location.search).has('debug') || new URLSearchParams(location.search).has('debug2');   // ?debug2（デバッグ2版：新しい頭身の素体のためし）も、デバッグ用の記録を使う
 const KEY = { real: 'tabiquest:real:v1', debug: 'tabiquest:debug:v1', settings: DEBUG ? 'tabiquest:settings:debug:v1' : 'tabiquest:settings:v1' };
 const POINTS = { first: 300, revisit: 10 };
@@ -32,6 +33,8 @@ if (!DEBUG) Object.assign(settings, { loc: 'none', time: 'auto', weather: 'auto'
 export const saveSettings = () => write(KEY.settings, settings);
 
 const books = { real: migrate(read(KEY.real)), debug: migrate(read(KEY.debug)) };
+// 前の「○○のおみやげ（仮）」（'<名所>-omiyage' など）を、到着ボーナスの品（'r_<名所>'）に読みかえる（2026-12-02）
+for (const b of Object.values(books)) for (const p of PLACES) { const o = p.item.oldId; if (o && o !== p.item.id && b.items[o]) { b.items[p.item.id] = (b.items[p.item.id] || 0) + b.items[o]; delete b.items[o]; } }
 // お着替え（キャラの見た目）：ホームで決めたものが「ふだんの見た目」（settings.charaColors など）。カードには、できたときの見た目を look として残す
 //   look：{ colors: { skin, cloth, eye, hair } }（髪型・衣装が入ったら、ここに足す）。前に作ったカードには、いまの見た目を1回だけ写して、これ以上変わらないようにする
 //   hair：髪型の番号（'' ＝ 元のごく短い髪）、outfit：衣装の番号（'' ＝ 元のインナー）。charaparts.js
@@ -39,6 +42,7 @@ export const defaultLook = () => JSON.parse(JSON.stringify(settings.chara2 || {}
 for (const b of Object.values(books)) for (const c of b.cards) if (!c.look) c.look = defaultLook();
 write(KEY.real, books.real); write(KEY.debug, books.debug);
 export const mode = () => (DEBUG ? 'debug' : 'real');
+export const hasItem = (id, m = mode()) => !!books[m].items[id];   // 持ち物にあるか（到着ボーナスの品など）
 export const book = (m = mode()) => books[m];
 const save = m => write(KEY[m], books[m]);
 // ほかのファイルで記録を書きかえたあとに呼ぶ（ログインボーナスなど）

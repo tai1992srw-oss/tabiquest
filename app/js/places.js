@@ -3,6 +3,7 @@
 // 緯度・経度と半径は仮の値（到着と判定する距離はまだ決めていない）
 import { PHOTO_PLACES } from './photo_places.js';
 import { PLAIN_PLACES } from './plain_places.js';
+import { BONUS, SHOP } from './rewards.js';
 
 export const CATEGORIES = ['神社・寺', '城・史跡', '自然・絶景', '街並み・港', '夜景', '温泉', '食・市場', 'テーマパーク・施設'];
 
@@ -1001,6 +1002,9 @@ const PLAIN = PLAIN_PLACES.filter(p => !DOT.some(d => d.id === p.id)).map(p => (
 }));
 
 export const PLACES = [...DOT, ...PHOTO, ...PLAIN];
+// 到着ボーナス（2026-12-02 くりた「到着報酬つくっていかないとね」）：はじめて着いたときにもらえる、その名所だけの身につける品。名前は名所帳の bonus（rewards.js）
+//   品の番号は 'r_<名所の id>'（小物カタログ acc/catalog.json の id と同じ。絵のある品は、お着替えの「小物」で着けられる）。oldId：前の「○○のおみやげ（仮）」の番号（記録を読みかえる）
+for (const p of PLACES) { const b = BONUS[p.id], old = p.item?.id; p.item = { id: 'r_' + p.id, name: b ? b[0] : p.item?.name || `${p.name}のおみやげ`, slot: b?.[1] || '', why: b?.[2] || '', oldId: old }; p.shop = (SHOP[p.id] || []).map(([name, slot]) => ({ name, slot })); }   // shop：現地ショップの品（いまはデータだけ）
 export const placeById = id => PLACES.find(p => p.id === id);
 
 export const LABEL = {

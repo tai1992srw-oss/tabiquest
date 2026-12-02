@@ -547,7 +547,8 @@ function d2SkinD(P, G, hex) {
   return new Proxy(D, { get(t, k) {
     if (typeof k !== 'string') return t[k]; if (C.has(k)) return C.get(k); const im = t[k]; if (!im || !im.width) return im;
     const n = k.slice(k.lastIndexOf('/') + 1), soft = k.startsWith('sotai/') || /\/sotai\//.test(k) || n === 'head_nokubi' || n === 'bodyCut' || n === 'bodyCutBanzai';
-    if (!soft && !D2_SKIN_EXACT.test(n)) return im; const r = rec(im, !soft, n.endsWith('_coffee')); C.set(k, r); return r; },
+    const held = k.startsWith('acc/') && n.startsWith('hand_');   // 持つ品の手（acc/<id>/hand_…）：肌の表にある色（手の所）だけ変える。品の色は変えない
+    if (!soft && !held && !D2_SKIN_EXACT.test(n)) return im; const r = rec(im, !soft || held, n.endsWith('_coffee')); C.set(k, r); return r; },
     set(t, k, v) { C.set(k, v); return true; } });
 }
 function d2Tint(D, im, hex) {   // 絵ぜんたいの色を「えらんだ肌の色 ÷ もとの肌の地 #FCD9C9」の割合でかける（ほおのためし）
@@ -638,6 +639,7 @@ function d2Tie(D, im, tie, key) {
   if (!im || !tie) return im || tie; const k = key + '|tie'; D._hair = D._hair || {}; if (D._hair[k]) return D._hair[k];
   const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.drawImage(tie, 0, 0); return (D._hair[k] = c); }
 // 重ね順の強さ（z）の表。大きいほど手前。小数は「となりの物のすぐ下・すぐ上にもぐる」ときだけ（−0.1・＋0.1）。服の部品は wear の z・zTuck で上書きできるようにする（1-1 から）
+const D2_HOLD = { H1: { a: 'up', s: 'R', pose: 'up' }, H2: { a: 'front', s: 'RL', pose: 'front-front' } };   // 持つ品（2026-12-02 くりた 案A）：着けると、うでがその持ち方になる（片手＝右手を上げる・両手＝両うでをむねの前）。ほかのポーズにすると品はかくれる。絵は手首から先＋品（acc/<id>/hand_up_R・hand_front_RL）
 const D2_SLOT = { AF: ['頭', true], AP: ['頭', true], AG: ['顔', true], AN: ['首', false], AB: ['体', false], AW: ['手首', false], H1: ['片手に持つ', false], H2: ['両手に持つ', false] };   // H1・H2：名所の報酬の持つ物（2026-12-01 ジャンルの一覧で足した場所。まだ物はない）   // 小物の付ける場所（ファイル名 acc_<code>）：[一覧の名前, 頭に付く（頭のずらしで動かす）]
 const D2Z = { hairBack: 1, armBack: 2, body: 3, head: 4, socks: 5, bottom: 6, shoes: 7, inner: 8, outer: 9, arm: 10, cheek: 11, hairFront: 12, face: 13, headItem: 14, hand: 15, fore: 16 };
 // 頭の形（head_nokubi の不透明の枠）：cx＝まん中、top＝てっぺん、chin＝あごの下（512×768 の中）
@@ -722,7 +724,10 @@ function composeD2(P, L) {
   const HB = d2HairFx(D, HB0, ha, HGEO, wind, 7), HF = d2HairFx(D, HF0, ha, HGEO, wind, 3.5);
   // 重ね順は「強さ」z（小さい数から順に重ねる。research/style/重ね順_強さ.md、2026-11-30 くりた）。同じ数は入れた順
   const WO = !!L.wearOnly, Z = [], put = (z, im, o) => { if (im) Z.push([z, Z.length, im, o]); }, HEADS = new Set(), hput = (z, im, o) => { if (im && !WO) { HEADS.add(im); put(z, im, o); } }, SD = G.sotaiDir || 'sotai';   // wearOnly：服だけ（お着替えの服の一覧の絵。体・頭・髪・顔・素体のうで・小物を出さない。2026-12-01 くりた「服一覧、キャラクターいらない」）
-  const hIm = (a, s, h) => h === 'coffee' ? (s === 'R' ? D[`${SD}/hand_front_RL_coffee`] || D['sotai/hand_front_RL_coffee'] : null) : D[`${SD}/hand_${a}_${s}_${h}`];   // コーヒーの手は1まいで両手（右手の所に1回だけ出す）   // SD：素体の体・うで・手のフォルダ（manifest の wear.sotaiDir。いまは使う子なし。肌の色は d2SkinD）
+  const HOLD = WO ? null : itemsOn15(P, L).map(q => P.big.J.items.find(x => x.id === q)).find(q => q?.d2?.hold), HD = HOLD?.d2.hold, HB2 = HD?.s === 'RL' && side.R[0] === 'front' && side.L[0] === 'front';   // 持つ品：片手はその手の絵を品の手に、両手（両うでがむねの前）は両手の絵をかくして、品の手をそでの前（16.1）に
+  if (HB2) for (const s of 'RL') side[s][1] = 'gu';
+  const hIm0 = (a, s, h) => h === 'coffee' ? (s === 'R' ? D[`${SD}/hand_front_RL_coffee`] || D['sotai/hand_front_RL_coffee'] : null) : D[`${SD}/hand_${a}_${s}_${h}`];   // コーヒーの手は1まいで両手（右手の所に1回だけ出す）   // SD：素体の体・うで・手のフォルダ（manifest の wear.sotaiDir。いまは使う子なし。肌の色は d2SkinD）
+  const hIm = (a, s, h) => HB2 && a === 'front' ? null : HD && HD.s === s && HD.a === a ? D[HOLD.d2.file] : hIm0(a, s, h); if (HB2) put(D2Z.fore + .1, D[HOLD.d2.file]);
   hput(D2Z.hairBack, HB);
   const OH = !!L.armOverHair, zUp = z => OH ? D2Z.hairFront + .1 : z;   // armOverHair（ためし。2026-12-01 くりた「長い髪の子でその見た目だけみてみたい」）：上げたうでをまるごと髪の上にして、前髪は切らない
   const hB = HG.hairBehind ? HG.hairBehind + hdy : 0;   // 前髪を切る高さは、髪の持ち主の物
@@ -760,7 +765,7 @@ function composeD2(P, L) {
   }
   const chk = D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')], skHex = L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT;
   hput(D2Z.cheek, L.cheekSkin !== false && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') && skHex.toUpperCase() !== '#FCD9C9' ? d2Tint(D, chk, skHex) : chk); hput(D2Z.hairFront, HFT); d2FaceZ(D, G, L, faceImg, hput, HG);   // ほおも肌と同じ割合で色をかえる（2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」→「この案で入れる」。cheekSkin: false で前のピンクのまま）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
-  if (!WO) for (const it of itemsOn15(P, L).map(q => P.big.J.items.find(x => x.id === q)).filter(q => q?.d2)) {   // 小物（look.items15。ないときはその子のふだんの小物）
+  if (!WO) for (const it of itemsOn15(P, L).map(q => P.big.J.items.find(x => x.id === q)).filter(q => q?.d2 && !q.d2.hold)) {   // 小物（look.items15。ないときはその子のふだんの小物）
     const q = it.d2, OG = q.catalog ? { dir: '', headOffset: { dy: 0 } } : d2Of(P, q.owner); if (!OG || (q.standOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) continue;   // standOnly（手首の小物）：両うでが立ちのときだけ。catalog：小物カタログの物（1-1 の場所で作ってある）
     let im = q.catalog ? D[q.file] : D[`${OG.dir}/${q.file}`]; const dy = q.head ? (G.headOffset?.dy || 0) - (OG.headOffset?.dy || 0) : 0, dx = q.head ? (G.headOffset?.dx || 0) - (OG.headOffset?.dx || 0) : 0;
     if (im && (dy || dx)) { const k = `${OG.dir}|${dir}|item|${q.file}`; if (!D[k]) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, dx, dy); D[k] = c; } im = D[k]; }
@@ -830,9 +835,10 @@ export const bigHairStyles = P => P.big.ids.map(c => [c, P.big.J.chars[c].name +
 // 髪型カタログ（2026-12-01）：カテゴリ [字, 名前]（髪型のあるカテゴリだけ）と、カテゴリの中の髪型 [id, 番号, 名前]
 export const bigHairCats = P => { const H = Object.values(P.big?.D2?.hairs || {}); return (P.big?.D2?.hairCats || []).filter(([k]) => H.some(h => h.cat === k)); };
 export const bigHairCatalog = (P, cat) => Object.values(P.big?.D2?.hairs || {}).filter(h => h.cat === cat).map(h => [h.id, h.no, h.name]);
-export const bigItems = P => P.big.J.items.filter(it => oldItem(P.big.J, it.id) === undefined).map(it => [it.id, it.name || it.id, it.slot || '']);   // 差し替えた前の子のふだんの小物は出さない
+export const bigItems = P => P.big.J.items.filter(it => oldItem(P.big.J, it.id) === undefined).map(it => [it.id, it.name || it.id, it.slot || '', it.reward || '']);   // 4つめ：到着ボーナスの品なら名所の id   // 差し替えた前の子のふだんの小物は出さない
 export const itemsOn15 = (P, L) => Array.isArray(L?.items15) ? L.items15 : (P.big?.J.chars[L?.big]?.items || []);   // いま付いている小物（items15 がないときは、その子のふだんの小物）
-export function toggleItem15(P, L, id) { const s = new Set(itemsOn15(P, L)), I = P.big.J.items, it = I.find(q => q.id === id); if (s.has(id)) s.delete(id); else { if (it?.overFace) for (const q of I) if (q.overFace) s.delete(q.id); if (it?.d2) for (const q of I) if (q.d2 && q.slot === it.slot && q.d2.file === it.d2.file) s.delete(q.id); s.add(id); } if (s.size) L.items15 = [...s]; else L.items15 = []; }   // [] ＝ ぜんぶはずした（ふだんの装飾品も付けない）。メガネ（overFace）は1つだけ：ほかのをかけたら、前のは外す
+export function toggleItem15(P, L, id) { const s = new Set(itemsOn15(P, L)), I = P.big.J.items, it = I.find(q => q.id === id); if (s.has(id)) s.delete(id); else { if (it?.overFace) for (const q of I) if (q.overFace) s.delete(q.id); if (it?.d2) for (const q of I) if (q.d2 && q.slot === it.slot && q.d2.file === it.d2.file) s.delete(q.id); if (it?.d2?.hold) { for (const q of I) if (q.d2?.hold) s.delete(q.id); holdPose(L, it.d2.hold); } if (it?.d2?.clear?.length) for (const q of I) if (q.id !== id && it.d2.clear.includes(q.slot)) s.delete(q.id); s.add(id); } if (s.size) L.items15 = [...s]; else L.items15 = []; }   // [] ＝ ぜんぶはずした（ふだんの装飾品も付けない）。メガネ（overFace）は1つだけ：ほかのをかけたら、前のは外す   // clear：顔までおおう物（熊本城のかぶと）は、着けると頭・顔の小物（ヘアピンなど）をはずす
+function holdPose(L, h) { const [, l] = ARMS15(L.pose15) || ['down', 'down'], [, hl] = handsOfPose(L.pose15); L.pose15 = h.pose.includes('-') ? h.pose : `${h.pose}-${l === 'banzai' ? 'down' : l}${hl && l !== 'banzai' ? '.' + hl : ''}`; }   // 持つ品を着けたとき：その持ち方のポーズに（片手は、もう片方のうではそのまま）
 export const bigHairs = P => Object.entries(P.big.J.hairPresets).filter(([k]) => !k.startsWith('_')).map(([k, h]) => [k, h.base]);
 // 髪の色（2026-11-27 くりた「髪の色がパッとしない」→ 案A）：あざやかさを上げ、影はむらさき寄り・光は黄色寄りに少しずらす。
 //   灰色に近い色（黒・銀）は色みを動かさない。絵は描き足さず、プリセットの6色だけを変える（parts15.json はそのまま、読みこむときにかける）
@@ -976,7 +982,7 @@ async function loadBig() {
       add('acc_AF', D2Z.headItem); if (G.zAB != null) add('acc_AB', G.zAB, { standOnly: G.abStandOnly, name: G.abName }); for (const q of G.acc || []) add(q.file, q.z, q);
       for (const [w, O] of Object.entries(G.outfits && !Array.isArray(G.outfits) ? G.outfits : {})) for (const q of O.items || []) add(q.file, q.z, { ...q, iid: `${id}_${w}_${q.file.split('_').pop()}`, outfit: true });   // 2着目からの服の小物（宮崎の冬服 H のマフラー）。はじめは付けない
     }
-    for (const a of D2.accs || []) { if (!names.has(a.path) || d2items.some(q => q.id === a.id)) continue; const sl = D2_SLOT[a.slot]; d2items.push({ id: a.id, name: a.name || a.id, slot: sl[0], catalog: true, d2: { owner: '', catalog: true, file: a.path, z: a.z ?? 9.2, head: !!(sl[1] && a.head !== false && a.slot !== 'AN'), hat: a.slot === 'AF', standOnly: false } }); }   // hat：頭にかぶる物（帽子）。look.hat15 で位置・大きさを直せる   // 小物カタログの物：はじめはだれにも付けない
+    for (const a of D2.accs || []) { if (!names.has(a.path) || d2items.some(q => q.id === a.id)) continue; const sl = D2_SLOT[a.slot]; d2items.push({ id: a.id, name: a.name || a.id, slot: sl[0], catalog: true, ...(a.reward ? { reward: a.reward } : {}), d2: { owner: '', catalog: true, file: a.path, z: a.z ?? 9.2, head: !!(sl[1] && a.head !== false && a.slot !== 'AN'), hat: a.slot === 'AF', standOnly: false, hold: D2_HOLD[a.slot] || null, clear: (a.clear || []).map(k => D2_SLOT[k]?.[0]).filter(Boolean) } }); }   // reward：名所の到着ボーナスの品（持っている人だけお着替えに出す）。hold：持つ品（片手 H1・両手 H2）。clear：着けるとはずす頭・顔の小物   // hat：頭にかぶる物（帽子）。look.hat15 で位置・大きさを直せる   // 小物カタログの物：はじめはだれにも付けない
     J.items = d2items; for (const id of Object.keys(cfg)) if (J.chars[id]) J.chars[id].items = d2items.filter(q => q.d2.owner === id && !q.outfit).map(q => q.id); }
   const SC = J.shared?.cheek; if (SC) for (const k of Object.keys(SC.kinds)) files.add(SC.path.replace('{kind}', k));
   J.items = J.items || []; for (const it of J.items) for (const k of ['front', 'back']) if (it[k]) files.add(it[k]);   // 小物・装飾品

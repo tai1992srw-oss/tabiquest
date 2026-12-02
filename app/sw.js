@@ -5,7 +5,7 @@ const VERSION = 'tabiquest-v0.10.393';
 // 絵は使ったときに 'tabiquest-img'（版の名前なし）に保存して、版を上げても消さない。変わった絵は、出したあとに裏で新しくする
 const IMG = 'tabiquest-img', FONTS = 'tabiquest-fonts';
 const CORE = [
-  './', 'index.html', 'manifest.json', 'css/app.css', 'vendor/three.r128.min.js', 'js/main.js', 'js/jissha.js', 'js/depth.js', 'js/card.js', 'js/places.js', 'js/photo_places.js', 'js/plain_places.js', 'js/store.js', 'js/geo.js', 'js/conditions.js', 'js/ui.js', 'js/arrival.js', 'js/zukan.js', 'js/debug.js', 'js/mihon.js', 'js/map.js', 'js/goals.js', 'js/calendar.js', 'js/home.js', 'js/serifu.js', 'serifu/futsuu.json', 'js/dress.js', 'js/chara2.js', 'assets/chara15/parts15.json', 'assets/map/dot/levels.json', 'js/scenes/photo.js', 'js/scenes/look.js', 'js/scenes/dotscene.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'ui/chara_wave.png', 'ui/chara_shoot.png', 'ui/chara_heart.png'
+  './', 'index.html', 'manifest.json', 'css/app.css', 'vendor/three.r128.min.js', 'js/main.js', 'js/jissha.js', 'js/depth.js', 'js/card.js', 'js/places.js', 'js/photo_places.js', 'js/plain_places.js', 'js/rewards.js', 'js/store.js', 'js/geo.js', 'js/conditions.js', 'js/ui.js', 'js/arrival.js', 'js/zukan.js', 'js/debug.js', 'js/mihon.js', 'js/map.js', 'js/goals.js', 'js/calendar.js', 'js/home.js', 'js/serifu.js', 'serifu/futsuu.json', 'js/dress.js', 'js/chara2.js', 'assets/chara15/parts15.json', 'assets/map/dot/levels.json', 'js/scenes/photo.js', 'js/scenes/look.js', 'js/scenes/dotscene.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'ui/chara_wave.png', 'ui/chara_shoot.png', 'ui/chara_heart.png'
 ];
 
 self.addEventListener('install', e => {
