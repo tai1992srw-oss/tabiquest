@@ -1272,6 +1272,286 @@ const DOT = [
     item: { id: 'tokyo-030-omiyage', name: 'レンゲショウマの髪かざり' },
     alt: '御嶽神社の拝殿の前の石だたみに分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。下北沢の、古着屋が路地にならぶ通り
+    id: 'tokyo-036', kind: 'dot', no: '013-36', name: '下北沢（古着の街）', pref: '東京都', city: '世田谷区',
+    lat: 35.66224, lng: 139.66716, radius: 350, categories: ['街並み・港'],
+    scene: 'shimokita', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '古着屋・小さな劇場・ライブハウスが路地にならぶ若者の街',
+    welcome: 'ようこそ、下北沢（古着の街）へ！',
+    item: { id: 'tokyo-036-omiyage', name: '古着のバンダナ' },
+    alt: '下北沢の路地に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。線路のあとにできた、低い建物と緑の商店街 BONUS TRACK
+    id: 'tokyo-037', kind: 'dot', no: '013-37', name: '下北線路街 BONUS TRACK', pref: '東京都', city: '世田谷区',
+    lat: 35.65921, lng: 139.66405, radius: 250, categories: ['街並み・港', '食・市場'],
+    scene: 'bonustrack', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '小田急線の線路のあとにできた、低い建物の小さな商店街',
+    welcome: 'ようこそ、下北線路街 BONUS TRACKへ！',
+    item: { id: 'tokyo-037-omiyage', name: 'ボーナストラックのレコード' },
+    alt: 'BONUS TRACK の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。東映アニメーションの大泉スタジオと、ミュージアムのガラスのかべ
+    id: 'tokyo-038', kind: 'dot', no: '013-38', name: '東映アニメーションミュージアム', pref: '東京都', city: '練馬区',
+    lat: 35.75217, lng: 139.59425, radius: 250, categories: ['テーマパーク・施設'],
+    scene: 'toeianime', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '東映アニメーションの大泉スタジオにあるミュージアム（2023年〜）',
+    welcome: 'ようこそ、東映アニメーションミュージアムへ！',
+    item: { id: 'tokyo-038-omiyage', name: 'セル画のしおり' },
+    alt: 'ミュージアムの前の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。としまえんのあとの、映画のスタジオツアーの大きな建物
+    id: 'tokyo-039', kind: 'dot', no: '013-39', name: 'ワーナー ブラザース スタジオツアー東京', pref: '東京都', city: '練馬区',
+    lat: 35.74565, lng: 139.64504, radius: 400, categories: ['テーマパーク・施設'],
+    scene: 'warner', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'としまえんのあとにできた、映画のセットを歩くスタジオツアー（2023年〜）',
+    welcome: 'ようこそ、ワーナー ブラザース スタジオツアー東京へ！',
+    item: { id: 'tokyo-039-omiyage', name: '映画のカチンコ' },
+    alt: 'スタジオツアーの前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。石神井公園の三宝寺池と、島の小さな朱の社、武蔵野の森
+    id: 'tokyo-040', kind: 'dot', no: '013-40', name: '石神井公園', pref: '東京都', city: '練馬区',
+    lat: 35.73882, lng: 139.5968, radius: 600, categories: ['自然・絶景'],
+    scene: 'shakujii', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ボート池と三宝寺池のある、武蔵野の森の公園',
+    welcome: 'ようこそ、石神井公園へ！',
+    item: { id: 'tokyo-040-omiyage', name: 'カワセミの髪どめ' },
+    alt: '三宝寺池の木道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。牧野記念庭園の、たくさんの植物がしげる庭と記念館
+    id: 'tokyo-041', kind: 'dot', no: '013-41', name: '牧野記念庭園', pref: '東京都', city: '練馬区',
+    lat: 35.7462, lng: 139.5856, radius: 200, categories: ['自然・絶景', '城・史跡'],
+    scene: 'makino', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '植物学者・牧野富太郎の家と庭のあと。300種より多い植物',
+    welcome: 'ようこそ、牧野記念庭園へ！',
+    item: { id: 'tokyo-041-omiyage', name: 'スエコザサの髪かざり' },
+    alt: '庭の小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。千鳥ヶ淵のお堀と、水の上にのびる桜の木
+    id: 'tokyo-042', kind: 'dot', no: '013-42', name: '千鳥ヶ淵', pref: '東京都', city: '千代田区',
+    lat: 35.6904, lng: 139.74622, radius: 500, categories: ['自然・絶景'],
+    scene: 'chidorigafuchi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '皇居のお堀ぞいの桜の名所。春はボートから桜を見る',
+    welcome: 'ようこそ、千鳥ヶ淵へ！',
+    item: { id: 'tokyo-042-omiyage', name: 'お堀の桜のかんざし' },
+    alt: 'お堀の上の遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。銀座四丁目の交差点と、時計塔のある角の建物
+    id: 'tokyo-043', kind: 'dot', no: '013-43', name: '銀座', pref: '東京都', city: '中央区',
+    lat: 35.6716, lng: 139.76483, radius: 400, categories: ['街並み・港'],
+    scene: 'ginza', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '時計塔の建物が立つ、銀座四丁目の交差点と中央通り',
+    welcome: 'ようこそ、銀座へ！',
+    item: { id: 'tokyo-043-omiyage', name: '時計塔のペンダント' },
+    alt: '銀座四丁目の歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。両国国技館の緑の大屋根と、色とりどりののぼり
+    id: 'tokyo-045', kind: 'dot', no: '013-45', name: '両国国技館', pref: '東京都', city: '墨田区',
+    lat: 35.69719, lng: 139.79245, radius: 250, categories: ['テーマパーク・施設'],
+    scene: 'kokugikan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '大相撲の場所が開かれる国技館。緑の大屋根',
+    welcome: 'ようこそ、両国国技館へ！',
+    item: { id: 'tokyo-045-omiyage', name: '番付のうちわ' },
+    alt: '国技館の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。桃山風の大屋根の歌舞伎座と、うしろのタワー
+    id: 'tokyo-044', kind: 'dot', no: '013-44', name: '歌舞伎座', pref: '東京都', city: '中央区',
+    lat: 35.6693, lng: 139.76765, radius: 200, categories: ['テーマパーク・施設', '城・史跡'],
+    scene: 'kabukiza', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '歌舞伎の劇場。桃山風の屋根の正面',
+    welcome: 'ようこそ、歌舞伎座へ！',
+    item: { id: 'tokyo-044-omiyage', name: '隈取りの手ぬぐい' },
+    alt: '歌舞伎座の前の歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。白い屋根の東京ドームと、ホテルの塔
+    id: 'tokyo-046', kind: 'dot', no: '013-46', name: '東京ドーム', pref: '東京都', city: '文京区',
+    lat: 35.70315, lng: 139.75215, radius: 350, categories: ['テーマパーク・施設'],
+    scene: 'tokyodome', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '野球とライブの白い屋根のドーム',
+    welcome: 'ようこそ、東京ドームへ！',
+    item: { id: 'tokyo-046-omiyage', name: '応援のメガホン' },
+    alt: 'ドームのまわりの歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。石の二重アーチの日本橋と麒麟の像、上を通る首都高
+    id: 'tokyo-047', kind: 'dot', no: '013-47', name: '日本橋', pref: '東京都', city: '中央区',
+    lat: 35.68386, lng: 139.7737, radius: 250, categories: ['城・史跡', '街並み・港'],
+    scene: 'nihonbashi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '五街道の起点の石の橋。麒麟の像',
+    welcome: 'ようこそ、日本橋へ！',
+    item: { id: 'tokyo-047-omiyage', name: '麒麟の像のブローチ' },
+    alt: '日本橋川ぞいの歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。神田明神の朱の随神門
+    id: 'tokyo-048', kind: 'dot', no: '013-48', name: '神田明神', pref: '東京都', city: '千代田区',
+    lat: 35.70145, lng: 139.76752, radius: 250, categories: ['神社・寺'],
+    scene: 'kandamyojin', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '江戸の総鎮守。朱の随神門と神田祭',
+    welcome: 'ようこそ、神田明神へ！',
+    item: { id: 'tokyo-048-omiyage', name: '神輿の鈴のお守り' },
+    alt: '随神門の前の参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。靖国神社の大きな鉄の鳥居と、参道のイチョウ並木
+    id: 'tokyo-049', kind: 'dot', no: '013-49', name: '靖国神社', pref: '東京都', city: '千代田区',
+    lat: 35.69441, lng: 139.74281, radius: 400, categories: ['神社・寺'],
+    scene: 'yasukuni', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '九段の大きな鳥居と、参道のイチョウ並木',
+    welcome: 'ようこそ、靖国神社へ！',
+    item: { id: 'tokyo-049-omiyage', name: 'イチョウ並木のしおり' },
+    alt: '大鳥居の下の参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。六本木ヒルズの森タワー
+    id: 'tokyo-050', kind: 'dot', no: '013-50', name: '六本木ヒルズ', pref: '東京都', city: '港区',
+    lat: 35.66021, lng: 139.7292, radius: 350, categories: ['夜景', '街並み・港'],
+    scene: 'roppongi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '森タワーの展望台から東京タワーと都心の夜景',
+    welcome: 'ようこそ、六本木ヒルズへ！',
+    item: { id: 'tokyo-050-omiyage', name: '夜景のきらきらイヤリング' },
+    alt: '六本木ヒルズの広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。東京ビッグサイトの逆さピラミッド
+    id: 'tokyo-051', kind: 'dot', no: '013-51', name: '東京ビッグサイト', pref: '東京都', city: '江東区',
+    lat: 35.63051, lng: 139.79231, radius: 400, categories: ['テーマパーク・施設'],
+    scene: 'bigsight', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '逆さピラミッドの会議棟。大きなイベントの会場',
+    welcome: 'ようこそ、東京ビッグサイトへ！',
+    item: { id: 'tokyo-051-omiyage', name: '逆さピラミッドのリュック' },
+    alt: 'ビッグサイトの前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。葛西臨海公園の大観覧車と東京湾
+    id: 'tokyo-052', kind: 'dot', no: '013-52', name: '葛西臨海公園', pref: '東京都', city: '江戸川区',
+    lat: 35.64077, lng: 139.85533, radius: 800, categories: ['自然・絶景', 'テーマパーク・施設'],
+    scene: 'kasai', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海ぞいの公園。大観覧車と水族園',
+    welcome: 'ようこそ、葛西臨海公園へ！',
+    item: { id: 'tokyo-052-omiyage', name: '大観覧車のキーホルダー' },
+    alt: '葛西臨海公園の芝生に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。新宿の思い出横丁の、焼き鳥の小さな店がならぶ路地
+    id: 'tokyo-053', kind: 'dot', no: '013-53', name: '思い出横丁', pref: '東京都', city: '新宿区',
+    lat: 35.69336, lng: 139.6993, radius: 150, categories: ['食・市場', '街並み・港'],
+    scene: 'omoide', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '新宿駅西口の、焼き鳥の小さな店がならぶ横丁',
+    welcome: 'ようこそ、思い出横丁へ！',
+    item: { id: 'tokyo-053-omiyage', name: '焼き鳥の串' },
+    alt: '思い出横丁の入口に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。アーケードのむこうの中野ブロードウェイの入口
+    id: 'tokyo-054', kind: 'dot', no: '013-54', name: '中野ブロードウェイ', pref: '東京都', city: '中野区',
+    lat: 35.70992, lng: 139.66566, radius: 250, categories: ['街並み・港'],
+    scene: 'nakanobw', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'まんが・フィギュア・レトロなおもちゃの店が集まるビル',
+    welcome: 'ようこそ、中野ブロードウェイへ！',
+    item: { id: 'tokyo-054-omiyage', name: 'カプセルトイのポシェット' },
+    alt: '中野サンモールのアーケードに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。豪徳寺の招き猫がならぶ棚と、三重塔
+    id: 'tokyo-055', kind: 'dot', no: '013-55', name: '豪徳寺', pref: '東京都', city: '世田谷区',
+    lat: 35.64767, lng: 139.6472, radius: 250, categories: ['神社・寺'],
+    scene: 'gotokuji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '招き猫発祥の地といわれる寺。たくさんの招き猫',
+    welcome: 'ようこそ、豪徳寺へ！',
+    item: { id: 'tokyo-055-omiyage', name: '招き猫' },
+    alt: '豪徳寺の境内の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。小石川後楽園の円月橋
+    id: 'tokyo-056', kind: 'dot', no: '013-56', name: '小石川後楽園', pref: '東京都', city: '文京区',
+    lat: 35.70483, lng: 139.74765, radius: 300, categories: ['自然・絶景', '城・史跡'],
+    scene: 'koishikawa', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '水戸徳川家の大名庭園。朱の通天橋と円月橋',
+    welcome: 'ようこそ、小石川後楽園へ！',
+    item: { id: 'tokyo-056-omiyage', name: '円月橋の手鏡' },
+    alt: '庭園の小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。清澄庭園の大きな池と磯わたり、池の上の涼亭
+    id: 'tokyo-057', kind: 'dot', no: '013-57', name: '清澄庭園', pref: '東京都', city: '江東区',
+    lat: 35.68113, lng: 139.79717, radius: 250, categories: ['自然・絶景'],
+    scene: 'kiyosumi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '池に飛び石（磯わたり）がある回遊式の庭園',
+    welcome: 'ようこそ、清澄庭園へ！',
+    item: { id: 'tokyo-057-omiyage', name: '磯わたりの石のポーチ' },
+    alt: '清澄庭園の池のほとりに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。等々力渓谷の小川と木かげの道、上をわたる赤い橋
+    id: 'tokyo-058', kind: 'dot', no: '013-58', name: '等々力渓谷', pref: '東京都', city: '世田谷区',
+    lat: 35.60486, lng: 139.64635, radius: 400, categories: ['自然・絶景'],
+    scene: 'todoroki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '23区でただ1つの渓谷。谷沢川ぞいの木かげの道',
+    welcome: 'ようこそ、等々力渓谷へ！',
+    item: { id: 'tokyo-058-omiyage', name: '渓谷のこけのブローチ' },
+    alt: '谷沢川ぞいの小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。月島のもんじゃストリートと、うしろの高い塔のマンション
+    id: 'tokyo-059', kind: 'dot', no: '013-59', name: '月島もんじゃストリート', pref: '東京都', city: '中央区',
+    lat: 35.66302, lng: 139.78117, radius: 300, categories: ['食・市場', '街並み・港'],
+    scene: 'tsukishima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'もんじゃ焼きの店がならぶ西仲通り',
+    welcome: 'ようこそ、月島もんじゃストリートへ！',
+    item: { id: 'tokyo-059-omiyage', name: 'もんじゃのヘラ' },
+    alt: '西仲通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。浅草花やしきのレトロな乗り物と、遠くのスカイツリー
+    id: 'tokyo-060', kind: 'dot', no: '013-60', name: '浅草花やしき', pref: '東京都', city: '台東区',
+    lat: 35.71519, lng: 139.79498, radius: 150, categories: ['テーマパーク・施設'],
+    scene: 'hanayashiki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '日本でいちばん古いといわれる遊園地。レトロなコースター',
+    welcome: 'ようこそ、浅草花やしきへ！',
+    item: { id: 'tokyo-060-omiyage', name: 'レトロな風車' },
+    alt: '花やしきの中の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。高幡不動尊の五重塔と、山あじさい
+    id: 'tokyo-061', kind: 'dot', no: '013-61', name: '高幡不動尊', pref: '東京都', city: '日野市',
+    lat: 35.66016, lng: 139.40958, radius: 300, categories: ['神社・寺'],
+    scene: 'takahata', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '五重塔のある寺。6月はあじさい',
+    welcome: 'ようこそ、高幡不動尊へ！',
+    item: { id: 'tokyo-061-omiyage', name: 'あじさいの傘' },
+    alt: '高幡不動尊の境内の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。八丈島の八丈富士と黒い溶岩の海岸
+    id: 'tokyo-062', kind: 'dot', no: '013-62', name: '八丈島', pref: '東京都', city: '八丈町',
+    lat: 33.1086, lng: 139.794, radius: 7000, categories: ['自然・絶景'],
+    scene: 'hachijo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '黒潮の島。八丈富士と黄八丈の島',
+    welcome: 'ようこそ、八丈島へ！',
+    item: { id: 'tokyo-062-omiyage', name: '黄八丈のマフラー' },
+    alt: '海ぞいの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。父島の展望台から見るボニンブルーの海
+    id: 'tokyo-063', kind: 'dot', no: '013-63', name: '小笠原（父島）', pref: '東京都', city: '小笠原村',
+    lat: 27.0947, lng: 142.1937, radius: 5000, categories: ['自然・絶景'],
+    scene: 'chichijima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '世界自然遺産の島。船で24時間。ザトウクジラとボニンブルーの海',
+    welcome: 'ようこそ、小笠原（父島）へ！',
+    item: { id: 'tokyo-063-omiyage', name: 'クジラのしっぽの髪どめ' },
+    alt: 'ウェザーステーション展望台に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ

@@ -194,7 +194,7 @@ export async function buildDot(cfg) {
       for (const m of [scn, front]) m.material.uniforms.uGlass.value = v === 'day' || v === 'snow' ? 1 : 0;
       for (const m of [scn, front]) m.material.uniforms.uLight.value = cfg.light && st.time === 'evening' && st.weather === 'clear' && v === 'day' && cfg.light.includes(st.season) ? 1 : 0;   // light：光の道の季節
       sky.material.uniforms.uStars.value = cfg.stars && st.time === 'night' && st.weather === 'clear' ? 1 : 0;
-      self.night = night; self.planeOK = st.weather !== 'rain' && st.weather !== 'snow';
+      self.season = st.season; self.night = night; self.planeOK = st.weather !== 'rain' && st.weather !== 'snow';
       // キャラ：その見た目の絵と色の表（chara2.js）。色の表に、時間帯・天気の色づけをかける
       setPal(ch.chara, palTex((CP && applyParts(CP, ch, st)) || D.pal.chara, c => gradeChara(c, st)));
     },
@@ -227,7 +227,7 @@ export async function buildDot(cfg) {
       const go = !rm && goAt(f) ? 1 : 0; scn.material.uniforms.uGo.value = front.material.uniforms.uGo.value = cfg.signal ? go : 0;
       for (const m of movers) {
         for (const me of m.meshes) me.visible = false;
-        if (rm || (m.day && self.noBoat)) continue;
+        if (rm || (m.day && self.noBoat) || (m.seasons && !m.seasons.includes(self.season))) continue;   // seasons：その季節だけ出る（父島のクジラは冬と春）
         const T = f + (m.t0 || 0), k = Math.floor(T / m.gap), t = T % m.gap;
         if (t >= m.dur || (m.go && !goAt(f - t))) continue;
         const i = Math.floor(Math.abs(Math.sin(k * 12.9898 + (m.t0 || 0)) * 43758.5453)) % m.sprites.length, me = m.meshes[i], [w, h] = D.sprites[m.sprites[i]];
