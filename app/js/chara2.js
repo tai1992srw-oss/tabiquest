@@ -84,6 +84,12 @@ const image = (src, retry = 1) => new Promise((ok, ng) => { const i = new Image(
 //   前の版は git のタグ chara2-small（絵は dot/chara_parts/）。下の組み立ては残してあるが、SMALL が false のあいだは読みこまない
 const SMALL = false;
 // ぜんぶの絵を読み終えてから（お着替え・写真・見本帳など、ほかの子や服も出す所）
+// その見た目に要る絵だけ、すぐ読む（2026-12-02 くりた「髪が読み込まなくなった」：お着替えを先に出すようにしたら、ぜんぶの絵がそろう前にえらんだ髪などが出なかった）。
+//   新しく読んだ物があれば true（組んだ絵の覚えも消すので、もう一度 compose すれば出る）
+export async function loadLook(P, L) {
+  const D2 = P.big?.D2; if (!D2) return false; let k = null; try { k = d2KeysForLook(P, fixLook(P, L)); } catch { k = null; } if (!k) return false;
+  const need = [...k].filter(n => D2._names.has(n) && !D2._loaded.has(n)); if (!need.length) return false;
+  await D2._load(need); P.cache.clear(); return true; }
 export const loadPartsFull = () => loadParts().then(P => (P.big?.full || Promise.resolve()).then(() => { if (!P._fullDone) { P._fullDone = true; P.cache.clear(); } return P; }));   // 全部そろったら、それまでに組んだ絵の覚え（足りない絵のまま組んだかもしれない）を消す
 // その見た目に使う絵の名前（デバッグ2版の子のときだけ。ほかの子は null ＝ ぜんぶ読む）
 function d2KeysForLook(P, L) {

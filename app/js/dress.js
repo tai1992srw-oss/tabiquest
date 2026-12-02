@@ -3,7 +3,7 @@
 //   見た目（look）と、絵の組み立ては chara2.js。絵は描き足さない
 //   輪郭を替えると、バランスはその輪郭のプリセットになる（そこから自由に動かせる）
 import { settings, saveSettings, hasItem } from './store.js';
-import { compose, loadParts, loadPartsFull, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, HAT15_VALS, GLASS15_VALS, eyesOf, FACE15_VALS, adjKind15, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
+import { compose, loadParts, loadPartsFull, loadLook, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, HAT15_VALS, GLASS15_VALS, eyesOf, FACE15_VALS, adjKind15, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
 import { esc, toast } from './ui.js';
 
 const ICON = { rin: '◯', eye: '◉', brow: '⌒', mouth: '◡', cheek: '❀', hairF: '✂', hairB: '≋', wear: '♥' };
@@ -59,7 +59,8 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     const z = Math.max(.5, Math.floor(Math.min((stage.clientHeight - 20) / crop[3], (stage.clientWidth - 16) / crop[2]) * 2) / 2);
     drawLook(cv, P, L, kind); cv.style.width = crop[2] * z + 'px'; cv.style.height = crop[3] * z + 'px';
   };
-  const change = (fn, keep = true) => { if (keep) { hist.push(clone(L)); if (hist.length > 40) hist.shift(); } fn(L); root.querySelector('[data-a=undo]').disabled = !hist.length; const sw = syncTabs(); paint(); renderBody(sw); cpanel(); onChange?.(clone(L)); };
+  // 絵がまだそろっていないときは、えらんだ物の絵だけ先に読んで出しなおす（loadLook）
+  const change = (fn, keep = true) => { if (keep) { hist.push(clone(L)); if (hist.length > 40) hist.shift(); } fn(L); root.querySelector('[data-a=undo]').disabled = !hist.length; const sw = syncTabs(); paint(); renderBody(sw); cpanel(); if (!fullReady && L?.big) loadLook(P, L).then(n => { if (n && root.isConnected) paint(); }).catch(() => {}); onChange?.(clone(L)); };
   const coords = () => (settings.chara2Coords || []).filter(c => c.look?.rin || c.look?.big);
   // 下の一覧を描く。full＝タブを切りかえたとき（絵から作り直す）。そうでなければ、えらんだ印と数字だけ直す
   function renderBody(full = true) {
@@ -74,6 +75,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
       cpanel();   // 服の色・トップスを中に入れる・ボトムスのはば は、上のキャラの横の「色」の板（2026-12-01 くりた「服の色設定、一番上にあると邪魔」→ 案A）
       const jobs = [];
       body.querySelectorAll('[data-w15]').forEach(b => { const v = b.dataset.w15; b.setAttribute('aria-pressed', String(bigWearOn(P, L, f, v))); if (!full) return; const t = f === 'set' ? clone(L) : { big: L.big, w15: 'parts', p15: v ? { [f]: v } : {} }; if (f === 'set') bigPickWear(P, t, f, v); delete t.colors; jobs.push([b, t, `${L.big}|${f}|${v}|${f === 'set' ? `${L.tuck15 ? 1 : 0}|${L.bw15 || 0}` : ''}`]); });
+      if (full && !fullReady) { const my = ++thumbRun; for (const [b, t, k] of jobs) loadLook(P, t).then(() => { if (my === thumbRun && b.isConnected) wearThumb(b, t, k); }).catch(() => {}); }   // 絵がそろう前は、1つずつ要る絵を読んでから描く（アプリで、そろうまで一覧がからっぽ・はげ頭だった）
       if (full && fullReady) { const my = ++thumbRun; const step = () => { if (my !== thumbRun) return; const t0 = performance.now(); while (jobs.length && performance.now() - t0 < 12) { const [b, t, k] = jobs.shift(); if (b.isConnected) wearThumb(b, t, k); } if (jobs.length) requestAnimationFrame(step); }; step(); }   // 絵は少しずつ描く（画面を先に出す）   // 服の一覧は服だけの絵（2026-12-01 くりた「服一覧、キャラクターいらない」）
     } else if (tab.kind === 'h15') {   // b版の髪：髪型（みんなの髪）と、髪の色（プリセット）
       if (full) body.innerHTML = `<div class="du-colors"><span class="du-lab">髪の色</span><div class="du-sws"><button class="du-sw none" data-h15="" aria-label="髪の色を元の色に">元</button>${bigHairs(P).map(([k, c]) => `<button class="du-sw" data-h15="${esc(k)}" style="background:${c}" aria-label="${esc(k)}" title="${esc(k)}"></button>`).join('')}</div></div>${bigHairCats(P).length ? `<div class="du-chips">${[['', 'キャラの髪'], ...bigHairCats(P)].map(([k, n]) => `<button data-hc="${k}" aria-pressed="${k === hc}">${esc(n)}</button>`).join('')}</div>` : ''}<div class="du-grid face">${(hc ? bigHairCatalog(P, hc).map(([c, no, n]) => [c, `${no} ${n}`]) : bigHairStyles(P)).map(([c, n]) => `<button class="du-item" data-hs15="${c}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`).join('')}</div>`;   // 髪型カタログ（2026-12-01）：カテゴリで絞りこむ。名前の前に番号（B-01 など）
@@ -83,16 +85,16 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
       if (full) body.insertAdjacentHTML('beforeend', `<p class="du-hint">髪は、頭の大きさに合わせて置きます。合わないときは、ここで直せます（±0＝頭に合わせた所）</p>${sliders(HAIR15_VALS)}<div class="du-shape"><button data-a="hair15_0">髪の大きさと位置をもどす</button></div>`);
       setSliders();
       body.querySelectorAll('[data-h15]').forEach(b => b.setAttribute('aria-pressed', String((L.h15 || '') === b.dataset.h15))); markColors('brow');
-      body.querySelectorAll('[data-hs15]').forEach(b => { const c = b.dataset.hs15; b.setAttribute('aria-pressed', String((L.hair15 || L.big) === c)); drawLook(b.querySelector('canvas'), P, fixLook(P, { ...L, hair15: c }), 'face'); });
+      body.querySelectorAll('[data-hs15]').forEach(b => { const c = b.dataset.hs15; b.setAttribute('aria-pressed', String((L.hair15 || L.big) === c)); const t = fixLook(P, { ...L, hair15: c }); whenReady(t, () => drawLook(b.querySelector('canvas'), P, t, 'face'), b); });
     } else if (tab.kind === 'items15') {   // b版の小物・装飾品：押すと付ける・はずす
       if (full) { const its = bigItems(P).filter(q => !q[3] || hasItem('r_' + q[3])), slots = [...new Set(its.map(q => q[2]))], cell = ([id, n]) => `<button class="du-item" data-it15="${esc(id)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`;   // 付ける場所ごとに分ける（2026-12-01 くりた「小物はつける場所によってカテゴリ分け」）
         body.innerHTML = `<p class="du-hint">押すと付けたり、はずしたりできます。同じ所に付く物は入れかわります</p><div class="du-grid face"><button class="du-item" data-it15=""><canvas></canvas><span class="du-nm">ぜんぶはずす</span></button></div>`
           + slots.map(sl => `${sl ? `<p class="du-lab du-slot">${esc(sl)}</p>` : ''}${sl === '頭' ? '<div class="du-hatadj" data-kind="hat"></div>' : sl === '顔' ? '<div class="du-hatadj" data-kind="glasses"></div>' : ''}<div class="du-grid ${sl === '頭' || sl === '顔' ? 'face' : 'body'}">${its.filter(q => q[2] === sl).map(cell).join('')}</div>`).join(''); }
       hatAdjUi();   // 帽子の位置と大きさ（かぶっているときだけ。たためる）
-      const on15 = itemsOn15(P, L); body.querySelectorAll('[data-it15]').forEach(b => { const id = b.dataset.it15, on = id ? on15.includes(id) : !on15.length; b.setAttribute('aria-pressed', String(on)); const t = clone(L); if (id) { if (!on) toggleItem15(P, t, id); } else t.items15 = []; drawLook(b.querySelector('canvas'), P, t, b.closest('.du-grid')?.classList.contains('body') ? 'body' : 'face'); });
+      const on15 = itemsOn15(P, L); body.querySelectorAll('[data-it15]').forEach(b => { const id = b.dataset.it15, on = id ? on15.includes(id) : !on15.length; b.setAttribute('aria-pressed', String(on)); const t = clone(L); if (id) { if (!on) toggleItem15(P, t, id); } else t.items15 = []; whenReady(t, () => drawLook(b.querySelector('canvas'), P, t, b.closest('.du-grid')?.classList.contains('body') ? 'body' : 'face'), b); });
     } else if (tab.kind === 'eyes15') {   // 目の種類：えらぶと、どの表情もその目の顔になる（look.eyes）
       if (full) body.innerHTML = `<p class="du-hint">目の形をえらびます。表情はみんな、えらんだ目の顔になります</p><div class="du-grid face">${eyesOf(P, L.big).map(([id, n]) => `<button class="du-item" data-eye="${esc(id)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`).join('')}</div>`;
-      body.querySelectorAll('[data-eye]').forEach(b => { const id = b.dataset.eye; b.setAttribute('aria-pressed', String((L.eyes || '') === id)); const t = clone(L); if (id) t.eyes = id; else delete t.eyes; drawLook(b.querySelector('canvas'), P, t, 'face'); });
+      body.querySelectorAll('[data-eye]').forEach(b => { const id = b.dataset.eye; b.setAttribute('aria-pressed', String((L.eyes || '') === id)); const t = clone(L); if (id) t.eyes = id; else delete t.eyes; whenReady(t, () => drawLook(b.querySelector('canvas'), P, t, 'face'), b); });
     } else if (tab.kind === 'fp15') {   // 顔のパーツの位置：まゆ・目・目のはば・鼻・口を1マスずつ（look.fp15）
       if (full) body.innerHTML = `<p class="du-hint">顔のパーツを1マスずつ動かせます（±0＝もとの所）。どの表情でも同じだけ動きます</p>${sliders(FACE15_VALS.map(([k, nm, mn, mx, h]) => [`fp:${k}`, nm, mn, mx, h]))}<div class="du-shape"><button data-a="fp15_0">パーツの位置をもどす</button></div>`;
       setSliders();
@@ -134,6 +136,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
   // 色の列：元の色・候補・自由にえらぶ
   // 服だけの絵：体・頭をぬいて組み、服のあるはんいだけを切りぬいてカードいっぱいに。なにもない（服なし・なし）ときは ✕
   let thumbRun = 0, fullReady = false;
+  const whenReady = (t, fn, b) => { if (fullReady) return fn(); loadLook(P, t).then(() => { if (!b || b.isConnected) fn(); }).catch(() => {}); };   // 絵がそろう前は、その見た目の絵を読んでから描く
   const wearThumb = (b, t, key) => { const cv = b.querySelector('canvas'), hit = key && WEAR_THUMBS.get(key);
     if (hit !== undefined && hit !== false) { b.classList.toggle('wnone', !hit); if (!hit) { cv.width = cv.height = 1; return; } cv.width = hit.width; cv.height = hit.height; const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(hit, 0, 0); return; }
     let im = null; try { im = compose(P, { ...fixLook(P, t), wearOnly: true }); } catch { im = null; }
