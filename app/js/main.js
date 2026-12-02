@@ -16,7 +16,7 @@ import { renderHome } from './home.js';
 import { PERSONAS, charaPersona, setCharaPersona, loadSerifu, pick } from './serifu.js';
 import * as photo from './scenes/photo.js';
 
-export const VERSION = '0.10.391';
+export const VERSION = '0.10.392';
 // 名所の絵は、出すときに読む（2026-12-02 アンドロイド版：はじめに98この scenes をぜんぶ読んで、起動が遅かった）
 engine.register('minatomirai', () => import('./scenes/minatomirai.js').then(m => m.build()));
 engine.register('chukagai', () => import('./scenes/chukagai.js').then(m => m.build()));
@@ -335,9 +335,6 @@ async function renderSettings() {
   const ok = await persist(), pe = view.querySelector('#persist');
   if (pe) pe.textContent = ok ? '消さないでの設定：オン（ブラウザが記録を自動で消さないようにしています）' : '消さないでの設定：オフ（ホーム画面に追加すると、オンになりやすくなります）';
 }
-
-// ためし（2026-12-02 アンドロイドでホームの背景がうす青のまま映らない件の切りわけ）：?noblur で背景の canvas のぼかしを外す
-if (new URLSearchParams(location.search).has('noblur')) document.head.insertAdjacentHTML('beforeend', '<style>.hh-bg canvas{filter:none!important}</style>');
 
 // 調べ用（2026-12-02 アンドロイドの Chrome でホームの背景が出ない件。DevTools をつなぐと先へ進むので、画面の左上に状態を出す）：?bgdbg
 if (new URLSearchParams(location.search).has('bgdbg')) {

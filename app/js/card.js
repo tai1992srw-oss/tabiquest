@@ -236,9 +236,7 @@ class Engine {
     this.onLeave = () => { this.target = null; };
     this.canvas.addEventListener('pointermove', this.onPointer); this.canvas.addEventListener('pointerleave', this.onLeave);
     this.loop = this.loop.bind(this);
-    // ためし（2026-12-02 アンドロイドの Chrome でホームの背景がうす青のまま映らない件）：?bg2d のときは、WebGL の canvas を画面に置かず、毎コマ 2D の canvas に写して出す
-    this.view = this.canvas;
-    if (typeof location !== 'undefined' && new URLSearchParams(location.search).has('bg2d')) { this.view = document.createElement('canvas'); this.view.className = 'gl'; this.view.addEventListener('pointermove', this.onPointer); this.view.addEventListener('pointerleave', this.onLeave); }
+    this.view = this.canvas;   // 画面に置く canvas
   }
   register(id, builder) { this.builders[id] = builder; }
   // 組み上がりの途中の状態を元に戻す
@@ -254,7 +252,6 @@ class Engine {
     const s = await this.get(id);
     this.cur = s; this.fit(s); this.state = drawState(state); s.apply(this.state); this.reset(s); this.lastF = -1; this.par = 0; this.target = null;
     container.prepend(this.view);
-    { const c = this.view; requestAnimationFrame(() => requestAnimationFrame(() => { if (c.parentNode === container) container.insertBefore(c, c.nextSibling); })); }   // 入れ直す（2026-12-02 アンドロイドの WebView で、blur をかけた canvas の最初の絵が画面にのらず、ホームの背景がうす青のままだった）
     if (!this.running) { this.running = true; requestAnimationFrame(this.loop); }
     return s;
   }
@@ -267,7 +264,6 @@ class Engine {
     const tg = this.target ?? (rm ? 0 : Math.sin(t * .32) * .7); this.par += (tg - this.par) * .07;
     s.frame(this.par, f, f !== this.lastF, rm, this.state); this.lastF = f;
     this.present(s, this.state);
-    if (this.view !== this.canvas) { const v = this.view; if (v.width !== this.canvas.width || v.height !== this.canvas.height) { v.width = this.canvas.width; v.height = this.canvas.height; } v.getContext('2d').drawImage(this.canvas, 0, 0); }
   }
   // 描く。撮影で光（半逆光・逆光・順光）とグローを選んだカードは、キャラに当たる光だけをぼかして重ね、ふわっと光らせる（1＝弱い、2＝強い）
   //   カードの絵 → キャラの「光の分だけ」を別に描く → 横・たてにぼかす（半分の大きさ）→ 元の絵に重ねる
