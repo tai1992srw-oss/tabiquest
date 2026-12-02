@@ -1,0 +1,70 @@
+{
+ "id": "onepiece_jumper_bordeaux",
+ "name": "えんじのコーデュロイのジャンパースカートと白い丸えりのブラウス（肩ひも・胸あて・ウエストの帯・ひざ丈のプリーツ・黒いタイツ・黒いローファー）",
+ "note": "1-1 の着せ替え服（かわいいワンピースのコンペ dress1 案 C）。ワンピースは上下を分けない：ブラウスとジャンパースカートを、えり〜すそまで1つの部品 outer にした（inner・ボトムスなし）。しくみは水色のシャツワンピースと同じ（sotaiArms）に、タイツ（legs・sotai_cut_legs）を足した。作り方：research/style/roster/wear_jumperskirt_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "legs": {
+   "file": "legs",
+   "z": 5,
+   "name": "黒いタイツ",
+   "label": "黒いタイツ",
+   "genre": "tights"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒いローファー",
+   "label": "黒いローファー",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "えんじのジャンパースカートと白い丸えりのブラウス（胴。えり〜すそまで1つの部品。ワンピースなので上下を分けない）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "えんじのジャンパースカート",
+   "genre": "onepiece"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "ブラウスの白いそでとカフスの布だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down は水色のシャツワンピース・浴衣と同じ 9.5（スカートの上に、立ちの素体の手を出す）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "sotai_cut_legs": {
+  "file": "sotai_cut_legs",
+  "note": "タイツ（legs）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
+ },
+ "label": "えんじのジャンパースカート",
+ "genre": "onepiece",
+ "seasons": [
+  "秋",
+  "冬"
+ ]
+}
