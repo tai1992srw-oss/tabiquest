@@ -489,9 +489,10 @@ export function applyParts(P, ch, st) {
 const BASE15 = 'assets/chara15/';
 const DEBUG2 = typeof location !== 'undefined' && (new URLSearchParams(location.search).has('debug2') || new URLSearchParams(location.search).has('app'));   // ?app：アンドロイド版。新しいキャラ・服だけ使い、デバッグの機能は出さない（2026-12-02 くりた）   // デバッグ2版：新しい頭身の素体のためし（32番だけ）
 const D2_FACES = ['normal', 'smile', 'egao', 'close', 'wink', 'surprise', 'trouble', 'shy', 'angry', 'jito', 'moji'];   // egao：目を開いた笑顔（表情えらびの「笑顔」smile。「にっこり」grin は smile の絵）
-const D2_HANDS = { down: ['open'], up: ['gu', 'peace', 'wave'], front: ['gu', 'coffee'], banzai: ['open'] };   // coffee：両手で紙コップを包む手（両手首＋コップで1まい sotai/hand_front_RL_coffee。2026-12-01 くりた「取りこんでOK」）。両うでがむねの前のときだけ   // banzai：両うでを肩からまっすぐ上げるバンザイ（2026-11-30 くりた OK。手はパーだけ）
-const D2_HAND_NAMES = { coffee: 'コーヒー' };   // 手の名前（デバッグ2版だけの手）
-const D2_PRESETS = [['up.peace-down', 'ピース'], ['up.wave-down', 'はーい'], ['banzai-banzai', 'バンザイ'], ['front-front', 'わくわく'], ['front.coffee-front.coffee', 'コーヒー'], ['back-back', 'おすまし'], ['up.peace-front', 'ピース＋むねの前'], ['up-down', 'ガッツポーズ']];   // よく使うポーズを、この順に（2026-11-30 くりた OK。案_ポーズの並び.png、両手でピースはぬく）。ほかは「細かく変える」で作る
+const D2_HANDS = { down: ['open'], up: ['gu', 'peace', 'wave', 'jokki'], front: ['gu', 'coffee'], banzai: ['open'] };   // coffee：両手で紙コップを包む手（両手首＋コップで1まい sotai/hand_front_RL_coffee。2026-12-01 くりた「取りこんでOK」）。両うでがむねの前のときだけ   // banzai：両うでを肩からまっすぐ上げるバンザイ（2026-11-30 くりた OK。手はパーだけ）
+const D2_HAND_NAMES = { coffee: 'コーヒー', jokki: 'ジョッキ' };   // jokki：ビールのジョッキを持つ手（上げるの右・左。2026-12-02 くりた「取りこんでOK」）
+//   // 手の名前（デバッグ2版だけの手）
+const D2_PRESETS = [['up.peace-down', 'ピース'], ['up.wave-down', 'はーい'], ['banzai-banzai', 'バンザイ'], ['front-front', 'わくわく'], ['front.coffee-front.coffee', 'コーヒー'], ['back-back', 'おすまし'], ['up.peace-front', 'ピース＋むねの前'], ['up-down', 'ガッツポーズ'], ['up.jokki-down', 'かんぱい']];   // よく使うポーズを、この順に（2026-11-30 くりた OK。案_ポーズの並び.png、両手でピースはぬく）。ほかは「細かく変える」で作る
 const D2_BANZAI = false;   // バンザイ（2026-12-01 くりた「バンザイさ、あんまかわいくないしフローの邪魔でもあるから廃止しようかぁ」）。false：えらべない・読まない・前にバンザイにした見た目は両手を上げる（グー）に。部品はのこしてある
 const D2_HOFF = { up_R: [-1, -3], up_L: [-1, 2], front_R: [-6, -2], front_L: [-5, 0], banzai_R: [0, -12], banzai_L: [1, 11] };   // 32番の服のときの手のずらし [dy, dx]（512×768 の目もり）
 // デバッグ2版の32番：512×768 の絵を3倍（1536×2304＝いまの枠の4倍）にして返す。ちょうどの倍数なのでドットはにじまない。drawLook などは絵のはばから倍率を出すので、そのまま使える
