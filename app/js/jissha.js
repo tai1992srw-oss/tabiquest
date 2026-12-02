@@ -1,17 +1,20 @@
 // 実写で推しと撮る（R2）のはじめの形（2026-12-02）。
-//   ホームの「実写」→ カメラがそのまま画面に映る → 推しを置いて「撮影」→ 撮れた1枚を見て、保存するかをえらぶ。
+//   ホームの「実写」→ カメラがそのまま画面に映る → 推しを置いて「撮影」→ すぐ調整の画面（合わせ方・奥行きなど）→ そこで「保存する」。
 //   スマホのアルバムの写真を入れて、その上に推しを置くこともできる（編集）。
 //   決まっていること（design/ゲームの構成.md の K-12〜K-27、2026-12-02 のボードとくりたの言葉）
 //     ・置く操作は、いまの撮影（カメラの形）と同じ見た目。まん中の丸いボタンはシャッター（「撮影」）。押したあとに、保存するかをえらぶ
+//     ・撮影したら、すぐ調整の画面に入り、そこで保存する（2026-12-02 夜 くりた：「撮影したらすぐそのまま調整画面に入っていい。で、その後保存」。
+//       前は「この1枚を保存しますか？」の画面をはさんで「直す」で調整に入っていた。「直す」は分かりにくかった）
+//     ・「合わせ方・奥行き」の列は、カメラが映っている間も出す。合わせ方は、撮る前にえらべる（えらばなければ AI がえらぶ）。
+//       テーブルや人の向こうに回るのと、奥行きを動かすのは、撮ったあと（2026-12-02 夜 くりたがえらんだ：「撮る前からえらべる」）
 //     ・インカメ・外カメの切りかえボタンと、外から写真を入れるボタンを置く
 //     ・使い方は3つ：立つ（置く）・すわる（ごはん）・肩ごし（自撮り）。はじめの合わせ方は AI がえらぶ（ボードの案3）。下の「合わせ方」で変えられる
 //     ・AI がえらんだ知らせは、写真にかぶらない所（下の列の上）に小さく出す
 //     ・推しの奥行き（前後）は、下の列の「奥行き」で動かす（ボードの案A）。はじめは自動
 //     ・推しの色は明るいまま（K-26）、大きさは指で自由（K-27）、白いふちなし（K-21）
 //   画面のようす（phase）
-//     live  ：カメラが映っている。推しは写真の前に置くだけ（奥行きは、撮ってから当てる）
-//     edit  ：止まった1枚（入れた写真・「直す」をえらんだ1枚）の上で、合わせ方や奥行きを直す
-//     review：撮れた1枚を見て、保存する・直す・撮りなおす をえらぶ
+//     live  ：カメラが映っている。推しは写真の前に置くだけ（奥行きは、撮ってから当てる）。合わせ方は、先にえらんでおける
+//     edit  ：調整。止まった1枚（撮った1枚・入れた写真）の上で、合わせ方や奥行きを合わせて、「保存する」
 //     nocam ：カメラがひらけなかった。写真を入れるか、スマホのカメラアプリで撮る
 //   ためる（2026-12-02。K-13・K-14・K-16）：「保存する」で、その場でカメラで撮った1枚を、アプリの中（js/shots.js。IndexedDB）にためて、旅の記録に出す。
 //     いっしょに、推しを置く前の写真と、置き方（位置・大きさ・角度・ポーズ・表情・奥行き）・この1枚の見た目もためる（あとで置き直せるように）。スマホへも、これまでどおり出す
@@ -26,7 +29,7 @@
 //   写真は、スマホの外に送らない。奥行きの AI は js/depth.js（使うときだけ読みこむ）
 import { loadPartsFull, fixLook, compose, drawLook, bigPoses, facesOf } from './chara2.js';
 import { settings, defaultLook } from './store.js';
-import { icon, toast, esc, fmtDate, fmtTime } from './ui.js';
+import { icon, toast, esc } from './ui.js';
 import { openDress } from './dress.js';
 import { estimateDepth, loadDepth, fitDepth, cutFront, frontCenterX, farEdgeY, personCenterX, depthSizeMB, depthCached } from './depth.js';
 import { addShot, updateShot, whereNow, tagOf, toPhone, shotName, photoDate } from './shots.js';
@@ -57,7 +60,7 @@ function css() {
 .viewer.jissha .jz-ask{z-index:10;background:rgba(20,19,41,.78)}
 .viewer.jissha .jz-msg b,.viewer.jissha .jz-ask b{font:900 20px var(--sans)}
 .viewer.jissha .jz-msg p,.viewer.jissha .jz-ask p{margin:0;max-width:21em;font:500 13px/1.7 var(--sans);opacity:.9}
-.viewer.jissha .jz-msg button,.viewer.jissha .jz-ask button,.viewer.jissha .jz-review button{min-height:50px;padding:0 22px;border:0;border-radius:16px;font:900 15px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.viewer.jissha .jz-msg button,.viewer.jissha .jz-ask button{min-height:50px;padding:0 22px;border:0;border-radius:16px;font:900 15px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .viewer.jissha .go{background:#FFFDF8;color:#2B2A4C}
 .viewer.jissha .sub{background:rgba(255,253,248,.16);color:#FFFDF8;box-shadow:0 0 0 1px rgba(255,253,248,.35);font-weight:700}
 .viewer.jissha .cam .jz-line{min-height:18px;margin:-6px 16px -2px;text-align:center;font:700 12px/1.5 var(--sans);color:rgba(255,253,248,.9)}
@@ -76,13 +79,9 @@ function css() {
 .viewer.jissha .cam .jz-depth div{display:flex;justify-content:space-between;align-items:center;font:700 12px var(--sans);color:rgba(255,253,248,.85)}
 .viewer.jissha .cam .jz-depth button[disabled]{opacity:.45}
 .viewer.jissha .cam.wait .strip,.viewer.jissha .cam.wait .modes,.viewer.jissha .cam.wait .cbar{opacity:.4;pointer-events:none}
-.viewer.jissha .jz-review{position:absolute;left:50%;bottom:0;z-index:7;width:min(100vw,calc(100dvh * .5625));transform:translateX(-50%);padding:54px 16px calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-direction:column;align-items:center;gap:12px;
-  background:linear-gradient(rgba(20,19,41,0),rgba(20,19,41,.72) 60px,rgba(20,19,41,.8));color:#FFFDF8;font-family:var(--sans);text-align:center}
-.viewer.jissha .jz-review b{font:900 17px var(--sans)}
-.viewer.jissha .jz-review p{margin:0;font:700 12px/1.6 var(--sans);opacity:.85}
-.viewer.jissha .jz-review small{margin-top:-6px;max-width:24em;font:700 11.5px/1.5 var(--sans);opacity:.82;text-wrap:balance}
-.viewer.jissha .jz-review div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.viewer.jissha .jz-review .go{min-width:132px}
+.viewer.jissha .cam .cbar.edit{align-items:center;gap:18px}
+.viewer.jissha .cam .jz-save{min-height:56px;min-width:150px;padding:0 24px;border-radius:999px;background:#FFFDF8;color:#2B2A4C;text-shadow:none;font:900 16px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 0 0 3px rgba(255,253,248,.3)}
+.viewer.jissha .cam .jz-save:active{transform:scale(.96)}
 `;
   document.head.append(s);
 }
@@ -130,27 +129,22 @@ export function openJissha({ onClose } = {}) {
       <div class="modes" role="group" aria-label="えらぶもの"></div>
       <div class="cbar"></div>
     </div>
-    <div class="jz-review" hidden>
-      <p></p>
-      <b>この1枚を保存しますか？</b>
-      <small></small>
-      <div><button class="sub" data-a="redo">撮りなおす</button><button class="sub" data-a="fix">直す</button><button class="go" data-a="keep">${icon('down', 20)}保存する</button></div>
-    </div>
     <div class="cflash"></div>
     <video playsinline muted hidden></video>
     <input type="file" accept="image/*" hidden data-in="pick"><input type="file" accept="image/*" capture="environment" hidden data-in="shootapp">`;
   document.body.append(root);
   const $ = q => root.querySelector(q);
-  const frame = $('.frame'), stage = $('.stage'), cv = $('.stage canvas'), g = cv.getContext('2d'), cam = $('.cam'), strip = $('.strip'), modes = $('.modes'), cbar = $('.cbar'), msg = $('.jz-msg'), ask = $('.jz-ask'), review = $('.jz-review'), lineEl = $('.jz-line'), video = $('video');
+  const frame = $('.frame'), stage = $('.stage'), cv = $('.stage canvas'), g = cv.getContext('2d'), cam = $('.cam'), strip = $('.strip'), modes = $('.modes'), cbar = $('.cbar'), msg = $('.jz-msg'), ask = $('.jz-ask'), lineEl = $('.jz-line'), video = $('video');
   const photo = document.createElement('canvas'), pg = photo.getContext('2d', { willReadFrequently: true });   // いまの写真（カメラが映っている間は、毎コマ書きかえる）
   const layer = document.createElement('canvas'), lg = layer.getContext('2d'), mc = document.createElement('canvas'), mg = mc.getContext('2d');
 
-  let alive = true, P = null, cur = null, mask = null, d = null, depthErr = false, busy = false, mode = 'pose', lineT = 0, drawQ = false;
+  let alive = true, P = null, cur = null, mask = null, d = null, depthErr = false, busy = false, mode = 'fit', lineT = 0, drawQ = false;
+  let pre = null, by = 'ai';   // pre：撮る前にえらんだ合わせ方（えらんでいなければ null＝AI がえらぶ）。by：いまの合わせ方を決めたのは（'ai'＝AI、'pre'＝撮る前にえらんだ、'hand'＝調整でえらんだ）
   let phase = '', stream = null, facing = 'environment', liveId = 0, hasPhoto = false, fromLive = false, via = '', photoAt = null, bgT = 0;   // via：止まった1枚の入れ方（'pick'＝写真を入れる、'app'＝カメラアプリで撮る）。photoAt：その写真に入っていた撮影の日時（あれば、旅の記録に入れる）
   // st：推しの置き方。x・y＝絵のまん中（写真の中の割合）、size＝絵の高さ（写真の高さの割合）、r＝かたむき（ラジアン）、c＝奥行き（0〜1。1が手前）、auto＝奥行きを自動で合わせるか、moved＝指で動かしたか
   const st = { x: 0.5, y: 0.5, size: 0.6, r: 0, pose15: settings.homePose || '', face: settings.homeFace || '', tilt: 0, fit: 'stand', c: 1, auto: true, moved: false };
   const partsP = loadPartsFull().then(p => { P = p; return p; });   // キャラは、ひらいたらすぐ読みはじめる
-  partsP.then(() => { if (alive && hasPhoto) { if (!st.moved) place('stand'); fillStrip(); redraw(); } }).catch(() => { if (alive) toast('キャラを読みこめませんでした'); });
+  partsP.then(() => { if (alive && hasPhoto) { if (!st.moved) place(pre || 'stand'); fillStrip(); redraw(); } }).catch(() => { if (alive) toast('キャラを読みこめませんでした'); });
   depthCached().then(ok => { if (ok && alive) loadDepth().catch(() => {}); });   // AI がもうスマホにあれば、裏で用意しておく（撮ってすぐ当てられるように）
   // 札（K-14）：位置を取るのは、ひらいたときの1回だけ。名所の中か・空を調べておく。取れなければ、名所の外としてあつかう
   //   where：分かったこと（まだ・取れなかったときは null）。waitTag：分かる前にためた1枚（分かったら、札を足す）
@@ -226,17 +220,22 @@ export function openJissha({ onClose } = {}) {
   // ---- 画面のようすを切りかえる ----
   function show(p) {
     phase = p; root.classList.remove('camhide');
-    msg.hidden = p !== 'nocam'; review.hidden = p !== 'review'; cam.hidden = !(p === 'live' || p === 'edit'); cv.hidden = !hasPhoto || p === 'nocam';
+    msg.hidden = p !== 'nocam'; cam.hidden = !(p === 'live' || p === 'edit'); cv.hidden = !hasPhoto || p === 'nocam';
     if (p === 'live' || p === 'edit') {
-      const list = p === 'live' ? MODES.filter(m => m[0] !== 'fit' && m[0] !== 'depth') : MODES;   // 合わせ方と奥行きは、撮ってから（止まった1枚で）
-      if (!list.some(m => m[0] === mode)) mode = p === 'edit' ? 'fit' : 'pose';
-      modes.innerHTML = list.map(([k, n]) => `<button data-mode="${k}" aria-pressed="false">${n}</button>`).join('') + '<button data-a="dress">着替え</button>';
-      cbar.innerHTML = (p === 'live' ? sb('pick', icon('photo', 21), '写真を入れる') : sb('live', icon('camera', 21), 'カメラへ'))
-        + `<button class="shut" data-a="shot" aria-label="撮影する"><span>撮影</span></button>`
-        + (p === 'live' ? sb('flip', IC_FLIP, '切りかえ') : sb('center', icon('undo', 21), '位置を戻す'));
+      // 列は、どちらの画面でも同じ6つ（合わせ方・奥行き・ポーズ・表情・かしげ・着替え）
+      modes.innerHTML = MODES.map(([k, n]) => `<button data-mode="${k}" aria-pressed="false">${n}</button>`).join('') + '<button data-a="dress">着替え</button>';
+      // 下のボタン。カメラが映っている間：まん中は丸いシャッター（撮影）。調整：まん中は「保存する」（丸いシャッターの形にしない）
+      cbar.classList.toggle('edit', p === 'edit');
+      cbar.innerHTML = p === 'live'
+        ? sb('pick', icon('photo', 21), '写真を入れる') + `<button class="shut" data-a="shot" aria-label="撮影する"><span>撮影</span></button>` + sb('flip', IC_FLIP, '切りかえ')
+        : sb(fromLive ? 'redo' : 'live', icon('camera', 21), fromLive ? '撮りなおす' : 'カメラへ') + `<button class="jz-save" data-a="keep">${icon('down', 20)}保存する</button>` + sb('center', icon('undo', 21), '位置を戻す');
       fillStrip();
     }
   }
+  // 合わせ方の名前と、下の列の上に出す知らせ
+  const fitName = f => FITS.find(x => x[0] === f)[1];
+  const why = () => by === 'pre' ? `えらんだ「${fitName(st.fit)}」で置きました` : by === 'ai' ? WHY[st.fit] : '';
+  const preHint = () => pre ? `撮ると、「${fitName(pre)}」で置きます` : '合わせ方は、えらばなければ、撮ったときに AI がえらびます';
 
   // ---- カメラ（画面にそのまま映す） ----
   function stopCam() { liveId++; if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } video.srcObject = null; }
@@ -248,8 +247,9 @@ export function openJissha({ onClose } = {}) {
     if (!alive) { stream.getTracks().forEach(t => t.stop()); return; }
     video.srcObject = stream; try { await video.play(); } catch (e) {}
     if (!alive || !stream) return;
-    st.auto = true; st.c = 1; if (!st.moved && P) place('stand');
-    show('live'); const id = ++liveId; raf(() => tick(id));
+    st.auto = true; st.c = 1; if (!st.moved && P) place(pre || 'stand');
+    if (mode === 'depth') mode = 'fit';   // 奥行きは、撮ったあとの物なので、カメラにもどったら「合わせ方」を出す
+    show('live'); if (mode === 'fit') say(preHint()); const id = ++liveId; raf(() => tick(id));
   }
   function tick(id) {   // カメラの絵を、毎コマ写真にうつして、推しを重ねる。インカメは、鏡のように左右を返す（見たままが撮れるように）
     if (!alive || phase !== 'live' || id !== liveId) return;
@@ -258,7 +258,7 @@ export function openJissha({ onClose } = {}) {
       const k = Math.min(1, WORK / Math.max(vw, vh)), w = Math.round(vw * k), h = Math.round(vh * k), first = !hasPhoto || photo.width !== w || photo.height !== h;
       sizeTo(w, h);
       if (facing === 'user') { pg.setTransform(-1, 0, 0, 1, w, 0); pg.drawImage(video, 0, 0, w, h); pg.setTransform(1, 0, 0, 1, 0, 0); } else pg.drawImage(video, 0, 0, w, h);
-      if (first) { hasPhoto = true; cv.hidden = false; if (P && !st.moved) place('stand'); }
+      if (first) { hasPhoto = true; cv.hidden = false; if (P && !st.moved) place(pre || 'stand'); }
       const now = performance.now(); if (now - bgT > 1500) { bgT = now; blurBg(); }
       draw();
     }
@@ -275,14 +275,16 @@ export function openJissha({ onClose } = {}) {
     if (!P || !cv.width) return;
     const { b } = chara(), W = cv.width, H = cv.height, tall = H >= W;
     st.r = 0;
-    if (fit === 'kata' && d) {
-      st.size = 1.25; const fx = frontCenterX(d, fitDepth('kata', d, null));
-      st.x = fx < 0.5 ? Math.min(0.88, fx + 0.35) : Math.max(0.12, fx - 0.35);
+    // 奥行きがまだないとき（カメラが映っている間に、先にえらんだとき・AI を使わないとき）は、だいたいの場所に置く。撮ったあとに、奥行きで合わせなおす
+    if (fit === 'kata') {
+      st.size = 1.25;
+      if (d) { const fx = frontCenterX(d, fitDepth('kata', d, null)); st.x = fx < 0.5 ? Math.min(0.88, fx + 0.35) : Math.max(0.12, fx - 0.35); }
+      else st.x = 0.74;                                           // まだ分からない：右がわに
       st.y = 0.09 + st.size / 2 - b.y0 * st.size;                 // 頭のてっぺんを、上から 9% の所に
-    } else if (fit === 'sit' && d) {
-      st.size = tall ? 0.7 : 1.0; const px = personCenterX(d);     // 向かいに人がいたら、そのとなりに
+    } else if (fit === 'sit') {
+      st.size = tall ? 0.7 : 1.0; const px = d ? personCenterX(d) : null;     // 向かいに人がいたら、そのとなりに
       st.x = px == null ? 0.5 : px < 0.5 ? Math.min(0.85, px + 0.33) : Math.max(0.15, px - 0.33);
-      const ey = farEdgeY(d, st.x), waist = b.y0 + (b.y1 - b.y0) * 0.48;   // こしの高さ（絵の中の割合）
+      const ey = d ? farEdgeY(d, st.x) : 0.55, waist = b.y0 + (b.y1 - b.y0) * 0.48;   // こしの高さ（絵の中の割合）。まだ分からないときは、テーブルのふちを、写真のまん中より少し下とみる
       st.y = ey != null ? ey - (waist - 0.5) * st.size : 0.06 + st.size / 2 - b.y0 * st.size;
     } else {
       st.size = tall ? 0.55 : 0.75; st.x = 0.5; st.y = 0.93 - (b.y1 - 0.5) * st.size;   // 足を、下から 7% の所に
@@ -299,37 +301,30 @@ export function openJissha({ onClose } = {}) {
     if (yes) { try { localStorage.setItem(AI_OK, '1'); } catch (e) {} }
     return yes;
   }
-  // 止まった1枚の奥行きを当てて、合わせ方をえらぶ。keep：推しの置き場所は変えない（カメラで自分で置いたとき）
-  async function analyze(keep) {
-    d = null; depthErr = false; st.auto = true; st.c = 1;
+  // 止まった1枚の奥行きを当てて、合わせ方をえらぶ。keep：推しの置き場所は変えない（カメラで自分で置いたとき）。pick：撮る前にえらんであった合わせ方（あれば、AI のえらびより先）
+  async function analyze(keep, pick) {
+    d = null; depthErr = false; st.auto = true; st.c = 1; by = pick ? 'pre' : 'ai'; if (pick) st.fit = pick;
     cam.classList.add('wait');
     try {
       await partsP; if (!alive) return;
       if (!(await askAI())) { depthErr = true; return; }
       d = await estimateDepth(photo, p => { if (alive) progress(p.text, p.frac); });
       if (!alive) return;
-      st.fit = d.fit; if (!keep) place(st.fit); applyFit();
+      st.fit = pick || d.fit; if (!keep) place(st.fit); applyFit();
     } catch (e) { console.warn('[jissha] 奥行きが使えません', e); d = null; depthErr = true; if (alive) toast('奥行きの AI が使えませんでした。かくさずに置きます', 4200); }
     finally { cam.classList.remove('wait'); progress(''); }
   }
 
-  // ---- 撮影：シャッター。カメラの1枚を止めて奥行きを当てる → 撮れた1枚を見せる ----
+  // ---- 撮影：シャッター。カメラの1枚を止めて、すぐ調整の画面へ。奥行きを当てて、合わせ方を決める（保存は、調整の画面の「保存する」） ----
   async function shot() {
-    if (busy || !hasPhoto || !P) return; busy = true;
+    if (busy || !hasPhoto || phase !== 'live') return; busy = true;
     try {
       const fl = $('.cflash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); setTimeout(() => fl.classList.remove('on'), 400);
-      if (phase === 'live') {
-        stopCam(); fromLive = true; blurBg(); draw();          // いま映っている1枚で止める
-        cam.hidden = false; await analyze(st.moved); if (!alive) return;
-        draw();
-      } else draw();
-      review.querySelector('p').textContent = d && fromLive ? WHY[st.fit] + '。ちがうときは「直す」で変えられます' : '';
-      review.querySelector('[data-a="redo"]').textContent = fromLive ? '撮りなおす' : 'カメラへ';
-      const pl = where?.placeId && placeById(where.placeId);   // 名所の中で撮ったとき
-      review.querySelector('small').textContent = fromLive ? `保存すると、旅の記録にも入ります${pl ? `（「${pl.name}」の札つき）` : ''}`
-        : photoAt ? `保存すると、旅の記録にも入ります（写真の日付 ${fmtDate(photoAt)} ${fmtTime(photoAt)}）`
-        : 'この写真には撮った日付が入っていないので、スマホに保存だけ。旅の記録には入りません';
-      show('review');
+      stopCam(); fromLive = true; blurBg(); draw();          // いま映っている1枚で止める
+      mode = 'fit'; show('edit');                              // 奥行きを当てている間は、下の列がうすくなって待つ
+      await analyze(st.moved, pre); if (!alive) return;       // キャラの絵がまだ読みこみ中でも、ここで待つ
+      say(d ? why() : '');
+      fillStrip(); draw();
     } finally { busy = false; }
   }
   // ---- 外から写真を入れる（編集） ----
@@ -346,7 +341,7 @@ export function openJissha({ onClose } = {}) {
       await partsP; if (!alive) return;
       place('stand'); mode = 'fit'; show('edit'); draw();
       await analyze(false); if (!alive) return;
-      if (d) say(WHY[st.fit]);
+      if (d) say(why());
       fillStrip(); draw();
     } catch (e) { toast(e.message || '写真を開けませんでした'); if (!hasPhoto) show('nocam'); }
     finally { busy = false; }
@@ -358,6 +353,8 @@ export function openJissha({ onClose } = {}) {
     modes.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
     strip.setAttribute('aria-label', MODES.find(m => m[0] === mode)[1]); strip.classList.toggle('mid', mode === 'fit');
     if (!P) { strip.innerHTML = '<span class="jz-note">読みこみ中…</span>'; return; }
+    if (phase === 'live' && mode === 'fit') { strip.innerHTML = FITS.map(([v, n, s]) => opt('fit', v, n, s, 'fit')).join(''); marks(); return; }   // カメラが映っている間：先にえらんでおける（もう一度押すと、えらびを外す）
+    if (phase === 'live' && mode === 'depth') { strip.innerHTML = '<span class="jz-note">奥行きは、撮ったあとに動かせます</span>'; return; }
     if ((mode === 'fit' || mode === 'depth') && !d) { strip.innerHTML = `<span class="jz-note">${depthErr ? '奥行きの AI を使っていません<button data-a="ai">奥行きの AI を使う</button>' : '奥行きを当てています…'}</span>`; return; }
     const base = look();
     if (mode === 'fit') strip.innerHTML = FITS.map(([v, n, s]) => opt('fit', v, n, s, 'fit')).join('');
@@ -374,7 +371,7 @@ export function openJissha({ onClose } = {}) {
   }
   function marks() {   // えらんでいるものに印
     const on = (sel, f) => strip.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(f(b.dataset))));
-    on('[data-fit]', q => q.fit === st.fit); on('[data-pose15]', q => q.pose15 === (st.pose15 || '')); on('[data-face]', q => q.face === (st.face || '')); on('[data-tilt]', q => +q.tilt === (+st.tilt || 0));
+    on('[data-fit]', q => q.fit === (phase === 'live' ? pre : st.fit)); on('[data-pose15]', q => q.pose15 === (st.pose15 || '')); on('[data-face]', q => q.face === (st.face || '')); on('[data-tilt]', q => +q.tilt === (+st.tilt || 0));
   }
   function syncDepth() {   // 奥行きのスライダーを、いまの数字に合わせる（左＝手前、右＝奥）
     const r = strip.querySelector('.jz-depth input'); if (!r) return;
@@ -439,28 +436,29 @@ export function openJissha({ onClose } = {}) {
     else if (q.a === 'retry' || q.a === 'live' || q.a === 'redo') startCam();
     else if (q.a === 'flip') { facing = facing === 'user' ? 'environment' : 'user'; startCam(); }
     else if (q.a === 'shot') shot().catch(err => { console.warn(err); toast('撮れませんでした'); });
-    else if (q.a === 'fix') { mode = 'fit'; show('edit'); if (d) say(WHY[st.fit]); redraw(); }
     else if (q.a === 'keep') {
-      if (busy) return; busy = true;
+      if (busy || phase !== 'edit') return; busy = true;
       save().then(r => {
         busy = false; if (!r || !alive) return;
         const rec = fromLive || !!photoAt;   // 旅の記録に入れる1枚か
         if (!r.phone && !r.kept) { if (rec) toast('アプリの中に残せませんでした。もう一度「保存する」を押すと、スマホに保存できます', 4200); return; }   // スマホへ出すのをやめて、アプリにも入っていない：この1枚のまま
+        const pl = r.kept?.placeId && placeById(r.kept.placeId), fuda = pl ? `（「${pl.name}」の札つき）` : '';   // 名所の中で撮った1枚
         toast(!rec ? 'スマホに保存しました（写真に日付がないので、旅の記録には入りません）'
           : !r.kept ? 'スマホに保存しました（アプリの中には残せませんでした）'
-          : r.phone ? '保存しました。旅の記録にも入れました' : '旅の記録に入れました（スマホへの保存はやめました）', 3600);
+          : r.phone ? `保存しました。旅の記録にも入れました${fuda}` : `旅の記録に入れました${fuda}（スマホへの保存はやめました）`, 3600);
         startCam();
       }).catch(e => { busy = false; console.warn(e); toast('保存できませんでした'); });
     }
     else if (q.a === 'center') { place(st.fit); st.moved = false; st.auto = true; applyFit(); redraw(); }
     else if (q.a === 'auto') { st.auto = true; applyFit(); redraw(); }
-    else if (q.a === 'ai') { if (busy) return; busy = true; try { localStorage.removeItem(AI_OK); } catch (err) {} analyze(false).then(() => { busy = false; if (alive) { if (d) say(WHY[st.fit]); fillStrip(); redraw(); } }); }
+    else if (q.a === 'ai') { if (busy) return; busy = true; try { localStorage.removeItem(AI_OK); } catch (err) {} analyze(false, fromLive ? pre : null).then(() => { busy = false; if (alive) { if (d) say(why()); fillStrip(); redraw(); } }); }
     else if (q.a === 'dress') {   // この1枚だけのお着替え
       openDress({ look: cur && Object.keys(cur).length ? cur : defaultLook(), home: defaultLook(), title: 'お着替え', note: 'この1枚だけの見た目です',
         onSave: L => { cur = L; if (st.pose15 && !bigPoses(P, look()).some(([v]) => v === st.pose15)) st.pose15 = ''; fillStrip(); applyFit(); redraw(); } });
     }
-    else if (q.mode) { mode = q.mode; fillStrip(); }
-    else if (q.fit !== undefined) { st.fit = q.fit; st.auto = true; st.moved = false; place(st.fit); applyFit(); marks(); redraw(); }
+    else if (q.mode) { mode = q.mode; fillStrip(); if (phase === 'live' && mode === 'fit') say(preHint()); }
+    else if (q.fit !== undefined && phase === 'live') { pre = pre === q.fit ? null : q.fit; st.moved = false; place(pre || 'stand'); marks(); say(preHint()); }   // 撮る前にえらぶ（同じ物をもう一度押すと、AI にまかせる）
+    else if (q.fit !== undefined) { st.fit = q.fit; by = 'hand'; st.auto = true; st.moved = false; place(st.fit); applyFit(); marks(); say(''); redraw(); }
     else if (q.pose15 !== undefined) { st.pose15 = q.pose15; marks(); applyFit(); redraw(); }
     else if (q.face !== undefined) { st.face = q.face; marks(); redraw(); }
     else if (q.tilt !== undefined) { st.tilt = +q.tilt; marks(); redraw(); }
