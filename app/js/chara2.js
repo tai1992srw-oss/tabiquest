@@ -82,10 +82,12 @@ let parts = null;
 // まとめファイル（packs/p_….bin。フォルダごとの png のつなぎ合わせ）から1まい取り出す（2026-12-03 アプリで読みこみが遅い：1まいずつ読むと、保存からでも1まい 0.3秒以上）
 //   index に入っていない絵（手もとの開発中など）は、いままでどおり1まいずつ読む
 const PACKS = new Map();
-const packBuf = name => PACKS.get(name) || (PACKS.set(name, fetch('packs/' + name).then(r => { if (!r.ok) throw new Error(name); return r.blob(); }).catch(e => { PACKS.delete(name); throw e; })), PACKS.get(name));
-function packImage(idx, src) {
-  const e = idx && idx[src]; if (!e) return image(src);
-  return packBuf(e[0]).then(b => new Promise((ok, ng) => { const u = URL.createObjectURL(b.slice(e[1], e[1] + e[2], 'image/png')), i = new Image(); i.onload = () => ok(i); i.onerror = () => { URL.revokeObjectURL(u); ng(new Error(src)); }; i.src = u; })).catch(() => image(src));   // 切りわけはコピーしない（blob.slice）。URL は消さない（あとで絵を描きなおすことがあるため）
+const packOf = name => PACKS.get(name) || (PACKS.set(name, fetch('packs/' + name).then(r => { if (!r.ok) throw new Error(name); return r.blob(); }).then(async b => {   // 'TQP1' ＋ 目次の長さ ＋ 目次 ＋ png
+  const h = new DataView(await b.slice(0, 8).arrayBuffer()); if (h.getUint32(0) !== 0x54515031) throw new Error(name); const n = h.getUint32(4, true), list = JSON.parse(await b.slice(8, 8 + n).text()), map = {}; let off = 8 + n;
+  for (const [f, len] of list) { map[f] = [off, len]; off += len; } return { b, map }; }).catch(e => { PACKS.delete(name); throw e; })), PACKS.get(name));
+function packImage(dirs, src) {
+  const i = src.lastIndexOf('/'), name = dirs && dirs[src.slice(0, i)], f = src.slice(i + 1).replace(/\.png$/, ''); if (!name) return image(src);
+  return packOf(name).then(({ b, map }) => { const e = map[f]; if (!e) return image(src); return new Promise((ok, ng) => { const u = URL.createObjectURL(b.slice(e[0], e[0] + e[1], 'image/png')), im = new Image(); im.onload = () => ok(im); im.onerror = () => { URL.revokeObjectURL(u); ng(new Error(src)); }; im.src = u; }); }).catch(() => image(src));   // 切りわけはコピーしない（blob.slice）。URL は消さない（あとで絵を描きなおすことがあるため）
 }
 const image = (src, retry = 1) => new Promise((ok, ng) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => retry > 0 ? setTimeout(() => image(src, retry - 1).then(ok, ng), 400) : ng(new Error(src)); i.src = src; });   // 読みそこねたら1回だけ読みなおす（2026-12-02：いちどに何百まいも読むと、たまに1まい落ちて、うでが欠けたままになった）
 // 2026-11-27 くりた：前の版のキャラ（256×384 の部品で組むキャラ1〜4）は外して、b版（1.5倍のキャラ1b・キャラ0）だけにする。
@@ -947,9 +949,11 @@ async function loadBig() {
       for (const a of ['down', 'up', 'front', 'banzai']) { names.add(`sotai/arm_${a}_${s}_upper`); names.add(`sotai/arm_${a}_${s}_fore`); }
       for (const h of D2_HANDS.up) names.add(`sotai/hand_up_${s}_${h}`); names.add(`sotai/hand_front_${s}_gu`); names.add('sotai/hand_front_RL_coffee'); names.add(`sotai/hand_banzai_${s}_open`); }
     // JSON はいっせいに読みはじめる（2026-12-02 アンドロイド版：1つずつ読んで13秒かかっていた）
-    const pre = new Map(), fj = u => { if (!pre.has(u)) pre.set(u, fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)); return pre.get(u); };
+    // 設定（manifest・wear.json・カタログ）は、まとめ（packs/j_….json）があれば、そこから1回で読む（2026-12-03 アプリで40こ近くを1つずつ読むと遅い）
+    const IX = fetch('packs/index.json').then(r => r.ok ? r.json() : null).catch(() => null), JB = IX.then(ix => ix?.json ? fetch('packs/' + ix.json).then(r => r.ok ? r.json() : null).catch(() => null) : null);
+    const pre = new Map(), fj = u => { if (!pre.has(u)) pre.set(u, JB.then(J => (J && J[u] !== undefined ? J[u] : fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)))); return pre.get(u); };
     for (const G0 of Object.values(D2C)) { if (G0.manifest) fj(`assets/sotai2/d2/${G0.dir}/manifest.json`); for (const f of G0.outfits || []) fj(`assets/sotai2/d2/${G0.dir}/${f}/wear.json`); }
-    fj('assets/sotai2/d2/hair/catalog.json'); fj('assets/sotai2/d2/acc/catalog.json'); fj('packs/index.json');
+    fj('assets/sotai2/d2/hair/catalog.json'); fj('assets/sotai2/d2/acc/catalog.json');
     for (const [id, G0] of Object.entries(D2C)) {
       const G = { ...G0 };
       if (G.manifest) {   // 1-1 など：manifest.json（表情・ほお・手のずらし・服の z）
@@ -992,7 +996,7 @@ async function loadBig() {
     for (const a of ACat?.items || []) { if (!D2_SLOT[a.slot]) continue; const f = `acc/${a.id}/${a.file || 'acc_' + a.slot}`; accs.push({ ...a, path: f }); names.add(f); }
     // 絵は、いるときに読む（2026-12-02 アンドロイド版で、ホームのキャラが出るまで30秒かかった：14人・髪型97こ・服・小物を、ぜんぶ読み終えてから出していた）。
     //   D2._load(keys)：絵を読んで D2[key] に入れ、そのあとの手当て（頭のずらし・服を着た体・まばたきの帯）をする。同じ絵を2回読まない・2回ずらさない
-    const PI = (await fj('packs/index.json'))?.files || null;   // 絵のまとめファイル（公開のときに作る。手もとの開発サーバーにはない → 1まいずつ読む）
+    const PI = (await IX)?.dirs || null;   // 絵のまとめファイル（フォルダ → まとめの名前。公開のときに作る。手もとの開発サーバーにはない → 1まいずつ読む）
     D2 = { cfg, hairs, hairCats: HCat?.cats || [], accs, _names: names, _loaded: new Set(), _ing: new Map(), _posted: new Set(), _packs: PI };
     { const D = D2, HEADRE = /^(hair_back|head_nokubi|hair_front|acc_AF|acc_AP|acc_AG|cheek_normal|cheek_shy|face_\w+)$/, done = k => !names.has(k) || D._loaded.has(k);
       const cutBody = cut => { const b = D['sotai/body']; if (!b) return null; const c = document.createElement('canvas'); c.width = b.width; c.height = b.height; const x = c.getContext('2d'); x.drawImage(b, 0, 0); if (cut) { x.globalCompositeOperation = 'destination-out'; x.drawImage(cut, 0, 0); } return c; };   // 服を着たときの体：両うでが立ち＝sotai_cut、バンザイ＝sotai_cut_banzai の所を消す
