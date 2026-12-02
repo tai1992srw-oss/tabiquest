@@ -40,9 +40,8 @@ import { placeById } from './places.js';
 
 const WORK = 1920;      // 写真の長い辺（K-13 の「小さく」の目安と同じ）
 const SOFT = 0.01;      // 手前の物のふちのやわらかさ
-// ためし（2026-12-02 夜）：奥のぼかしの操作を、どこに置くか。?blurui=in（「奥行き」の中に2本めのバー）・?blurui=tab（列に「ぼかし」を足す）。つけなければ、ぼかしは出さない（くりたがボードでえらぶまで）
-const BLUR_UI = new URLSearchParams(location.search).get('blurui');
-const MODES = [['fit', '合わせ方'], ['depth', '奥行き'], ...(BLUR_UI === 'tab' ? [['blur', 'ぼかし']] : []), ['pose', 'ポーズ'], ['face', '表情'], ['tilt', 'かしげ']];
+const MODES = [['fit', '合わせ方'], ['depth', '奥行き'], ['pose', 'ポーズ'], ['face', '表情'], ['tilt', 'かしげ']];
+// 奥のぼかしのバーは、「奥行き」の中の2本め（2026-12-02 夜 くりたがボードでえらんだ：案A。列に「ぼかし」を足す案B は、えらばれなかった）
 const BLUR_ROW = '<label class="jz-blur"><span>奥のぼかし</span><input type="range" data-blur min="0" max="100" step="1" aria-label="奥のぼかし（右ほど強い）"></label>';
 const line = (d, s = 30, w = 1.9) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const FITS = [   // 合わせ方の絵（線だけ）：立つ＝人と地面／すわる＝人とテーブル／肩ごし＝手前の人と、その後ろの人
@@ -309,7 +308,7 @@ export function openJissha({ onClose } = {}) {
     track = stream.getVideoTracks?.()[0] || null; focusModes = [];
     try { const fm = track?.getCapabilities?.().focusMode; if (Array.isArray(fm)) focusModes = fm.filter(m => m === 'single-shot' || m === 'continuous'); } catch (e) {}
     st.auto = true; st.c = 1; if (!st.moved && P) place(pre || 'stand');
-    if (mode === 'depth' || mode === 'blur') mode = 'fit';   // 奥行きとぼかしは、撮ったあとの物なので、カメラにもどったら「合わせ方」を出す
+    if (mode === 'depth') mode = 'fit';   // 奥行きとぼかしは、撮ったあとの物なので、カメラにもどったら「合わせ方」を出す
     show('live');
     if (focusModes.length && !toldFocus) { toldFocus = true; say('写真の上をたたくと、そこにピントが合います'); }   // はじめの1回だけ知らせる
     else if (mode === 'fit') say(preHint());
@@ -418,12 +417,11 @@ export function openJissha({ onClose } = {}) {
     strip.setAttribute('aria-label', MODES.find(m => m[0] === mode)[1]); strip.classList.toggle('mid', mode === 'fit');
     if (!P) { strip.innerHTML = '<span class="jz-note">読みこみ中…</span>'; return; }
     if (phase === 'live' && mode === 'fit') { strip.innerHTML = FITS.map(([v, n, s]) => opt('fit', v, n, s, 'fit')).join(''); marks(); return; }   // カメラが映っている間：先にえらんでおける（もう一度押すと、えらびを外す）
-    if (phase === 'live' && (mode === 'depth' || mode === 'blur')) { strip.innerHTML = `<span class="jz-note">${mode === 'blur' ? '奥のぼかし' : BLUR_UI === 'in' ? '奥行きと、奥のぼかし' : '奥行き'}は、撮ったあとに動かせます</span>`; return; }
-    if ((mode === 'fit' || mode === 'depth' || mode === 'blur') && !d) { strip.innerHTML = `<span class="jz-note">${depthErr ? '奥行きの AI を使っていません<button data-a="ai">奥行きの AI を使う</button>' : '奥行きを当てています…'}</span>`; return; }
+    if (phase === 'live' && mode === 'depth') { strip.innerHTML = '<span class="jz-note">奥行きと、奥のぼかしは、撮ったあとに動かせます</span>'; return; }
+    if ((mode === 'fit' || mode === 'depth') && !d) { strip.innerHTML = `<span class="jz-note">${depthErr ? '奥行きの AI を使っていません<button data-a="ai">奥行きの AI を使う</button>' : '奥行きを当てています…'}</span>`; return; }
     const base = look();
     if (mode === 'fit') strip.innerHTML = FITS.map(([v, n, s]) => opt('fit', v, n, s, 'fit')).join('');
-    else if (mode === 'depth') strip.innerHTML = `<div class="jz-depth"><input type="range" data-c min="0" max="1000" step="1" aria-label="推しの奥行き（左が手前、右が奥）"><div><span>← 手前</span><button data-a="auto">自動に戻す</button><span>奥 →</span></div>${BLUR_UI === 'in' ? BLUR_ROW : ''}</div>`;
-    else if (mode === 'blur') strip.innerHTML = `<div class="jz-depth"><input type="range" data-blur min="0" max="100" step="1" aria-label="奥のぼかし（右ほど強い）"><div><span>なし</span><span>推しより奥を、ぼかします</span><span>強い</span></div></div>`;
+    else if (mode === 'depth') strip.innerHTML = `<div class="jz-depth"><input type="range" data-c min="0" max="1000" step="1" aria-label="推しの奥行き（左が手前、右が奥）"><div><span>← 手前</span><button data-a="auto">自動に戻す</button><span>奥 →</span></div>${BLUR_ROW}</div>`;
     else if (mode === 'pose') {
       const list = bigPoses(P, base);
       strip.innerHTML = list.length ? list.map(([v, n]) => opt('pose15', v, n, '<canvas></canvas>', 'pose')).join('') : '<span class="jz-note">この服では、ポーズはまだえらべません</span>';
