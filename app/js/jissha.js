@@ -1,17 +1,20 @@
 // 実写で推しと撮る（R2）のはじめの形（2026-12-02）。
-//   ホームの「実写」→ カメラがそのまま画面に映る → 推しを置いて「撮影」→ 撮れた1枚を見て、保存するかをえらぶ。
+//   ホームの「実写」→ カメラがそのまま画面に映る → 推しを置いて「撮影」→ すぐ調整の画面（合わせ方・奥行きなど）→ そこで「保存する」。
 //   スマホのアルバムの写真を入れて、その上に推しを置くこともできる（編集）。
 //   決まっていること（design/ゲームの構成.md の K-12〜K-27、2026-12-02 のボードとくりたの言葉）
 //     ・置く操作は、いまの撮影（カメラの形）と同じ見た目。まん中の丸いボタンはシャッター（「撮影」）。押したあとに、保存するかをえらぶ
+//     ・撮影したら、すぐ調整の画面に入り、そこで保存する（2026-12-02 夜 くりた：「撮影したらすぐそのまま調整画面に入っていい。で、その後保存」。
+//       前は「この1枚を保存しますか？」の画面をはさんで「直す」で調整に入っていた。「直す」は分かりにくかった）
+//     ・「合わせ方・奥行き」の列は、カメラが映っている間も出す。合わせ方は、撮る前にえらべる（えらばなければ AI がえらぶ）。
+//       テーブルや人の向こうに回るのと、奥行きを動かすのは、撮ったあと（2026-12-02 夜 くりたがえらんだ：「撮る前からえらべる」）
 //     ・インカメ・外カメの切りかえボタンと、外から写真を入れるボタンを置く
 //     ・使い方は3つ：立つ（置く）・すわる（ごはん）・肩ごし（自撮り）。はじめの合わせ方は AI がえらぶ（ボードの案3）。下の「合わせ方」で変えられる
 //     ・AI がえらんだ知らせは、写真にかぶらない所（下の列の上）に小さく出す
 //     ・推しの奥行き（前後）は、下の列の「奥行き」で動かす（ボードの案A）。はじめは自動
 //     ・推しの色は明るいまま（K-26）、大きさは指で自由（K-27）、白いふちなし（K-21）
 //   画面のようす（phase）
-//     live  ：カメラが映っている。推しは写真の前に置くだけ（奥行きは、撮ってから当てる）
-//     edit  ：止まった1枚（入れた写真・「直す」をえらんだ1枚）の上で、合わせ方や奥行きを直す
-//     review：撮れた1枚を見て、保存する・直す・撮りなおす をえらぶ
+//     live  ：カメラが映っている。推しは写真の前に置くだけ（奥行きは、撮ってから当てる）。合わせ方は、先にえらんでおける
+//     edit  ：調整。止まった1枚（撮った1枚・入れた写真）の上で、合わせ方や奥行きを合わせて、「保存する」
 //     nocam ：カメラがひらけなかった。写真を入れるか、スマホのカメラアプリで撮る
 //   ためる（2026-12-02。K-13・K-14・K-16）：「保存する」で、その場でカメラで撮った1枚を、アプリの中（js/shots.js。IndexedDB）にためて、旅の記録に出す。
 //     いっしょに、推しを置く前の写真と、置き方（位置・大きさ・角度・ポーズ・表情・奥行き）・この1枚の見た目もためる（あとで置き直せるように）。スマホへも、これまでどおり出す
@@ -26,7 +29,7 @@
 //   写真は、スマホの外に送らない。奥行きの AI は js/depth.js（使うときだけ読みこむ）
 import { loadPartsFull, fixLook, compose, drawLook, bigPoses, facesOf } from './chara2.js';
 import { settings, defaultLook } from './store.js';
-import { icon, toast, esc, fmtDate, fmtTime } from './ui.js';
+import { icon, toast, esc } from './ui.js';
 import { openDress } from './dress.js';
 import { estimateDepth, loadDepth, fitDepth, cutFront, frontCenterX, farEdgeY, personCenterX, depthSizeMB, depthCached } from './depth.js';
 import { addShot, updateShot, whereNow, tagOf, toPhone, shotName, photoDate } from './shots.js';
@@ -57,7 +60,7 @@ function css() {
 .viewer.jissha .jz-ask{z-index:10;background:rgba(20,19,41,.78)}
 .viewer.jissha .jz-msg b,.viewer.jissha .jz-ask b{font:900 20px var(--sans)}
 .viewer.jissha .jz-msg p,.viewer.jissha .jz-ask p{margin:0;max-width:21em;font:500 13px/1.7 var(--sans);opacity:.9}
-.viewer.jissha .jz-msg button,.viewer.jissha .jz-ask button,.viewer.jissha .jz-review button{min-height:50px;padding:0 22px;border:0;border-radius:16px;font:900 15px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.viewer.jissha .jz-msg button,.viewer.jissha .jz-ask button{min-height:50px;padding:0 22px;border:0;border-radius:16px;font:900 15px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .viewer.jissha .go{background:#FFFDF8;color:#2B2A4C}
 .viewer.jissha .sub{background:rgba(255,253,248,.16);color:#FFFDF8;box-shadow:0 0 0 1px rgba(255,253,248,.35);font-weight:700}
 .viewer.jissha .cam .jz-line{min-height:18px;margin:-6px 16px -2px;text-align:center;font:700 12px/1.5 var(--sans);color:rgba(255,253,248,.9)}
@@ -76,13 +79,9 @@ function css() {
 .viewer.jissha .cam .jz-depth div{display:flex;justify-content:space-between;align-items:center;font:700 12px var(--sans);color:rgba(255,253,248,.85)}
 .viewer.jissha .cam .jz-depth button[disabled]{opacity:.45}
 .viewer.jissha .cam.wait .strip,.viewer.jissha .cam.wait .modes,.viewer.jissha .cam.wait .cbar{opacity:.4;pointer-events:none}
-.viewer.jissha .jz-review{position:absolute;left:50%;bottom:0;z-index:7;width:min(100vw,calc(100dvh * .5625));transform:translateX(-50%);padding:54px 16px calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-direction:column;align-items:center;gap:12px;
-  background:linear-gradient(rgba(20,19,41,0),rgba(20,19,41,.72) 60px,rgba(20,19,41,.8));color:#FFFDF8;font-family:var(--sans);text-align:center}
-.viewer.jissha .jz-review b{font:900 17px var(--sans)}
-.viewer.jissha .jz-review p{margin:0;font:700 12px/1.6 var(--sans);opacity:.85}
-.viewer.jissha .jz-review small{margin-top:-6px;max-width:24em;font:700 11.5px/1.5 var(--sans);opacity:.82;text-wrap:balance}
-.viewer.jissha .jz-review div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.viewer.jissha .jz-review .go{min-width:132px}
+.viewer.jissha .cam .cbar.edit{align-items:center;gap:18px}
+.viewer.jissha .cam .jz-save{min-height:56px;min-width:150px;padding:0 24px;border-radius:999px;background:#FFFDF8;color:#2B2A4C;text-shadow:none;font:900 16px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 0 0 3px rgba(255,253,248,.3)}
+.viewer.jissha .cam .jz-save:active{transform:scale(.96)}
 `;
   document.head.append(s);
 }
@@ -130,27 +129,22 @@ export function openJissha({ onClose } = {}) {
       <div class="modes" role="group" aria-label="えらぶもの"></div>
       <div class="cbar"></div>
     </div>
-    <div class="jz-review" hidden>
-      <p></p>
-      <b>この1枚を保存しますか？</b>
-      <small></small>
-      <div><button class="sub" data-a="redo">撮りなおす</button><button class="sub" data-a="fix">直す</button><button class="go" data-a="keep">${icon('down', 20)}保存する</button></div>
-    </div>
     <div class="cflash"></div>
     <video playsinline muted hidden></video>
     <input type="file" accept="image/*" hidden data-in="pick"><input type="file" accept="image/*" capture="environment" hidden data-in="shootapp">`;
   document.body.append(root);
   const $ = q => root.querySelector(q);
-  const frame = $('.frame'), stage = $('.stage'), cv = $('.stage canvas'), g = cv.getContext('2d'), cam = $('.cam'), strip = $('.strip'), modes = $('.modes'), cbar = $('.cbar'), msg = $('.jz-msg'), ask = $('.jz-ask'), review = $('.jz-review'), lineEl = $('.jz-line'), video = $('video');
+  const frame = $('.frame'), stage = $('.stage'), cv = $('.stage canvas'), g = cv.getContext('2d'), cam = $('.cam'), strip = $('.strip'), modes = $('.modes'), cbar = $('.cbar'), msg = $('.jz-msg'), ask = $('.jz-ask'), lineEl = $('.jz-line'), video = $('video');
   const photo = document.createElement('canvas'), pg = photo.getContext('2d', { willReadFrequently: true });   // いまの写真（カメラが映っている間は、毎コマ書きかえる）
   const layer = document.createElement('canvas'), lg = layer.getContext('2d'), mc = document.createElement('canvas'), mg = mc.getContext('2d');
 
-  let alive = true, P = null, cur = null, mask = null, d = null, depthErr = false, busy = false, mode = 'pose', lineT = 0, drawQ = false;
+  let alive = true, P = null, cur = null, mask = null, d = null, depthErr = false, busy = false, mode = 'fit', lineT = 0, drawQ = false;
+  let pre = null, by = 'ai';   // pre：撮る前にえらんだ合わせ方（えらんでいなければ null＝AI がえらぶ）。by：いまの合わせ方を決めたのは（'ai'＝AI、'pre'＝撮る前にえらんだ、'hand'＝調整でえらんだ）
   let phase = '', stream = null, facing = 'environment', liveId = 0, hasPhoto = false, fromLive = false, via = '', photoAt = null, bgT = 0;   // via：止まった1枚の入れ方（'pick'＝写真を入れる、'app'＝カメラアプリで撮る）。photoAt：その写真に入っていた撮影の日時（あれば、旅の記録に入れる）
   // st：推しの置き方。x・y＝絵のまん中（写真の中の割合）、size＝絵の高さ（写真の高さの割合）、r＝かたむき（ラジアン）、c＝奥行き（0〜1。1が手前）、auto＝奥行きを自動で合わせるか、moved＝指で動かしたか
   const st = { x: 0.5, y: 0.5, size: 0.6, r: 0, pose15: settings.homePose || '', face: settings.homeFace || '', tilt: 0, fit: 'stand', c: 1, auto: true, moved: false };
   const partsP = loadPartsFull().then(p => { P = p; return p; });   // キャラは、ひらいたらすぐ読みはじめる
-  partsP.then(() => { if (alive && hasPhoto) { if (!st.moved) place('stand'); fillStrip(); redraw(); } }).catch(() => { if (alive) toast('キャラを読みこめませんでした'); });
+  partsP.then(() => { if (alive && hasPhoto) { if (!st.moved) place(pre || 'stand'); fillStrip(); redraw(); } }).catch(() => { if (alive) toast('キャラを読みこめませんでした'); });
   depthCached().then(ok => { if (ok && alive) loadDepth().catch(() => {}); });   // AI がもうスマホにあれば、裏で用意しておく（撮ってすぐ当てられるように）
   // 札（K-14）：位置を取るのは、ひらいたときの1回だけ。名所の中か・空を調べておく。取れなければ、名所の外としてあつかう
   //   where：分かったこと（まだ・取れなかったときは null）。waitTag：分かる前にためた1枚（分かったら、札を足す）
