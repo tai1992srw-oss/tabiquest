@@ -1,0 +1,69 @@
+{
+ "id": "stajan_navy",
+ "name": "ネイビーと白のスタジャン（前を開けて羽織ったネイビーのウールと白いレザーそでのスタジャン・むねにくまのワッペン・中に白いパーカー・ブルーのデニムのストレートパンツ・白いハイカットスニーカー）",
+ "note": "1-1 の着せ替え服（アメカジの冬服のコンペ winter7 案 A）。しくみは 1-1 の制服・ウインドブレーカーと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはスタジャン＋中のパーカーの胴1つ（outer。inner なし。すそは外に出す）。くつは z5.9 でパンツ（z6）の下（すそがくつにかぶさる）。作り方：research/style/roster/wear_stajan_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "shoes": {
+   "file": "shoes",
+   "z": 5.9,
+   "name": "白いハイカットスニーカー",
+   "label": "白いハイカットスニーカー",
+   "genre": "sneaker",
+   "note": "パンツのすそがかぶさるように、パンツ（z6）の下にもぐらせた（−0.1）"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "ブルーのデニムのストレートパンツ",
+   "label": "デニムのストレートパンツ",
+   "genre": "pants"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "ネイビーと白のスタジャンと白いパーカー（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "ネイビーと白のスタジャン"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "白いレザーのそでとそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）。後ろはひじでおわり、わきの下から下の胴に重なる所は消してある"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。服（胴・そで）にかくれる所だけ"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（消す所 0）"
+ },
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "デニム（pants）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（こしの横から出る素体の白い下着とその線。くすみピンクTと同じしくみ。2 点）"
+ },
+ "label": "ネイビーと白のスタジャン",
+ "genre": "jacket",
+ "seasons": [
+  "秋",
+  "冬"
+ ]
+}
