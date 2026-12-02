@@ -1,6 +1,6 @@
 # タビクエ アンドロイド版（Capacitor 7）
 
-- 中身は公開サイトのデバッグ2版 https://tai1992srw-oss.github.io/tabiquest/?debug2 を読みこむ（capacitor.config.json の server.url。2026-12-02 くりた「デバッグ２版が最新」）。
+- 中身は公開サイト https://tai1992srw-oss.github.io/tabiquest/?app を読みこむ（capacitor.config.json の server.url）。?app ＝デバッグ2版の新しいキャラ・服を使い、デバッグの機能は出さない（app/js/chara2.js の DEBUG2。2026-12-02 くりた）。セーブは通常版。
   → main に公開すれば、アプリを入れ直さなくても反映される。一度開いた所は service worker で電波なしでも動く。
 - app/ のコードはさわらない。ここにあるのは「つつみ」だけ。
 - 位置情報：確かめるときに1回だけ取る（いまの geo.js のまま）。権限は AndroidManifest.xml に書いてある。後ろでは取らない。
