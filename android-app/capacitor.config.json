@@ -3,7 +3,7 @@
   "appName": "タビクエ",
   "webDir": "www",
   "server": {
-    "url": "https://tai1992srw-oss.github.io/tabiquest/",
+    "url": "https://tai1992srw-oss.github.io/tabiquest/?debug2",
     "cleartext": false
   },
   "android": {
