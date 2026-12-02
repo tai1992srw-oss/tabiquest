@@ -1,0 +1,59 @@
+{
+ "id": "onepiece_stripe_white",
+ "name": "白地に紺のストライプのシャツワンピース（白い丸い折りえり・前ボタン・同じ布のベルト・カフスつきのふくらんだ長そで・ひざ下丈のフレアスカート・紺のストラップぐつ）",
+ "note": "1-1 の着せ替え服（清楚なワンピースのコンペ dress3 案 H）。ワンピースは上下を分けない（くりた 2026-12-03）：えり〜すそ（ベルト・スカートもいっしょ）を1つの部品 outer にした。inner・ボトムスなし。しくみはワンピース B（wear_onepiece_shirt_blue）・D（wear_onepiece_sailor_navy）と同じ：素体のうで＋そでの布だけ（sotaiArms）。作り方：research/style/roster/wear_dress_h_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "紺のストラップぐつ（金色のバックル）",
+   "label": "紺のストラップぐつ",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "白地に紺のストライプのシャツワンピース（胴。えり〜すそ・ベルトまで1つの部品。ワンピースなので上下を分けない）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "ストライプのシャツワンピース",
+   "genre": "onepiece"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "ストライプのそでとカフスの布だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down は浴衣・コートと同じ 9.5（スカートの上に、立ちの素体の手を出す）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（ベルトの高さで胴のわきの外に出る素体のこしと、くつのすぐ外に出る素体の足 164点）"
+ },
+ "label": "ストライプのシャツワンピース",
+ "genre": "onepiece",
+ "seasons": [
+  "春",
+  "秋"
+ ]
+}
