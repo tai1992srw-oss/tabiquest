@@ -589,6 +589,25 @@ function d2Brow(D, G, im, hex) {
 // 目の種類（2026-12-02 たれ目。くりた「顔をつくるの方」）：manifest の eyes = [{ id, name, dir, faces }]、look.eyes。その種類の顔の絵があれば使い、なければいまの face_<表情>
 function d2FaceKey(D, G, L) { const E = L.eyes && (G.eyes || []).find(q => q.id === L.eyes && q.dir); return e => (E && D[`${G.dir}/${E.dir}/face_${e}`] ? `${G.dir}/${E.dir}/face_${e}` : `${G.dir}/face_${e}`); }
 export const eyesOf = (P, big) => { const G = P.big?.D2?.cfg?.[big]; return (G?.eyes || []).map(q => [q.id || '', q.name || q.id]); };
+// 顔のパーツの位置（look.fp15 = { by, ey, ew, ny, my }。2026-12-02 くりた「パーツの位置変更いれたい」）：顔の絵を、つながった点のかたまりごとに
+//   まゆ・目・鼻・口に分けて（かたまりのまん中の高さで分ける。左右は顔のまん中で分ける）、ずらすだけ（描き足さない）
+export const FACE15_VALS = [['by', 'まゆの高さ', -6, 6, 'マス。小さいほど上'], ['ey', '目の高さ', -6, 6, 'マス。小さいほど上'], ['ew', '目のはば', -4, 4, 'マス。大きいほど目がはなれる'], ['ny', '鼻の高さ', -4, 4, 'マス。小さいほど上'], ['my', '口の高さ', -6, 6, 'マス。小さいほど上']];
+export const faceAdj = L => { const a = L.fp15 || {}; return { by: a.by | 0, ey: a.ey | 0, ew: a.ew | 0, ny: a.ny | 0, my: a.my | 0 }; };
+const D2_FACE_BANDS = [141, 173, 179];   // まゆ｜目｜鼻｜口 の分かれ目（512×768 の行。1-1 の顔の絵：まゆ 125〜139・目 140〜172・鼻 174〜177・口 181〜）
+function d2FaceAdj(D, im, a) {
+  if (!im || (!a.by && !a.ey && !a.ew && !a.ny && !a.my)) return im;
+  const k = `fadj|${a.by}|${a.ey}|${a.ew}|${a.ny}|${a.my}|${d2Key(im)}`; if (D[k]) return D[k];
+  const c = d2Cv(im), W = c.width, H = c.height, S = new Uint32Array(c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data.buffer), lab = new Int32Array(W * H).fill(-1), out = new ImageData(W, H), O = new Uint32Array(out.data.buffer), cx = W / 2;
+  let n = 0; const st = [];
+  for (let i = 0; i < W * H; i++) { if (lab[i] >= 0 || (S[i] >>> 24) < 16) continue; const pts = []; lab[i] = n; st.push(i);
+    while (st.length) { const p = st.pop(); pts.push(p); const x = p % W, y = (p / W) | 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const q = Y * W + X; if (lab[q] < 0 && (S[q] >>> 24) >= 16) { lab[q] = n; st.push(q); } } }
+    let sy = 0, sx = 0; for (const p of pts) { sy += (p / W) | 0; sx += p % W; } const my = sy / pts.length, mx = sx / pts.length, side = mx < cx ? -1 : 1;
+    const [b0, b1, b2] = D2_FACE_BANDS, part = my < b0 ? 'b' : my < b1 ? 'e' : my < b2 ? 'n' : 'm';
+    const dx = part === 'e' ? side * a.ew : 0, dy = part === 'b' ? a.by + a.ey : part === 'e' ? a.ey : part === 'n' ? a.ny : a.my;   // まゆは目といっしょに動き、そこからさらに動かせる
+    for (const p of pts) { const X = p % W + dx, Y = ((p / W) | 0) + dy; if (X >= 0 && Y >= 0 && X < W && Y < H && !O[Y * W + X]) O[Y * W + X] = S[p]; }
+    n++; }
+  const t = document.createElement('canvas'); t.width = W; t.height = H; t.getContext('2d').putImageData(out, 0, 0); return D[k] = t;
+}
 function d2Blink(D, G, e, fk = x => `${G.dir}/face_${x}`) {   // いまの顔の目の帯だけを「目を閉じる」の顔に入れかえた絵（顔ごとに1回だけ作る）
   const k = fk(e) + '|blink'; if (D[k]) return D[k];
   const f = D[fk(e)], cl = D[fk('close')]; if (!f || !cl || e === 'close' || e === 'smile') return f || cl;   // もう目を閉じている顔（目をとじる・にっこり）はそのまま
@@ -707,7 +726,7 @@ function d2WearCol(P, D, k, dir, re, hex, mode = 'dom', base = '') {   // mode�
 function composeD2(P, L) {
   const G = d2Of(P, L.big), D = d2SkinD(P, G, L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT), dir = G.dir, ux = String(L.face || '').startsWith('u:') ? L.face.slice(2) : '', ex = EXPR15[L.face] || {};
   let e = ux || (L.face === 'smile' ? 'egao' : '') || ex.e || ex.m || 'normal'; if (!D[`${dir}/face_${e}`]) e = 'normal';
-  const fk = d2FaceKey(D, G, L), faceImg = d2Brow(D, G, L.blink ? d2Blink(D, G, e, fk) : D[fk(e)], L.colors?.brow);   // 目の種類（look.eyes）があれば、その顔の絵（ない表情はいまの絵）   // まばたき：目の帯だけ「目を閉じる」に（口・まゆはいまの顔のまま。2026-11-30 くりた OK）
+  const fk = d2FaceKey(D, G, L), faceImg = d2FaceAdj(D, d2Brow(D, G, L.blink ? d2Blink(D, G, e, fk) : D[fk(e)], L.colors?.brow), faceAdj(L));   // 顔のパーツの位置（look.fp15）   // 目の種類（look.eyes）があれば、その顔の絵（ない表情はいまの絵）   // まばたき：目の帯だけ「目を閉じる」に（口・まゆはいまの顔のまま。2026-11-30 くりた OK）
   const ag = [...(ARMS15(L.pose15) || ['down', 'down'])], hs = handsOfPose(L.pose15), side = {}, ok = ['down', 'up', 'front', 'back', 'banzai'];
   if (!D2_BANZAI) ag.forEach((a, i) => { if (a === 'banzai') ag[i] = 'up'; });
   if ((ag[0] === 'banzai') !== (ag[1] === 'banzai')) ag.forEach((a, i) => { if (a === 'banzai') ag[i] = 'up'; });   // バンザイは両うでいっしょのときだけ（胴が両うで用）
@@ -1040,6 +1059,7 @@ function fixBig(P, L) {
   if ((isBig(P, L.hair15) || P.big.D2?.hairs?.[L.hair15]) && L.hair15 !== L.big) o.hair15 = L.hair15;   // 髪型カタログの髪（h_B01 など）も
   if (B.J.hairPresets[L.h15]) o.h15 = L.h15;
   if (L.eyes && (B.D2?.cfg?.[L.big]?.eyes || []).some(q => q.id === L.eyes)) o.eyes = L.eyes;   // 目の種類
+  if (L.fp15 && typeof L.fp15 === 'object') { const f = {}; for (const [k, , mn, mx] of FACE15_VALS) { const v = Math.round(+L.fp15[k] || 0); if (v) f[k] = Math.max(mn, Math.min(mx, v)); } if (Object.keys(f).length) o.fp15 = f; }   // 顔のパーツの位置
   if (/^#[0-9a-f]{6}$/i.test(L.colors?.skin || '')) o.colors = { skin: L.colors.skin };   // 肌の色
   if (/^#[0-9a-f]{6}$/i.test(L.colors?.brow || '')) o.colors = { ...(o.colors || {}), brow: L.colors.brow };   // まゆの色
   for (const k of ['top', 'bottom']) if (/^#[0-9a-f]{6}$/i.test(L.colors?.[k] || '')) o.colors = { ...(o.colors || {}), [k]: L.colors[k] };   // 服の色

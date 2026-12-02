@@ -3,7 +3,7 @@
 //   見た目（look）と、絵の組み立ては chara2.js。絵は描き足さない
 //   輪郭を替えると、バランスはその輪郭のプリセットになる（そこから自由に動かせる）
 import { settings, saveSettings, hasItem } from './store.js';
-import { compose, loadParts, loadPartsFull, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, HAT15_VALS, GLASS15_VALS, eyesOf, adjKind15, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
+import { compose, loadParts, loadPartsFull, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, HAT15_VALS, GLASS15_VALS, eyesOf, FACE15_VALS, adjKind15, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
 import { esc, toast } from './ui.js';
 
 const ICON = { rin: '◯', eye: '◉', brow: '⌒', mouth: '◡', cheek: '❀', hairF: '✂', hairB: '≋', wear: '♥' };
@@ -17,7 +17,9 @@ const FACE = [{ id: 'chara', name: 'キャラ', icon: '☻', kind: 'chara', focu
 const DRESS15 = [{ id: 'w15', name: '服', icon: ICON.wear, kind: 'w15', focus: 'body' }, { id: 'h15', name: '髪', icon: ICON.hairF, kind: 'h15', focus: 'face' }, { id: 'items15', name: '小物', icon: '✿', kind: 'items15', focus: 'face' }, DRESS[3]];
 const FACE15 = [FACE[0], { id: 'skin15', name: '肌の色', icon: '◯', kind: 'skin15', focus: 'body' }];
 // 目の種類があるキャラ（1-1）は「目」のタブも（2026-12-02 くりた「お着替えじゃなくて、キャラを作るの方かな」）
-const FACE15E = [FACE15[0], { id: 'eyes15', name: '目', icon: '◉', kind: 'eyes15', focus: 'face' }, FACE15[1]];
+const FP15 = { id: 'fp15', name: 'パーツ', icon: '⇕', kind: 'fp15', focus: 'face' };   // 顔のパーツの位置（2026-12-02 くりた「パーツの位置変更いれたい」→「これで入れて」）
+const FACE15E = [FACE15[0], { id: 'eyes15', name: '目', icon: '◉', kind: 'eyes15', focus: 'face' }, FP15, FACE15[1]];
+const FACE15P = [FACE15[0], FP15, FACE15[1]];
 const clone = L => JSON.parse(JSON.stringify(L));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -34,7 +36,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
   let hc = '';   // 髪型の絞りこみ（'' ＝ キャラの髪。ほかは髪型カタログのカテゴリの字 S・B・M・L・T・A）
   let P = null, first = null, L = null, homeL = null, TABS = DRESS, tab = TABS[0], hist = [], whole = false, faceMode = false;
   // タブの組：ふつうのキャラか 1.5倍のキャラか、「顔をつくる」か で変わる
-  const syncTabs = () => { const T = L?.big ? (faceMode ? (eyesOf(P, L.big).length > 1 ? FACE15E : FACE15) : DRESS15) : (faceMode ? FACE : DRESS); if (T !== TABS) { TABS = T; if (!TABS.includes(tab)) tab = TABS[0]; renderTabs(); return true; } return false; };
+  const syncTabs = () => { const T = L?.big ? (faceMode ? (eyesOf(P, L.big).length > 1 ? FACE15E : FACE15P) : DRESS15) : (faceMode ? FACE : DRESS); if (T !== TABS) { TABS = T; if (!TABS.includes(tab)) tab = TABS[0]; renderTabs(); return true; } return false; };
   const root = document.createElement('div'); root.className = 'dressup'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', title);
   root.innerHTML = `
     <div class="du-top"><button class="du-x" data-a="cancel" aria-label="やめてとじる">×</button><div class="du-ttl"><b>${esc(title)}</b>${note ? `<small>${esc(note)}</small>` : ''}</div><button class="du-ok" data-a="save">決定</button></div>
@@ -91,6 +93,9 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     } else if (tab.kind === 'eyes15') {   // 目の種類：えらぶと、どの表情もその目の顔になる（look.eyes）
       if (full) body.innerHTML = `<p class="du-hint">目の形をえらびます。表情はみんな、えらんだ目の顔になります</p><div class="du-grid face">${eyesOf(P, L.big).map(([id, n]) => `<button class="du-item" data-eye="${esc(id)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`).join('')}</div>`;
       body.querySelectorAll('[data-eye]').forEach(b => { const id = b.dataset.eye; b.setAttribute('aria-pressed', String((L.eyes || '') === id)); const t = clone(L); if (id) t.eyes = id; else delete t.eyes; drawLook(b.querySelector('canvas'), P, t, 'face'); });
+    } else if (tab.kind === 'fp15') {   // 顔のパーツの位置：まゆ・目・目のはば・鼻・口を1マスずつ（look.fp15）
+      if (full) body.innerHTML = `<p class="du-hint">顔のパーツを1マスずつ動かせます（±0＝もとの所）。どの表情でも同じだけ動きます</p>${sliders(FACE15_VALS.map(([k, nm, mn, mx, h]) => [`fp:${k}`, nm, mn, mx, h]))}<div class="du-shape"><button data-a="fp15_0">パーツの位置をもどす</button></div>`;
+      setSliders();
     } else if (tab.kind === 'skin15') {   // b版の肌の色：体と頭の肌を、えらんだ色に寄せる
       if (full) body.innerHTML = `${swatches('skin')}<p class="du-hint">体と顔の肌の色が変わります。服の色は変わりません</p>`;
       markColors('skin');
@@ -155,8 +160,8 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
   const sliders = list => list.map(([k, nm, mn, mx, hint]) => `<div class="du-sl" data-k="${k}"><b>${nm}</b><button data-d="-1" aria-label="${nm}を1へらす">−</button><input type="range" min="${mn}" max="${mx}" step="1" aria-label="${nm}"><button data-d="1" aria-label="${nm}を1ふやす">＋</button><output></output><small>${hint}</small></div>`).join('');
   const sg = n => (n > 0 ? '+' + n : n === 0 ? '±0' : String(n));   // どの値も、キャラ1（髪は、輪郭に合わせた所）を ±0 として見せる
   // スライダーの値：b版は髪の調整（look.hv15）、前の版は look.v
-  const vGet = (x, k) => (k.startsWith('hat:') ? (([, id, q]) => +(x.hat15?.[id]?.[q] || 0))(k.split(':')) : k === 'bw15' ? +(x.bw15 || 0) : x.big ? +(x.hv15?.[k] || 0) : x.v[k]);
-  const vSet = (x, k, n) => { if (k.startsWith('hat:')) { const [, id, q] = k.split(':'), H = { ...(x.hat15 || {}) }, h = { ...(H[id] || {}) }; if (n) h[q] = n; else delete h[q]; if (Object.keys(h).length) H[id] = h; else delete H[id]; if (Object.keys(H).length) x.hat15 = H; else delete x.hat15; return; } if (k === 'bw15') { if (n > 0) x.bw15 = n; else delete x.bw15; return; } if (!x.big) { x.v[k] = n; return; } const h = { ...(x.hv15 || {}) }; if (n) h[k] = n; else delete h[k]; if (Object.keys(h).length) x.hv15 = h; else delete x.hv15; };
+  const vGet = (x, k) => (k.startsWith('fp:') ? +(x.fp15?.[k.slice(3)] || 0) : k.startsWith('hat:') ? (([, id, q]) => +(x.hat15?.[id]?.[q] || 0))(k.split(':')) : k === 'bw15' ? +(x.bw15 || 0) : x.big ? +(x.hv15?.[k] || 0) : x.v[k]);
+  const vSet = (x, k, n) => { if (k.startsWith('fp:')) { const f = { ...(x.fp15 || {}) }; if (n) f[k.slice(3)] = n; else delete f[k.slice(3)]; if (Object.keys(f).length) x.fp15 = f; else delete x.fp15; return; } if (k.startsWith('hat:')) { const [, id, q] = k.split(':'), H = { ...(x.hat15 || {}) }, h = { ...(H[id] || {}) }; if (n) h[q] = n; else delete h[q]; if (Object.keys(h).length) H[id] = h; else delete H[id]; if (Object.keys(H).length) x.hat15 = H; else delete x.hat15; return; } if (k === 'bw15') { if (n > 0) x.bw15 = n; else delete x.bw15; return; } if (!x.big) { x.v[k] = n; return; } const h = { ...(x.hv15 || {}) }; if (n) h[k] = n; else delete h[k]; if (Object.keys(h).length) x.hv15 = h; else delete x.hv15; };
   const setSliders = () => root.querySelectorAll('.du-sl').forEach(s => { s.querySelector('input').value = vGet(L, s.dataset.k); s.querySelector('output').textContent = sg(vGet(L, s.dataset.k)); });
   // 部品を替える。輪郭を替えたら、バランスをその輪郭のプリセットにする
   const pick = (t, k, c) => { if (k === 'hair') { t.hairF = c; t.hairB = c; } else t[k] = c; if (k === 'rin') t.v = presetOf(P, c, t.v); };
@@ -186,6 +191,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     else if (a === 'hatfold') { hatOpen = !hatOpen; hatAdjUi(); }
     else if (a === 'glassfold') { glassOpen = !glassOpen; hatAdjUi(); }
     else if (a === 'hat15_0') { const id = b.dataset.id; if (L.hat15?.[id]) change(x => { const H = { ...x.hat15 }; delete H[id]; if (Object.keys(H).length) x.hat15 = H; else delete x.hat15; }); }
+    else if (a === 'fp15_0') { if (L.fp15) change(x => { delete x.fp15; }); }
     else if (a === 'hair15_0') { if (L.hv15) change(x => { delete x.hv15; }); }
     else if (a === 'preset') { const pv = presetOf(P, L.rin, L.v); if (!same(pv, L.v)) change(x => { x.v = pv; }); }
     else if (a === 'hair0') { if (HAIR_VALS.some(([k]) => L.v[k])) change(x => { for (const [k] of HAIR_VALS) x.v[k] = 0; }); }
