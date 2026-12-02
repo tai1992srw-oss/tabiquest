@@ -3,7 +3,7 @@
 //   見た目（look）と、絵の組み立ては chara2.js。絵は描き足さない
 //   輪郭を替えると、バランスはその輪郭のプリセットになる（そこから自由に動かせる）
 import { settings, saveSettings, hasItem } from './store.js';
-import { compose, loadParts, loadPartsFull, loadLook, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, HAT15_VALS, GLASS15_VALS, eyesOf, FACE15_VALS, adjKind15, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
+import { compose, loadParts, loadPartsFull, loadLook, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, HAT15_VALS, GLASS15_VALS, eyesOf, browsOf, FACE15_VALS, adjKind15, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
 import { esc, toast } from './ui.js';
 
 const ICON = { rin: '◯', eye: '◉', brow: '⌒', mouth: '◡', cheek: '❀', hairF: '✂', hairB: '≋', wear: '♥' };
@@ -18,7 +18,8 @@ const DRESS15 = [{ id: 'w15', name: '服', icon: ICON.wear, kind: 'w15', focus: 
 const FACE15 = [FACE[0], { id: 'skin15', name: '肌の色', icon: '◯', kind: 'skin15', focus: 'body' }];
 // 目の種類があるキャラ（1-1）は「目」のタブも（2026-12-02 くりた「お着替えじゃなくて、キャラを作るの方かな」）
 const FP15 = { id: 'fp15', name: 'パーツ', icon: '⇕', kind: 'fp15', focus: 'face' };   // 顔のパーツの位置（2026-12-02 くりた「パーツの位置変更いれたい」→「これで入れて」）
-const FACE15E = [FACE15[0], { id: 'eyes15', name: '目', icon: '◉', kind: 'eyes15', focus: 'face' }, FP15, FACE15[1]];
+const EYES15 = { id: 'eyes15', name: '目', icon: '◉', kind: 'eyes15', focus: 'face' }, BROWS15 = { id: 'brows15', name: '眉', icon: '〰', kind: 'brows15', focus: 'face' };   // 眉の種類（2026-12-03 くりた）
+const FACE15E = [FACE15[0], EYES15, FP15, FACE15[1]], FACE15EB = [FACE15[0], EYES15, BROWS15, FP15, FACE15[1]], FACE15B = [FACE15[0], BROWS15, FP15, FACE15[1]];
 const FACE15P = [FACE15[0], FP15, FACE15[1]];
 const clone = L => JSON.parse(JSON.stringify(L));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -38,7 +39,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
   let hc = '';   // 髪型の絞りこみ（'' ＝ キャラの髪。ほかは髪型カタログのカテゴリの字 S・B・M・L・T・A）
   let P = null, first = null, L = null, homeL = null, TABS = DRESS, tab = TABS[0], hist = [], whole = false, faceMode = false;
   // タブの組：ふつうのキャラか 1.5倍のキャラか、「顔をつくる」か で変わる
-  const syncTabs = () => { const T = L?.big ? (faceMode ? (eyesOf(P, L.big).length > 1 ? FACE15E : FACE15P) : DRESS15) : (faceMode ? FACE : DRESS); if (T !== TABS) { TABS = T; if (!TABS.includes(tab)) tab = TABS[0]; renderTabs(); return true; } return false; };
+  const syncTabs = () => { const T = L?.big ? (faceMode ? ((e, b) => e && b ? FACE15EB : e ? FACE15E : b ? FACE15B : FACE15P)(eyesOf(P, L.big).length > 1, browsOf(P, L.big).length > 1) : DRESS15) : (faceMode ? FACE : DRESS); if (T !== TABS) { TABS = T; if (!TABS.includes(tab)) tab = TABS[0]; renderTabs(); return true; } return false; };
   const root = document.createElement('div'); root.className = 'dressup'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', title);
   root.innerHTML = `
     <div class="du-top"><button class="du-x" data-a="cancel" aria-label="やめてとじる">×</button><div class="du-ttl"><b>${esc(title)}</b>${note ? `<small>${esc(note)}</small>` : ''}</div><button class="du-ok" data-a="save">決定</button></div>
@@ -97,6 +98,9 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     } else if (tab.kind === 'eyes15') {   // 目の種類：えらぶと、どの表情もその目の顔になる（look.eyes）
       if (full) body.innerHTML = `<p class="du-hint">目の形をえらびます。表情はみんな、えらんだ目の顔になります</p><div class="du-grid face">${eyesOf(P, L.big).map(([id, n]) => `<button class="du-item" data-eye="${esc(id)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`).join('')}</div>`;
       body.querySelectorAll('[data-eye]').forEach(b => { const id = b.dataset.eye; b.setAttribute('aria-pressed', String((L.eyes || '') === id)); const t = clone(L); if (id) t.eyes = id; else delete t.eyes; whenReady(t, () => drawLook(b.querySelector('canvas'), P, t, 'face'), b); });
+    } else if (tab.kind === 'brows15') {   // 眉の種類：えらぶと、どの表情もその眉の形になる（look.brows）
+      if (full) body.innerHTML = `<p class="du-hint">眉の形をえらびます。表情はみんな、えらんだ眉になります</p><div class="du-grid face">${browsOf(P, L.big).map(([id, n]) => `<button class="du-item" data-brow="${esc(id)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`).join('')}</div>`;
+      body.querySelectorAll('[data-brow]').forEach(b => { const id = b.dataset.brow; b.setAttribute('aria-pressed', String((L.brows || '') === id)); const t = clone(L); if (id) t.brows = id; else delete t.brows; whenReady(t, () => drawLook(b.querySelector('canvas'), P, t, 'face'), b); });
     } else if (tab.kind === 'fp15') {   // 顔のパーツの位置：まゆ・目・目のはば・鼻・口を1マスずつ（look.fp15）
       if (full) body.innerHTML = `<p class="du-hint">顔のパーツを1マスずつ動かせます（±0＝もとの所）。どの表情でも同じだけ動きます</p>${sliders(FACE15_VALS.map(([k, nm, mn, mx, h]) => [`fp:${k}`, nm, mn, mx, h]))}<div class="du-shape"><button data-a="fp15_0">パーツの位置をもどす</button></div>`;
       setSliders();
@@ -190,6 +194,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     else if (b.dataset.w15 !== undefined) { const v = b.dataset.w15; if (!bigWearOn(P, L, wf, v)) change(x => { bigPickWear(P, x, wf, v); Object.assign(x, fixLook(P, x)); }); }
     else if (b.dataset.it15 !== undefined) { const id = b.dataset.it15; if (id) change(x => toggleItem15(P, x, id)); else if (itemsOn15(P, L).length) change(x => { x.items15 = []; }); }
     else if (b.dataset.eye !== undefined) { const id = b.dataset.eye; if ((L.eyes || '') !== id) change(x => { if (id) x.eyes = id; else delete x.eyes; }); }
+    else if (b.dataset.brow !== undefined) { const id = b.dataset.brow; if ((L.brows || '') !== id) change(x => { if (id) x.brows = id; else delete x.brows; }); }
     else if (b.dataset.hs15) { const c = b.dataset.hs15; if ((L.hair15 || L.big) !== c) change(x => { if (c === x.big) delete x.hair15; else x.hair15 = c; }); }
     else if (b.dataset.h15 !== undefined) { if ((L.h15 || '') !== b.dataset.h15) change(x => { x.h15 = b.dataset.h15; }); }
     else if (b.dataset.chara) { const t = fixLook(P, charaLook(P, b.dataset.chara)); if (!same(t, fixLook(P, L))) change(x => { for (const k of Object.keys(x)) delete x[k]; Object.assign(x, t); }); }

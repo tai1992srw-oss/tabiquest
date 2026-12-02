@@ -218,12 +218,95 @@
     "trouble",
     "uttori",
     "wink"
-   ]
+   ],
+   "browDy": 1
   },
   {
    "id": "onee",
    "name": "お姉さん",
    "dir": "eyes/onee",
+   "faces": [
+    "angry",
+    "close",
+    "doya",
+    "egao",
+    "hokkori",
+    "jito",
+    "kanpai",
+    "kirakira",
+    "nishishi",
+    "normal",
+    "oishii",
+    "samui",
+    "shy",
+    "smile",
+    "surprise",
+    "trouble",
+    "uttori",
+    "wink"
+   ],
+   "browDy": 1
+  }
+ ],
+ "brows": [
+  {
+   "id": "",
+   "name": "ふつう"
+  },
+  {
+   "id": "tsuri",
+   "name": "つり眉",
+   "dir": "brows/tsuri",
+   "faces": [
+    "angry",
+    "close",
+    "doya",
+    "egao",
+    "hokkori",
+    "jito",
+    "kanpai",
+    "kirakira",
+    "nishishi",
+    "normal",
+    "oishii",
+    "samui",
+    "shy",
+    "smile",
+    "surprise",
+    "trouble",
+    "uttori",
+    "wink"
+   ]
+  },
+  {
+   "id": "suihei",
+   "name": "水平眉",
+   "dir": "brows/suihei",
+   "faces": [
+    "angry",
+    "close",
+    "doya",
+    "egao",
+    "hokkori",
+    "jito",
+    "kanpai",
+    "kirakira",
+    "nishishi",
+    "normal",
+    "oishii",
+    "samui",
+    "shy",
+    "smile",
+    "surprise",
+    "trouble",
+    "uttori",
+    "wink"
+   ]
+  },
+  {
+   "id": "futo",
+   "name": "太眉",
+   "dir": "brows/futo",
    "faces": [
     "angry",
     "close",
