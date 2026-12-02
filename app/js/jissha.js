@@ -15,9 +15,10 @@
 //     nocam ：カメラがひらけなかった。写真を入れるか、スマホのカメラアプリで撮る
 //   ためる（2026-12-02。K-13・K-14・K-16）：「保存する」で、その場でカメラで撮った1枚を、アプリの中（js/shots.js。IndexedDB）にためて、旅の記録に出す。
 //     いっしょに、推しを置く前の写真と、置き方（位置・大きさ・角度・ポーズ・表情・奥行き）・この1枚の見た目もためる（あとで置き直せるように）。スマホへも、これまでどおり出す
-//     「写真を入れる」で入れた前の写真は、スマホに出すだけ。アプリの中にも、旅の記録にも入れない（K-16）
-//     カメラがひらけないときの「カメラアプリで撮る」の1枚は、写真に撮った日時（Exif）が入っていれば、その日時の1枚としてためる。入っていなければ、スマホに出すだけ
-//       （2026-12-02 くりた「日付のメタ情報があれば入れてもよい。旅の記録として残すアプリになればうれしいので」）。名所と空の札は、いま撮った1枚（5分以内）だけにつける
+//     「写真を入れる」で入れた前の写真と、カメラがひらけないときの「カメラアプリで撮る」の1枚は、写真に撮った日時（Exif）が入っていれば、その日時の1枚としてためる。
+//       入っていなければ、スマホに出すだけ（アプリの中にも、旅の記録にも入れない）。名所と空の札は、いま撮った1枚（5分以内）だけにつける
+//       （2026-12-02 くりた：カメラアプリの1枚は「日付のメタ情報があれば入れてもよい。旅の記録として残すアプリになればうれしいので」、
+//         「写真を入れる」の写真も「日付があれば入れる」。K-16 の「前の写真は記録に入れない」は、ここで変わった）
 //     札：位置を取るのは、この画面をひらいたときの1回だけ。名所の中なら名所の名前、時間帯は時計、空は天気。取れなければ、名所の外としてあつかう
 //       ひらいたまま10分より長くはなれて戻ったときは、取りなおす（2026-12-02 くりた「取りなおす」）
 //   まだ入れていない物（決まってはいる）：名所のページの「実写」の欄と入口（K-15・K-17）・ためた1枚の置き直し・
@@ -145,7 +146,7 @@ export function openJissha({ onClose } = {}) {
   const layer = document.createElement('canvas'), lg = layer.getContext('2d'), mc = document.createElement('canvas'), mg = mc.getContext('2d');
 
   let alive = true, P = null, cur = null, mask = null, d = null, depthErr = false, busy = false, mode = 'pose', lineT = 0, drawQ = false;
-  let phase = '', stream = null, facing = 'environment', liveId = 0, hasPhoto = false, fromLive = false, via = '', photoAt = null, bgT = 0;   // via：止まった1枚の入れ方（'pick'＝写真を入れる、'app'＝カメラアプリで撮る）。photoAt：その写真に入っていた撮影の日時
+  let phase = '', stream = null, facing = 'environment', liveId = 0, hasPhoto = false, fromLive = false, via = '', photoAt = null, bgT = 0;   // via：止まった1枚の入れ方（'pick'＝写真を入れる、'app'＝カメラアプリで撮る）。photoAt：その写真に入っていた撮影の日時（あれば、旅の記録に入れる）
   // st：推しの置き方。x・y＝絵のまん中（写真の中の割合）、size＝絵の高さ（写真の高さの割合）、r＝かたむき（ラジアン）、c＝奥行き（0〜1。1が手前）、auto＝奥行きを自動で合わせるか、moved＝指で動かしたか
   const st = { x: 0.5, y: 0.5, size: 0.6, r: 0, pose15: settings.homePose || '', face: settings.homeFace || '', tilt: 0, fit: 'stand', c: 1, auto: true, moved: false };
   const partsP = loadPartsFull().then(p => { P = p; return p; });   // キャラは、ひらいたらすぐ読みはじめる
@@ -327,7 +328,7 @@ export function openJissha({ onClose } = {}) {
       const pl = where?.placeId && placeById(where.placeId);   // 名所の中で撮ったとき
       review.querySelector('small').textContent = fromLive ? `保存すると、旅の記録にも入ります${pl ? `（「${pl.name}」の札つき）` : ''}`
         : photoAt ? `保存すると、旅の記録にも入ります（写真の日付 ${fmtDate(photoAt)} ${fmtTime(photoAt)}）`
-        : via === 'app' ? 'この写真には撮った日付が入っていないので、スマホに保存だけ。旅の記録には入りません' : '前に撮った写真は、スマホに保存だけ。旅の記録には入りません';
+        : 'この写真には撮った日付が入っていないので、スマホに保存だけ。旅の記録には入りません';
       show('review');
     } finally { busy = false; }
   }
@@ -336,7 +337,7 @@ export function openJissha({ onClose } = {}) {
     if (busy || !alive) return; busy = true;
     try {
       const img = await loadImage(file); if (!alive) return;
-      const when = how === 'app' ? await photoDate(file) : null; if (!alive) return;
+      const when = await photoDate(file); if (!alive) return;   // 写真に入っている撮影の日時（なければ null）
       stopCam(); fromLive = false; via = how; photoAt = when; cur = cur || null;
       const k = Math.min(1, WORK / Math.max(img.naturalWidth, img.naturalHeight));
       sizeTo(Math.round(img.naturalWidth * k), Math.round(img.naturalHeight * k));
@@ -404,7 +405,7 @@ export function openJissha({ onClose } = {}) {
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
   stage.addEventListener('wheel', e => { if (!hasPhoto || !P || cam.hidden) return; e.preventDefault(); st.moved = true; if (e.shiftKey) st.r += e.deltaY < 0 ? 0.04 : -0.04; else st.size = Math.min(3, Math.max(0.08, st.size * (e.deltaY < 0 ? 1.06 : 1 / 1.06))); applyFit(); redraw(); }, { passive: false });
 
-  // ---- 保存：アプリの中にためて（その場でカメラで撮った1枚だけ。K-13・K-16）、スマホにも出す（共有できれば共有、できなければダウンロード） ----
+  // ---- 保存：アプリの中にためて（カメラで撮った1枚と、撮った日時の入った写真。K-13・K-16）、スマホにも出す（共有できれば共有、できなければダウンロード） ----
   const toBlob = (c, q) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
   // アプリの中にためる。view：推しを置いた1枚（スマホに出すのと同じ物）。いっしょに、置く前の写真（photo）・置き方・見た目・札もためる
   async function keepInApp(view, at) {
@@ -413,9 +414,9 @@ export function openJissha({ onClose } = {}) {
     const x = t.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cv, 0, 0, t.width, t.height);
     const [thumb, raw] = await Promise.all([toBlob(t, 0.82), toBlob(photo, 0.9)]);
     if (!thumb) throw new Error('小さい絵が作れませんでした');
-    // 名所と空の札は、いま撮った1枚だけ（カメラアプリの写真は、入っていた日時が5分以内のとき）。前の写真は、時間帯だけ（名所と空は確かめられないので）
+    // 名所と空の札は、いま撮った1枚だけ（入れた写真は、入っていた日時が5分以内のとき）。前の写真は、時間帯だけ（名所と空は確かめられないので）
     const fresh = fromLive || Math.abs(Date.now() - at.getTime()) <= 5 * 60000, { moved, ...put } = st, w = fresh ? where : null;
-    const m = await addShot({ at: at.toISOString(), src: fromLive ? 'live' : 'app', w: W, h: H, tw: t.width, th: t.height, ...(fresh ? tagOf(w, at) : { ...tagOf(null, at), tagged: true }), st: put,
+    const m = await addShot({ at: at.toISOString(), src: fromLive ? 'live' : via || 'pick', w: W, h: H, tw: t.width, th: t.height, ...(fresh ? tagOf(w, at) : { ...tagOf(null, at), tagged: true }), st: put,
       look: JSON.parse(JSON.stringify(cur && Object.keys(cur).length ? cur : settings.chara2 || {})), facing: fromLive ? facing : null, ai: { used: !!d, kind: d?.kind || null }, style: 'plain', mood: 'none' }, { thumb, view, raw });
     if (fresh && !w) { if (where) updateShot(m.id, tagOf(where, at)).catch(() => {}); else waitTag.push([m.id, m.at]); }   // 札が分かる前にためた：ためている間に分かっていたら、すぐ足す。まだなら、分かったときに足す
     return m;
@@ -424,7 +425,7 @@ export function openJissha({ onClose } = {}) {
   async function save() {
     draw();
     const blob = await toBlob(cv, 0.92); if (!blob) { toast('保存できませんでした'); return null; }
-    const now = new Date(), at = fromLive ? now : photoAt;   // ためるのは、カメラで撮った1枚と、撮った日時の入ったカメラアプリの1枚
+    const now = new Date(), at = fromLive ? now : photoAt;   // ためるのは、カメラで撮った1枚と、撮った日時の入った写真（入れた写真・カメラアプリの1枚）
     const keepP = at ? keepInApp(blob, at).catch(e => { console.warn('[jissha] アプリの中に残せませんでした', e); return null; }) : Promise.resolve(null);   // 待たずに始める（共有は、押してすぐでないとひらけないことがあるので）
     const phone = await toPhone(blob, shotName(now));
     return { phone, kept: await keepP };
@@ -445,7 +446,7 @@ export function openJissha({ onClose } = {}) {
         busy = false; if (!r || !alive) return;
         const rec = fromLive || !!photoAt;   // 旅の記録に入れる1枚か
         if (!r.phone && !r.kept) { if (rec) toast('アプリの中に残せませんでした。もう一度「保存する」を押すと、スマホに保存できます', 4200); return; }   // スマホへ出すのをやめて、アプリにも入っていない：この1枚のまま
-        toast(!rec ? (via === 'app' ? 'スマホに保存しました（写真に日付がないので、旅の記録には入りません）' : 'スマホに保存しました（前に撮った写真は、旅の記録には入りません）')
+        toast(!rec ? 'スマホに保存しました（写真に日付がないので、旅の記録には入りません）'
           : !r.kept ? 'スマホに保存しました（アプリの中には残せませんでした）'
           : r.phone ? '保存しました。旅の記録にも入れました' : '旅の記録に入れました（スマホへの保存はやめました）', 3600);
         startCam();

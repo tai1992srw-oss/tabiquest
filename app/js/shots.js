@@ -1,10 +1,10 @@
-// 実写の記録：その場でカメラで撮った1枚を、アプリの中（IndexedDB）にためる（design/ゲームの構成.md の K-13・K-14・K-16）。
+// 実写の記録：カメラで撮った1枚（と、撮った日時の入った写真）を、アプリの中（IndexedDB）にためる（design/ゲームの構成.md の K-13・K-14・K-16）。
 //   写真は、スマホの外に送らない。ブラウザのデータを消すと、ここの写真も消える。いまの「記録の書き出し」には入らない。
 //   本番とデバッグ（?debug）は、別の入れ物にためる（本当の旅の記録を汚さない）。
 //
 //   入れ物は2つ（一覧を出すときに、大きい絵まで読まないように分ける）
 //     meta：1枚ごとの記録と、一覧用の小さい絵（thumb）
-//       { id, v, at, w, h, thumb, thumbType, tw, th,
+//       { id, v, at, src（'live'＝アプリのカメラ、'pick'＝入れた写真、'app'＝カメラアプリ）, w, h, thumb, thumbType, tw, th,
 //         placeId（名所の中で撮ったとき。外は null）, timeReal, weather, weatherSrc, season, tagged（位置と空を確かめおわったか）,
 //         st（推しの置き方：x・y・size・r・pose15・face・tilt・fit・c・auto）, look（この1枚の見た目）, facing, ai: { used, kind },
 //         style（写真の見た目：'plain'＝そのまま）, mood（雰囲気：'none'＝なし） }
@@ -94,7 +94,7 @@ export function tagOf(w, at = new Date()) {
   return { placeId: w?.placeId ?? null, timeReal: timeAt(at, w?.sun || null), weather: w?.weather || 'unknown', weatherSrc: w?.weatherSrc || 'none', season: seasonOf(at), tagged: !!w };
 }
 
-// ---- 写真に入っている撮影の日時（2026-12-02 くりた：カメラアプリで撮った1枚は「日付のメタ情報があれば入れてもよい」） ----
+// ---- 写真に入っている撮影の日時（2026-12-02 くりた：カメラアプリで撮った1枚は「日付のメタ情報があれば入れてもよい」、「写真を入れる」の写真も「日付があれば入れる」） ----
 // JPEG の Exif の「撮った日時」（DateTimeOriginal。なければ DateTimeDigitized）を読む。なければ null。
 //   写真の中の時刻には時間帯が入っていないことが多いので、このスマホの時間帯の時刻として読む。写真は、スマホの中で読むだけ
 export async function photoDate(file) {
