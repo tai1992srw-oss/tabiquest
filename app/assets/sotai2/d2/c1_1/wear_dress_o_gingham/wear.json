@@ -1,0 +1,71 @@
+{
+ "id": "dress_o_gingham",
+ "name": "ピンクのギンガムのワンピース（ピンクと生成りのギンガムチェック・生成りのレースの丸えり・生成りの前立てにボタン・ウエストのリボン・すそにレースのパフそで・すそのレース・ひざ上丈・生成りのフリルのくつ下・ピンクのストラップぐつ）",
+ "note": "1-1 の着せ替え服（ワンピースのコンペ dress3 案 O）。ワンピースは上下を分けない（くりた 2026-12-03）：えり〜すそを1つの部品（outer。inner・ボトムスなし）。浴衣と同じ形。そでは半そで（くすみピンクTと同じしくみ）。作り方：research/style/roster/wear_dress_o_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "生成りのフリルのくつ下",
+   "label": "生成りのフリルのくつ下",
+   "genre": "short"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "ピンクのストラップぐつ（金色のバックル）",
+   "label": "ピンクのストラップぐつ",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "ピンクのギンガムのワンピース（胴。えりからすそのレースまで1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "ピンクのギンガムのワンピース",
+   "genre": "onepiece"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "パフそで（半そで）の布だけ（肌も手もなし）。上げるは、そでを前腕（z15）より後ろにするため、ぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の _fore も空（そでは y304 より上で終わる）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down だけ 9.5：立ちの素体のうでと手を、ワンピースのスカートの上に出す（浴衣・コートと同じ）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。半そでなので、消すのはそでの布の下の二の腕だけ"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（こしの横・くつのすぐ外に出る素体。消す所 177）"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（くつ下の横に出る素体の足首。浴衣と同じしくみ）"
+ },
+ "label": "ピンクのギンガムのワンピース",
+ "genre": "onepiece",
+ "kind": "onepiece",
+ "seasons": [
+  "春",
+  "夏"
+ ]
+}
