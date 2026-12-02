@@ -20,7 +20,7 @@ const THREE = window.THREE;
 
 // 海のマス（B＝128。寄せる波の印12のマスも海）：空の差分を使うとき、空を上下に反転して映す（uRefl＝水面の行。0なら映さない）
 // 夕焼け（uReflE＝水面の行）：波の暗い所はすみれ色、明るい所は空の色（オレンジを暗くすると、にごった緑に見えるため）
-const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSway,uLight,uGlass; uniform vec2 uSkyOff;
+const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSway,uLight,uGlass,uHazeY; uniform vec2 uSkyOff;
   void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; if(hidden(px)) discard; vec2 s=px-uOff; vec4 t=smp(s); if(t.a<.5) discard;
   vec3 c=pal(t.r); float fl=floor(t.g*255.+.5), ph=hash(s);
   if((uRefl>.5 || uReflE>.5) && (abs(t.b*255.-128.)<2. || (fl>11.5 && fl<12.5) || (fl>13.5 && fl<14.5 && uSway>-1.))){ vec2 q=vec2(px.x-uSkyOff.x+floor(sin(px.y*1.7+uF*.3)*2.), 2.*max(uRefl,uReflE)-px.y);
@@ -53,6 +53,7 @@ const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSw
   if(fl>20.5 && fl<21.5 && uRefl<.5 && uReflE<.5){ float dx=floor(sin(s.y*.9+uF*.11)*sin(s.y*.13-uF*.05+s.x*.02)*2.2+.5); vec4 t2=smp(s+vec2(dx,0.)); if(abs(t2.g*255.-21.)<.5) c=pal(t2.r); if(uNight<.25 && uStretch>.5 && mod(ph*40.+uF*.5,40.)<1.5 && lum(c)>.5) c=mix(c,vec3(1.),.45); }
   if(fl>22.5 && fl<23.5 && uLight>.5){ c=mix(c,vec3(1.,.74,.38)*(.55+.75*lum(c)),.62); if(mod(ph*30.+uF*.4,30.)<1.5) c=mix(c,vec3(1.,.95,.8),.5); }
   if(uGlass>.5 && ((fl>21.5 && fl<22.5) || (fl>24.5 && fl<25.5))){ vec4 k=texture2D(tSky,clamp((vec2(px.x-uSkyOff.x,px.y)+.5)/uSize,0.,1.)*vec2(1.,-1.)+vec2(0.,1.)); vec3 r=texture2D(tSkyPal,vec2((floor(k.r*255.+.5)+.5)/256.,.5)).rgb; c=mix(c,r*(.62+.5*lum(c)),.82); }   // 25（と22）：ガラスにいまの空が映る（昼・雪の絵のとき）
+  if(fl>28.5 && fl<29.5 && uGlass>.5){ float hy=uHazeY>.5?uHazeY:px.y; vec3 r=vec3(0.); for(int q=-5;q<=5;q++){ vec4 k=texture2D(tSky,clamp((vec2(px.x-uSkyOff.x+float(q)*6.,hy)+.5)/uSize,0.,1.)*vec2(1.,-1.)+vec2(0.,1.)); r+=texture2D(tSkyPal,vec2((floor(k.r*255.+.5)+.5)/256.,.5)).rgb; } r/=11.; c=mix(c,r*(.72+.45*lum(c)),.5); }   // 29：遠くの山のかすみ（いまの空の色をうすく重ねる。色は hazeY の行＝稜線のすぐ上の空を横にならしたもの。高尾山・昭和記念公園）
   if(fl>23.5 && fl<24.5){ c*=1.+.07*sin(uF*.045); }   // 24：灯りがそろってゆっくり明るくなる（いつも。関門トンネルの照明と、床・天井に映った光）
   if(fl>25.5 && fl<26.5){ float w=sin(s.x*.05-uF*.025); c*=1.+.1*smoothstep(.3,1.,w); }   // 26：光の波が横に流れる（関門トンネルの海の色の帯）
   if(fl>26.5 && fl<27.5 && uNight>.75){ float h=.5+.5*sin(uF/520.); vec3 pc=mix(vec3(.45,.72,1.),vec3(.74,.46,1.),h); c=mix(c,pc*(.6+.7*lum(c)),.55); }   // 27：夜、塔ぜんたいが同じ色で、水色（粋）とむらさき（雅）のあいだをゆっくり行き来する（スカイツリー）
@@ -117,7 +118,7 @@ export async function buildDot(cfg) {
   sky.material.uniforms.uStars = { value: 0 }; sky.material.needsUpdate = true;
   const scn = makeLayer(scene, 1, FRAG);
   const front = makeLayer(scene, 3, FRAG);
-  for (const m of [scn, front]) { Object.assign(m.material.uniforms, { tSky: { value: null }, tSkyPal: { value: null }, uRefl: { value: 0 }, uReflE: { value: 0 }, uGo: { value: 0 }, uSway: { value: 0 }, uLight: { value: 0 }, uGlass: { value: 0 }, uSkyOff: { value: new THREE.Vector2() } }); m.material.needsUpdate = true; }
+  for (const m of [scn, front]) { Object.assign(m.material.uniforms, { tSky: { value: null }, tSkyPal: { value: null }, uRefl: { value: 0 }, uReflE: { value: 0 }, uGo: { value: 0 }, uSway: { value: 0 }, uLight: { value: 0 }, uHazeY: { value: cfg.hazeY || 0 }, uGlass: { value: 0 }, uSkyOff: { value: new THREE.Vector2() } }); m.material.needsUpdate = true; }
   let boat = null, BW = 0, BH = 0, boatWin = [];
   if (D.sprites?.boat) { [BW, BH] = D.sprites.boat; boat = makeLayer(scene, 2, SPRITE, BW, BH); boat.material.uniforms.tIdx.value = tex.boat;
     boatWin = D.pal.boat.map(([r, g, b]) => b > r + 30 && r * .3 + g * .59 + b * .11 > 130); }
