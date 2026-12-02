@@ -1,0 +1,13 @@
+{
+  "appId": "com.tabiquest.app",
+  "appName": "タビクエ",
+  "webDir": "www",
+  "server": {
+    "url": "https://tai1992srw-oss.github.io/tabiquest/",
+    "cleartext": false
+  },
+  "android": {
+    "backgroundColor": "#0B0E22",
+    "adjustMarginsForEdgeToEdge": "force"
+  }
+}

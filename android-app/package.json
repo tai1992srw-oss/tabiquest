@@ -1,0 +1,15 @@
+{
+  "name": "tabiquest-android",
+  "private": true,
+  "description": "タビクエのアンドロイド版（Capacitor）。中身は公開サイトを読みこむ",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11"
+  }
+}

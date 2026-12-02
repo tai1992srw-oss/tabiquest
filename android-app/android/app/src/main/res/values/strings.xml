@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">タビクエ</string>
+    <string name="title_activity_main">タビクエ</string>
+    <string name="package_name">com.tabiquest.app</string>
+    <string name="custom_url_scheme">com.tabiquest.app</string>
+</resources>
