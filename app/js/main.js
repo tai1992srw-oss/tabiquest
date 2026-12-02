@@ -16,7 +16,7 @@ import { renderHome } from './home.js';
 import { PERSONAS, charaPersona, setCharaPersona, loadSerifu, pick } from './serifu.js';
 import * as photo from './scenes/photo.js';
 
-export const VERSION = '0.10.389';
+export const VERSION = '0.10.390';
 // 名所の絵は、出すときに読む（2026-12-02 アンドロイド版：はじめに98この scenes をぜんぶ読んで、起動が遅かった）
 engine.register('minatomirai', () => import('./scenes/minatomirai.js').then(m => m.build()));
 engine.register('chukagai', () => import('./scenes/chukagai.js').then(m => m.build()));
@@ -338,6 +338,26 @@ async function renderSettings() {
 
 // ためし（2026-12-02 アンドロイドでホームの背景がうす青のまま映らない件の切りわけ）：?noblur で背景の canvas のぼかしを外す
 if (new URLSearchParams(location.search).has('noblur')) document.head.insertAdjacentHTML('beforeend', '<style>.hh-bg canvas{filter:none!important}</style>');
+
+// 調べ用（2026-12-02 アンドロイドの Chrome でホームの背景が出ない件。DevTools をつなぐと先へ進むので、画面の左上に状態を出す）：?bgdbg
+if (new URLSearchParams(location.search).has('bgdbg')) {
+  const D = { iv: 0, raf: 0, show: 0, showDone: 0, showErr: '', get: 0, getDone: 0, getErr: '', t0: performance.now() };
+  setInterval(() => D.iv++, 100); const rf = () => { D.raf++; requestAnimationFrame(rf); }; requestAnimationFrame(rf);
+  const sh = engine.show.bind(engine), gt = engine.get.bind(engine);
+  engine.show = (...a) => { D.show++; const p = sh(...a); p.then(() => D.showDone++, e => { D.showErr = String(e?.message || e).slice(0, 60); }); return p; };
+  engine.get = id => { const had = !!engine.built[id]; const p = Promise.resolve(gt(id)); if (!had) { D.get++; p.then(() => D.getDone++, e => { D.getErr = String(e?.message || e).slice(0, 60); }); } return p; };
+  const box = document.createElement('pre'); box.style.cssText = 'position:fixed;left:4px;top:4px;z-index:99999;margin:0;padding:4px 6px;font:11px/1.35 monospace;background:rgba(0,0,0,.72);color:#fff;pointer-events:none;white-space:pre-wrap;max-width:70vw';
+  const where = c => c ? `${c.parentNode?.className || '-'} ${c.isConnected ? 'on' : 'off'} ${c.width}x${c.height}` : '-';
+  setInterval(() => { if (!box.isConnected) document.body.appendChild(box);
+    box.textContent = `t ${((performance.now() - D.t0) / 1000).toFixed(1)}s iv100ms ${D.iv} raf ${D.raf}
+show ${D.show}/${D.showDone} ${D.showErr}
+get ${D.get}/${D.getDone} ${D.getErr}
+built ${Object.keys(engine.built).join(',')}
+running ${engine.running} cur ${!!engine.cur} lastF ${engine.lastF}
+view ${where(engine.view)}
+gl ${where(engine.canvas)}
+vis ${document.visibilityState} ver ${VERSION}`; }, 500);
+}
 
 // ---- オフライン（Service Worker） ----
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

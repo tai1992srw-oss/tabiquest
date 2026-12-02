@@ -14,7 +14,7 @@
 //                  24＝灯りのゆらぎ 25＝ガラスにいまの空が映る（22 のタワーのガラスも、昼は空を映す）
 //   景色の B＝64：動く物（movers の clip）が見えてよいマス（水そうの中など）
 import { loadTextures, palTex, setPal, makeLayer, makeChara, makeParticles, charaLods } from '../card.js';
-import { loadPartsFull, applyParts } from '../chara2.js';
+import { loadParts, loadPartsFull, applyParts } from '../chara2.js';
 import { TIME, TIME_GRAY, WEATHER, tint, both, mix, kindOf, season, gradeChara, charaPlace, placeChara } from './look.js';
 const THREE = window.THREE;
 
@@ -131,7 +131,9 @@ export async function buildDot(cfg) {
   const goAt = f => !cfg.signal || (f % cfg.signal.cycle >= cfg.signal.go[0] && f % cfg.signal.cycle < cfg.signal.go[1]);
   const ch = makeChara(scene, D.chara, 0x1a2a44, .35, D.charaFrames || 1, D.charaBlink || 0, D.charaPoseIds); ch.chara.material.uniforms.tIdx.value = tex.chara;
   ch.setLods(await charaLods(base, D, tex.chara));
-  const CP = await loadPartsFull().catch(() => null);   // 髪型・腕の層（読めなければ、髪型なしの絵のまま）
+  // キャラの絵：はじめはいまの見た目の分だけで組んで、ぜんぶ読めたら色の表を作り直す（2026-12-02 アンドロイド版：ぜんぶ読み終えるまで景色が出ず、ホームの背景がうす青のままだった）
+  let CP = await loadParts().catch(() => null), lastSt = null;
+  loadPartsFull().then(P => { CP = P; if (lastSt) self.apply(lastSt); }).catch(() => {});
   const parts = makeParticles(scene, [Math.round(H * .74), H - 4]);
 
   function skyOf(st) {
@@ -143,6 +145,7 @@ export async function buildDot(cfg) {
   const self = {
     scene, layers: [sky, scn], ch, drop: 0,
     apply(st) {
+      lastSt = st;
       const gray = ['cloudy', 'rain', 'snow'].includes(st.weather);
       const t = (st.time === 'evening' && !gray ? EVENING : (gray ? TIME_GRAY : TIME)[st.time]) || TIME.day, w = WEATHER[st.weather] || WEATHER.clear, tw = both(t, w);
       // 景色：雪の日は雪の絵、夜は夜の絵（冬の夜の絵があれば冬はそちら）、それ以外は昼の絵（季節の色を差し替える）

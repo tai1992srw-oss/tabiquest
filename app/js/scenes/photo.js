@@ -2,7 +2,7 @@
 // 写真の形は変えず、時間帯・天気は色づけだけで表す。背景を描き足さない
 import { gradeChara, charaPlace, placeChara } from './look.js';
 import { near, palTex, setPal, makeLayer, makeChara, makeParticles, charaLods } from '../card.js';
-import { loadPartsFull, applyParts } from '../chara2.js';
+import { loadParts, loadPartsFull, applyParts } from '../chara2.js';
 const THREE = window.THREE;
 
 let charaData = null;
@@ -48,12 +48,15 @@ export async function build(place) {
 
   const ch = makeChara(scene, C.size, 0x100a26, .45, C.frames, C.blink, C.poseIds);
   ch.chara.material.uniforms.tIdx.value = C.tex; ch.setLods(C.lods);
-  const CP = await loadPartsFull().catch(() => null);   // 髪型・腕の層
+  // キャラの絵：はじめはいまの見た目の分だけで組んで、ぜんぶ読めたら色の表を作り直す（2026-12-02 アンドロイド版：ぜんぶ読み終えるまで景色が出ず、ホームの背景がうす青のままだった）
+  let CP = await loadParts().catch(() => null), lastSt = null;
+  loadPartsFull().then(P => { CP = P; if (lastSt) self.apply(lastSt); }).catch(() => {});
   const parts = makeParticles(scene, [Math.round(560 * k), H - 4]);
 
   const self = {
     scene, layers: [photo], ch, drop: 0,
     apply(st) {
+      lastSt = st;
       const t = TIME[st.time] || TIME.day, w = WEATHER[st.weather] || WEATHER.clear, u = photo.material.uniforms;
       u.uMul.value.set(t.mul[0] * w.mul[0], t.mul[1] * w.mul[1], t.mul[2] * w.mul[2]);
       u.uAdd.value.set(t.add[0] + w.add[0], t.add[1] + w.add[1], t.add[2] + w.add[2]);
