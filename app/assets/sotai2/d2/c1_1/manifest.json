@@ -189,5 +189,36 @@
    "秋",
    "冬"
   ]
- }
+ },
+ "eyes": [
+  {
+   "id": "",
+   "name": "ふつう"
+  },
+  {
+   "id": "tare",
+   "name": "たれ目",
+   "dir": "eyes/tare",
+   "faces": [
+    "angry",
+    "close",
+    "doya",
+    "egao",
+    "hokkori",
+    "jito",
+    "kanpai",
+    "kirakira",
+    "nishishi",
+    "normal",
+    "oishii",
+    "samui",
+    "shy",
+    "smile",
+    "surprise",
+    "trouble",
+    "uttori",
+    "wink"
+   ]
+  }
+ ]
 }
