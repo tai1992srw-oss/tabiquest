@@ -1,0 +1,75 @@
+{
+ "id": "ma1_olive",
+ "name": "オリーブの MA-1（ジッパーを上までしめたオリーブの MA-1 フライトジャケット・ベージュのチノのプリーツミニスカート・白いクルー丈のくつ下・白いスニーカー）",
+ "note": "1-1 の着せ替え服（アメカジの冬服のコンペ winter7 案 D）。しくみは 1-1 の制服・ウインドブレーカーと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスは MA-1 の胴1つ（outer。inner なし。すそは外に出す）。作り方：research/style/roster/wear_ma1_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "白いクルー丈のくつ下",
+   "label": "白いくつ下",
+   "genre": "short"
+  },
+  "skirt": {
+   "file": "skirt",
+   "z": 6,
+   "name": "ベージュのチノのプリーツミニスカート",
+   "label": "ベージュのプリーツミニ",
+   "genre": "skirt"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "白いローカットスニーカー",
+   "label": "白いスニーカー",
+   "genre": "sneaker"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "オリーブの MA-1（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "オリーブの MA-1"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）。後ろはひじでおわり、わきの下から下の胴に重なる所は消してある"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。服（胴・そで）にかくれる所だけ"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（消す所 0）"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（くつ下の横に出る素体の脚。浴衣と同じしくみ。72 点）"
+ },
+ "label": "オリーブの MA-1",
+ "genre": "jacket",
+ "seasons": [
+  "秋",
+  "冬"
+ ]
+}
