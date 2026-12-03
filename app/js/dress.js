@@ -83,11 +83,12 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     } else if (tab.kind === 'h15') {   // b版の髪：髪型（みんなの髪）と、髪の色（プリセット）
       if (full) body.innerHTML = `<div class="du-colors"><span class="du-lab">髪の色</span><div class="du-sws"><button class="du-sw none" data-h15="" aria-label="髪の色を元の色に">元</button>${bigHairs(P).map(([k, c]) => `<button class="du-sw" data-h15="${esc(k)}" style="background:${c}" aria-label="${esc(k)}" title="${esc(k)}"></button>`).join('')}</div></div>${bigHairCats(P).length ? `<div class="du-chips">${[['', 'キャラの髪'], ...bigHairCats(P)].map(([k, n]) => `<button data-hc="${k}" aria-pressed="${k === hc}">${esc(n)}</button>`).join('')}</div>` : ''}<div class="du-grid face">${(hc ? bigHairCatalog(P, hc).map(([c, no, n]) => [c, `${no} ${n}`]) : bigHairStyles(P)).map(([c, n]) => `<button class="du-item" data-hs15="${c}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`).join('')}</div>`;   // 髪型カタログ（2026-12-01）：カテゴリで絞りこむ。名前の前に番号（B-01 など）
       if (full) body.insertAdjacentHTML('beforeend', swatches('brow'));   // まゆの色（2026-12-01）
+      if (full && eyesOf(P, L.big).length < 2) body.insertAdjacentHTML('beforeend', eyeColUi());   // 目の色・まつげの色：目のタブがない子は、ここに（2026-12-04）
       if (full) body.insertAdjacentHTML('beforeend', `<div class="du-shape"><button data-a="browZ15"></button><button data-a="eyeZ15"></button></div>`);   // まゆ・目を髪の上か下か（2026-12-01）
       for (const [k, n] of [['browZ15', 'まゆ'], ['eyeZ15', '目']]) { const b = body.querySelector(`[data-a=${k}]`), un = zOf15(P, L, k) === 'under'; if (b) { b.setAttribute('aria-pressed', String(un)); b.textContent = un ? `${n}：髪の下（押すと上に出す）` : `${n}：髪の上（押すと下に置く）`; } }
       if (full) body.insertAdjacentHTML('beforeend', `<p class="du-hint">髪は、頭の大きさに合わせて置きます。合わないときは、ここで直せます（±0＝頭に合わせた所）</p>${sliders(HAIR15_VALS)}<div class="du-shape"><button data-a="hair15_0">髪の大きさと位置をもどす</button></div>`);
       setSliders();
-      body.querySelectorAll('[data-h15]').forEach(b => b.setAttribute('aria-pressed', String((L.h15 || '') === b.dataset.h15))); markColors('brow');
+      body.querySelectorAll('[data-h15]').forEach(b => b.setAttribute('aria-pressed', String((L.h15 || '') === b.dataset.h15))); markColors('brow'); markColors('eye'); markColors('lash');
       body.querySelectorAll('[data-hs15]').forEach(b => { const c = b.dataset.hs15; b.setAttribute('aria-pressed', String((L.hair15 || L.big) === c)); partThumb(b, hairKeys(c), 'h|' + c); });
     } else if (tab.kind === 'items15') {   // b版の小物・装飾品：押すと付ける・はずす
       if (full) { const its = bigItems(P).filter(q => !q[3] || hasItem('r_' + q[3])), slots = [...new Set(its.map(q => q[2]))], cell = ([id, n]) => `<button class="du-item" data-it15="${esc(id)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`;   // 付ける場所ごとに分ける（2026-12-01 くりた「小物はつける場所によってカテゴリ分け」）
@@ -98,6 +99,8 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     } else if (tab.kind === 'eyes15') {   // 目の種類：えらぶと、どの表情もその目の顔になる（look.eyes）
       if (full) body.innerHTML = `<p class="du-hint">目の形をえらびます。表情はみんな、えらんだ目の顔になります</p><div class="du-grid face">${eyesOf(P, L.big).map(([id, n]) => `<button class="du-item" data-eye="${esc(id)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`).join('')}</div>`;
       body.querySelectorAll('[data-eye]').forEach(b => { const id = b.dataset.eye; b.setAttribute('aria-pressed', String((L.eyes || '') === id)); const t = clone(L); if (id) t.eyes = id; else delete t.eyes; whenReady(t, () => drawLook(b.querySelector('canvas'), P, t, 'face'), b); });
+      if (full) body.insertAdjacentHTML('beforeend', eyeColUi());   // 目の色・まつげの色（2026-12-04）
+      markColors('eye'); markColors('lash');
     } else if (tab.kind === 'brows15') {   // 眉の種類：えらぶと、どの表情もその眉の形になる（look.brows）
       if (full) body.innerHTML = `<p class="du-hint">眉の形をえらびます。表情はみんな、えらんだ眉になります</p><div class="du-grid face">${browsOf(P, L.big).map(([id, n]) => `<button class="du-item" data-brow="${esc(id)}"><canvas></canvas><span class="du-nm">${esc(n)}</span></button>`).join('')}</div>`;
       body.querySelectorAll('[data-brow]').forEach(b => { const id = b.dataset.brow; b.setAttribute('aria-pressed', String((L.brows || '') === id)); const t = clone(L); if (id) t.brows = id; else delete t.brows; whenReady(t, () => drawLook(b.querySelector('canvas'), P, t, 'face'), b); });
@@ -173,6 +176,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     cpEl.querySelectorAll('.du-sl[data-k=bw15] button, .du-sl[data-k=bw15] input').forEach(e => { e.disabled = !hasB; });
     const tb = cpEl.querySelector('[data-a=tuck15]'); if (tb) { const ok = hasT && hasB; tb.disabled = !ok; tb.setAttribute('aria-pressed', String(!!L.tuck15)); tb.textContent = L.tuck15 ? 'トップス：中に入れている（押すと外に出す）' : 'トップス：外に出している（押すと中に入れる）'; } };
   const swatches = k => `<div class="du-colors" data-k="${k}"><span class="du-lab">${COLORS[k].name}</span><div class="du-sws"><button class="du-sw none" data-c="" aria-label="${COLORS[k].name}を元の色に">元</button>${COLORS[k].list.map(h => `<button class="du-sw" data-c="${h}" style="background:${h}" aria-label="${h}"></button>`).join('')}<label class="du-sw pick" aria-label="${COLORS[k].name}を自由にえらぶ"><input type="color" value="${COLORS[k].list[0]}"><span>＋</span></label></div></div>`;
+  const eyeColUi = () => (P.big?.D2?.cfg?.[L.big]?.irisHue ? swatches('eye') : '') + swatches('lash');   // 目の色は、色をかえる所（manifest の irisHue）を決めた子だけ
   const markColors = k => { const cur = L.colors?.[k] || '', box = root.querySelector(`.du-colors[data-k="${k}"]`); if (!box) return; let hit = false;
     box.querySelectorAll('button.du-sw').forEach(b => { const on = b.dataset.c.toLowerCase() === cur.toLowerCase(); hit = hit || on; b.setAttribute('aria-pressed', String(on)); });
     const pk = box.querySelector('.pick'); pk.classList.toggle('on', !!cur && !hit); pk.style.background = cur && !hit ? cur : ''; if (cur) pk.querySelector('input').value = cur; };

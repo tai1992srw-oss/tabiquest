@@ -71,6 +71,7 @@ export const COLORS = { hair: { name: '髪の色', list: ['#a8643c', '#6b4226', 
   eye: { name: '目の色', list: ['#3a6fd8', '#5fb8e8', '#2f8c5a', '#8a4cbc', '#c23a52', '#e08a2a', '#d4a22a', '#7a4a2a', '#e2667a', '#3ed6c4', '#6a7088'] },
   skin: { name: '肌の色', list: ['#ffe6d2', '#fde0c8', '#fbd9bf', '#f6ceb0', '#f1c4a0', '#eaba94', '#e4b088', '#dea87e', '#d9a074'] },   // 2026-12-01 くりた「一番薄いの一番濃いのはこのまま、間にもう一段階ずつ」（間は、となりの2色のまん中）
   top: { name: 'トップスの色', list: WEAR_COL }, bottom: { name: 'ボトムスの色', list: WEAR_COL },   // 服の色（2026-12-01 くりた「服の色変更機能っていける？」→ ボード「A」→「入れて」）。いちばん多い色の系統だけをかえる（d2WearCol）
+  lash: { name: 'まつげの色', list: ['#000000', '#3a2418', '#5a3524', '#7a4a2c', '#a8643c', '#7a2a3a', '#6a4a8a', '#3b4a7a', '#2f5a4a'] },   // まつげの色（2026-12-04）
   brow: { name: 'まゆの色', list: ['#3a2418', '#5a3524', '#7a4a2c', '#a8643c', '#c99a5a', '#e0bf7a', '#9a8a80', '#d0607a', '#6a4a8a', '#3b4a7a'] } };   // まゆの色（2026-12-01 くりた「眉毛の色も変えれる機能欲しい」）   // 濃い方の4つ（#c08458・#a86c48・#8a5638・#6b4330）はやめた（2026-12-01 くりた「そこまでいくと粗がでます」「４つ減らそう」）
 const HAIR0 = { hairS: 0, hairDy: 0, hairDx: 0 };
 // 輪郭のプリセット（顔のバランス）に替える。髪の調整は、そのまま残す
@@ -610,6 +611,26 @@ export const eyesOf = (P, big) => { const G = P.big?.D2?.cfg?.[big]; return (G?.
 //   顔の絵から眉（つながったかたまりで、上のはしが 141 より上・下のはしが 150 以下の物。絵のファイルの行で、アプリでは頭のずらし headOffset.dy のぶん下）を消して、brow_<表情>（ない表情は brow_normal）を
 //   目の種類の browDy（たれ目・お姉さんは眉が1マス下）だけ下げて重ねる。眉の色（look.colors.brow）は、ここで眉の絵に塗る
 export const browsOf = (P, big) => { const G = P.big?.D2?.cfg?.[big]; return (G?.brows || []).map(q => [q.id || '', q.name || q.id]); };
+// 目の色・まつげの色（2026-12-04 くりた「目の色や、まつげの色も変えられるようにしたい」）：look.colors.eye・lash。眉の種類を重ねる前の顔の絵にかける
+//   目：まばたきの帯（G.blink）の中の、色あい（hue）が manifest の irisHue [下, 上] の間で、あざやかな点（黒目の緑）を、えらんだ色の色あい・あざやかさにする。明るさは、えらんだ色にあわせて同じ割合で変える
+//   まつげ：線の色 #211012 のかたまり（8方向）のうち、眉（上のはしが 141 より上・下のはしが 150 以下）でなく、まばたきの帯にかかる物
+function d2EyeCol(D, G, L, im) {
+  const okH = h => /^#[0-9a-f]{6}$/i.test(h || ''), eh = G.irisHue && okH(L.colors?.eye) ? L.colors.eye : '', lh = okH(L.colors?.lash) ? L.colors.lash : '';
+  if (!im || !G.blink || (!eh && !lh)) return im;
+  const k = `ecol|${eh}|${lh}|${d2Key(im)}`; if (D[k]) return D[k];
+  const W = im.width, H = im.height, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, W, H), q = d.data, [b0, b1] = G.blink, hy = G.headOffset?.dy | 0, rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const hsl = (r, g, b) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return [0, 0, l]; const dd = mx - mn, s = l > .5 ? dd / (2 - mx - mn) : dd / (mx + mn); const h = mx === r ? (g - b) / dd + (g < b ? 6 : 0) : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4; return [h * 60, s, l]; };
+  const fromHsl = (h, s, l) => { const f = n => { const kk = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(kk - 3, 9 - kk, 1)))); }; return [f(0), f(8), f(4)]; };
+  if (eh) { const [th, ts, tl] = hsl(...rgb(eh)), [lo, hi] = G.irisHue, bl = G.irisBaseL || .565;
+    for (let y = Math.max(0, b0); y < Math.min(H, b1); y++) for (let X = 0; X < W; X++) { const i = (y * W + X) * 4; if (q[i + 3] < 16) continue; const [h, s, l] = hsl(q[i], q[i + 1], q[i + 2]); if (s < .2 || h < lo || h > hi) continue;
+      const [r, g, b] = fromHsl(th, ts, Math.max(0, Math.min(.97, l * tl / bl))); q[i] = r; q[i + 1] = g; q[i + 2] = b; } }
+  if (lh) { const to = rgb(lh), line = p => q[p * 4 + 3] >= 16 && q[p * 4] === 0x21 && q[p * 4 + 1] === 0x10 && q[p * 4 + 2] === 0x12, seen = new Uint8Array(W * H);
+    for (let p = W * Math.max(0, b0 - 20); p < W * Math.min(H, b1); p++) { if (seen[p] || !line(p)) continue; const st = [p], pts = []; seen[p] = 1; let y0 = H, y1 = 0;
+      while (st.length) { const r = st.pop(); pts.push(r); const rx = r % W, ry = (r / W) | 0; if (ry < y0) y0 = ry; if (ry > y1) y1 = ry; for (let ay = -1; ay <= 1; ay++) for (let ax = -1; ax <= 1; ax++) { const X = rx + ax, Y = ry + ay; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const n = Y * W + X; if (!seen[n] && line(n)) { seen[n] = 1; st.push(n); } } }
+      if ((y0 < 141 + hy && y1 <= 150 + hy) || y0 >= b1 || y1 < b0) continue; for (const r of pts) { q[r * 4] = to[0]; q[r * 4 + 1] = to[1]; q[r * 4 + 2] = to[2]; } } }
+  x.putImageData(d, 0, 0); return D[k] = c;
+}
 function d2BrowKind(D, G, L, e, im) {
   const B = L.brows && (G.brows || []).find(q => q.id === L.brows && q.dir); if (!im || !B) return im;
   const bi = D[`${G.dir}/${B.dir}/brow_${e}`] || D[`${G.dir}/${B.dir}/brow_normal`]; if (!bi) return im;
@@ -761,7 +782,7 @@ function d2WearCol(P, D, k, dir, re, hex, mode = 'dom', base = '') {   // mode�
 function composeD2(P, L) {
   const G = d2Of(P, L.big), D = d2SkinD(P, G, L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT), dir = G.dir, ux = String(L.face || '').startsWith('u:') ? L.face.slice(2) : '', ex = EXPR15[L.face] || {};
   let e = ux || (L.face === 'smile' ? 'egao' : '') || ex.e || ex.m || 'normal'; if (!D[`${dir}/face_${e}`]) e = 'normal';
-  const fk = d2FaceKey(D, G, L), faceImg = d2FaceAdj(D, d2Brow(D, G, d2BrowKind(D, G, L, e, L.blink ? d2Blink(D, G, e, fk) : D[fk(e)]), L.colors?.brow), faceAdj(L));   // 眉の種類（look.brows）   // 顔のパーツの位置（look.fp15）   // 目の種類（look.eyes）があれば、その顔の絵（ない表情はいまの絵）   // まばたき：目の帯だけ「目を閉じる」に（口・まゆはいまの顔のまま。2026-11-30 くりた OK）
+  const fk = d2FaceKey(D, G, L), faceImg = d2FaceAdj(D, d2Brow(D, G, d2BrowKind(D, G, L, e, d2EyeCol(D, G, L, L.blink ? d2Blink(D, G, e, fk) : D[fk(e)])), L.colors?.brow), faceAdj(L));   // 眉の種類（look.brows）   // 顔のパーツの位置（look.fp15）   // 目の種類（look.eyes）があれば、その顔の絵（ない表情はいまの絵）   // まばたき：目の帯だけ「目を閉じる」に（口・まゆはいまの顔のまま。2026-11-30 くりた OK）
   const ag = [...(ARMS15(L.pose15) || ['down', 'down'])], hs = handsOfPose(L.pose15), side = {}, ok = ['down', 'up', 'front', 'back', 'banzai'];
   if (!D2_BANZAI) ag.forEach((a, i) => { if (a === 'banzai') ag[i] = 'up'; });
   if ((ag[0] === 'banzai') !== (ag[1] === 'banzai')) ag.forEach((a, i) => { if (a === 'banzai') ag[i] = 'up'; });   // バンザイは両うでいっしょのときだけ（胴が両うで用）
@@ -978,7 +999,7 @@ async function loadBig() {
       if (G.manifest) {   // 1-1 など：manifest.json（表情・ほお・手のずらし・服の z）
         const M = await fj(`assets/sotai2/d2/${G.dir}/manifest.json`); if (!M) continue;
         const W = M.wear?.parts || {}, ho = M.wear?.hands?.handOffset || {};
-        Object.assign(G, { eyes: Array.isArray(M.eyes) ? M.eyes : null, brows: Array.isArray(M.brows) ? M.brows : null, banzai: !!(M.wear?.banzai || W.inner?.banzai), zBzArm: M.wear?.banzai ? M.wear.banzai.arms?.z ?? D2Z.fore : M.wear?.arms?.z ?? D2Z.fore, bottomFile: W.pants ? 'pants' : 'skirt', bzInner: typeof W.inner?.banzai === 'string' ? W.inner.banzai : M.wear?.banzai?.inner?.file || (M.wear?.bareArms ? 'inner' : 'inner_banzai'), bareArms: !!M.wear?.bareArms, sotaiArms: !!M.wear?.sotaiArms, sotaiArmsZ: M.wear?.sotaiArmsZ || null, armCut: M.wear?.sotaiArmCut?.file || null, skinDefault: M.skin?.default, sotaiDir: M.wear?.sotaiDir, bareArmsZ: M.wear?.bareArmsZ, zBottom: (W.pants || W.skirt)?.z, bottomBack: (W.pants || W.skirt)?.back, bust: W.inner_bust, faces: M.faces, faceNames: M.faceNames, unique: M.unique, name: M.name, uniqueName: M.uniquePose?.name, shyFor: M.cheek?.shyFor, af: () => true, split: !!(W.inner || W.outer), noInner: !W.inner && !!W.outer, hasOuter: !!W.outer, zAB: W.acc_AB?.z, abStandOnly: !!W.acc_AB?.standOnly, abName: W.acc_AB?.name, acc: M.acc || [], headOffset: M.headOffset, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, tuckDefault: !!W.inner?.tuckDefault,
+        Object.assign(G, { eyes: Array.isArray(M.eyes) ? M.eyes : null, brows: Array.isArray(M.brows) ? M.brows : null, irisHue: Array.isArray(M.irisHue) ? M.irisHue : null, banzai: !!(M.wear?.banzai || W.inner?.banzai), zBzArm: M.wear?.banzai ? M.wear.banzai.arms?.z ?? D2Z.fore : M.wear?.arms?.z ?? D2Z.fore, bottomFile: W.pants ? 'pants' : 'skirt', bzInner: typeof W.inner?.banzai === 'string' ? W.inner.banzai : M.wear?.banzai?.inner?.file || (M.wear?.bareArms ? 'inner' : 'inner_banzai'), bareArms: !!M.wear?.bareArms, sotaiArms: !!M.wear?.sotaiArms, sotaiArmsZ: M.wear?.sotaiArmsZ || null, armCut: M.wear?.sotaiArmCut?.file || null, skinDefault: M.skin?.default, sotaiDir: M.wear?.sotaiDir, bareArmsZ: M.wear?.bareArmsZ, zBottom: (W.pants || W.skirt)?.z, bottomBack: (W.pants || W.skirt)?.back, bust: W.inner_bust, faces: M.faces, faceNames: M.faceNames, unique: M.unique, name: M.name, uniqueName: M.uniquePose?.name, shyFor: M.cheek?.shyFor, af: () => true, split: !!(W.inner || W.outer), noInner: !W.inner && !!W.outer, hasOuter: !!W.outer, zAB: W.acc_AB?.z, abStandOnly: !!W.acc_AB?.standOnly, abName: W.acc_AB?.name, acc: M.acc || [], headOffset: M.headOffset, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, tuckDefault: !!W.inner?.tuckDefault,
           zOuter: W.outer?.z ?? D2Z.outer, zExtra: W.outer?.extra_z ?? W.inner?.extra_z, zAN: W.acc_AN?.z, zShoes: W.legwear?.z ?? W.shoes?.z, zSocks: W.socks?.z, shoesFile: W.legwear ? 'legwear' : 'shoes', hoff: Object.fromEntries(Object.entries(ho).map(([k, v]) => [k, [v.dy, v.dx]])), wearName: M.wear?.name, wearLabel: M.wear?.label, genre: M.wear?.genre, colorMode: M.wear?.colorMode || null, colorBase: M.wear?.colorBase || null, partLabels: d2PartInfo(W, 'label'), partGenres: d2PartInfo(W, 'genre'),
           partNames: { top: [W.outer?.name, W.inner?.name].filter(Boolean).join('・'), bottom: (W.skirt || W.pants)?.name, socks: W.socks?.name, shoes: (W.legwear || W.shoes)?.name } });
       }
@@ -1102,6 +1123,7 @@ function fixBig(P, L) {
   if (L.fp15 && typeof L.fp15 === 'object') { const f = {}; for (const [k, , mn, mx] of FACE15_VALS) { const v = Math.round(+L.fp15[k] || 0); if (v) f[k] = Math.max(mn, Math.min(mx, v)); } if (Object.keys(f).length) o.fp15 = f; }   // 顔のパーツの位置
   if (/^#[0-9a-f]{6}$/i.test(L.colors?.skin || '')) o.colors = { skin: L.colors.skin };   // 肌の色
   if (/^#[0-9a-f]{6}$/i.test(L.colors?.brow || '')) o.colors = { ...(o.colors || {}), brow: L.colors.brow };   // まゆの色
+  for (const k of ['eye', 'lash']) if (/^#[0-9a-f]{6}$/i.test(L.colors?.[k] || '')) o.colors = { ...(o.colors || {}), [k]: L.colors[k] };   // 目の色・まつげの色（2026-12-04）
   for (const k of ['top', 'bottom']) if (/^#[0-9a-f]{6}$/i.test(L.colors?.[k] || '')) o.colors = { ...(o.colors || {}), [k]: L.colors[k] };   // 服の色
   for (const k of ['browZ15', 'eyeZ15']) if (L[k] === 'over' || L[k] === 'under') o[k] = L[k];   // まゆ・目を髪の上に出すか下に置くか
   // 前の形（w15 にそのキャラの服の名前・off15＝ぬいでいる部分）は、部分の組み合わせに直す
