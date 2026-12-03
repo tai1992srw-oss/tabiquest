@@ -1,0 +1,64 @@
+{
+ "id": "hoodie_gray",
+ "name": "グレーのパーカー（グレーのオーバーサイズのプルオーバーのパーカー・黒いカーゴパンツ・白い厚底スニーカー）",
+ "note": "1-1 の服（ストリートの冬服 winter8/A）。しくみは 1-1 の制服・ボアフリースと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはパーカーの胴1つ（outer。すそは外に出す）。肩の落ちたオーバーサイズ。作り方：research/style/roster/wear_hoodie_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "黒いカーゴパンツ（ジョガーのすそ）",
+   "label": "黒いカーゴパンツ",
+   "genre": "pants"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "白い厚底スニーカー",
+   "label": "白い厚底スニーカー",
+   "genre": "sneaker"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "グレーのオーバーサイズのパーカー（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "グレーのパーカー",
+   "genre": "hoodie"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。消すのは服でかくれる所だけ"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "label": "グレーのパーカー",
+ "genre": "hoodie",
+ "seasons": [
+  "冬"
+ ]
+}
