@@ -31,7 +31,13 @@
    "label": "水色ストライプのシャツ",
    "tuckDesign": true,
    "outFile": "outer_out",
-   "outNote": "「外に出す」をえらんだときは outer のかわりに outer_out（すそを外に出した胴。y286 より上は outer とまったく同じ〔ドットの色のずれをなくすため outer から写した〕。すその下 y392）。torso_extra・そで・sotai_arm_cut・sotai_cut は同じ物を使う"
+   "outSwap": {
+    "arm_back_R": "arm_back_R_out",
+    "arm_back_L": "arm_back_L_out",
+    "torso_extra_back": "torso_extra_back_out",
+    "sotai_arm_cut_back": "sotai_arm_cut_back_out"
+   },
+   "outNote": "「外に出す」をえらんだときは outer のかわりに outer_out（すそを外に出した胴。y286 より上は outer とまったく同じ〔ドットの色のずれをなくすため outer から写した〕。すその下 y392）。立ち・上げる・むねの前は torso_extra・そで・sotai_arm_cut・sotai_cut を同じ物を使う。後ろだけは outSwap のとおり、外に出したとき用のそで（うでが胴の後ろへ入る形）・胴の足し・素体のうでを切る目じるしにかえる（2026-12-05 くりた「シャツ出した時の後ろに手やってる時、うまくいってない」の作り直し）"
   }
  },
  "arms": {
