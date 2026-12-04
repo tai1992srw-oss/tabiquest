@@ -1,0 +1,73 @@
+{
+ "id": "shirt_white_slacks_gray",
+ "name": "白いシャツとグレーのスラックス（白い長そでのシャツをグレーのスラックス（センタープレス・黒い細いベルトつき）にイン・黒いローファー）",
+ "note": "1-1 の着せ替え服（長ズボンのコンペ pants1 案 C）。白いシャツは C・F・H の3案で同じ形なので1着にまとめ、3つのセットで同じ絵を使う（outer_out・そで・胴の足し・sotai_arm_cut・sotai_cut は3つとも同じ。outer だけ、そのセットのズボンの帯の上で切ってある）。しくみはストライプのシャツ（wear_shirt_stripe_wide）と同じ：素体のうで＋そでの布だけ（sotaiArms）、トップスは胴1つ（outer）、入れた形が本体で、外に出した胴 outer_out がオプション（くりた 12-05 のシャツインの方針）。くつはアプリにある物（wear_knit_waffle_sax/shoes.png と同じ絵）。作り方：research/style/roster/wear_shirt_white_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "shoes": {
+   "file": "shoes",
+   "z": 5.9,
+   "name": "黒いローファー",
+   "label": "黒いローファー",
+   "genre": "loafer",
+   "note": "wear_knit_waffle_sax のくつと同じ絵。ズボンのすそがかぶさるように、ズボン（z6）の下にもぐらせた（−0.1）"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "グレーのスラックス（センタープレス・黒い細いベルトつき）",
+   "label": "グレーのスラックス",
+   "genre": "pants"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "白いシャツ（胴。えり・前のボタン・カフスの長そで。トップスは1つの部品。すそはズボンの中に入れた形）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "白いシャツ",
+   "tuckDesign": true,
+   "outFile": "outer_out",
+   "outNote": "「外に出す」をえらんだときは outer のかわりに outer_out（すそを外に出した胴。y330 より上は outer とまったく同じ〔ドットの色のずれをなくすため写した〕。すその下 y395）。torso_extra・そで・sotai_arm_cut・sotai_cut は同じ物を使う"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "白いそでとカフスだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。服（胴・そで）にかくれる所と、ポーズの絵で胴とうでのすき間の所"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（消す所 0）"
+ },
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "ズボン（pants）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（両脚のあいだの内がわに出る素体の脚）"
+ },
+ "label": "白いシャツとグレーのスラックス",
+ "genre": "blouse",
+ "seasons": [
+  "春",
+  "秋",
+  "冬"
+ ]
+}
