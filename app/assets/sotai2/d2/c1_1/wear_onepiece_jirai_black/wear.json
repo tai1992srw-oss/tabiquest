@@ -1,0 +1,71 @@
+{
+ "id": "onepiece_jirai_black",
+ "name": "地雷系の黒いワンピース（白い折りえり・白いパフスリーブの長そで・黒いカフスと白いレース・胸の黒い大きなリボンと銀のハート・白いレースの前立てと白いボタン・肩の黒いフリル・ハートのバックルのベルトとリボン・すそから白いパニエ・黒いハイソックス・黒い厚ぞこのストラップシューズ）",
+ "note": "1-1 の着せ替え服（地雷系・量産型のコンペ jirai2 案 F）。ワンピースは上下を分けない：白いそで・えりごと、えり〜パニエのすそまでを1つの部品 outer にした（inner・ボトムスなし）。しくみはえんじのジャンパースカートと同じ（sotaiArms）で、くつ下は フレンチメイド服と同じ socks（knee）・sotai_cut_socks。作り方：research/style/roster/wear_jirai_f_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "黒いハイソックス",
+   "label": "黒いハイソックス",
+   "genre": "knee"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒い厚ぞこのストラップシューズ（銀色のバックル）",
+   "label": "黒い厚ぞこのストラップシューズ",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "地雷系の黒いワンピース（胴。えり〜パニエのすそまで1つの部品。ワンピースなので上下を分けない）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "地雷系の黒いワンピース",
+   "genre": "onepiece"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "白いパフスリーブの長そでと、黒いカフス・白いレースの布だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down はジャンパースカート・ワンピースと同じ 9.5（スカートの上に、立ちの素体の手を出す）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（くつ下の口より下で、くつ下・くつの横からはみ出す素体の足 105点）"
+ },
+ "label": "地雷系の黒いワンピース",
+ "genre": "onepiece",
+ "seasons": [
+  "春",
+  "秋",
+  "冬"
+ ]
+}
