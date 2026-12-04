@@ -1,0 +1,78 @@
+{
+ "id": "onepiece_jirai_shirring_black",
+ "name": "黒いシャーリングのワンピース（地雷系。スクエアネックのフリル・むねとウエストのシャーリング・ふんわりした長そで（ビショップスリーブ）・すそはフリルの段と黒いレース・ひざ上丈・黒いチョーカー・黒いハイソックス・黒いストラップシューズ）",
+ "note": "1-1 の着せ替え服（地雷系・量産型のコンペ jirai2 案 G。2026-12-05。同じコンペの案 F は wear_onepiece_jirai_black）。ワンピースは上下を分けない：えり〜すそのレースを1つの部品（outer）。チョーカーは首の小物 acc_AN（z9.1）。作り方：research/style/roster/wear_jirai_g_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "黒いハイソックス",
+   "label": "黒いハイソックス",
+   "genre": "knee"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒いストラップシューズ（金色のバックル）",
+   "label": "黒いストラップシューズ",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "黒いシャーリングのワンピース（胴。えりからすそのレースまで1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "黒いシャーリングのワンピース",
+   "genre": "onepiece"
+  },
+  "acc_AN": {
+   "file": "acc_AN",
+   "z": 9.1,
+   "name": "黒いチョーカー（首の小物）",
+   "label": "黒いチョーカー"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "ふんわりした長そでの布と、そで口のフリルだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down だけ 9.5：立ちの素体のうでと手を、ワンピースのスカートの上に出す（ギンガム O・サンタのワンピースと同じ）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（くつ下の横に出る素体の足首）"
+ },
+ "label": "黒いシャーリングのワンピース",
+ "genre": "onepiece",
+ "kind": "onepiece",
+ "seasons": [
+  "春",
+  "秋",
+  "冬"
+ ]
+}
