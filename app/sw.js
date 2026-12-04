@@ -13,7 +13,7 @@
 //                     __active.json ＝ いまの版の一覧、__next.json ＝ 次の版の一覧（ready：そろった、del：切りかえのときに絵の保存から消す物）
 //   tabiquest-app   … 絵など。パスの名前で置く（前からのまま）。__files.json ＝ この保存が合っている一覧
 // VERSION は画面に出す版。保存の名前には使わない
-const VERSION = 'tabiquest-v0.10.493';
+const VERSION = 'tabiquest-v0.10.494';
 const APP = 'tabiquest-app', FONTS = 'tabiquest-fonts', SHELL = 'tabiquest-shell';
 const LIST = '__files.json', ACTIVE = '__active.json', NEXT = '__next.json';
 // 本体：はじめに要る物と、コードと組みで動く物。次の版では、ぜんぶそろえてから切りかえる。

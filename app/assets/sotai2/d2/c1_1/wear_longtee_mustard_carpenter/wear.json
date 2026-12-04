@@ -1,0 +1,81 @@
+{
+ "id": "longtee_mustard_carpenter",
+ "name": "からし色の長そでTとカーペンタージーンズ（クルーネックの無地のからし色の長そでT〔短め・すそは外〕・ブルーのカーペンタージーンズ・茶色のワークブーツ）",
+ "note": "1-1 の着せ替え服（長ズボン・ジーンズのコンペ pants2 の K）。しくみはチェックのシャツジャケットと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはTの胴1つ（outer。inner なし。すそは外に出した形。入れた胴は outer.tuck（ふつう・ハイの2つ。白いTのためし tuck_tee_white と同じしくみ））。長そでTは2色で同じ形（黒はからし色の部品の色かえ）。くつはアプリの wear_checkjk_red の shoes と同じ絵。z5.9 でパンツ（z6）の下（すそがくつにかぶさる）。作り方：research/style/roster/wear_longtee_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "shoes": {
+   "file": "shoes",
+   "z": 5.9,
+   "name": "茶色のワークブーツ",
+   "label": "茶色のワークブーツ",
+   "genre": "boots",
+   "note": "パンツのすそがかぶさるように、パンツ（z6）の下にもぐらせた（−0.1）"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "ブルーのカーペンタージーンズ",
+   "label": "カーペンタージーンズ",
+   "genre": "pants",
+   "waist": "high",
+   "waistTop": 339
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "からし色の長そでT（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "からし色の長そでT",
+   "tuck": {
+    "normal": "outer_tuck_normal",
+    "high": "outer_tuck_high",
+    "cut": {
+     "normal": "sotai_cut_tuck_normal",
+     "high": "sotai_cut_tuck_high"
+    },
+    "note": "すそをズボンに入れた胴（z は outer と同じ 9）。はいているボトムスの waist でえらぶ（ふつう＝上はし y343〜375 くらい・ハイ＝y339 より上。合う高さがないボトムスでは入れられない）。入れたときは、ズボン（色・はばをかえた後）のうち入れた胴と重なる所だけを z9.05 にもう一度のせる。cut は入れたときに sotai/body から消す所（いまは2つとも 0 ドット。ズボンによってかわるので、アプリで計算してもよい：research/style/roster/tuck_tee_white/取りこみメモ.md）。胴の上の方（ふつう y308・ハイ y279 より上）は outer と同じドット。4ポーズで同じ1まい（torso_extra は空）"
+   }
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "からし色の長そでTのそでとそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）。後ろはひじでおわり、わきの下から下の胴に重なる所は消してある"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。服（胴・そで）にかくれる所だけ"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（消す所 0）"
+ },
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "カーペンタージーンズ（pants）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（こしの横から出る素体の白い下着とその線。チェックのシャツジャケットと同じしくみ。10 点）"
+ },
+ "label": "からし色の長そでTとカーペンタージーンズ",
+ "genre": "tee",
+ "seasons": [
+  "春",
+  "秋",
+  "冬"
+ ]
+}
