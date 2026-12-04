@@ -1,0 +1,58 @@
+{
+ "id": "onepiece_santa_red",
+ "name": "サンタのワンピース（赤い長そで・えりとそで口とすその白いファー・黒いベルトに金のバックル・ひざ丈・黒いロングブーツ）",
+ "note": "1-1 の着せ替え服（コスプレ cosplay2 案 M）。くりたの決まり：サンタとチャイナは今後ずっと赤だけ。ワンピースは上下を分けない：えり〜すそ（ベルト・ファーもいっしょ）を1つの部品 outer にした。inner・ボトムスなし。サンタ帽は服とは別の部品（小物カタログの頭 AF）。しくみは水色のシャツワンピースと同じ（sotaiArms）。作り方：research/style/roster/wear_santa_dress_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒いロングブーツ",
+   "label": "黒いロングブーツ",
+   "genre": "boots"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "サンタのワンピース（胴。えり〜すそ・ベルト・ファーまで1つの部品。ワンピースなので上下を分けない）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "サンタのワンピース",
+   "genre": "onepiece"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "赤いそでの布と、そで口の白いファーだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down は水色のシャツワンピース・浴衣と同じ 9.5（スカートの上に、立ちの素体の手を出す）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "label": "サンタのワンピース",
+ "genre": "onepiece",
+ "seasons": [
+  "冬"
+ ]
+}
