@@ -435,6 +435,15 @@
    "file": "acc_AF",
    "z": 14.5,
    "compe": "cosplay3/F"
+  },
+  {
+   "id": "a_AF14",
+   "no": "AF-14",
+   "name": "金の花のかんざし",
+   "slot": "AF",
+   "file": "acc_AF",
+   "z": 14.5,
+   "compe": "cosplay2/E"
   }
  ]
 }
