@@ -1,0 +1,67 @@
+{
+ "id": "china_set_black",
+ "name": "黒いチャイナの上下（立ちえりと前のふちが赤い黒いチャイナの上着・金のチャイナボタン・赤いふちのそで口・黒いゆったりしたパンツ・黒いカンフーシューズ）",
+ "note": "1-1 の服（コスプレのコンペ cosplay2/B。☆がチャイナは赤だけの決まりの前についた物なので黒のまま）。しくみは 1-1 の制服・シェルジャケットと同じ：素体のうで＋そでの布だけ（sotaiArms）。上着（outer）とパンツ（pants）の2つの部品。上着のすそはパンツの外に出す。カンフーシューズは loafer にした。作り方：research/style/roster/wear_china_set_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "黒いゆったりしたパンツ",
+   "label": "黒いゆったりパンツ",
+   "genre": "pants"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒いカンフーシューズ",
+   "label": "黒いカンフーシューズ",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "黒いチャイナの上着（胴。立ちえり・赤いふち・金のチャイナボタン）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "黒いチャイナの上着",
+   "genre": "jacket"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。消すのは服でかくれる所だけ"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "label": "黒いチャイナの上下",
+ "genre": "jacket",
+ "seasons": [
+  "春",
+  "夏",
+  "秋",
+  "冬"
+ ]
+}

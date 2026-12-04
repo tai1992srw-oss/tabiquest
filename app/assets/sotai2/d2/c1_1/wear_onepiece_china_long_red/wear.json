@@ -1,0 +1,61 @@
+{
+ "id": "onepiece_china_long_red",
+ "name": "赤いロングのチャイナドレス（立ちえり・金のふちとチャイナボタン・胸とすその金の花のししゅう・金のふちの半そで・くるぶし丈・両わきのスリット・赤いパンプス）",
+ "note": "1-1 の着せ替え服（コスプレのコンペ cosplay3/A）。チャイナは赤だけ（くりた 2026-12-04）。見本よりすそをくるぶしまで・くびれを浅めにした（高校生のキャラなので体の線を強く出しすぎない）。ワンピースは上下を分けない：えり〜すそを1つの部品 outer。inner・ボトムスなし。しくみはストライプのシャツワンピースと同じ（sotaiArms）。半そでなので、そで口より下のうでは素体のうで。スリットから素体の足が見える。作り方：research/style/roster/wear_china_long_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "赤いパンプス",
+   "label": "赤いパンプス",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "赤いロングのチャイナドレス（胴。えり〜すそまで1つの部品。ワンピースなので上下を分けない）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "赤いロングのチャイナドレス",
+   "genre": "onepiece"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "金のふちの半そでの布だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down はほかのワンピースと同じ 9.5（スカートの上に、立ちの素体の前腕と手を出す）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "label": "赤いロングのチャイナドレス",
+ "genre": "onepiece",
+ "seasons": [
+  "春",
+  "夏",
+  "秋",
+  "冬"
+ ]
+}
