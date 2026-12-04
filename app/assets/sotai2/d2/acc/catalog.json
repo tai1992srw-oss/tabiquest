@@ -463,6 +463,25 @@
    "file": "acc_AN",
    "z": 9.2,
    "reward": "tokyo-041"
+  },
+  {
+   "tie": true,
+   "id": "r_tokyo-040",
+   "no": "R-tokyo-040",
+   "name": "冬の水鳥のマフラー",
+   "slot": "AN",
+   "file": "acc_AN",
+   "z": 12.9,
+   "reward": "tokyo-040"
+  },
+  {
+   "id": "r_tokyo-038",
+   "no": "R-tokyo-038",
+   "name": "白い蛇のかんざし",
+   "slot": "AP",
+   "file": "acc_AP",
+   "z": 14.2,
+   "reward": "tokyo-038"
   }
  ]
 }
