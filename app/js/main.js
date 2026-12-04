@@ -16,7 +16,7 @@ import { renderHome } from './home.js';
 import { PERSONAS, charaPersona, setCharaPersona, loadSerifu, pick } from './serifu.js';
 import * as photo from './scenes/photo.js';
 
-export const VERSION = '0.10.487';
+export const VERSION = '0.10.488';
 // 名所の絵は、出すときに読む（2026-12-02 アンドロイド版：はじめに98この scenes をぜんぶ読んで、起動が遅かった）
 engine.register('minatomirai', () => import('./scenes/minatomirai.js').then(m => m.build()));
 engine.register('chukagai', () => import('./scenes/chukagai.js').then(m => m.build()));
@@ -198,6 +198,18 @@ engine.register('tobuzoo', () => import('./scenes/tobuzoo.js').then(m => m.build
 engine.register('gongendo', () => import('./scenes/gongendo.js').then(m => m.build()));
 engine.register('seibuen', () => import('./scenes/seibuen.js').then(m => m.build()));
 engine.register('sokamatsubara', () => import('./scenes/sokamatsubara.js').then(m => m.build()));
+engine.register('menuma', () => import('./scenes/menuma.js').then(m => m.build()));
+engine.register('ushijima', () => import('./scenes/ushijima.js').then(m => m.build()));
+engine.register('ashigakubo', () => import('./scenes/ashigakubo.js').then(m => m.build()));
+engine.register('minoyama', () => import('./scenes/minoyama.js').then(m => m.build()));
+engine.register('hokuou', () => import('./scenes/hokuou.js').then(m => m.build()));
+engine.register('shibusawa', () => import('./scenes/shibusawa.js').then(m => m.build()));
+engine.register('ranzan', () => import('./scenes/ranzan.js').then(m => m.build()));
+engine.register('nakatsu', () => import('./scenes/nakatsu.js').then(m => m.build()));
+engine.register('konosu', () => import('./scenes/konosu.js').then(m => m.build()));
+engine.register('sayamako', () => import('./scenes/sayamako.js').then(m => m.build()));
+engine.register('arena', () => import('./scenes/arena.js').then(m => m.build()));
+engine.register('dome', () => import('./scenes/dome.js').then(m => m.build()));
 engine.register('kamakura', () => import('./scenes/kamakura.js').then(m => m.build()));
 for (const p of PLACES) if (p.kind === 'photo') engine.register(p.scene, () => photo.build(p));
 // 絵のない名所は、写真の名所のしくみに空の絵を渡して使う

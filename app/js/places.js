@@ -1774,21 +1774,21 @@ const DOT = [
   },
   {
     // 絵は Codex（昼・夜・雪の3枚）。角川武蔵野ミュージアムの岩のような建物と、水盤
-    id: 'saitama-025', kind: 'dot', no: '011-25', name: '角川武蔵野ミュージアム', pref: '埼玉県', city: '所沢市',
+    id: 'saitama-025', kind: 'dot', no: '011-25', name: '所沢の出版社のミュージアム', pref: '埼玉県', city: '所沢市',
     lat: 35.797194, lng: 139.507194, radius: 300, categories: ['テーマパーク・施設'],
     scene: 'kadokawa', times: ['day', 'morning', 'evening', 'night'],
     blurb: '大きな岩のような建物の博物館。本棚に囲まれた本棚劇場',
-    welcome: 'ようこそ、角川武蔵野ミュージアムへ！',
+    welcome: 'ようこそ、所沢の出版社のミュージアムへ！',
     item: { id: 'saitama-025-omiyage', name: '岩の表紙の大きな本' },
     alt: '水盤のまえの広場に分身キャラが立つ、動くドット絵カード',
   },
   {
     // 絵は Codex（昼・夜・雪の3枚）。東武動物公園の大観覧車と遊園地、手前の池
-    id: 'saitama-026', kind: 'dot', no: '011-26', name: '東武動物公園', pref: '埼玉県', city: '宮代町',
+    id: 'saitama-026', kind: 'dot', no: '011-26', name: '宮代の動物公園', pref: '埼玉県', city: '宮代町',
     lat: 36.020083, lng: 139.719722, radius: 600, categories: ['テーマパーク・施設'],
     scene: 'tobuzoo', times: ['day', 'morning', 'evening', 'night'],
     blurb: '動物園と遊園地がいっしょになった施設',
-    welcome: 'ようこそ、東武動物公園へ！',
+    welcome: 'ようこそ、宮代の動物公園へ！',
     item: { id: 'saitama-026-omiyage', name: '白いトラのぬいぐるみ' },
     alt: '池のほとりの道に分身キャラが立つ、動くドット絵カード',
   },
@@ -1804,11 +1804,11 @@ const DOT = [
   },
   {
     // 絵は Codex（昼・夜・雪の3枚）。西武園ゆうえんちの昭和の町なみと観覧車
-    id: 'saitama-028', kind: 'dot', no: '011-28', name: '西武園ゆうえんち', pref: '埼玉県', city: '所沢市',
+    id: 'saitama-028', kind: 'dot', no: '011-28', name: '所沢の昭和の遊園地', pref: '埼玉県', city: '所沢市',
     lat: 35.768306, lng: 139.442194, radius: 500, categories: ['テーマパーク・施設'],
     scene: 'seibuen', times: ['day', 'morning', 'evening', 'night'],
     blurb: '昭和の商店街の街並みを再現した遊園地',
-    welcome: 'ようこそ、西武園ゆうえんちへ！',
+    welcome: 'ようこそ、所沢の昭和の遊園地へ！',
     item: { id: 'saitama-028-omiyage', name: '昭和のラムネびん' },
     alt: '昭和の商店街の通りに分身キャラが立つ、動くドット絵カード',
   },
@@ -1821,6 +1821,126 @@ const DOT = [
     welcome: 'ようこそ、草加松原へ！',
     item: { id: 'saitama-029-omiyage', name: '手焼きせんべい' },
     alt: '松並木の遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。妻沼聖天山（歓喜院）の聖天堂。極彩色の彫刻
+    id: 'saitama-030', kind: 'dot', no: '011-30', name: '妻沼聖天山（歓喜院）', pref: '埼玉県', city: '熊谷市',
+    lat: 36.228194, lng: 139.374722, radius: 300, categories: ['神社・寺'],
+    scene: 'menuma', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '国宝の本殿。極彩色の彫刻がびっしりとほどこされている',
+    welcome: 'ようこそ、妻沼聖天山（歓喜院）へ！',
+    item: { id: 'saitama-030-omiyage', name: '極彩色の彫刻ブローチ' },
+    alt: '聖天堂の前の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。牛島の藤の大きな藤棚と古い幹、池
+    id: 'saitama-031', kind: 'dot', no: '011-31', name: '牛島の藤', pref: '埼玉県', city: '春日部市',
+    lat: 35.985, lng: 139.773194, radius: 200, categories: ['自然・絶景'],
+    scene: 'ushijima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '樹齢1200年といわれる特別天然記念物の藤。4月中旬から5月上旬に咲く',
+    welcome: 'ようこそ、牛島の藤へ！',
+    item: { id: 'saitama-031-omiyage', name: '藤の花のかんざし' },
+    alt: '藤棚の前の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。あしがくぼの沢と斜面、斜面の下を通る西武秩父線
+    id: 'saitama-032', kind: 'dot', no: '011-32', name: 'あしがくぼの氷柱', pref: '埼玉県', city: '横瀬町',
+    lat: 35.9768, lng: 139.131, radius: 400, categories: ['自然・絶景'],
+    scene: 'ashigakubo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '沢の斜面に水をまいて作る大きな氷柱。1月から2月、夜はライトアップ',
+    welcome: 'ようこそ、あしがくぼの氷柱へ！',
+    item: { id: 'saitama-032-omiyage', name: '氷柱のティアラ' },
+    alt: '沢ぞいの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。美の山公園の山の上から見下ろす秩父の盆地と武甲山
+    id: 'saitama-033', kind: 'dot', no: '011-33', name: '美の山公園', pref: '埼玉県', city: '皆野町',
+    lat: 36.057389, lng: 139.112972, radius: 500, categories: ['自然・絶景'],
+    scene: 'minoyama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '秩父の盆地を見下ろす山の上の公園。春の桜・夏のあじさい・秋の雲海',
+    welcome: 'ようこそ、美の山公園へ！',
+    item: { id: 'saitama-033-omiyage', name: 'あじさいの日傘' },
+    alt: '山の上の芝生に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。宮沢湖のほとりの北欧風の木の家と、白樺の森
+    id: 'saitama-034', kind: 'dot', no: '011-34', name: '飯能の北欧の森のテーマパーク', pref: '埼玉県', city: '飯能市',
+    lat: 35.8725, lng: 139.329333, radius: 500, categories: ['テーマパーク・施設'],
+    scene: 'hokuou', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '宮沢湖のほとりの、北欧の森と童話の世界の公園',
+    welcome: 'ようこそ、飯能の北欧の森のテーマパークへ！',
+    item: { id: 'saitama-034-omiyage', name: '白樺のかご' },
+    alt: '湖ぞいの木道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。渋沢栄一の生家「中の家」の大きな養蚕農家の主屋
+    id: 'saitama-035', kind: 'dot', no: '011-35', name: '渋沢栄一の生家「中の家」', pref: '埼玉県', city: '深谷市',
+    lat: 36.2349, lng: 139.2614, radius: 300, categories: ['城・史跡'],
+    scene: 'shibusawa', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '新しい一万円札の人、渋沢栄一の生家。大きな養蚕農家の主屋',
+    welcome: 'ようこそ、渋沢栄一の生家「中の家」へ！',
+    item: { id: 'saitama-035-omiyage', name: '深谷ねぎの手さげ' },
+    alt: '前庭の玉砂利に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。嵐山渓谷の槻川と岩畳、両岸の木々
+    id: 'saitama-036', kind: 'dot', no: '011-36', name: '嵐山渓谷', pref: '埼玉県', city: '嵐山町',
+    lat: 36.0469, lng: 139.302, radius: 500, categories: ['自然・絶景'],
+    scene: 'ranzan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '槻川の渓谷。岩畳と清流、秋の紅葉',
+    welcome: 'ようこそ、嵐山渓谷へ！',
+    item: { id: 'saitama-036-omiyage', name: 'もみじの髪かざり' },
+    alt: '川ぞいの岩畳に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。中津峡の深い谷と崖、中津川の流れ
+    id: 'saitama-037', kind: 'dot', no: '011-37', name: '中津峡', pref: '埼玉県', city: '秩父市',
+    lat: 35.9981, lng: 138.8262, radius: 800, categories: ['自然・絶景'],
+    scene: 'nakatsu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '中津川がきざんだ山奥の深い渓谷。秋の紅葉',
+    welcome: 'ようこそ、中津峡へ！',
+    item: { id: 'saitama-037-omiyage', name: '紅葉のケープ' },
+    alt: '川べりの大きな岩に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。鴻巣の荒川の河川敷に広がる畑と、遠くの長い橋
+    id: 'saitama-038', kind: 'dot', no: '011-38', name: '鴻巣のポピー畑（馬室）', pref: '埼玉県', city: '鴻巣市',
+    lat: 36.0573, lng: 139.496, radius: 600, categories: ['自然・絶景'],
+    scene: 'konosu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '荒川の河川敷に広がる日本一広いポピー畑。5月中旬から下旬。秋はコスモス',
+    welcome: 'ようこそ、鴻巣のポピー畑（馬室）へ！',
+    item: { id: 'saitama-038-omiyage', name: 'ポピーの花かんむり' },
+    alt: '畑のふちの草の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。狭山湖（山口貯水池）と、ドーム屋根の取水塔
+    id: 'saitama-039', kind: 'dot', no: '011-39', name: '狭山湖', pref: '埼玉県', city: '所沢市',
+    lat: 35.777778, lng: 139.415278, radius: 600, categories: ['自然・絶景'],
+    scene: 'sayamako', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山口貯水池。湖ごしに富士山が見える',
+    welcome: 'ようこそ、狭山湖へ！',
+    item: { id: 'saitama-039-omiyage', name: '取水塔のポシェット' },
+    alt: '堤の上の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。さいたま新都心の大きなアリーナと、けやきの広場
+    id: 'saitama-040', kind: 'dot', no: '011-40', name: 'さいたま新都心の大きなアリーナ', pref: '埼玉県', city: 'さいたま市中央区',
+    lat: 35.894889, lng: 139.630722, radius: 400, categories: ['テーマパーク・施設'],
+    scene: 'arena', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ライブやスポーツで全国から人が集まる大きなアリーナ',
+    welcome: 'ようこそ、さいたま新都心の大きなアリーナへ！',
+    item: { id: 'saitama-040-omiyage', name: 'ペンライト' },
+    alt: 'けやきの広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。所沢の山の中の屋根つき球場
+    id: 'saitama-041', kind: 'dot', no: '011-41', name: '所沢の屋根つき球場', pref: '埼玉県', city: '所沢市',
+    lat: 35.7685, lng: 139.4205, radius: 400, categories: ['テーマパーク・施設'],
+    scene: 'dome', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山の中の、屋根をかぶせた野球場。野球とライブで人が集まる',
+    welcome: 'ようこそ、所沢の屋根つき球場へ！',
+    item: { id: 'saitama-041-omiyage', name: '応援のメガホン' },
+    alt: '球場の外の歩道に分身キャラが立つ、動くドット絵カード',
   },
 ];
 

@@ -12,7 +12,7 @@ export const prefCity = place => `${place.pref} ${place.city.replace(/[^市]*$/,
 // 大きさ・位置の単位は cqw（カードの幅の100分の1）。名所ごとに title.size / x / top で決め打ちもできる
 const seg = (() => { try { return new Intl.Segmenter('ja', { granularity: 'word' }); } catch (e) { return null; } })();
 const KATA = /^[゠-ヿ]+$/, HIRA = /^[぀-ゟ]+$/, TAIL = '城寺社宮園山島湖駅前橋堤里村街港台谷川丘群屋門坂浜池岳峠滝塔館町通';
-const FIXED_LINES = { '首都圏外郭放水路': '首都圏/外郭放水路', '東武動物公園': '東武/動物公園' };   // 自動ではうまく折れない名前
+const FIXED_LINES = { '首都圏外郭放水路': '首都圏/外郭放水路', '宮代の動物公園': '宮代の/動物公園' };   // 自動ではうまく折れない名前
 const wide = t => [...t].reduce((n, c) => n + (c.charCodeAt(0) < 0x2000 ? .6 : 1), 0);   // 半角は 0.6 文字ぶん
 export function titleLines(place) {
   const m = (place.welcome || '').match(/^ようこそ、(.+)へ！$/);
