@@ -1,0 +1,70 @@
+{
+ "id": "jersey_black",
+ "name": "黒いジャージの上下（前を開けた黒いジャージの上着・中に白いTシャツ・両わきに白い2本線の黒いジャージのパンツ・白いスニーカー）",
+ "note": "1-1 の着せ替え服（長ズボンのコンペ pants1 案 M）。しくみは 1-1 の制服・ウインドブレーカーと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはジャージの上着＋中のTシャツの胴1つ（outer。inner なし。すそは外に出す）。くつは z5.9 でパンツ（z6）の下（すそがくつにかぶさる）。作り方：research/style/roster/wear_jersey_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "shoes": {
+   "file": "shoes",
+   "z": 5.9,
+   "name": "白いスニーカー",
+   "label": "白いスニーカー",
+   "genre": "sneaker",
+   "note": "パンツのすそがかぶさるように、パンツ（z6）の下にもぐらせた（−0.1）"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "黒いジャージのパンツ（両わきに白い2本線）",
+   "label": "黒いジャージのパンツ",
+   "genre": "pants"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "黒いジャージの上着と白いTシャツ（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "黒いジャージの上着"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "白い線1本の黒いジャージのそでとそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）。後ろはひじでおわり、わきの下から下の胴に重なる所は消してある"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。服（胴・そで）にかくれる所だけ"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（消す所 30）"
+ },
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "黒いジャージのパンツ（pants）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（こしの横から出る素体の白い下着とその線、見本のはばのパンツより外に出る素体のこし・もも。くすみピンクTと同じしくみ。315 点）"
+ },
+ "label": "黒いジャージの上下",
+ "genre": "jacket",
+ "seasons": [
+  "春",
+  "秋",
+  "冬"
+ ]
+}
