@@ -3,7 +3,7 @@
 //   見た目（look）と、絵の組み立ては chara2.js。絵は描き足さない
 //   輪郭を替えると、バランスはその輪郭のプリセットになる（そこから自由に動かせる）
 import { settings, saveSettings, hasItem } from './store.js';
-import { compose, loadParts, loadPartsFull, loadLook, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, HAT15_VALS, GLASS15_VALS, eyesOf, browsOf, FACE15_VALS, adjKind15, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15 } from './chara2.js';
+import { compose, loadParts, loadPartsFull, loadLook, itemList, toggleItem, WEAR_PARTS, WEAR_NAMES, pickWear, wearOn, wearItems, wearName, SLOTS, NONE, VALS, HAIR_VALS, COLORS, presetOf, charaLook, charaName, fixLook, has, itemName, drawLook, cropOf, bigWears, bigWearGroups, bigHairs, bigParts, bigWearOn, bigPickWear, bigHairStyles, bigHairCats, bigHairCatalog, WEAR15_PARTS, HAIR15_VALS, HAT15_VALS, GLASS15_VALS, eyesOf, browsOf, FACE15_VALS, adjKind15, bigItems, toggleItem15, itemsOn15, BW15_MAX, zOf15, tuckable15 } from './chara2.js';
 import { esc, toast } from './ui.js';
 
 const ICON = { rin: '◯', eye: '◉', brow: '⌒', mouth: '◡', cheek: '❀', hairF: '✂', hairB: '≋', wear: '♥' };
@@ -44,7 +44,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
   root.innerHTML = `
     <div class="du-top"><button class="du-x" data-a="cancel" aria-label="やめてとじる">×</button><div class="du-ttl"><b>${esc(title)}</b>${note ? `<small>${esc(note)}</small>` : ''}</div><button class="du-ok" data-a="save">決定</button></div>
     <div class="du-stage"><canvas class="du-chara" aria-label="いまの見た目"></canvas>
-      <div class="du-tools"><button data-a="undo" disabled>1つ戻す</button>${home ? '<button data-a="home">ホームに合わせる</button>' : ''}<button data-a="zoom" aria-pressed="false">全身</button><button data-a="face" aria-pressed="false">顔をつくる</button><button data-a="cpanel" aria-pressed="false" hidden>色</button></div><div class="du-cpanel" hidden></div></div>
+      <div class="du-tools"><button data-a="undo" disabled>1つ戻す</button>${home ? '<button data-a="home">ホームに合わせる</button>' : ''}<button data-a="zoom" aria-pressed="false">全身</button><button data-a="face" aria-pressed="false">顔をつくる</button><button data-a="tuck15" data-tk="1" aria-pressed="false" hidden></button><button data-a="cpanel" aria-pressed="false" hidden>色</button></div><div class="du-cpanel" hidden></div></div>
     <div class="du-panel">
       <div class="du-tabs" role="tablist"></div>
       <div class="du-body"><p class="du-load">読みこみ中…</p></div>
@@ -168,7 +168,8 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     if (key) { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0); WEAR_THUMBS.set(key, c); } };
   // 色の板（上のキャラの横の「色」）：服の色・トップスを中に入れる・ボトムスのはば
   const cpEl = root.querySelector('.du-cpanel'), cpBtn = root.querySelector('[data-a=cpanel]'); let cpOpen = false;
-  const cpanel = (build = false) => { const on = !!L?.big && !faceMode; cpBtn.hidden = !on; if (!on) cpOpen = false; cpBtn.setAttribute('aria-pressed', String(cpOpen)); cpEl.hidden = !cpOpen; if (!cpOpen) return;
+  const cpanel = (build = false) => { const tk = root.querySelector('[data-tk]'); if (tk) { const ok = !!L?.big && !faceMode && tuckable15(P, L); tk.hidden = !ok; tk.setAttribute('aria-pressed', String(!!L?.tuck15)); tk.textContent = L?.tuck15 ? '外に出す' : '中に入れる'; }   // 案A（2026-12-05 くりた）：シャツを入れるデザインの服のときだけ、キャラの横に「外に出す／中に入れる」
+    const on = !!L?.big && !faceMode; cpBtn.hidden = !on; if (!on) cpOpen = false; cpBtn.setAttribute('aria-pressed', String(cpOpen)); cpEl.hidden = !cpOpen; if (!cpOpen) return;
     if (build || !cpEl.firstChild) cpEl.innerHTML = `${swatches('top')}${swatches('bottom')}<div class="du-shape"><button data-a="tuck15"></button></div>${sliders([['bw15', 'ボトムスのはば', 0, BW15_MAX, '中に入れたトップスが横から出るときに広げる']])}`;
     markColors('top'); markColors('bottom'); setSliders();
     const hasT = L.w15 === 'parts' && L.p15?.top, hasB = L.w15 === 'parts' && L.p15?.bottom;
