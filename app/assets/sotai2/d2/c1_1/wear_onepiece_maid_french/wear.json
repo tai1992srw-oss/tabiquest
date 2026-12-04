@@ -1,0 +1,72 @@
+{
+ "id": "onepiece_maid_french",
+ "name": "フレンチメイド服（黒い半そでのパフスリーブのワンピース・白い小さなえり・黒い大きなリボン・白いフリルのエプロン・ひざ上丈のふんわりスカート・白いニーハイソックス・黒いストラップシューズ）",
+ "note": "1-1 の着せ替え服（コスプレのコンペ cosplay2 案 I）。ワンピースと同じく上下を分けない：えり〜すそ（エプロンもいっしょ）を1つの部品 outer にした。inner・ボトムスなし。カチューシャは服とは別の小物（頭 AF）。しくみはワンピース D（wear_onepiece_sailor_navy）と同じ：素体のうで＋そでの布だけ（sotaiArms）、半そで。作り方：research/style/roster/wear_maid_i_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "白いニーハイソックス",
+   "label": "白いニーハイ",
+   "genre": "knee"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒いストラップシューズ（銀色のバックル）",
+   "label": "黒いストラップシューズ",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "フレンチメイド服（胴。えり〜すそ・エプロンまで1つの部品。上下を分けない）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "フレンチメイド服",
+   "genre": "onepiece"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "半そでのパフスリーブとそで口の白いフリルの布だけ（肌も手もなし）。上げる・むねの前のそでも、前腕（z15）より後ろにするため、ぜんぶ arm_<角度>_<s>（z10）で、arm_<角度>_<s>_fore は空（半そでのTシャツと同じ）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down は浴衣・コートと同じ 9.5（スカートの上に、立ちの素体の手を出す）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（エプロンのひもの高さで、胴のわきの外に出る素体のこし 25点）"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（くつ下の口より下で、くつ下・くつの横からはみ出す素体の足 476点）"
+ },
+ "label": "フレンチメイド服",
+ "genre": "onepiece",
+ "seasons": [
+  "春",
+  "夏",
+  "秋",
+  "冬"
+ ]
+}
