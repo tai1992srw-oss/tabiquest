@@ -453,6 +453,16 @@
    "file": "acc_AP",
    "z": 14.2,
    "reward": "saitama-013"
+  },
+  {
+   "tie": true,
+   "id": "r_tokyo-041",
+   "no": "R-tokyo-041",
+   "name": "博士の蝶ネクタイ",
+   "slot": "AN",
+   "file": "acc_AN",
+   "z": 9.2,
+   "reward": "tokyo-041"
   }
  ]
 }

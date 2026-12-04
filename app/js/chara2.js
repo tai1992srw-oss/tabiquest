@@ -819,6 +819,7 @@ function composeD2(P, L) {
   const WO = !!L.wearOnly, Z = [], put = (z, im, o) => { if (im) Z.push([z, Z.length, im, o]); }, HEADS = new Set(), hput = (z, im, o) => { if (im && !WO) { HEADS.add(im); put(z, im, o); } }, SD = G.sotaiDir || 'sotai';   // wearOnly：服だけ（お着替えの服の一覧の絵。体・頭・髪・顔・素体のうで・小物を出さない。2026-12-01 くりた「服一覧、キャラクターいらない」）
   const HOLD = WO ? null : itemsOn15(P, L).map(q => P.big.J.items.find(x => x.id === q)).find(q => q?.d2?.hold), HD = HOLD?.d2.hold, HB2 = HD?.s === 'RL' && side.R[0] === 'front' && side.L[0] === 'front';   // 持つ品：片手はその手の絵を品の手に、両手（両うでがむねの前）は両手の絵をかくして、品の手をそでの前（16.1）に
   if (HB2) for (const s of 'RL') side[s][1] = 'gu';
+  const noTie = !WO && itemsOn15(P, L).some(q => P.big.J.items.find(x => x.id === q)?.d2?.tie);   // 首の品（蝶ネクタイ・マフラー、catalog の tie）を着けたら、服のリボンタイ（acc_AN）を描かない（2026-12-05 牧野の蝶ネクタイ）
   const hIm0 = (a, s, h) => h === 'coffee' ? (s === 'R' ? D[`${SD}/hand_front_RL_coffee`] || D['sotai/hand_front_RL_coffee'] : null) : D[`${SD}/hand_${a}_${s}_${h}`];   // コーヒーの手は1まいで両手（右手の所に1回だけ出す）   // SD：素体の体・うで・手のフォルダ（manifest の wear.sotaiDir。いまは使う子なし。肌の色は d2SkinD）
   const hIm = (a, s, h) => HB2 && a === 'front' ? null : HD && HD.s === s && HD.a === a ? D[HOLD.d2.file] : hIm0(a, s, h); if (HB2) put(D2Z.fore + .1, D[HOLD.d2.file]);
   hput(D2Z.hairBack, HB);
@@ -846,9 +847,9 @@ function composeD2(P, L) {
     else if (a !== 'back') { put(zUp(AZ.upper ?? D2Z.head - .1), ac(`arm_${a}_${s}_upper`, a)); put(AZ.fore ?? D2Z.hand, ac(`arm_${a}_${s}_fore`, a)); put(AZ.fore ?? D2Z.hand, hIm(a, s, h)); } }
   hput(D2Z.head, D[`${dir}/head_nokubi`]);
   if (T) { const td = T.dir, tuck = T.zTuck != null && (L.w15 === 'design' ? T.tuckDefault : !!L.tuck15);   // 上の服。インナー・アウターに分かれた子（1-1）は、それぞれの z（シャツを入れるときは zTuck）
-    if (bz && T.split) { put(tuck ? T.zTuck : T.zInner, DW[`${td}/${T.bzInner || 'inner_banzai'}`]); put(T.zOuter, DW[`${td}/outer_banzai`]); if (T.zAN != null) put(T.zAN, DW[`${td}/acc_AN`]); }   // バンザイの胴（インナー・アウター。リボンタイは立ちと同じ物）
+    if (bz && T.split) { put(tuck ? T.zTuck : T.zInner, DW[`${td}/${T.bzInner || 'inner_banzai'}`]); put(T.zOuter, DW[`${td}/outer_banzai`]); if (T.zAN != null && !noTie) put(T.zAN, DW[`${td}/acc_AN`]); }   // バンザイの胴（インナー・アウター。リボンタイは立ちと同じ物）
     else if (bz) put(D2Z.inner, DW[`${td}/torso_banzai`]);
-    else if (T.split) { put(tuck ? T.zTuck : T.zInner, DW[`${td}/inner`]); put(T.zOuter, DW[`${td}/outer`]); if (T.zAN != null) put(T.zAN, DW[`${td}/acc_AN`]); }
+    else if (T.split) { put(tuck ? T.zTuck : T.zInner, DW[`${td}/inner`]); put(T.zOuter, DW[`${td}/outer`]); if (T.zAN != null && !noTie) put(T.zAN, DW[`${td}/acc_AN`]); }
     else put(D2Z.inner, DW[`${td}/torso`]);   // 上（リボンまでの胴。アウターがないので インナー 8）
     if (T.bust) put(T.bust.z, DW[`${td}/${T.bust.file}`]);   // inner_bust（3-2）：下ろしたうでにかくれるむねの横を、うでの上に出す部品（どのポーズでも上の服といっしょ）
     if (!T.bareArms) { const ext = [...new Set([side.R[0], side.L[0]])]; if (T.manifest) ext.sort();   // 胴の足しの順：1-1 などは名前の順（check_c1_1.py）、5-2 は右・左の順（いままでどおり）
@@ -1081,7 +1082,7 @@ async function loadBig() {
       add('acc_AF', D2Z.headItem); if (G.zAB != null) add('acc_AB', G.zAB, { standOnly: G.abStandOnly, name: G.abName }); for (const q of G.acc || []) add(q.file, q.z, q);
       for (const [w, O] of Object.entries(G.outfits && !Array.isArray(G.outfits) ? G.outfits : {})) for (const q of O.items || []) add(q.file, q.z, { ...q, iid: `${id}_${w}_${q.file.split('_').pop()}`, outfit: true });   // 2着目からの服の小物（宮崎の冬服 H のマフラー）。はじめは付けない
     }
-    for (const a of D2.accs || []) { if (!names.has(a.path) || d2items.some(q => q.id === a.id)) continue; const sl = D2_SLOT[a.slot]; d2items.push({ id: a.id, name: a.name || a.id, slot: sl[0], catalog: true, ...(a.reward ? { reward: a.reward } : {}), d2: { owner: '', catalog: true, file: a.path, z: a.z ?? 9.2, head: !!(sl[1] && a.head !== false && a.slot !== 'AN'), hat: a.slot === 'AF', standOnly: false, hold: D2_HOLD[a.slot] || null, clear: (a.clear || []).map(k => D2_SLOT[k]?.[0]).filter(Boolean) } }); }   // reward：名所の到着ボーナスの品（持っている人だけお着替えに出す）。hold：持つ品（片手 H1・両手 H2）。clear：着けるとはずす頭・顔の小物   // hat：頭にかぶる物（帽子）。look.hat15 で位置・大きさを直せる   // 小物カタログの物：はじめはだれにも付けない
+    for (const a of D2.accs || []) { if (!names.has(a.path) || d2items.some(q => q.id === a.id)) continue; const sl = D2_SLOT[a.slot]; d2items.push({ id: a.id, name: a.name || a.id, slot: sl[0], catalog: true, ...(a.reward ? { reward: a.reward } : {}), d2: { owner: '', catalog: true, file: a.path, z: a.z ?? 9.2, head: !!(sl[1] && a.head !== false && a.slot !== 'AN'), hat: a.slot === 'AF', standOnly: false, hold: D2_HOLD[a.slot] || null, clear: (a.clear || []).map(k => D2_SLOT[k]?.[0]).filter(Boolean), tie: !!a.tie } }); }   // reward：名所の到着ボーナスの品（持っている人だけお着替えに出す）。hold：持つ品（片手 H1・両手 H2）。clear：着けるとはずす頭・顔の小物   // hat：頭にかぶる物（帽子）。look.hat15 で位置・大きさを直せる   // 小物カタログの物：はじめはだれにも付けない
     J.items = d2items; for (const id of Object.keys(cfg)) if (J.chars[id]) J.chars[id].items = d2items.filter(q => q.d2.owner === id && !q.outfit).map(q => q.id); }
   const SC = J.shared?.cheek; if (SC) for (const k of Object.keys(SC.kinds)) files.add(SC.path.replace('{kind}', k));
   J.items = J.items || []; for (const it of J.items) for (const k of ['front', 'back']) if (it[k]) files.add(it[k]);   // 小物・装飾品
