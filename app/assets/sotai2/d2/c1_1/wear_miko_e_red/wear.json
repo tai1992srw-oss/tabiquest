@@ -1,0 +1,72 @@
+{
+ "id": "miko_e_red",
+ "name": "巫女の装束（白い上衣・えりは右前・こい赤の長い袴と前のリボン結び・白くすけた千早〔胸に赤い小花・たもとのふちに赤い線〕・白い足袋・赤い鼻緒のぞうり）",
+ "note": "1-1 の着せ替え服（コスプレのコンペ cosplay2/E）。しくみは 白い浴衣とえんじの羽織（wear_yukata_white_haori）と同じ：素体のうで＋そでの布だけ（sotaiArms）。上衣・袴・千早の身ごろを1つの部品（outer。inner・ボトムスなし）。そでは千早のたもとつき。金の花のかんざしは別の部品（あとで）。作り方：research/style/roster/wear_miko_e_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "白い足袋",
+   "label": "白い足袋",
+   "genre": "short"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "ぞうり（赤い鼻緒）",
+   "label": "赤い鼻緒のぞうり",
+   "genre": "geta"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "巫女の装束（胴。白い上衣・えりは右前・こい赤の長い袴と前のリボン結び・白くすけた千早。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "巫女の装束（赤い袴）",
+   "genre": "wafuku"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "千早のそで（たもとつき）の布だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down だけ制服（7.9）とちがう：浴衣と同じく 9.5（千早の前身ごろの上に、立ちの素体の手を出す）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（いまは消す所 0点）"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "足袋（socks）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（足袋・ぞうりの横からはみ出す素体の足）"
+ },
+ "label": "巫女の装束（赤い袴）",
+ "genre": "wafuku",
+ "seasons": [
+  "春",
+  "夏",
+  "秋",
+  "冬"
+ ]
+}
