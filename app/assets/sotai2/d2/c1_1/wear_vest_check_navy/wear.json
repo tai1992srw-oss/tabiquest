@@ -1,0 +1,77 @@
+{
+ "id": "vest_check_navy",
+ "name": "紺チェックのベストとネクタイ（白いシャツと黒いネクタイ〔えりに黒いクロスの線〕・紺チェックのベスト〔わきは黒い布〕・紺チェックのプリーツスカート〔わきに黒い革のベルト〕・黒いくつ下・黒い厚底のレースアップシューズ）",
+ "note": "1-1 の着せ替え服（地雷系のコンペ 案 D）。しくみは黒いライダースと赤タータン（rider_punk）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはシャツ・ネクタイ・ベストを1つの胴（outer）にした。シャツはスカートに入れた形だけ（外に出す版はない）。バンザイは廃止なので作らない。作り方：research/style/roster/wear_jirai_d_line/（作業メモ.md、線つきの流れ）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "黒いくつ下",
+   "label": "黒いくつ下",
+   "genre": "short"
+  },
+  "skirt": {
+   "file": "skirt",
+   "z": 6,
+   "name": "紺チェックのプリーツスカート（わきに黒い革のベルトとバックル）",
+   "label": "紺チェックのプリーツスカート",
+   "genre": "skirt"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒い厚底のレースアップシューズ",
+   "label": "黒い厚底シューズ",
+   "genre": "boots"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "白いシャツと黒いネクタイと紺チェックのベスト（胴。トップスは1つの部品。シャツはスカートに入れた形）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "紺チェックのベストとネクタイ",
+   "tuckDesign": true
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "白いシャツのそでの布とそで口のカフス・黒いボタンだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）。後ろのそではそで口なし（ひじの先で体の後ろへ入る）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
+ },
+ "label": "紺チェックのベストとネクタイ",
+ "genre": "uniform",
+ "seasons": [
+  "春",
+  "秋",
+  "冬"
+ ]
+}
