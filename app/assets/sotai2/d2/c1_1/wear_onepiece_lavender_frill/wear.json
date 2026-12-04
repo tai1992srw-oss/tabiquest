@@ -1,0 +1,71 @@
+{
+ "id": "onepiece_lavender_frill",
+ "name": "ラベンダーのジャンパーワンピース（グレーがかったラベンダーのジャンパースカート・白いレースの線と真珠のボタンの前立て・こしのベルトと金のバックル・すそに白いレース・白いフリルのブラウス〔白いシャツのえり・黒い大きなリボンと真珠のブローチ・レースのフリルのえり・ひじ丈のパフそで〕・ひざ上丈・白いレースのフリルのくつ下・黒いストラップぐつ）",
+ "note": "1-1 の着せ替え服（地雷系・量産型の☆ jirai2 案 I）。ワンピースは上下を分けない：ブラウスとジャンパースカートを1つの部品（outer）。作り方：research/style/roster/wear_ryosan_i_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "白いレースのフリルのくつ下（黒い小さなリボン）",
+   "label": "白いレースのフリルのくつ下",
+   "genre": "short"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒いストラップぐつ（金色のバックル）",
+   "label": "黒いストラップぐつ",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "ラベンダーのジャンパーワンピース（胴。ブラウスのえりからすそのレースまで1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "ラベンダーのジャンパーワンピース",
+   "genre": "onepiece"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "ひじ丈の白いレースのパフそで（そで口のバンド・黒いリボン・フリル2段まで）の布だけ（肌も手もなし）。上げるは、そでを前腕（z15）より後ろにするため、ぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前は、ひじのフリルの前腕にかかる所が arm_front_<s>_fore（_fore z16）。肩のフリルのえりは胴（outer）の部品で、そでの上がフリルにかからないように切ってある"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down だけ 9.5：立ちの素体のうでと手を、ワンピースのスカートの上に出す（浴衣・コートと同じ）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。消すのはそでの布の下の二の腕と、わきの下の下着の灰色"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（こしの横・くつのすぐ外に出る素体。消す所 90）"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（くつ下の横に出る素体の足首。浴衣と同じしくみ）"
+ },
+ "label": "ラベンダーのジャンパーワンピース",
+ "genre": "onepiece",
+ "kind": "onepiece",
+ "seasons": [
+  "春",
+  "秋"
+ ]
+}
