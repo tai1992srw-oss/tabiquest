@@ -444,6 +444,15 @@
    "file": "acc_AF",
    "z": 14.5,
    "compe": "cosplay2/E"
+  },
+  {
+   "id": "r_saitama-013",
+   "no": "R-saitama-013",
+   "name": "北辰の梟の髪かざり",
+   "slot": "AP",
+   "file": "acc_AP",
+   "z": 14.2,
+   "reward": "saitama-013"
   }
  ]
 }
