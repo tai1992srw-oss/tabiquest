@@ -1,0 +1,72 @@
+{
+ "id": "miko_f_red",
+ "name": "巫女の衣装（ひざ丈）（そでの広い白い上衣・えりは右前・赤いひざ丈のプリーツの袴ふうスカートと赤い帯・こしのうしろの赤い大きな帯リボン・白いニーハイ・赤い鼻緒のぽっくり）",
+ "note": "1-1 の着せ替え服（コスプレのコンペ cosplay2/F）。しくみは 巫女の装束（wear_miko_e_red）と同じ：素体のうで＋そでの布だけ（sotaiArms）。上衣・スカート・帯・帯リボンを1つの部品（outer。inner・ボトムスなし）。そでは上衣のたもとつき。作り方：research/style/roster/wear_miko_f_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "白いニーハイソックス（つま先は2つに分かれた形）",
+   "label": "白いニーハイ",
+   "genre": "knee"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "ぽっくり（こい茶のうるし塗り・赤い鼻緒）",
+   "label": "赤い鼻緒のぽっくり",
+   "genre": "geta"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "巫女の衣装（胴。白い上衣・えりは右前・赤いひざ丈のプリーツスカートと帯・うしろの帯リボン。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "巫女の衣装（ひざ丈）",
+   "genre": "wafuku"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "上衣のそで（たもとつき）の布だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down だけ制服（7.9）とちがう：浴衣・巫女E と同じく 9.5（胴の上に、立ちの素体の手を出す）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（いまは消す所 0点）"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "ニーハイ（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（ニーハイ・ぽっくりの横からはみ出す素体の脚と足）"
+ },
+ "label": "巫女の衣装（ひざ丈）",
+ "genre": "wafuku",
+ "seasons": [
+  "春",
+  "夏",
+  "秋",
+  "冬"
+ ]
+}
