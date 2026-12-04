@@ -1,0 +1,34 @@
+{
+ "id": "jeans_kickflare_blue",
+ "name": "ブルーのくるぶし丈のキックフレアジーンズ",
+ "note": "1-1 の着せ替えのボトムスだけの服（ジーンズのコンペ pants2/E）。セットのトップスは pairTop の黒いハイネックニット（入れた形）。くつは wear_china_set_black の shoes.png（黒いカンフーシューズ）と同じ絵。作り方：research/style/roster/wear_knit_black_line/",
+ "parts": {
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "ブルーのくるぶし丈のキックフレアジーンズ",
+   "label": "キックフレアジーンズ",
+   "genre": "pants"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒いカンフーシューズ",
+   "label": "黒いカンフーシューズ",
+   "genre": "loafer"
+  }
+ },
+ "pairTop": "wear_knit_highneck_black",
+ "tuckDefault": true,
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "パンツ（pants）をはいているときは、どのポーズでも・トップスがなくても sotai/body からこの絵の不透明な所を消す（ふくらはぎの外に出る素体のふち・こしの横の下着）"
+ },
+ "label": "キックフレアジーンズ",
+ "genre": "pants",
+ "seasons": [
+  "春",
+  "秋",
+  "冬"
+ ]
+}

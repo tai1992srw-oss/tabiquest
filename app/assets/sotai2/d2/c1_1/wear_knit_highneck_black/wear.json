@@ -1,0 +1,85 @@
+{
+ "id": "knit_highneck_black",
+ "name": "黒いハイネックのリブニット（赤と緑のタータンのストレートパンツ・黒いくつ下・黒いローファー）",
+ "note": "1-1 の服（長ズボン J・ジーンズ E のコンペの黒いニットを1つにまとめた物）。しくみは 1-1 の制服と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニット1つ（outer）。入れた形が本体（くりた 12-05 のシャツインの方針）：outer＝入れた胴（ズボンの下 zTuck 5.9。帯の上でズボンのはばにすぼめ、帯より下はズボンがおおう）、outer_out＝外に出した胴（z9）。くつ下は wear_shell_black の socks.png、くつは wear_knit_waffle_sax の shoes.png と同じ絵。作り方：research/style/roster/wear_knit_black_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "黒いくつ下",
+   "label": "黒いくつ下",
+   "genre": "short"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "赤と緑のタータンチェックのハイウエストのストレートパンツ",
+   "label": "タータンのストレートパンツ",
+   "genre": "pants"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒いローファー",
+   "label": "黒いローファー",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "zTuck": 5.9,
+   "tuckDesign": true,
+   "outFile": "outer_out",
+   "name": "黒いハイネックのリブニット（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "黒いハイネックニット",
+   "genre": "knit",
+   "note": "入れた形（ふだん）：outer を zTuck 5.9（ズボン z6 の下）。外に出す：outFile の outer_out を z 9。そで・胴の足し・sotai_arm_cut はどちらも同じ物"
+  }
+ },
+ "tuckDefault": true,
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（wear_shell_black と同じ絵）"
+ },
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "パンツ（pants）をはいているときは、どのポーズでも・トップスがなくても sotai/body からこの絵の不透明な所を消す"
+ },
+ "label": "黒いハイネックニット",
+ "genre": "knit",
+ "seasons": [
+  "秋",
+  "冬"
+ ]
+}
