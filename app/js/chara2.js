@@ -622,13 +622,22 @@ function d2EyeCol(D, G, L, im) {
   const d = x.getImageData(0, 0, W, H), q = d.data, [b0, b1] = G.blink, hy = G.headOffset?.dy | 0, rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const hsl = (r, g, b) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return [0, 0, l]; const dd = mx - mn, s = l > .5 ? dd / (2 - mx - mn) : dd / (mx + mn); const h = mx === r ? (g - b) / dd + (g < b ? 6 : 0) : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4; return [h * 60, s, l]; };
   const fromHsl = (h, s, l) => { const f = n => { const kk = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(kk - 3, 9 - kk, 1)))); }; return [f(0), f(8), f(4)]; };
+  // 目の中（ひとみ・ひとみのふち）は、まつげの色をかえない：色をかえる前の、ひとみの色のマスをおぼえておく
+  const iris = new Uint8Array(W * H), top = new Int32Array(W).fill(1e9), isI = i => { if (q[i + 3] < 16 || !G.irisHue) return false; const [h, s] = hsl(q[i], q[i + 1], q[i + 2]); return s >= .2 && h >= G.irisHue[0] && h <= G.irisHue[1]; };
+  if (lh) for (let y = Math.max(0, b0); y < Math.min(H, b1); y++) for (let X = 0; X < W; X++) if (isI((y * W + X) * 4)) { iris[y * W + X] = 1; if (y < top[X]) top[X] = y; }
+  // ひとみの四角（目ごと）：ひとみのある列を、いちばん大きいすきまで左右に分ける
+  const box = []; if (lh) { const cols = []; for (let X = 0; X < W; X++) if (top[X] < 1e9) cols.push(X);
+    if (cols.length) { let gi = -1, gw = 4; for (let j = 1; j < cols.length; j++) if (cols[j] - cols[j - 1] > gw) { gw = cols[j] - cols[j - 1]; gi = j; }
+      for (const cs of gi < 0 ? [cols] : [cols.slice(0, gi), cols.slice(gi)]) { let y0 = 1e9, y1 = 0; for (const X of cs) for (let y = Math.max(0, b0); y < Math.min(H, b1); y++) if (iris[y * W + X]) { if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        box.push([cs[0] - 2, cs[cs.length - 1] + 2, y0 + 2, y1 + 2]); } } }
+  const inEye = (X, Y) => box.some(([x0, x1, y0, y1]) => X >= x0 && X <= x1 && Y >= y0 && Y <= y1);   // ひとみの中とふち（上はしの2マスはまつげ）
   if (eh) { const [th, ts, tl] = hsl(...rgb(eh)), [lo, hi] = G.irisHue, bl = G.irisBaseL || .565;
     for (let y = Math.max(0, b0); y < Math.min(H, b1); y++) for (let X = 0; X < W; X++) { const i = (y * W + X) * 4; if (q[i + 3] < 16) continue; const [h, s, l] = hsl(q[i], q[i + 1], q[i + 2]); if (s < .2 || h < lo || h > hi) continue;
       const [r, g, b] = fromHsl(th, ts, Math.max(0, Math.min(.97, l * tl / bl))); q[i] = r; q[i + 1] = g; q[i + 2] = b; } }
   if (lh) { const to = rgb(lh), line = p => q[p * 4 + 3] >= 16 && q[p * 4] === 0x21 && q[p * 4 + 1] === 0x10 && q[p * 4 + 2] === 0x12, seen = new Uint8Array(W * H);
     for (let p = W * Math.max(0, b0 - 20); p < W * Math.min(H, b1); p++) { if (seen[p] || !line(p)) continue; const st = [p], pts = []; seen[p] = 1; let y0 = H, y1 = 0;
       while (st.length) { const r = st.pop(); pts.push(r); const rx = r % W, ry = (r / W) | 0; if (ry < y0) y0 = ry; if (ry > y1) y1 = ry; for (let ay = -1; ay <= 1; ay++) for (let ax = -1; ax <= 1; ax++) { const X = rx + ax, Y = ry + ay; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const n = Y * W + X; if (!seen[n] && line(n)) { seen[n] = 1; st.push(n); } } }
-      if ((y0 < 141 + hy && y1 <= 150 + hy) || y0 >= b1 || y1 < b0) continue; for (const r of pts) { q[r * 4] = to[0]; q[r * 4 + 1] = to[1]; q[r * 4 + 2] = to[2]; } } }
+      if ((y0 < 141 + hy && y1 <= 150 + hy) || y0 >= b1 || y1 < b0) continue; for (const r of pts) { if (inEye(r % W, (r / W) | 0)) continue; q[r * 4] = to[0]; q[r * 4 + 1] = to[1]; q[r * 4 + 2] = to[2]; } } }
   x.putImageData(d, 0, 0); return D[k] = c;
 }
 function d2BrowKind(D, G, L, e, im) {
