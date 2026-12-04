@@ -1,0 +1,58 @@
+{
+ "id": "coat_santa_red",
+ "name": "サンタのロングコート（赤いダッフルふう・白いファーのえりとそで口とすそ・白いトグル・ひざ下丈・白いミトン・白いロングブーツ）",
+ "note": "1-1 の着せ替え服（コスプレ cosplay2 案 P）。くりたの決まり：サンタとチャイナは今後ずっと赤だけ。しくみはキャメルのコート・白いダッフルと同じ（sotaiArms）。トップスはコートの胴1つ（outer。inner・ボトムスなし。すその下はブーツ）。白いミトンは服のうでの部品（arm_<角度>_<s>、上げる・むねの前は _fore）に入れてあり、素体の手の上に重なって手をかくす。サンタ帽は服とは別の部品（小物カタログの頭 AF）。作り方：research/style/roster/wear_santa_coat_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "白いロングブーツ",
+   "label": "白いロングブーツ",
+   "genre": "boots"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "サンタのロングコート（胴。えり〜すそ・トグル・ファーまで。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "サンタのロングコート",
+   "genre": "coat"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "赤いそでの布・そで口の白いファー・白いミトン（肌はなし。ミトンは素体の手の上に重なる：立ちは z10＞素体の手 7.9、上げる・むねの前は _fore z16＞手 15）。up・front は arm_<角度>_<s>_fore（1-1 の制服と同じく up は y337 より上・front は y298 から下〔ミトンの上のはしが手の上に来るよう、1-1 の制服の y304 より少し上〕）。後ろのうでは、胴の内がわに重なる所を消してある"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down は 1-1 の制服と同じ 7.9（キャメルのコート・ダッフルの 9.5 ではない）：立ちの素体の手は、ミトン（服のうで z10）の下・コートの胴 z9 の下にかくれる。ミトンからはみ出す指先は、コートの胴のうしろにかくれる",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま（ミトンが上に重なってかくす）。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "label": "サンタのロングコート",
+ "genre": "coat",
+ "seasons": [
+  "冬"
+ ]
+}
