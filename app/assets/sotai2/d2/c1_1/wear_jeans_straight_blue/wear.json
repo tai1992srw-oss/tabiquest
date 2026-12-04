@@ -1,0 +1,33 @@
+{
+ "id": "jeans_straight_blue",
+ "name": "ブルーのストレートジーンズ（5ポケット・茶色のベルト）",
+ "note": "1-1 の着せ替えのボトムスだけの服（長ズボン・ジーンズのコンペ pants2/A）。トップスは作らない（くりたの決定：いまの服とかぶるため）。セットのトップスは pairTop の服の物を上に重ねる（すそを外に出した形のまま）。くつは wear_tee_over_white_denim の shoes.png の写し。作り方：research/style/roster/wear_bottoms4_line/（線つきの流れの工程1→ドット）",
+ "parts": {
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "ブルーのストレートジーンズ（5ポケット・茶色のベルト）",
+   "label": "ストレートジーンズ",
+   "genre": "pants"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 5.9,
+   "name": "白いスニーカー（ローカットのキャンバス地）",
+   "label": "白いスニーカー",
+   "genre": "sneaker"
+  }
+ },
+ "pairTop": "wear_tee_white_denim",
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "パンツ（pants）をはいているときは、どのポーズでも・トップスがなくても sotai/body からこの絵の不透明な所を消す（パンツの外に出る素体のこしの下着。白いオーバーサイズT のデニムと同じしくみ）"
+ },
+ "label": "ストレートジーンズ",
+ "genre": "pants",
+ "seasons": [
+  "春",
+  "秋",
+  "冬"
+ ]
+}

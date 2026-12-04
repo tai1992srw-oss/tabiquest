@@ -1,0 +1,32 @@
+{
+ "id": "jogger_sweat_gray",
+ "name": "グレーのスウェットのジョガーパンツ（足首リブ・白いひものウエスト）",
+ "note": "1-1 の着せ替えのボトムスだけの服（長ズボンのコンペ pants1/E）。トップスは作らない（くりたの決定：いまの服とかぶるため）。セットのトップスは pairTop の服の物を上に重ねる（すそを外に出した形のまま）。くつは wear_stajan_navy の shoes.png の写し。作り方：research/style/roster/wear_bottoms4_line/（線つきの流れの工程1→ドット）",
+ "parts": {
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "グレーのスウェットのジョガーパンツ（足首リブ・白いひものウエスト）",
+   "label": "スウェットのジョガーパンツ",
+   "genre": "pants"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 5.9,
+   "name": "白いハイカットスニーカー",
+   "label": "白いハイカットスニーカー",
+   "genre": "sneaker"
+  }
+ },
+ "pairTop": "wear_hoodie_gray",
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "パンツ（pants）をはいているときは、どのポーズでも・トップスがなくても sotai/body からこの絵の不透明な所を消す（パンツの外に出る素体のこしの下着。白いオーバーサイズT のデニムと同じしくみ）"
+ },
+ "label": "グレーのジョガーパンツ",
+ "genre": "pants",
+ "seasons": [
+  "秋",
+  "冬"
+ ]
+}
