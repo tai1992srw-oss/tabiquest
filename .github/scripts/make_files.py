@@ -1,5 +1,5 @@
 # アプリのファイルの一覧を作る（2026-12-02 くりた「最新版にしたとき、変わった所だけ読みこむようにしたい」）
-#   app/files.json ＝ { "made": 時刻, "files": { "<app からのパス>": "<中身のハッシュ 10字>" } }
+#   app/files.json ＝ { "made": 時刻, "ver": files.ver と同じ, "files": { "<app からのパス>": "<中身のハッシュ 10字>" } }
 #   app/files.ver  ＝ files.json のハッシュ（小さい。SW は毎回これだけ見て、変わったときだけ files.json を読む）
 # 公開（.github/workflows/pages.yml）のたびに、GitHub の上で作る。だれがコミットしても一覧がずれない。
 # 手もとで見るとき：python .github/scripts/make_files.py app
@@ -17,7 +17,8 @@ for d, ds, fs in os.walk(root):
             continue
         h = hashlib.sha1(open(p, 'rb').read()).hexdigest()[:10]
         files[rel] = h
-body = json.dumps({'made': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'files': files}, ensure_ascii=False, separators=(',', ':'))
+ver = hashlib.sha1(json.dumps(files, sort_keys=True).encode()).hexdigest()[:12]
+body = json.dumps({'made': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'ver': ver, 'files': files}, ensure_ascii=False, separators=(',', ':'))   # ver：files.ver と同じ。sw.js が、一覧と files.ver が同じ公開の物かを確かめる（2026-12-04）
 open(os.path.join(root, 'files.json'), 'w', encoding='utf-8').write(body)
-open(os.path.join(root, 'files.ver'), 'w', encoding='utf-8').write(hashlib.sha1(json.dumps(files, sort_keys=True).encode()).hexdigest()[:12])
+open(os.path.join(root, 'files.ver'), 'w', encoding='utf-8').write(ver)
 print(len(files), 'files', len(body.encode()) // 1024, 'KB')

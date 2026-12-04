@@ -16,7 +16,7 @@ import { renderHome } from './home.js';
 import { PERSONAS, charaPersona, setCharaPersona, loadSerifu, pick } from './serifu.js';
 import * as photo from './scenes/photo.js';
 
-export const VERSION = '0.10.481';
+export const VERSION = '0.10.482';
 // 名所の絵は、出すときに読む（2026-12-02 アンドロイド版：はじめに98この scenes をぜんぶ読んで、起動が遅かった）
 engine.register('minatomirai', () => import('./scenes/minatomirai.js').then(m => m.build()));
 engine.register('chukagai', () => import('./scenes/chukagai.js').then(m => m.build()));
@@ -190,8 +190,19 @@ function header() {
   document.getElementById('debugReload').hidden = !DEBUG;
   { const v = document.getElementById('debugVer'); if (v) { v.hidden = !DEBUG; v.textContent = `v${VERSION}`; } }   // デバッグ版：いま読んでいる版（最新を読むボタンの横）
 }
-// デバッグ版：「最新を読む」＝オフライン用の保存（Service Worker とキャッシュ）を消して、読み込み直す。記録（localStorage）は消さない
+// デバッグ版：「最新を読む」＝新しい版があれば、変わった物だけ読んで、すぐ切りかえる（sw.js の apply）。絵の保存は消さない。記録（localStorage）も消さない
+//   いまが最新のときに、もう一度押すと、前からの動き：オフライン用の保存（Service Worker とキャッシュ）をぜんぶ消して、読み込み直す（保存がおかしいとき用）
+let hardReload = 0;
 export async function reloadLatest() {
+  const ctl = navigator.serviceWorker?.controller;
+  if (ctl && Date.now() > hardReload) {
+    toast('新しい版を確かめています…');
+    const r = await new Promise(ok => { const ch = new MessageChannel(); ch.port1.onmessage = e => ok(e.data); setTimeout(() => ok(null), 120000); ctl.postMessage({ type: 'apply' }, [ch.port2]); });
+    if (r?.ok) { toast('新しい版にします'); setTimeout(() => location.reload(), 300); return; }
+    if (r?.state === 'latest') { toast(`いまが最新です（v${VERSION}）。もう一度押すと、保存を消して読みなおします`); hardReload = Date.now() + 8000; setTimeout(() => { hardReload = 0; }, 8000); return; }
+    if (r?.state !== 'local') { toast('新しい版を読みこめませんでした。電波のよい所で、もう一度ためしてください'); return; }
+  }
+  hardReload = 0;
   toast('最新の版を読み込みます…');
   try { for (const r of await navigator.serviceWorker?.getRegistrations?.() || []) await r.unregister(); } catch (e) {}
   try { for (const k of await caches.keys()) await caches.delete(k); } catch (e) {}
@@ -418,13 +429,16 @@ vis ${document.visibilityState} ver ${VERSION}`; }, 500);
 
 // ---- オフライン（Service Worker） ----
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  navigator.serviceWorker?.register('sw.js', { updateViaCache: 'none' }).then(reg => {
-    reg.addEventListener('updatefound', () => {
-      const w = reg.installing; w?.addEventListener('statechange', () => { if (w.state === 'activated' && navigator.serviceWorker.controller) { toast('新しい版にしました'); setTimeout(() => location.reload(), 900); } });
-    });
-  }).catch(() => {});
-  // 起動のたびに、SW に「一覧をくらべて、変わった物だけ消して」と頼む。本体（html・css・js）が変わっていたら、読みなおす（2026-12-02 くりた「変わった所だけ読みこむ」）
-  navigator.serviceWorker?.ready.then(reg => { navigator.serviceWorker.addEventListener('message', e => { if (e.data?.type === 'synced' && e.data.core) { toast('新しい版にしました'); setTimeout(() => location.reload(), 900); } }); (navigator.serviceWorker.controller || reg.active)?.postMessage({ type: 'sync' }); }).catch(() => {});
+  // 2026-12-04 くりた「外で使ったら、めちゃくちゃ起動に時間がかかった。起動してから毎回ダウンロードしているようなら、やめてほしい」：
+  //   起動は、いまスマホにある版でそのまま。新しい版があっても、起動のとちゅうで画面を読みなおさない（前は「新しい版にしました」と出して読みなおし、そこでネットを待っていた）。
+  //   新しい版は、起動のあと・アプリに戻ったときに、SW に頼んで裏でそろえておくだけ。切りかわるのは、次にアプリを開いたとき（sw.js の stage・promote）
+  const SW = navigator.serviceWorker;
+  SW.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+  let checked = 0, stale = false;
+  const check = () => { if (Date.now() - checked < 5 * 60e3) return; checked = Date.now(); SW.ready.then(reg => (SW.controller || reg.active)?.postMessage({ type: 'check' })).catch(() => {}); };
+  SW.addEventListener('message', e => { if (e.data?.type === 'promoted') stale = true; });   // 別のタブが新しい版に切りかえた：このタブは前の版のコードのまま
+  setTimeout(check, 4000);   // 起動のじゃまをしないように、少し待ってから
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') return; if (stale) location.reload(); else check(); });
   // 古い版の保存を消す（2026-12-02 アンドロイド版で 0.10.378〜380 が残っていた。sw.js の activate で消しきれないとき：入れる途中で止まった版や、消したあとに古い SW が書いた物）。
   //   この画面の版より古い物だけ消す（新しい SW の保存は消さない）
   const vnum = v => (v.match(/(\d+)\.(\d+)\.(\d+)/) || []).slice(1).reduce((a, n) => a * 1000 + +n, 0), mine = vnum(VERSION);
