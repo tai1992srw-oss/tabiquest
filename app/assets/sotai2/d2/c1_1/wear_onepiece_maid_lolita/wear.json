@@ -1,0 +1,72 @@
+{
+ "id": "onepiece_maid_lolita",
+ "name": "ロリータふうのメイド服（黒い半そでの大きなパフスリーブ・白い立ちえり・フリルの白い胸当てと黒い大きなリボン・白いフリルのエプロン・すそに白いフリル3段のふくらんだスカート・両手首のフリルのリストバンド・白いタイツ・黒い厚ぞこのストラップシューズ）",
+ "note": "1-1 の着せ替え服（コスプレのコンペ cosplay3 案 F）。ワンピースと同じく上下を分けない：えり〜すそ（エプロンもいっしょ）を1つの部品 outer にした。inner・ボトムスなし。手首のリストバンドはうでの部品（arm_*）に入っている。ヘッドドレスは服とは別の小物（頭 AF）。しくみはフレンチメイド服（wear_onepiece_maid_french）と同じ：素体のうで＋そでの布だけ（sotaiArms）、半そで。作り方：research/style/roster/wear_maid_f_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "legs": {
+   "file": "legs",
+   "z": 5,
+   "name": "白いタイツ",
+   "label": "白いタイツ",
+   "genre": "tights"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒い厚ぞこのストラップシューズ（金色のバックル）",
+   "label": "黒い厚ぞこのストラップシューズ",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "ロリータふうのメイド服（胴。えり〜すそ・エプロンまで1つの部品。上下を分けない）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "ロリータメイド服",
+   "genre": "onepiece"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "半そでのパフスリーブ（そで口の黒い帯と白いフリル）と、手首のフリルのリストバンドの布だけ（肌も手もなし）。上げる・むねの前も、そでは前腕（z15）より後ろにするため、ぜんぶ arm_<角度>_<s>（z10）。手首のリストバンドは、立ちは arm_down_<s>（z10、素体のうで 9.5 の上）、上げる・むねの前は arm_<角度>_<s>_fore（z16、前腕と手の上）。後ろは手が体の後ろなのでなし"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down は浴衣・コートと同じ 9.5（スカートの上に、立ちの素体の手を出す）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（エプロンのひもの高さで、胴のわきの外に出る素体のこし 0点）"
+ },
+ "sotai_cut_legs": {
+  "file": "sotai_cut_legs",
+  "note": "タイツ（legs）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（スカートのすそより下で、タイツ・くつの横からはみ出す素体の脚 682点）"
+ },
+ "label": "ロリータメイド服",
+ "genre": "onepiece",
+ "seasons": [
+  "春",
+  "夏",
+  "秋",
+  "冬"
+ ]
+}
