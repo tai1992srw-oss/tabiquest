@@ -1,0 +1,71 @@
+{
+ "id": "sweat_green_painter",
+ "name": "グリーンのスウェットとペインターパンツ（くすみグリーンのクルーネックのスウェット・生成り色のペインターパンツ〔ハンマーループ〕・白いスニーカー）",
+ "note": "1-1 の服（長ズボン・ジーンズのコンペ 長ズボンL）。しくみは 1-1 の制服・パーカーと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはスウェットの胴1つ（outer。すそは外に出す）。スウェットはグレーのスウェット（wear_sweat_gray_jeans）と同じ形で、色だけ見本 L のくすみグリーンにおきかえた。白いスニーカーはグレーのポケットT（wear_tee_gray_skinny）の物と同じ絵で、パンツのすそがかぶさるように z5.9。作り方：research/style/roster/wear_sweat_line/（作業メモ.md、線つきの流れ）",
+ "parts": {
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "生成り色のペインターパンツ（ハンマーループ・ダブルニー）",
+   "label": "生成りのペインターパンツ",
+   "genre": "pants"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 5.9,
+   "name": "白いスニーカー",
+   "label": "白いスニーカー",
+   "genre": "sneaker",
+   "note": "パンツのすそがかぶさるように、パンツ（z6）の下にもぐらせた（−0.1）"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "くすみグリーンのクルーネックのスウェット（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "グリーンのスウェット",
+   "genre": "hoodie"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。消すのは服でかくれる所だけ"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "label": "グリーンのスウェットとペインターパンツ",
+ "genre": "hoodie",
+ "seasons": [
+  "春",
+  "秋",
+  "冬"
+ ],
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "パンツ（pants）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（こしの横の下着）"
+ }
+}

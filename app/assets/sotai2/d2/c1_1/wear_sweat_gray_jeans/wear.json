@@ -1,0 +1,81 @@
+{
+ "id": "sweat_gray_jeans",
+ "name": "グレーのスウェットとジーンズ（グレーのクルーネックのスウェット・こいインディゴのストレートジーンズ〔すそ1回ロールアップ〕・こげ茶のハイソックス・茶色のローファー）",
+ "note": "1-1 の服（長ズボン・ジーンズのコンペ ジーンズB）。しくみは 1-1 の制服・パーカーと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはスウェットの胴1つ（outer。すそは外に出す）。くつ下とローファーは 1-1 の制服の物と同じ絵。くすみグリーンのスウェット（wear_sweat_green_painter）と同じ形の色ちがい。作り方：research/style/roster/wear_sweat_line/（作業メモ.md、線つきの流れ）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "こげ茶のハイソックス",
+   "label": "こげ茶のハイソックス",
+   "genre": "short"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "こいインディゴのストレートジーンズ（すそ1回ロールアップ）",
+   "label": "こいインディゴのジーンズ",
+   "genre": "pants"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "茶色のローファー",
+   "label": "茶色のローファー",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "グレーのクルーネックのスウェット（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "グレーのスウェット",
+   "genre": "hoodie"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "そでの布とそで口だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。消すのは服でかくれる所だけ"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "label": "グレーのスウェットとジーンズ",
+ "genre": "hoodie",
+ "seasons": [
+  "春",
+  "秋",
+  "冬"
+ ],
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
+ },
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "パンツ（pants）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（こしの横の下着）"
+ }
+}
