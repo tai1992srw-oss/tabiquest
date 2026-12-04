@@ -629,12 +629,9 @@ function d2EyeCol(D, G, L, im) {
   const box = []; if (lh) { const cols = []; for (let X = 0; X < W; X++) if (top[X] < 1e9) cols.push(X);
     if (cols.length) { let gi = -1, gw = 4; for (let j = 1; j < cols.length; j++) if (cols[j] - cols[j - 1] > gw) { gw = cols[j] - cols[j - 1]; gi = j; }
       for (const cs of gi < 0 ? [cols] : [cols.slice(0, gi), cols.slice(gi)]) { let y0 = 1e9, y1 = 0; for (const X of cs) for (let y = Math.max(0, b0); y < Math.min(H, b1); y++) if (iris[y * W + X]) { if (y < y0) y0 = y; if (y > y1) y1 = y; }
-        box.push([cs[0] - 2, cs[cs.length - 1] + 2, y0 + 2, y1 + 2]); } } }
-  // 目の縁（白目・ひとみにふれている線）と、目の下半分は黒のまま。色をかえるのは上まぶたのまつげだけ（2026-12-04 くりた）
-  const eyeIn = new Uint8Array(W * H); if (lh) for (let y = Math.max(0, b0); y < Math.min(H, b1 + 4); y++) for (let X = 0; X < W; X++) { const i = (y * W + X) * 4; if (q[i + 3] < 16 || (q[i] === 0x21 && q[i + 1] === 0x10 && q[i + 2] === 0x12)) continue; const [, s, l] = hsl(q[i], q[i + 1], q[i + 2]); if (iris[y * W + X] || (l >= .7 && s < .35)) eyeIn[y * W + X] = 1; }
-  const inEye = (X, Y) => { const B = box.find(([x0, x1]) => X >= x0 - 12 && X <= x1 + 12); if (B && Y >= (B[2] + B[3]) / 2) return true;   // ひとみのまん中より下
-    let l = 0, r = 0; for (let a = 1; a <= 12; a++) { if (X - a >= 0 && iris[Y * W + X - a]) l = 1; if (X + a < W && iris[Y * W + X + a]) r = 1; } if (l && r) return true;   // 黒目
-    for (let ay = -1; ay <= 1; ay++) for (let ax = -1; ax <= 1; ax++) { const xx = X + ax, yy = Y + ay; if (xx >= 0 && yy >= 0 && xx < W && yy < H && eyeIn[yy * W + xx]) return true; } return false; };   // 目の縁
+        box.push([cs[0], cs[cs.length - 1], y0, y1]); } } }
+  // 黒目の丸（ひとみの外わくの楕円）の中は黒のまま。目の横・上のまつげは色をかえる（2026-12-04 くりた）
+  const inEye = (X, Y) => box.some(([x0, x1, y0, y1]) => { const rx = (x1 - x0) / 2 + 2.5, ry = (y1 - y0) / 2 + 3.5, dx = (X - (x0 + x1) / 2) / rx, dy = (Y - (y0 + y1) / 2) / ry; return dx * dx + dy * dy <= 1; });
   if (eh) { const [th, ts, tl] = hsl(...rgb(eh)), [lo, hi] = G.irisHue, bl = G.irisBaseL || .565;
     for (let y = Math.max(0, b0); y < Math.min(H, b1); y++) for (let X = 0; X < W; X++) { const i = (y * W + X) * 4; if (q[i + 3] < 16) continue; const [h, s, l] = hsl(q[i], q[i + 1], q[i + 2]); if (s < .2 || h < lo || h > hi) continue;
       const [r, g, b] = fromHsl(th, ts, Math.max(0, Math.min(.97, l * tl / bl))); q[i] = r; q[i + 1] = g; q[i + 2] = b; } }
