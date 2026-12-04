@@ -417,6 +417,24 @@
    "file": "acc_AF",
    "z": 14.5,
    "compe": "cosplay2/M"
+  },
+  {
+   "id": "a_AF12",
+   "no": "AF-12",
+   "name": "白いフリルのカチューシャ",
+   "slot": "AF",
+   "file": "acc_AF",
+   "z": 14.5,
+   "compe": "cosplay2/I"
+  },
+  {
+   "id": "a_AF13",
+   "no": "AF-13",
+   "name": "黒いリボンのフリルのヘッドドレス",
+   "slot": "AF",
+   "file": "acc_AF",
+   "z": 14.5,
+   "compe": "cosplay3/F"
   }
  ]
 }
