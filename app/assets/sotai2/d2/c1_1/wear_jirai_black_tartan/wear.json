@@ -1,0 +1,74 @@
+{
+ "id": "jirai_black_tartan",
+ "name": "黒いブラウスと赤チェックの段々フリルスカート（パフそでの黒いブラウスに赤チェックのネクタイと十字のネックレス・ベルトつきの段々フリルスカートにイン・ベルトつきの赤チェックのレッグウォーマー・黒い厚底ローファー）",
+ "note": "1-1 の着せ替え服（地雷系・量産型の服 jirai2 の E）。しくみは白いシャツ（wear_shirt_white_slacks_gray）と同じ：素体のうで＋そでの布だけ（sotaiArms）、トップスは胴1つ（outer）。トップスはスカートに入れた形だけ（外に出す版 outer_out は作らない。くりた 12-05 のシャツインの方針で、この服は「イン」）。outer はスカートの帯の上で切ってあり、ネクタイの先だけ帯の上にかかる。レッグウォーマーは socks で、すそがくつの上にかぶさるので zSocks 7.1（くつ 7 の上）。くつ（黒い厚底ローファー）は新しく作った物。作り方：research/style/roster/wear_jirai_e_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 7.1,
+   "name": "赤チェックのレッグウォーマー（黒いベルトとハトメつき）",
+   "label": "赤チェックのレッグウォーマー",
+   "genre": "knee",
+   "note": "すそがくつの上にかぶさるので、くつ（7）より前（z 7.1。chara2.js は socks の z を zSocks にする）。足先はない（くつをぬぐと素体の足が見える）。genre は仮に knee（新しい genre を作るかはメインのセッションにまかせる）"
+  },
+  "skirt": {
+   "file": "skirt",
+   "z": 6,
+   "name": "赤チェックの段々フリルスカート（黒い帯・Dかんと黒いベルト・すそに黒いレース）",
+   "label": "赤チェックの段々フリルスカート",
+   "genre": "skirt"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒い厚底ローファー",
+   "label": "黒い厚底ローファー",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "黒いブラウス（胴。えりに白い十字・赤チェックのネクタイ・銀の十字のネックレス・パフそで。トップスは1つの部品。すそはスカートの中に入れた形）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "黒いブラウス",
+   "tuckDesign": true
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "黒いパフそでとカフスだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。服（胴・そで）にかくれる所と、ポーズの絵で胴とうでのすき間の所"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（消す所 0）"
+ },
+ "label": "黒いブラウスと赤チェックのフリルスカート",
+ "genre": "blouse",
+ "seasons": [
+  "春",
+  "秋",
+  "冬"
+ ]
+}
