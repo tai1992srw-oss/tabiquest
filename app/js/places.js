@@ -1942,6 +1942,416 @@ const DOT = [
     item: { id: 'saitama-041-omiyage', name: '応援のメガホン' },
     alt: '球場の外の歩道に分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。成田山新勝寺の大本堂と三重塔、香炉
+    id: 'chiba-001', kind: 'dot', no: '012-01', name: '成田山新勝寺', pref: '千葉県', city: '成田市',
+    lat: 35.78608, lng: 140.31831, radius: 400, categories: ['神社・寺', '街並み・港'],
+    scene: 'naritasan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '成田のお不動さま。参道にうなぎの店が並ぶ',
+    welcome: 'ようこそ、成田山新勝寺へ！',
+    item: { id: 'chiba-001-omiyage', name: 'うなぎのかば焼き串' },
+    alt: '大本堂の前の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。犬吠埼の白い灯台と、太平洋の荒波
+    id: 'chiba-003', kind: 'dot', no: '012-03', name: '犬吠埼灯台', pref: '千葉県', city: '銚子市',
+    lat: 35.707778, lng: 140.868611, radius: 300, categories: ['自然・絶景'],
+    scene: 'inubo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '太平洋に突き出た岬の白い灯台。初日の出の名所',
+    welcome: 'ようこそ、犬吠埼灯台へ！',
+    item: { id: 'chiba-003-omiyage', name: '灯台のステッキ' },
+    alt: '岬の下の岩場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。佐原の小野川と柳、古い商家の町並み、じゃあじゃあ橋
+    id: 'chiba-004', kind: 'dot', no: '012-04', name: '佐原の町並み', pref: '千葉県', city: '香取市',
+    lat: 35.888556, lng: 140.498808, radius: 300, categories: ['街並み・港', '城・史跡'],
+    scene: 'sawara', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '小野川ぞいに古い商家が並ぶ水郷の町',
+    welcome: 'ようこそ、佐原の町並みへ！',
+    item: { id: 'chiba-004-omiyage', name: '伊能忠敬の地図' },
+    alt: '小野川ぞいの石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。養老渓谷の粟又の滝。広い岩をすべり落ちる滝
+    id: 'chiba-005', kind: 'dot', no: '012-05', name: '養老渓谷（粟又の滝）', pref: '千葉県', city: '大多喜町',
+    lat: 35.219806, lng: 140.18225, radius: 400, categories: ['自然・絶景', '温泉'],
+    scene: 'awamata', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '房総の渓谷。紅葉と、ゆるやかに流れる粟又の滝',
+    welcome: 'ようこそ、養老渓谷（粟又の滝）へ！',
+    item: { id: 'chiba-005-omiyage', name: 'もみじのケープ' },
+    alt: '滝つぼのそばの岩に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。香取神宮の黒うるしの拝殿と、杉の森
+    id: 'chiba-006', kind: 'dot', no: '012-06', name: '香取神宮', pref: '千葉県', city: '香取市',
+    lat: 35.88621, lng: 140.52852, radius: 400, categories: ['神社・寺'],
+    scene: 'katori', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '下総国一宮。黒うるしの本殿と杉の森',
+    welcome: 'ようこそ、香取神宮へ！',
+    item: { id: 'chiba-006-omiyage', name: '黒うるしの髪どめ' },
+    alt: '拝殿の前の玉砂利に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。海の前の水族館の、シャチのプールと太平洋
+    id: 'chiba-007', kind: 'dot', no: '012-07', name: '鴨川の海の水族館', pref: '千葉県', city: '鴨川市',
+    lat: 35.11614, lng: 140.12058, radius: 300, categories: ['テーマパーク・施設'],
+    scene: 'kamogawasw', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'シャチのパフォーマンスで知られる海辺の水族館',
+    welcome: 'ようこそ、鴨川の海の水族館へ！',
+    item: { id: 'chiba-007-omiyage', name: 'シャチのうきわ' },
+    alt: 'プールのそばの通路に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大山千枚田の、山の斜面にかさなる棚田
+    id: 'chiba-008', kind: 'dot', no: '012-08', name: '大山千枚田', pref: '千葉県', city: '鴨川市',
+    lat: 35.12972, lng: 139.97417, radius: 400, categories: ['自然・絶景'],
+    scene: 'senmaida', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山の斜面に小さな田がつらなる棚田',
+    welcome: 'ようこそ、大山千枚田へ！',
+    item: { id: 'chiba-008-omiyage', name: '稲穂の束' },
+    alt: '棚田の上の土の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。山の上の牧場の、広い牧草地と赤い屋根の小屋、遠くの東京湾
+    id: 'chiba-010', kind: 'dot', no: '012-10', name: '富津の山の牧場', pref: '千葉県', city: '富津市',
+    lat: 35.24603, lng: 139.93483, radius: 700, categories: ['テーマパーク・施設', '自然・絶景'],
+    scene: 'motherfarm', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '鹿野山の大きな牧場。季節の花畑と動物とのふれあい',
+    welcome: 'ようこそ、富津の山の牧場へ！',
+    item: { id: 'chiba-010-omiyage', name: 'ひつじの耳あて' },
+    alt: '牧草地の前の草の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。富津岬の、五葉松の形の白い展望塔と、東京湾
+    id: 'chiba-011', kind: 'dot', no: '012-11', name: '富津岬（展望塔）', pref: '千葉県', city: '富津市',
+    lat: 35.3127, lng: 139.787, radius: 300, categories: ['自然・絶景'],
+    scene: 'futtsu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '東京湾に突き出た岬。五葉松の形の展望塔から富士山が見える',
+    welcome: 'ようこそ、富津岬（展望塔）へ！',
+    item: { id: 'chiba-011-omiyage', name: '五葉松の扇' },
+    alt: '岬の砂浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。ドイツ風の村の、木組みの家と教会の塔、観覧車、花だん
+    id: 'chiba-012', kind: 'dot', no: '012-12', name: '袖ケ浦のドイツ風の村', pref: '千葉県', city: '袖ケ浦市',
+    lat: 35.40556, lng: 140.05944, radius: 700, categories: ['テーマパーク・施設', '夜景'],
+    scene: 'germanvil', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ドイツの田舎を思わせる公園。冬は大きなイルミネーション',
+    welcome: 'ようこそ、袖ケ浦のドイツ風の村へ！',
+    item: { id: 'chiba-012-omiyage', name: 'ドイツの羽つき帽' },
+    alt: '芝生の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。東京湾のまん中の海ほたるから見る、海へのびるアクアラインの橋
+    id: 'chiba-013', kind: 'dot', no: '012-13', name: '海ほたる', pref: '千葉県', city: '木更津市',
+    lat: 35.46444, lng: 139.87444, radius: 300, categories: ['夜景', '街並み・港'],
+    scene: 'umihotaru', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '東京湾アクアラインの海の上のパーキングエリア。海と夕日の見晴らし',
+    welcome: 'ようこそ、海ほたるへ！',
+    item: { id: 'chiba-013-omiyage', name: '海ほたるの光るポーチ' },
+    alt: '海の上の展望デッキに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。九十九里浜の、まっすぐにつづく砂浜と太平洋の波
+    id: 'chiba-014', kind: 'dot', no: '012-14', name: '九十九里浜（片貝海岸）', pref: '千葉県', city: '九十九里町',
+    lat: 35.529, lng: 140.452, radius: 500, categories: ['自然・絶景'],
+    scene: 'kujukuri', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '約66km続く砂浜の中ほどの海岸。海からの日の出',
+    welcome: 'ようこそ、九十九里浜（片貝海岸）へ！',
+    item: { id: 'chiba-014-omiyage', name: 'サーフボード' },
+    alt: 'どこまでもつづく砂浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。濃溝の滝の、亀岩の洞くつと、水面に映るハートの形の光
+    id: 'chiba-015', kind: 'dot', no: '012-15', name: '濃溝の滝（亀岩の洞窟）', pref: '千葉県', city: '君津市',
+    lat: 35.18539, lng: 140.06008, radius: 250, categories: ['自然・絶景'],
+    scene: 'nomizo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '洞窟にさしこむ朝の光が水に映り、ハートの形に見える',
+    welcome: 'ようこそ、濃溝の滝（亀岩の洞窟）へ！',
+    item: { id: 'chiba-015-omiyage', name: 'ハートの光のブローチ' },
+    alt: '洞くつの前の岩に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。城山の上の館山城と、館山湾
+    id: 'chiba-016', kind: 'dot', no: '012-16', name: '館山城（城山公園）', pref: '千葉県', city: '館山市',
+    lat: 34.98156, lng: 139.85531, radius: 400, categories: ['城・史跡', '自然・絶景'],
+    scene: 'tateyamajo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '城山の上に建てられた天守。南総里見八犬伝の博物館',
+    welcome: 'ようこそ、館山城（城山公園）へ！',
+    item: { id: 'chiba-016-omiyage', name: '八犬伝の珠の首かざり' },
+    alt: '城山の上の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。房総半島の南のはしの野島埼灯台と、岩の岬
+    id: 'chiba-017', kind: 'dot', no: '012-17', name: '野島埼灯台', pref: '千葉県', city: '南房総市',
+    lat: 34.90167, lng: 139.88833, radius: 300, categories: ['自然・絶景'],
+    scene: 'nojima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '房総半島の南のはしに立つ白い灯台。上に登れる',
+    welcome: 'ようこそ、野島埼灯台へ！',
+    item: { id: 'chiba-017-omiyage', name: '海女の磯手ぬぐい' },
+    alt: '岬の遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。勝浦朝市の、パラソルの下に魚や野菜の店がならぶ通り
+    id: 'chiba-018', kind: 'dot', no: '012-18', name: '勝浦朝市', pref: '千葉県', city: '勝浦市',
+    lat: 35.14847, lng: 140.31472, radius: 300, categories: ['食・市場', '街並み・港'],
+    scene: 'katsuura', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '400年以上続くといわれる朝市。魚や野菜の店が道に並ぶ',
+    welcome: 'ようこそ、勝浦朝市へ！',
+    item: { id: 'chiba-018-omiyage', name: '朝市の竹かご' },
+    alt: '朝市の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。保田漁港の、漁船と港の食堂、うしろの鋸山
+    id: 'chiba-019', kind: 'dot', no: '012-19', name: '保田漁港（ばんや）', pref: '千葉県', city: '鋸南町',
+    lat: 35.1322, lng: 139.83893, radius: 250, categories: ['食・市場', '街並み・港'],
+    scene: 'hota', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '漁協の大きな食堂「ばんや」がある漁港',
+    welcome: 'ようこそ、保田漁港（ばんや）へ！',
+    item: { id: 'chiba-019-omiyage', name: '大漁旗' },
+    alt: '岸壁に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。城山の上の大多喜城と、その下を通る黄色いローカル線
+    id: 'chiba-020', kind: 'dot', no: '012-20', name: '大多喜城', pref: '千葉県', city: '大多喜町',
+    lat: 35.2859, lng: 140.239, radius: 300, categories: ['城・史跡'],
+    scene: 'otaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '本多忠勝ゆかりの城の跡。天守の形の博物館が立つ',
+    welcome: 'ようこそ、大多喜城へ！',
+    item: { id: 'chiba-020-omiyage', name: '鹿の角のかぶと' },
+    alt: '線路の手前の草はらに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。屏風ケ浦の、海にそそり立つ白い崖
+    id: 'chiba-021', kind: 'dot', no: '012-21', name: '屏風ケ浦', pref: '千葉県', city: '銚子市',
+    lat: 35.70767, lng: 140.79164, radius: 500, categories: ['自然・絶景'],
+    scene: 'byobu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '高さ40〜50mのがけが約10km続く海岸',
+    welcome: 'ようこそ、屏風ケ浦へ！',
+    item: { id: 'chiba-021-omiyage', name: '地層のしまスカーフ' },
+    alt: '海ぞいの遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。銚子漁港の、ならんだ漁船と大きな市場の屋根
+    id: 'chiba-022', kind: 'dot', no: '012-22', name: '銚子漁港（ウオッセ21）', pref: '千葉県', city: '銚子市',
+    lat: 35.73778, lng: 140.83639, radius: 300, categories: ['食・市場', '街並み・港'],
+    scene: 'choshiko', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '水揚げの多い漁港。そばの市場で海産物と食事',
+    welcome: 'ようこそ、銚子漁港（ウオッセ21）へ！',
+    item: { id: 'chiba-022-omiyage', name: 'いわしの群れのマフラー' },
+    alt: '港の岸壁に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。空港の展望デッキから見る、滑走路と旅客機
+    id: 'chiba-023', kind: 'dot', no: '012-23', name: '成田空港（展望デッキ）', pref: '千葉県', city: '成田市',
+    lat: 35.7649, lng: 140.38845, radius: 400, categories: ['テーマパーク・施設'],
+    scene: 'naritaair', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ターミナルの展望デッキから飛行機の離着陸を見られる',
+    welcome: 'ようこそ、成田空港（展望デッキ）へ！',
+    item: { id: 'chiba-023-omiyage', name: 'パイロット帽' },
+    alt: '展望デッキに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。房総のむらの、江戸のころの商家がならぶ町並み
+    id: 'chiba-024', kind: 'dot', no: '012-24', name: '房総のむら', pref: '千葉県', city: '栄町',
+    lat: 35.82286, lng: 140.27317, radius: 500, categories: ['城・史跡', 'テーマパーク・施設'],
+    scene: 'bosonomura', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '江戸時代の商家や農家を再現した、体験のできる博物館',
+    welcome: 'ようこそ、房総のむらへ！',
+    item: { id: 'chiba-024-omiyage', name: '江戸のそろばん' },
+    alt: '商家の町並みの土の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。佐倉城あとの空堀の土手と、歴史の博物館
+    id: 'chiba-025', kind: 'dot', no: '012-25', name: '国立歴史民俗博物館（佐倉城址）', pref: '千葉県', city: '佐倉市',
+    lat: 35.7245, lng: 140.21908, radius: 400, categories: ['テーマパーク・施設', '城・史跡'],
+    scene: 'rekimin', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '佐倉城の跡に立つ、日本の歴史の博物館',
+    welcome: 'ようこそ、国立歴史民俗博物館（佐倉城址）へ！',
+    item: { id: 'chiba-025-omiyage', name: '和とじの歴史帳' },
+    alt: '佐倉城あとの芝生に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。印旛沼のほとりの、オランダ風の風車と畑
+    id: 'chiba-026', kind: 'dot', no: '012-26', name: '佐倉ふるさと広場（風車）', pref: '千葉県', city: '佐倉市',
+    lat: 35.74083, lng: 140.20194, radius: 400, categories: ['自然・絶景'],
+    scene: 'sakurafusha', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '印旛沼のほとりのオランダ風車と花畑',
+    welcome: 'ようこそ、佐倉ふるさと広場（風車）へ！',
+    item: { id: 'chiba-026-omiyage', name: 'オランダ風車のかざぐるま' },
+    alt: '芝生の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。千葉ポートタワーと、千葉港
+    id: 'chiba-027', kind: 'dot', no: '012-27', name: '千葉ポートタワー', pref: '千葉県', city: '千葉市中央区',
+    lat: 35.60017, lng: 140.09806, radius: 250, categories: ['夜景', '街並み・港'],
+    scene: 'chibaport', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '千葉港の海辺に立つ高さ125mのガラスのタワー',
+    welcome: 'ようこそ、千葉ポートタワーへ！',
+    item: { id: 'chiba-027-omiyage', name: 'ガラスの塔の髪どめ' },
+    alt: '海ぞいの芝生に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。デンマーク風の公園の、大きな風車とかやぶき屋根の家、池
+    id: 'chiba-029', kind: 'dot', no: '012-29', name: 'ふなばしアンデルセン公園', pref: '千葉県', city: '船橋市',
+    lat: 35.75999, lng: 140.06294, radius: 600, categories: ['テーマパーク・施設', '自然・絶景'],
+    scene: 'andersen', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'デンマークの風車や花畑がある大きな公園',
+    welcome: 'ようこそ、ふなばしアンデルセン公園へ！',
+    item: { id: 'chiba-029-omiyage', name: '童話の絵本' },
+    alt: '池のそばの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。中山法華経寺の朱ぬりの門と、五重塔
+    id: 'chiba-030', kind: 'dot', no: '012-30', name: '中山法華経寺', pref: '千葉県', city: '市川市',
+    lat: 35.72083, lng: 139.94917, radius: 300, categories: ['神社・寺'],
+    scene: 'hokekyoji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '日蓮宗の大本山。五重塔と大きな山門',
+    welcome: 'ようこそ、中山法華経寺へ！',
+    item: { id: 'chiba-030-omiyage', name: '赤門のがま口' },
+    alt: '参道の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。鋸山の地獄のぞき。切り立った岩がけの先につき出た岩場と、眼下の東京湾
+    id: 'chiba-002', kind: 'dot', no: '012-02', name: '鋸山（日本寺）', pref: '千葉県', city: '鋸南町',
+    lat: 35.156408, lng: 139.832111, radius: 500, categories: ['自然・絶景', '神社・寺'],
+    scene: 'nokogiri', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '切り立った岩山。「地獄のぞき」と大仏がある',
+    welcome: 'ようこそ、鋸山（日本寺）へ！',
+    item: { id: 'chiba-002-omiyage', name: '地獄のぞきのペンダント' },
+    alt: '山の上の岩の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。江川海岸の、浅い海にどこまでもならぶ電柱
+    id: 'chiba-032', kind: 'dot', no: '012-32', name: '江川海岸', pref: '千葉県', city: '木更津市',
+    lat: 35.40344, lng: 139.90194, radius: 400, categories: ['自然・絶景'],
+    scene: 'egawa', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '遠浅の海に電柱がならぶ。夕日が水面に映り「千葉のウユニ塩湖」とも呼ばれる',
+    welcome: 'ようこそ、江川海岸へ！',
+    item: { id: 'chiba-032-omiyage', name: '海の電柱のペンダント' },
+    alt: '浅い海のふちに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。原岡海岸の、海へのびる木の桟橋と街灯
+    id: 'chiba-033', kind: 'dot', no: '012-33', name: '原岡桟橋', pref: '千葉県', city: '南房総市',
+    lat: 35.04417, lng: 139.83139, radius: 300, categories: ['自然・絶景', '街並み・港'],
+    scene: 'haraoka', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '木の桟橋に街灯がならぶ。むこうに富士山、夕日の名所',
+    welcome: 'ようこそ、原岡桟橋へ！',
+    item: { id: 'chiba-033-omiyage', name: '桟橋の街灯ランタン' },
+    alt: '砂浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。犬吠駅の白い駅舎と、小さな電車の線路
+    id: 'chiba-035', kind: 'dot', no: '012-35', name: '犬吠駅と小さな電車', pref: '千葉県', city: '銚子市',
+    lat: 35.70628, lng: 140.86106, radius: 300, categories: ['街並み・港'],
+    scene: 'choden', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '銚子の海辺を走る小さなローカル線の、白いポルトガル風の駅',
+    welcome: 'ようこそ、犬吠駅と小さな電車へ！',
+    item: { id: 'chiba-035-omiyage', name: 'レトロな切符いれ' },
+    alt: '駅前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。亀山湖の、山にかこまれた湖と赤いつり橋
+    id: 'chiba-036', kind: 'dot', no: '012-36', name: '亀山湖', pref: '千葉県', city: '君津市',
+    lat: 35.23, lng: 140.0856, radius: 600, categories: ['自然・絶景'],
+    scene: 'kameyama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山あいのダム湖。11月下旬から12月はじめに、湖をかこむ山が紅葉する',
+    welcome: 'ようこそ、亀山湖へ！',
+    item: { id: 'chiba-036-omiyage', name: '紅葉のカヌーのパドル' },
+    alt: '湖の桟橋に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。鯛の浦の、岩にかこまれた澄んだ入り江と、水の中の鯛の群れ
+    id: 'chiba-039', kind: 'dot', no: '012-39', name: '鯛の浦', pref: '千葉県', city: '鴨川市',
+    lat: 35.11833, lng: 140.19111, radius: 300, categories: ['自然・絶景'],
+    scene: 'tainoura', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '遊覧船の上から、海に群れる鯛を見る。特別天然記念物',
+    welcome: 'ようこそ、鯛の浦へ！',
+    item: { id: 'chiba-039-omiyage', name: '遊覧船の船長帽' },
+    alt: '入り江の岸に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大福寺の崖観音。岩がけにはりつくように建つ朱ぬりのお堂
+    id: 'chiba-038', kind: 'dot', no: '012-38', name: '大福寺の崖観音', pref: '千葉県', city: '館山市',
+    lat: 35.0005, lng: 139.8233, radius: 300, categories: ['神社・寺'],
+    scene: 'gakekannon', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '岩の崖にはりつくように建つ朱色の観音堂。館山の海を見下ろす',
+    welcome: 'ようこそ、大福寺の崖観音へ！',
+    item: { id: 'chiba-038-omiyage', name: '崖のお堂の朱の扇' },
+    alt: '石段の下に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。水郷のあやめパークの、花しょうぶの田と水路、太鼓橋
+    id: 'chiba-040', kind: 'dot', no: '012-40', name: '水郷佐原あやめパーク', pref: '千葉県', city: '香取市',
+    lat: 35.92802, lng: 140.52431, radius: 400, categories: ['自然・絶景'],
+    scene: 'ayame', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '400品種のあやめと花しょうぶ。6月はさっぱ舟で池をめぐる',
+    welcome: 'ようこそ、水郷佐原あやめパークへ！',
+    item: { id: 'chiba-040-omiyage', name: '花しょうぶのかんざし' },
+    alt: '水路ぞいの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。飯給駅の、田んぼの中の小さな駅とローカル線
+    id: 'chiba-041', kind: 'dot', no: '012-41', name: '飯給駅（菜の花の駅）', pref: '千葉県', city: '市原市',
+    lat: 35.32064, lng: 140.14222, radius: 300, categories: ['自然・絶景'],
+    scene: 'kominato', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '春は菜の花と桜にかこまれる、田んぼの中の小さな駅',
+    welcome: 'ようこそ、飯給駅（菜の花の駅）へ！',
+    item: { id: 'chiba-041-omiyage', name: '菜の花の髪かざり' },
+    alt: '田んぼのあぜ道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。いなげの浜の白い砂浜と、海へのびる桟橋
+    id: 'chiba-028', kind: 'dot', no: '012-28', name: '稲毛海浜公園（いなげの浜）', pref: '千葉県', city: '千葉市美浜区',
+    lat: 35.61806, lng: 140.06472, radius: 600, categories: ['自然・絶景'],
+    scene: 'inage', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '人工の白い砂浜がある海辺の公園。夕日と富士山',
+    welcome: 'ようこそ、稲毛海浜公園（いなげの浜）へ！',
+    item: { id: 'chiba-028-omiyage', name: '白い貝がらの首かざり' },
+    alt: '白い砂浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。誕生寺の大きな仁王門と、門の奥の本堂
+    id: 'chiba-009', kind: 'dot', no: '012-09', name: '誕生寺', pref: '千葉県', city: '鴨川市',
+    lat: 35.11817, lng: 140.1988, radius: 300, categories: ['神社・寺'],
+    scene: 'tanjoji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '日蓮の生まれた地に建つ寺。大きな仁王門',
+    welcome: 'ようこそ、誕生寺へ！',
+    item: { id: 'chiba-009-omiyage', name: '鯛のぬいぐるみ' },
+    alt: '仁王門の前の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。浦安の夢の国。海ぞいのお城と火山、宙を走るモノレール
+    id: 'chiba-031', kind: 'dot', no: '012-31', name: '浦安の夢の国', pref: '千葉県', city: '浦安市',
+    lat: 35.6305, lng: 139.8822, radius: 800, categories: ['テーマパーク・施設'],
+    scene: 'maihama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'お城の国と海の国、2つの大きなテーマパークがならぶ夢の国',
+    welcome: 'ようこそ、浦安の夢の国へ！',
+    item: { id: 'chiba-031-omiyage', name: 'お城のかたちのカチューシャ' },
+    alt: '入口の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。燈籠坂大師の切通し。高い岩かべにはさまれた細い道
+    id: 'chiba-034', kind: 'dot', no: '012-34', name: '燈籠坂大師の切通し', pref: '千葉県', city: '富津市',
+    lat: 35.2215, lng: 139.8378, radius: 300, categories: ['神社・寺', '自然・絶景'],
+    scene: 'toronzaka', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '岩をけずった細く高い切通しの道。奥にお大師さまのお堂',
+    welcome: 'ようこそ、燈籠坂大師の切通しへ！',
+    item: { id: 'chiba-034-omiyage', name: '燈籠のランプ' },
+    alt: '切通しの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。山の上に立つ白い東京湾観音と、東京湾
+    id: 'chiba-037', kind: 'dot', no: '012-37', name: '東京湾観音', pref: '千葉県', city: '富津市',
+    lat: 35.26342, lng: 139.86244, radius: 400, categories: ['神社・寺'],
+    scene: 'wankannon', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '丘の上に立つ高さ56mの白い観音像。中を登って東京湾を見わたせる',
+    welcome: 'ようこそ、東京湾観音へ！',
+    item: { id: 'chiba-037-omiyage', name: '白い観音さまのお守り' },
+    alt: '石段の下の広場に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ

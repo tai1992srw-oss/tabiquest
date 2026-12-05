@@ -5,7 +5,7 @@
 //   印（景色の G）：1＝海のきらめき 2＝街灯の灯り 3＝窓（夜にまたたく） 4＝イルミネーションの電球（夜にまたたく） 5＝観覧車の輪（夜に色が回る。B＝角度） 6＝提灯（夕暮れ・夜に灯る） 7＝ライトアップする建物（夕暮れに灯る。夜は夜の絵）
 //                  8＝信号の赤（車の青のあいだは消える） 9＝信号の青（車の青のあいだ灯る） 10＝大きな画面（色がときどき変わる。B＝画面の番号） 11＝葉（風でゆれる。冬と雪の日はゆれない）
 //                  12＝寄せる波（白い波のすじが岸へ走る。B＝岸までの近さ 0〜255） 13＝滝（白いすじが下へ流れる） 14＝川の流れ（B＝流れの向き 0〜255＝0〜360度）
-//                  15＝看板（夕暮れに灯り、夜はときどき点いたり消えたりする。B＝看板の番号） 16＝ちょうちん（いつも風でゆれる。夕暮れ・夜に灯る）
+//                  15＝看板（夕暮れに灯り、夜はときどき点いたり消えたりする。B＝看板の番号） 16＝ちょうちん（いつも風でゆれる。夕暮れ・夜に灯る） 30＝布のゆれ（旗・のれん。灯らない）
 //                  （12・14 の B は 62〜66 と 126〜130 をさける：B＝64 は動く物の clip、B＝128 は水に空を映す印のため）
 //                  17＝水そうの光のゆらめき 18＝木もれ日の影（風でゆれる） 19＝街（雲の影が流れる・夜は窓がまたたく）
 //                  20＝雲の影が流れる（昼だけ。夜の窓のまたたきはなし。宮崎の草原・社殿・谷）
@@ -45,6 +45,7 @@ const FRAG = `uniform sampler2D tSky,tSkyPal; uniform float uRefl,uReflE,uGo,uSw
     if(w<.22) c=mix(c,vec3(.96,.99,1.)*(uNight>.75?.55:1.),lum(c)>.45?.55:.25); }
   if(fl>14.5 && fl<15.5){ if(uNight>.25 && uNight<.75) c=mix(c,c*1.45+.12,.6); if(uNight>.75 && hash(vec2(t.b*255.,floor(uF/22.)))<.14) c*=.38; }
   if(fl>15.5 && fl<16.5){ float dx=floor(sin(uF*.09+s.x*.05)*1.3+.5); vec4 t2=smp(s+vec2(dx,0.)); if(abs(t2.g*255.-16.)<.5) c=pal(t2.r); if(uNight>.25) c=mix(c,vec3(1.,.55,.3),uNight>.75?.12:.3)*(1.+.08*sin(uF*.7+ph*9.)); }
+  if(fl>29.5 && fl<30.5){ float dx=floor(sin(uF*.11+s.y*.22+s.x*.04)*1.4+.5); vec4 t2=smp(s+vec2(dx,0.)); if(abs(t2.g*255.-30.)<.5) c=pal(t2.r); c*=1.+.13*sin(uF*.16-s.x*.55+s.y*.18); }   // 30：布のゆれ（旗・のれん・幕・パラソル。行ごとにずれて波打ち、明暗の波が横に流れる。夜に灯らない。2026-12-05 千葉）
   if(fl>16.5 && fl<17.5){ float w=sin(s.x*.06+s.y*.03-uF*.05)+.5*sin(s.x*.025-s.y*.05-uF*.03); c*=1.+.06*w; }   // 17：水そうの光のゆらめき（2026-12-02 くりた「おっきなドットがダサい」で、丸い光のかたまりをやめ、なめらかな明るさの波だけに）
   if(fl>17.5 && fl<18.5 && uSway>.5){ float dx=floor(sin(s.y*.37+s.x*.05-uF*.31)*sin(s.x*.13+uF*.09)*1.8+.5); vec4 t2=smp(s+vec2(dx,0.)); if(abs(t2.g*255.-18.)<.5) c=pal(t2.r); }
   if(fl>18.5 && fl<19.5){ if(uNight<.25 && uStretch>.5){ float b=sin((s.x+s.y*.5)*.045-uF*.012)+.6*sin((s.x-s.y*.3)*.09-uF*.02); if(b>.9) c*=.8; }
@@ -79,7 +80,7 @@ const HAZE = `uniform float uAmt; void main(){ vec2 px=floor(vUv*uSize); px.y=uS
 const MOVER = `uniform sampler2D tMask; uniform vec2 uOrig,uMaskSize,uMaskOff; uniform float uScl,uClip,uFlip,uFrames,uFrame;
   void main(){ vec2 px=floor(vUv*uSize); px.y=uSize.y-1.-px.y; vec2 s=px; if(uFlip>.5) s.x=uSize.x-1.-s.x;
   vec4 t=texture2D(tIdx,(vec2(s.x+uFrame*uSize.x,s.y)+.5)/vec2(uSize.x*uFrames,uSize.y)*vec2(1.,-1.)+vec2(0.,1.)); if(t.a<.5) discard;
-  if(uClip>.5){ vec2 g=floor(uOrig+(vUv*vec2(1.,-1.)+vec2(0.,1.))*uSize*uScl)-uMaskOff; vec4 m=texture2D(tMask,(g+.5)/uMaskSize*vec2(1.,-1.)+vec2(0.,1.)); if(abs(m.b*255.-64.)>2. || m.a<.5) discard; }
+  if(uClip>.5){ vec2 g=floor(uOrig+(vUv*vec2(1.,-1.)+vec2(0.,1.))*uSize*uScl)-uMaskOff; vec4 m=texture2D(tMask,(g+.5)/uMaskSize*vec2(1.,-1.)+vec2(0.,1.)); float mb=m.b*255.; if((abs(mb-64.)>2. && !(uClip>1.5 && abs(mb-128.)<2.)) || m.a<.5) discard; }   // clip:'water'（uClip＝2）：水の印（B＝128）の上にも見える（2026-12-05 千葉の船）
   gl_FragColor=vec4(pal(t.r),1.); }`;
 // 夜の飛行機の灯り：白いせん光と赤い灯り（2ドット）
 const PLANE = `void main(){ float x=floor(vUv.x*uSize.x); float b=mod(uF,12.); if(x<.5){ if(b>1.) discard; gl_FragColor=vec4(1.,1.,.95,1.); } else { if(mod(uF,18.)>9.) discard; gl_FragColor=vec4(1.,.25,.2,1.); } }`;
@@ -88,8 +89,8 @@ const PLANE = `void main(){ float x=floor(vUv.x*uSize.x); float b=mod(uF,12.); i
 //        boatDir（舟の向きを決める：1＝右へ、-1＝左へ）, boatDay（true なら夜・雨・雪の日は舟を出さない）,
 //        steam（湯気を出す場所 [[x,y],...]）, smoke（お線香のけむりを出す場所 [[x,y],...]）, fume（火山の噴気 [[x,y],...]）, bubbles（水そうの泡 [左, 右, 左の上の行, 右の上の行, 下の行]）, par（層ごとのずれの大きさ [空,景色,キャラ]）,
 //        movers（動く物の列 [{ sprites:[名前...], from:[x,y], to:[x,y]（足もと＝下のまん中。景色のマス）, s:[はじめの大きさ,おわりの大きさ], dur:通るコマ数, gap:次が出るまでのコマ数, t0:ずらし,
-//                   persp:true（遠近。from＝手前、to＝奥）, toward:true（奥から手前へ）, bob:true（車体が小さくゆれる）, go:true（信号が車の青のときだけ走りだす）, clip:true（B＝64 のマスだけ）, day:true（夜・雨・雪は出ない）, once:true（通るあいだにコマを1回だけ進める。しぶき）, fr:1コマのコマ数（ふつう4）, seq:[コマ番号の並び]（馬が首を上げ下げする順）, z:層 }]）,
-//        stars（晴れた夜に星がまたたく）, petals（花びら { seasons:[季節], cols:[色], n, x:[左,右], y }）, steamNight（湯気は夜だけ）, movers の pp:true（行って戻る。hold＝はしでとまるコマ数）,
+//                   persp:true（遠近。from＝手前、to＝奥）, toward:true（奥から手前へ）, bob:true（車体が小さくゆれる）, go:true（信号が車の青のときだけ走りだす）, clip:true（B＝64 のマスだけ。'water' なら水の B＝128 のマスにも見える）, day:true（夜・雨・雪は出ない）, once:true（通るあいだにコマを1回だけ進める。しぶき）, fr:1コマのコマ数（ふつう4）, seq:[コマ番号の並び]（馬が首を上げ下げする順）, z:層 }]）,
+//        stars（晴れた夜に星がまたたく）, petals（花びら { seasons:[季節], cols:[色], n, x:[左,右], y }）, steamNight（湯気は夜だけ）, movers の pp:true（行って戻る。hold＝はしでとまるコマ数）, movers の spin（その場で回る。1回りのコマ数。風車の羽根）,
 //        signal（信号 { cycle:1回りのコマ数, go:[車の青のはじめ,おわり] }）, sway（葉のゆれ）, swayAll（冬もゆれる）, clouds（雲がゆっくりゆれる）, planes（夜の飛行機の灯りの高さ [y0,y1]） }
 // 夕焼けの日の景色の色づけ：夕日の色（明るい所はオレンジ、かげは少し紫）。鎌倉高校前（kamakura.js）は look.js の TIME.evening のまま
 const EVENING = { mul: [1.1, .8, .6], add: [18, 6, 20], desat: .05 };
@@ -126,7 +127,7 @@ export async function buildDot(cfg) {
   for (const g of gulls) g.material.uniforms.tIdx.value = tex.gulls;
   const [GW] = D.sprites?.gull || [0];
   const movers = (cfg.movers || []).map(m => ({ ...m, meshes: m.sprites.map(n => { const [w, h, fr = 1] = D.sprites[n], me = makeLayer(scene, m.z ?? 2, MOVER, w, h), u = me.material.uniforms;
-    Object.assign(u, { tMask: { value: tex.scene }, uOrig: { value: new THREE.Vector2() }, uMaskSize: { value: new THREE.Vector2(W, H) }, uMaskOff: { value: new THREE.Vector2() }, uScl: { value: 1 }, uClip: { value: m.clip ? 1 : 0 }, uFlip: { value: 0 }, uFrames: { value: fr }, uFrame: { value: 0 } });
+    Object.assign(u, { tMask: { value: tex.scene }, uOrig: { value: new THREE.Vector2() }, uMaskSize: { value: new THREE.Vector2(W, H) }, uMaskOff: { value: new THREE.Vector2() }, uScl: { value: 1 }, uClip: { value: m.clip === 'water' ? 2 : m.clip ? 1 : 0 }, uFlip: { value: 0 }, uFrames: { value: fr }, uFrame: { value: 0 } });
     me.material.needsUpdate = true; u.tIdx.value = tex['sp_' + n]; me.visible = false; return me; }) }));
   const haze = D.haze && cfg.haze ? makeLayer(scene, 1.5, HAZE) : null;   // cfg.haze：{ times:[時間帯], seasons:[季節], per:濃さが1回りするコマ数, lo・hi:こさのはば, drift:横に流れる幅（マス）, dper }
   if (haze) { haze.material.uniforms.tIdx.value = tex.haze; haze.material.uniforms.uAmt = { value: 0 }; haze.material.needsUpdate = true; }
@@ -230,7 +231,7 @@ export async function buildDot(cfg) {
       const go = !rm && goAt(f) ? 1 : 0; scn.material.uniforms.uGo.value = front.material.uniforms.uGo.value = cfg.signal ? go : 0;
       for (const m of movers) {
         for (const me of m.meshes) me.visible = false;
-        if (rm || (m.day && self.noBoat) || (m.seasons && !m.seasons.includes(self.season))) continue;   // seasons：その季節だけ出る（父島のクジラは冬と春）
+        if ((rm && !m.spin) || (m.day && self.noBoat) || (m.seasons && !m.seasons.includes(self.season))) continue;   // spin（風車の羽根）は動きを止める設定でも止まった形で出す   // seasons：その季節だけ出る（父島のクジラは冬と春）
         const T = f + (m.t0 || 0), k = Math.floor(T / m.gap), t = T % m.gap;
         if (t >= m.dur || (m.go && !goAt(f - t))) continue;
         const i = Math.floor(Math.abs(Math.sin(k * 12.9898 + (m.t0 || 0)) * 43758.5453)) % m.sprites.length, me = m.meshes[i], [w, h] = D.sprites[m.sprites[i]];
@@ -240,7 +241,7 @@ export async function buildDot(cfg) {
           const u = m.toward ? 1 - p : p, [s0, s1] = m.s; sc = s0 / (1 + u * (s0 / s1 - 1)); const fr = (sc - s1) / (s0 - s1);
           x = m.to[0] + (m.from[0] - m.to[0]) * fr; y = m.to[1] + (m.from[1] - m.to[1]) * fr; }
         const sw = Math.max(1, Math.round(w * sc)), sh = Math.max(1, Math.round(h * sc)), left = Math.round(x - sw / 2) + off(P[1]), top = Math.round(y - sh) + (m.bob ? ((f >> 2) & 1) : 0);
-        me.visible = true; me.scale.set(sw / w, sh / h, 1); me.position.set(left + sw / 2, H - top - sh / 2, m.z ?? 2);
+        me.visible = true; me.scale.set(sw / w, sh / h, 1); me.position.set(left + sw / 2, H - top - sh / 2, m.z ?? 2); me.rotation.z = m.spin && !rm ? -6.2832 * (f % m.spin) / m.spin : 0;   // spin：その場で回る（風車の羽根。spin＝1回りのコマ数）
         const u = me.material.uniforms; u.uOrig.value.set(left, top); u.uScl.value = sw / w; u.uMaskOff.value.set(off(P[1]), 0);
         u.uFlip.value = !m.persp && m.to[0] < m.from[0] ? 1 : 0; u.uFrame.value = u.uFrames.value > 1 ? (m.once ? Math.min(u.uFrames.value - 1, Math.floor(t / m.dur * u.uFrames.value)) : (m.seq ? m.seq[Math.floor(f / (m.fr || 4)) % m.seq.length] : Math.floor(f / (m.fr || 4)) % u.uFrames.value)) : 0;   // once：1回だけコマを進める（波のしぶき）
       }
