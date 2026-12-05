@@ -1,0 +1,77 @@
+{
+ "id": "blouse_pink_skirt_black",
+ "name": "ピンクのブラウスと黒い編み上げスカート（うすいピンクのブラウス〔黒いフリルの大きな丸いえり・黒い大きなリボンタイと銀のブローチ・真珠のボタンとたてのフリル・ふくらんだ長そで〕・黒いハイウエストの編み上げスカート〔ハートのバックル・すそに黒いフリル〕・黒いハイソックス・黒いストラップシューズ）",
+ "note": "1-1 の着せ替え服（地雷系のコンペ 案 A）。しくみは紺チェックのベスト（vest_check_navy）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはブラウスを1つの胴（outer）にした。ブラウスはスカートに入れた形だけ（外に出す版はない）。肩の大きなえりは、そでの上に見えるように、うでの部品にも写してある。バンザイは廃止なので作らない。作り方：research/style/roster/wear_jirai_a_line/（作業メモ.md、線つきの流れ）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "黒いハイソックス",
+   "label": "黒いハイソックス",
+   "genre": "high"
+  },
+  "skirt": {
+   "file": "skirt",
+   "z": 6,
+   "name": "黒いハイウエストの編み上げスカート（ハートのバックル・すそに黒いフリル）",
+   "label": "黒い編み上げスカート",
+   "genre": "skirt"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒いストラップシューズ",
+   "label": "黒いストラップシューズ",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "うすいピンクのブラウス（胴。黒いフリルの大きな丸いえり・黒い大きなリボンタイ・真珠のボタン。トップスは1つの部品。すそはスカートに入れた形）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "ピンクのフリルブラウス",
+   "tuckDesign": true
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "ピンクのふくらんだそでとそで口のピンク・黒のフリルだけ（肌も手もなし。上げる・むねの前・立ちは肩の大きなえりの所も入る）。up・front は arm_<角度>_<s>_fore（z 16）。後ろのそではひじの先で体の後ろへ入る"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
+ },
+ "label": "ピンクのブラウスと編み上げスカート",
+ "genre": "blouse",
+ "seasons": [
+  "春",
+  "秋",
+  "冬"
+ ]
+}
