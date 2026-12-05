@@ -1,0 +1,66 @@
+{
+ "id": "knit_cable_bluegray",
+ "name": "青グレーのケーブルニットと段つきプリーツのロングスカート（ふわふわの青グレーのタートルネックのケーブルニット〔オーバーサイズ・ふくらんだそで〕・グレーの段つきプリーツのロングスカート・グレーのショートブーツ）",
+ "note": "1-1 の着せ替え服（冬服の自由な絵 winter10 の C）。しくみは量産型 O のコート（coat_pink_fur）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニットの胴1つ（outer）で、スカートの外に出した形（アウト）。前あきのアウターなし。ブーツはスカートの下（z 5.5）。くつ下なし。バンザイは廃止なので作らない。作り方：research/style/roster/wear_w10C_line/（作業メモ.md、線つきの流れ）",
+ "parts": {
+  "skirt": {
+   "file": "skirt",
+   "z": 6,
+   "name": "グレーの段つきプリーツのロングスカート",
+   "label": "グレーの段つきプリーツスカート",
+   "genre": "skirt"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 5.5,
+   "name": "グレーのショートブーツ（丸いつま先・低いブロックヒール）",
+   "label": "グレーのショートブーツ",
+   "genre": "boots",
+   "note": "ロングスカートの下にはく（ブーツのつつはスカートの下にかくれる）ので z 5.5"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "青グレーのケーブル編みのタートルネックニット（胴。トップスは1つの部品。すそはスカートの外）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "青グレーのケーブルニット",
+   "genre": "knit"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "青グレーのふくらんだそで（落ちた肩の布もふくむ）とそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）。後ろのそではひじの先で体の後ろへ入る"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "label": "青グレーのケーブルニットとプリーツスカート",
+ "genre": "knit",
+ "seasons": [
+  "秋",
+  "冬"
+ ]
+}
