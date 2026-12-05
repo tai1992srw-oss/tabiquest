@@ -1,0 +1,66 @@
+{
+ "id": "vest_blue_cable",
+ "name": "青いケーブル編みのベストと白い長そでT（Vネックで白いボタンの青いケーブルニットのベスト・白い長そでT・グレーのパンツ・茶色のショートブーツ）",
+ "note": "1-1 の着せ替え服（冬服 winter10/E、見本 research/style/roster/winter_stand/w10E/p.png）。しくみはグレーのパーカーと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはベスト＋白いTの胴1つ（outer。すそは外に出した形だけ）。そでは白いTのそで",
+ "parts": {
+  "shoes": {
+   "file": "shoes",
+   "z": 5.9,
+   "name": "茶色のショートブーツ",
+   "label": "茶色のショートブーツ",
+   "genre": "boots",
+   "note": "パンツのすそがかぶさるように、パンツ（z6）の下にもぐらせた（−0.1）"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "グレーのパンツ（ストレート）",
+   "label": "グレーのパンツ",
+   "genre": "pants"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "青いケーブル編みのベストと白い長そでT（胴。トップスは1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "青いケーブル編みのベスト",
+   "genre": "knit"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "白い長そでTのそでとそで口だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。消すのは服でかくれる所だけ"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（消す所 10）"
+ },
+ "label": "青いケーブル編みのベスト",
+ "genre": "knit",
+ "seasons": [
+  "秋",
+  "冬"
+ ]
+}
