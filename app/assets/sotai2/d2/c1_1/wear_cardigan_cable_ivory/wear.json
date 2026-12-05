@@ -1,0 +1,59 @@
+{
+ "id": "cardigan_cable_ivory",
+ "name": "生成りのケーブル編みのロングカーディガン（前をあけて着る・大きなポケット・木のボタン）",
+ "note": "1-1 の冬服 F のアウター（前あきのアウターの最初の1着。見本 research/style/roster/winter_stand/F/p.png）。アウター（coat）だけの服：coat・coat_window・そで（10.5／ひじから先 16.5）・torso_extra・sotai_arm_cut・sotai_cut。セットの中の服は pairTop、スカートとブーツはセット用にこのフォルダにも入れた（中の服のフォルダと同じ絵）。作り方：research/style/roster/wear_winter_f_line/",
+ "label": "生成りのケーブルカーディガン",
+ "genre": "cardigan",
+ "pairTop": "wear_knit_rib_mustard_cord",
+ "parts": {
+  "coat": {
+   "file": "coat",
+   "z": 9.5,
+   "name": "生成りのケーブル編みのロングカーディガン",
+   "label": "生成りのケーブルカーディガン",
+   "genre": "cardigan"
+  },
+  "skirt": {
+   "file": "skirt",
+   "z": 6,
+   "name": "ブラウンのコーデュロイのロングスカート（前にスリット）",
+   "label": "ブラウンのコーデュロイスカート",
+   "genre": "skirt"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "ブラウンのショートブーツ（外がわに金のバックル）",
+   "label": "ブラウンのショートブーツ",
+   "genre": "boots"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "note": "カーディガンのそでの布とそで口のリブだけ（肌も手もなし）。z は 10.5、up・front は arm_<角度>_<s>_fore（z 16.5）。後ろのそでも 10.5"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "アウターを着ているときは、中の服の切りとあわせて、どのポーズでも sotai/body から消す"
+ },
+ "seasons": [
+  "秋",
+  "冬"
+ ]
+}
