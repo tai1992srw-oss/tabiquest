@@ -1,0 +1,70 @@
+{
+ "id": "onepiece_sailor_gray",
+ "name": "グレーのセーラーワンピース（白いレースのセーラーえり・ピンクの大きなリボンに金のブローチ・金ボタン2つ・ピンクのカフスと白レースのクリーム色の長そで・プリーツスカート・すそに白線とフリル・白いフリルのくつ下・こげ茶のストラップぐつ）",
+ "note": "1-1 の着せ替え服（見本 research/style/roster/jirai2_stand/N/p.png）。ワンピースは上下を分けない：えり〜すそを1つの部品 outer にした。inner・ボトムスなし。しくみは紺のセーラーワンピース（wear_onepiece_sailor_navy）と同じ：素体のうで＋そでの布だけ（sotaiArms）。作り方：research/style/roster/wear_ryosan_n_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "白いフリルのくつ下（足首の上まで）",
+   "label": "白いフリルのくつ下",
+   "genre": "short"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "こげ茶のストラップぐつ（金色のバックル）",
+   "label": "こげ茶のストラップぐつ",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "グレーのセーラーワンピース（胴。えり〜すそまで1つの部品。ワンピースなので上下を分けない）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "グレーのセーラーワンピース",
+   "genre": "onepiece"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "ポーズごとのワンピースまるごと（そで・カフスに、胴・えり・リボン・スカートもふくむ。4ポーズ共通の outer とのつなぎ目を出さないため。2026-12-05 くりた「このままドットでいい」）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down は浴衣・コートと同じ 9.5（スカートの上に、立ちの素体の手を出す）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（いまは消す所 2点）"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（くつ下・くつの横からはみ出す素体の足 199点）"
+ },
+ "label": "グレーのセーラーワンピース",
+ "genre": "onepiece",
+ "seasons": [
+  "春",
+  "秋"
+ ]
+}
