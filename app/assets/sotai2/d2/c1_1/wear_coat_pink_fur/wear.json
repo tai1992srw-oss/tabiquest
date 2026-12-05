@@ -1,0 +1,74 @@
+{
+ "id": "coat_pink_fur",
+ "name": "ピンクのファーのコートと黒いフレアスカート（ピンクのコート〔白いファーのえりとそで口・小さなフリル・パールのふちどりのポケットと花のボタン〕・黒いフレアスカート〔すそに黒いレース〕・黒いニーハイ〔上にレースのフリル〕・黒いストラップぐつ）",
+ "note": "1-1 の着せ替え服（地雷系・量産型のコンペ jirai2 案 O）。しくみはキャメルのコート（coat_camel）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはコートの胴1つ（outer）で、スカートの外に出した形（アウト）。バンザイは廃止なので作らない。作り方：research/style/roster/wear_ryosan_o_line/（作業メモ.md、線つきの流れ）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "黒いニーハイ（上にレースのフリル）",
+   "label": "黒いレースのニーハイ",
+   "genre": "knee"
+  },
+  "skirt": {
+   "file": "skirt",
+   "z": 6,
+   "name": "黒いフレアスカート（すそに黒いレース）",
+   "label": "黒いフレアスカート",
+   "genre": "skirt"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒いストラップぐつ（金のバックル）",
+   "label": "黒いストラップぐつ",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "ピンクのファーのコート（胴）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "ピンクのファーのコート"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "ピンクのそでの布と白いファーのそで口だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）。後ろのそではそで口なし（ひじの先で体の後ろへ入る）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
+ },
+ "label": "ピンクのファーのコート",
+ "genre": "coat",
+ "seasons": [
+  "冬"
+ ]
+}
