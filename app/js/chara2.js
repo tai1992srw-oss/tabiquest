@@ -906,8 +906,8 @@ function wearCatalog(J) {
   for (const [c, C] of Object.entries(J.chars)) for (const [w, W] of Object.entries(C.wears || {})) {
     if (oldWearHidden(J, c)) continue;   // 差し替えた前の子の服は、新しい子に服があれば出さない
     const ps = {}; for (const [k, f] of Object.entries(W.parts || {})) { if (k === 'topTuck') continue; const id = `${c}.${w}.${k}`; ps[k] = id; const pn = W.partNames?.[k] || WEAR15_PARTS.find(q => q[0] === k)?.[1] || k, main = c === MAIN_WEAR; parts.push({ id, kind: k, file: f, name: main ? W.partLabels?.[k] || shortName(pn) : `${/^c\d+_\d+$/.test(c) && C.name || shortName(W.name || w)} の${shortName(pn)}`, main, genre: main ? (W.partGenres?.[k] || (k === 'top' || k === 'bottom' && SAME_GENRE.has(W.genre) ? W.genre : '')) || '' : '', owner: c, arms: k === 'top' ? W.arms || null : null, ...(k === 'top' && (W.tuckable || W.tuckWaist?.length) ? { tuckable: true, ...(W.tuckWaist ? { tuckWaist: W.tuckWaist } : {}) } : {}), ...(k === 'top' && W.parts.topTuck ? { tuckFile: W.parts.topTuck } : {}) }); }   // arms：うでのポーズの部品（トップスの胴と、うで 角度×右左）。tuckFile：中に入れたとき用の短い胴（topTuck。6番〜）
-    if (W.pairTop && !ps.top) ps.top = W.pairTop;
-    if (W.pairWear && ps.coat) for (const [k, v] of Object.entries(W.pairWear)) if (!ps[k]) ps[k] = v;   // アウターだけの服（w10I のテディのコート）：セットでは、合わせる服のボトムス・くつなども着る（2026-12-05）   // ボトムスだけの服：セットでは、合わせるトップス（pairTop）も着る
+    if (W.pairTop && !ps.top) ps.top = W.pairTop;   // ボトムスだけの服：セットでは、合わせるトップス（pairTop）も着る
+    if (W.pairWear && ps.coat) for (const [k, v] of Object.entries(W.pairWear)) if (!ps[k]) ps[k] = v;   // アウターだけの服（w10I のテディのコート）：セットでは、合わせる服のボトムス・くつなども着る（2026-12-05）
     sets.push({ id: `${c}.${w}`, name: c === MAIN_WEAR ? W.label || shortName(W.name || w) : shortName(W.name || w), main: c === MAIN_WEAR, genre: c === MAIN_WEAR ? W.genre || '' : '', parts: ps, owner: c, tuck: !!W.tuckDefault });   // tuck：もとのデザインはトップスを中に入れる服
   }
   return { parts, sets };
