@@ -482,6 +482,15 @@
    "file": "acc_AP",
    "z": 14.2,
    "reward": "tokyo-038"
+  },
+  {
+   "id": "a_AF15",
+   "no": "AF-15",
+   "name": "黒い猫耳のカチューシャ",
+   "slot": "AF",
+   "file": "acc_AF",
+   "z": 14.5,
+   "compe": "jirai2/H"
   }
  ]
 }
