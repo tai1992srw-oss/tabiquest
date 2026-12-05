@@ -1,0 +1,108 @@
+{
+ "id": "blouse_ribbon_pink_suspender_shorts",
+ "name": "ピンクのフリルブラウスと黒いサスペンダーショートパンツ（大きなリボンのピンクのフリルブラウスを、肩に黒いレースのフリルのサスペンダーつきショートパンツにイン・黒いハイソックス・黒いストラップシューズ）",
+ "note": "1-1 の着せ替え服（量産型のデザイン roster/jirai2_stand/P）。ブラウスはショートパンツに入れた形だけ（外に出す形なし）。しくみは白いシャツ（wear_shirt_white_slacks_gray）と同じ：素体のうで＋そでの布だけ（sotaiArms）、トップスは胴1つ（outer）。胴 outer は z5.9（ショートパンツ z6 の下）。サスペンダーと肩のレースは pants.over（ショートパンツをはいているときだけ重ねる部品、z10.5＋ポーズごとの重ね）。ブラウスはパンツの形で切っていないので、ほかのボトムスと組んでも穴はあかない。作り方：research/style/roster/wear_ryosan_p_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "黒いハイソックス（はき口に黒いレース）",
+   "label": "黒いレースのハイソックス",
+   "genre": "high"
+  },
+  "pants": {
+   "file": "pants",
+   "z": 6,
+   "name": "黒いサスペンダーつきショートパンツ（肩に黒いレースのフリル・帯にピンクのボタン2つ・すそにフリル）",
+   "label": "黒いサスペンダーショートパンツ",
+   "genre": "shorts",
+   "over": {
+    "file": "pants_over",
+    "z": 10.5,
+    "poses": {
+     "down": {
+      "file": "pants_over2_down",
+      "z": 10.6
+     },
+     "up": {
+      "file": "pants_over2_up",
+      "z": 16.5,
+      "under": {
+       "file": "pants_over3_up",
+       "z": 10.55
+      }
+     },
+     "front": {
+      "file": "pants_over2_front",
+      "z": 16.5
+     },
+     "back": {
+      "file": "pants_over2_back",
+      "z": 10.6
+     }
+    },
+    "note": "新しいしくみ：このボトムスをはいているときだけ重ねる。(1) pants_over（帯より上のサスペンダーと肩の黒いレース）を z10.5（服のうで 10 の上・素体の手 15 の下）。(2) そのポーズの poses[ポーズ].file を、その z で（上げる・むねの前は 16.5＝服の _fore 16 の上）。上げるだけは、さらに under（pants_over3_up、レースの中の穴うめ）を z10.55 で。(2) は、ショートパンツをはいた形をレビュー「完璧」の形とピクセルまで同じにするための、ポーズごとの重ね（レースの細かい形・そでとパンツのさかいめ）。肌の色をかえるときは、ほかの服の部品と同じく、肌の色の表の色だけかえる。ブラウスなど上の服は、パンツの形で切っていない（ほかのボトムスと組んでも穴があかない）"
+   }
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "黒いストラップシューズ（金色のバックル）",
+   "label": "黒いストラップシューズ",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 5.9,
+   "name": "ピンクのフリルブラウス（胴。立ちえり・大きなリボン・むねの3段のフリル・前のボタン。トップスは1つの部品。すそはショートパンツの中に入れた形）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "ピンクのフリルブラウス",
+   "tuckDesign": true,
+   "z_note": "胴は z5.9（ボトムス z6 の下。入れた形の胴をボトムスの中に。すそまで描いてあるので、ボトムスをぬいでもすそがとじている）"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "ピンクのふくらんだそで・二の腕のフリル・ボタン3つのカフスだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。up は y337 より上・front は y304 から下）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 7.9,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+ },
+ "sotai_cut_pants": {
+  "file": "sotai_cut_pants",
+  "note": "パンツ（pants）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（こしの横の下着・両脚のあいだ）"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（くつ下のはき口より下で、くつ下・くつの外に出る素体の脚と足）"
+ },
+ "label": "ピンクのフリルブラウスとサスペンダーショートパンツ",
+ "genre": "blouse",
+ "seasons": [
+  "春",
+  "秋"
+ ]
+}
