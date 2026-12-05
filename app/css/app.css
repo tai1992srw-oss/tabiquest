@@ -686,7 +686,8 @@ body.du-open{overflow:hidden}
 .du-tools button{min-height:36px;padding:4px 12px;font-size:12.5px;background:rgba(255,253,248,.92);border-radius:999px;box-shadow:0 2px 8px rgba(40,30,90,.1)}
 .du-tools button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .du-stage{touch-action:none}.du-chara{transform-origin:50% 60%}
-.du-cpanel{position:absolute;left:8px;right:84px;bottom:8px;z-index:3;max-height:58%;overflow-y:auto;background:rgba(255,253,248,.97);border-radius:16px;padding:8px 10px;box-shadow:0 6px 20px rgba(40,30,90,.2)}
+.du-panel{position:relative}.du-cpanel{position:absolute;inset:0;z-index:5;overflow-y:auto;background:var(--paper);border-radius:22px 22px 0 0;padding:8px 14px calc(16px + env(safe-area-inset-bottom))}
+.du-cphead{position:sticky;top:-8px;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:-8px -14px 4px;padding:10px 14px 6px;background:var(--paper)}.du-cphead b{font-size:14px}.du-cphead button{border:0;border-radius:999px;padding:6px 14px;background:var(--ink,#2a2550);color:#fff;font-weight:700}
 .du-cpanel .du-colors{margin:2px 0 6px}.du-cpanel .du-shape{margin:4px 0}.du-cpanel button:disabled,.du-cpanel input:disabled{opacity:.35}
 .du-grid.body .du-item.wnone canvas{display:none}.du-grid.body .du-item.wnone::before{content:"✕";display:flex;align-items:center;justify-content:center;height:112px;font-size:30px;color:var(--ink);opacity:.35}
 .du-grid.body .du-item[data-w15] canvas{width:100%;height:112px;max-width:100%;object-fit:contain}

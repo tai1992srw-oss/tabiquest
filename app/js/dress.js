@@ -44,8 +44,8 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
   root.innerHTML = `
     <div class="du-top"><button class="du-x" data-a="cancel" aria-label="やめてとじる">×</button><div class="du-ttl"><b>${esc(title)}</b>${note ? `<small>${esc(note)}</small>` : ''}</div><button class="du-ok" data-a="save">決定</button></div>
     <div class="du-stage"><canvas class="du-chara" aria-label="いまの見た目"></canvas>
-      <div class="du-tools"><button data-a="undo" disabled>1つ戻す</button>${home ? '<button data-a="home">ホームに合わせる</button>' : ''}<button data-a="zoom" aria-pressed="false">全身</button><button data-a="face" aria-pressed="false">顔をつくる</button><button data-a="tuck15" data-tk="1" aria-pressed="false" hidden></button><button data-a="cpanel" aria-pressed="false" hidden>色</button></div><div class="du-cpanel" hidden></div></div>
-    <div class="du-panel">
+      <div class="du-tools"><button data-a="undo" disabled>1つ戻す</button>${home ? '<button data-a="home">ホームに合わせる</button>' : ''}<button data-a="zoom" aria-pressed="false">全身</button><button data-a="face" aria-pressed="false">顔をつくる</button><button data-a="tuck15" data-tk="1" aria-pressed="false" hidden></button><button data-a="cpanel" aria-pressed="false" hidden>色</button></div></div>
+    <div class="du-panel"><div class="du-cpanel" hidden></div>
       <div class="du-tabs" role="tablist"></div>
       <div class="du-body"><p class="du-load">読みこみ中…</p></div>
     </div>`;
@@ -166,11 +166,11 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     const sx = Math.max(0, (x0 - 1) * q), sy = Math.max(0, (y0 - 1) * q), sw = Math.min(im.width - sx, (x1 - x0 + 3) * q), sh = Math.min(im.height - sy, (y1 - y0 + 3) * q), k = im.d2 || 1;
     cv.width = Math.round(sw / k); cv.height = Math.round(sh / k); const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
     if (key) { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0); WEAR_THUMBS.set(key, c); } };
-  // 色の板（上のキャラの横の「色」）：服の色・トップスを中に入れる・ボトムスのはば
+  // 色の板（上のキャラの横の「色」）：服の色・トップスを中に入れる・ボトムスのはば。下の服の一覧の所に重ねて出す（2026-12-05 くりた「窓が大きすぎてキャラクターが見えない」→ 案C）
   const cpEl = root.querySelector('.du-cpanel'), cpBtn = root.querySelector('[data-a=cpanel]'); let cpOpen = false;
   const cpanel = (build = false) => { const tk = root.querySelector('[data-tk]'); if (tk) { const ok = !!L?.big && !faceMode && tuckable15(P, L); tk.hidden = !ok; tk.setAttribute('aria-pressed', String(!!L?.tuck15)); tk.textContent = L?.tuck15 ? '外に出す' : '中に入れる'; }   // 案A（2026-12-05 くりた）：シャツを入れるデザインの服のときだけ、キャラの横に「外に出す／中に入れる」
     const on = !!L?.big && !faceMode; cpBtn.hidden = !on; if (!on) cpOpen = false; cpBtn.setAttribute('aria-pressed', String(cpOpen)); cpEl.hidden = !cpOpen; if (!cpOpen) return;
-    if (build || !cpEl.firstChild) cpEl.innerHTML = `${swatches('top')}${swatches('bottom')}<div class="du-shape"><button data-a="tuck15"></button></div>${sliders([['bw15', 'ボトムスのはば', 0, BW15_MAX, '中に入れたトップスが横から出るときに広げる']])}`;
+    if (build || !cpEl.firstChild) cpEl.innerHTML = `<div class="du-cphead"><b>服の色</b><button data-a="cpanel">とじる</button></div>${swatches('top')}${swatches('bottom')}<div class="du-shape"><button data-a="tuck15"></button></div>${sliders([['bw15', 'ボトムスのはば', 0, BW15_MAX, '中に入れたトップスが横から出るときに広げる']])}`;
     markColors('top'); markColors('bottom'); setSliders();
     const hasT = L.w15 === 'parts' && L.p15?.top, hasB = L.w15 === 'parts' && L.p15?.bottom;
     cpEl.querySelectorAll('.du-colors[data-k=top] button, .du-colors[data-k=top] input').forEach(e => { e.disabled = !hasT; }); cpEl.querySelectorAll('.du-colors[data-k=bottom] button, .du-colors[data-k=bottom] input').forEach(e => { e.disabled = !hasB; });
