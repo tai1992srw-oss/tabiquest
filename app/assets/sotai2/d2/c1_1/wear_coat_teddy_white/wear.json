@@ -1,0 +1,37 @@
+{
+ "id": "coat_teddy_white",
+ "name": "白いテディのロングコート（白いもこもこのテディボアの、前をあけて着るロングコート・大きなラペル・金のボタン2つ・大きなポケット）",
+ "label": "白いテディのロングコート",
+ "genre": "coat",
+ "pairTop": "wear_turtle_rib_white_wide_greige",
+ "note": "1-1 の冬服 w10I のアウター（メインのメモ「アウター部品の形（v0.10.512）」の形）。coat＝胴（前のあきは透明）、coat_window＝外形＋前のあき＋すそより下ぜんぶ。そではアウターのそでの布だけ（中の服のそでは描かない）。作り方：research/style/roster/wear_w10I_line/（作業メモ.md）",
+ "parts": {
+  "coat": {
+   "file": "coat",
+   "z": 9.5,
+   "name": "白いテディのロングコート",
+   "label": "白いテディのロングコート",
+   "genre": "coat",
+   "note": "胴の足し（torso_extra）はなし：ポーズの絵のふちの細い線だけだったので消した。そでの部品は胴（coat）の内がわを消して、胴の線を見せる"
+  }
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 10.4,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "消す所 0"
+ },
+ "seasons": [
+  "秋",
+  "冬"
+ ]
+}
