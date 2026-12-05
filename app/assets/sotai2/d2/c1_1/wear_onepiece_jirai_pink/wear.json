@@ -1,0 +1,72 @@
+{
+ "id": "onepiece_jirai_pink",
+ "name": "ピンクのブラウスと黒いコルセットスカート（ピンクの半そでのパフスリーブのブラウス・黒いリボンとパールのブローチ・肩に黒いフリルのサスペンダー・黒い編み上げコルセット・ひざ上丈のふんわりスカート・こげ茶のハイソックス・リボンのローファー）",
+ "note": "1-1 の着せ替え服（地雷系コンペ jirai2 案 C）。ブラウスはスカートに入れた形（イン）だけ。ブラウスとコルセットスカートは上下を分けず、えり〜すそを1つの部品 outer にした。inner・ボトムスなし。しくみはフレンチメイド服（wear_onepiece_maid_french）と同じ：素体のうで＋そでの布だけ（sotaiArms）、半そで。作り方：research/style/roster/wear_jirai_c_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "こげ茶のハイソックス",
+   "label": "こげ茶のハイソックス",
+   "genre": "knee"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "こげ茶のローファー（黒いリボンとパールの飾り）",
+   "label": "リボンのローファー",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "ピンクのブラウスと黒いコルセットスカート（胴。えり〜すそまで1つの部品。上下を分けない）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "ブラウスとコルセットスカート",
+   "genre": "onepiece"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "半そでのパフスリーブとそで口のピンクのフリルの布だけ（肌も手もなし）。肩の黒いフリルにかくれる所はない（胴の部品のフリルが見える）。上げる・むねの前のそでも、前腕（z15）より後ろにするため、ぜんぶ arm_<角度>_<s>（z10）で、arm_<角度>_<s>_fore は空（半そでのTシャツと同じ）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down は浴衣・コートと同じ 9.5（スカートの上に、立ちの素体の手を出す）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（胴のわきの外に出る素体のこし 37点）"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（くつ下の口より下で、くつ下・くつの横からはみ出す素体の足 197点）"
+ },
+ "label": "ブラウスとコルセットスカート",
+ "genre": "onepiece",
+ "seasons": [
+  "春",
+  "夏",
+  "秋",
+  "冬"
+ ]
+}
