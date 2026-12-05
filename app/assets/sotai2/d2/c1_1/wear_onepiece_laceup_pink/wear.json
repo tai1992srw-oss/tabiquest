@@ -1,0 +1,71 @@
+{
+ "id": "onepiece_laceup_pink",
+ "name": "ベージュピンクのチェックのワンピース（細かいチェック・白いフリルの丸えり・ピンクのリボン・前の編み上げ・白いふくらんだ長そでにフリルのそで口・ギャザーのフレアスカート・白いフリルのくつ下・こげ茶のストラップぐつ）",
+ "note": "1-1 の着せ替え服（見本 research/style/roster/jirai2_stand/L）。ワンピースは上下を分けない：えり〜すそを1つの部品（outer。inner・ボトムスなし）。長そでは制服・ニットと同じしくみ（上げる・むねの前は _fore z16）。作り方：research/style/roster/wear_ryosan_l_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "parts": {
+  "socks": {
+   "file": "socks",
+   "z": 5,
+   "name": "白いフリルのくつ下",
+   "label": "白いフリルのくつ下",
+   "genre": "short"
+  },
+  "shoes": {
+   "file": "shoes",
+   "z": 7,
+   "name": "こげ茶のストラップぐつ（金色のバックル）",
+   "label": "こげ茶のストラップぐつ",
+   "genre": "loafer"
+  },
+  "outer": {
+   "file": "outer",
+   "z": 9,
+   "name": "ベージュピンクのチェックのワンピース（胴。えりからすそまで1つの部品）",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   },
+   "extra_z": 9,
+   "label": "ベージュピンクのチェックのワンピース",
+   "genre": "onepiece"
+  }
+ },
+ "arms": {
+  "file": "arm_<角度>_<R|L>",
+  "z": 10,
+  "note": "白いふくらんだ長そでの布とそで口のフリルだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）にもわかれている（up は y337 より上が fore で、up はぜんぶ fore・front は y304 から下が fore）"
+ },
+ "sotaiArms": true,
+ "sotaiArmsZ": {
+  "down": 9.5,
+  "upper": 7.9,
+  "fore": 15,
+  "back": 2
+ },
+ "sotaiArmsZ_note": "down だけ 9.5：立ちの素体のうでと手を、ワンピースのスカートの上に出す（浴衣・コート・ワンピース O と同じ）",
+ "sotaiArmCut": {
+  "file": "sotai_arm_cut_<角度>",
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+ },
+ "hands": {
+  "file": "sotai/hand_<角度>_<s>_<手>",
+  "note": "手は素体の手のまま。handOffset なし"
+ },
+ "sotai_cut": {
+  "file": "sotai_cut",
+  "allPoses": true,
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（こしの横・くつのすぐ外に出る素体）"
+ },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（くつ下の横に出る素体の足首）"
+ },
+ "label": "ベージュピンクのチェックのワンピース",
+ "genre": "onepiece",
+ "kind": "onepiece",
+ "seasons": [
+  "春",
+  "秋"
+ ]
+}
