@@ -4,7 +4,9 @@
 //   カードとカードの間に続けて撮った実写は、1本の帯に横にならべる。名所の中で撮った1枚だけ、写真の角に名所の名前の荷札がつく。
 //   名所に行かず実写だけ撮った日も、日として並べる。見出しの「旅をした日 ○日」には数えない（到着のあった日だけ）
 import { placeById, LABEL, PLACES } from './places.js';
-import { book } from './store.js';
+import { book, shopsOf, addShop, updateShop, removeShop, SHOP_KINDS } from './store.js';
+import { locate, current } from './geo.js';
+import { skyAt, timeAt } from './conditions.js';
 import { snapshot } from './card.js';
 import { img, esc, fmtTime, fmtDate, prefCity, icon, toast } from './ui.js';
 import { zukanTabs, zukanHead } from './zukan.js';
@@ -40,25 +42,30 @@ export function renderTimeline(view) {
 
 function draw(view, cards, shots) {
   urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
-  const items = [...cards.map(c => ({ at: c.at, c })), ...shots.map(s => ({ at: s.at, s }))].sort((a, z) => a.at < z.at ? 1 : -1);
+  const shops = shopsOf();
+  const items = [...cards.map(c => ({ at: c.at, c })), ...shots.map(s => ({ at: s.at, s })), ...shops.map(h => ({ at: h.at, h }))].sort((a, z) => a.at < z.at ? 1 : -1);
   const days = [];
   for (const it of items) { const d = new Date(it.at), k = dayKey(d); if (days.at(-1)?.k !== k) days.push({ k, d, its: [] }); days.at(-1).its.push(it); }
   const places = new Set(cards.map(c => c.placeId)).size, cardDays = new Set(cards.map(c => dayKey(new Date(c.at)))).size;
-  view.innerHTML = `${zukanHead(`旅をした日 <b>${cardDays}</b> 日 ・ ${places} か所 ・ ${cards.length} まい${shots.length ? `<br>実写 ${shots.length} まい` : ''}`, places / PLACES.length)}
+  view.innerHTML = `${zukanHead(`旅をした日 <b>${cardDays}</b> 日 ・ ${places} か所 ・ ${cards.length} まい${shots.length ? `<br>実写 ${shots.length} まい` : ''}${shops.length ? `${shots.length ? ' ・ ' : '<br>'}お店 ${shops.length} けん` : ''}`, places / PLACES.length)}
     ${zukanTabs('timeline')}
+    <button class="tl-shopin" data-a="shopin">${icon('place', 18)}お店にチェックイン</button>
     ${days.length ? '<ol class="tl"></ol>' : '<p class="note empty">まだ到着していません。<br>名所で「到着する」を押すと、ここに旅の記録が並びます。</p>'}`;
+  view.querySelector('[data-a=shopin]').onclick = () => openShopForm(null, { onDone: redraw });
+  function redraw() { if (!onTimeline()) return; const y = scrollY; draw(view, cards, shots); scrollTo(0, y); }
   const ol = view.querySelector('.tl'); if (!ol) return;
   let month = '';
   days.forEach((day, i) => {
-    const { d, its } = day, ym = `${d.getFullYear()}年${d.getMonth() + 1}月`, cs = its.filter(x => x.c).map(x => x.c), nShot = its.length - cs.length;
+    const { d, its } = day, ym = `${d.getFullYear()}年${d.getMonth() + 1}月`, cs = its.filter(x => x.c).map(x => x.c), nShop = its.filter(x => x.h).length, nShot = its.length - cs.length - nShop;
     if (ym !== month) { month = ym; ol.insertAdjacentHTML('beforeend', `<li class="tl-month">${ym}</li>`); }
     const n = new Set(cs.map(c => c.placeId)).size, g = days[i + 1] ? gap(d, days[i + 1].d) : '';
-    const head = [cs.length ? (n > 1 ? `この日 ${n} か所` : '1 か所') : '', nShot ? `実写 ${nShot} まい` : ''].filter(Boolean).join(' ・ ');
+    const head = [cs.length ? (n > 1 ? `この日 ${n} か所` : '1 か所') : '', nShop ? `お店 ${nShop} けん` : '', nShot ? `実写 ${nShot} まい` : ''].filter(Boolean).join(' ・ ');
     const li = document.createElement('li'); li.className = 'tl-day';
     li.innerHTML = `<div class="tl-date"><b>${d.getDate()}</b><span class="${d.getDay() === 0 ? 'sun' : d.getDay() === 6 ? 'sat' : ''}">${WD[d.getDay()]}</span></div>
       <div class="tl-body"><p class="tl-head">${head}${g ? `<span class="gap">${g}</span>` : ''}</p></div>`;
     const body = li.querySelector('.tl-body'); let strip = null;
-    for (const { c, s } of its) {   // 1日の中も、新しい物が上（2026-11-26 くりた「時間も最新が上がいい」）
+    for (const { c, s, h } of its) {
+      if (h) { strip = null; body.append(shopEl(h, redraw)); continue; }   // 1日の中も、新しい物が上（2026-11-26 くりた「時間も最新が上がいい」）
       if (s) {   // 実写：続いている間は、同じ帯に足す（新しい物が左）
         if (!strip) { const box = document.createElement('div'); box.className = 'tl-shots'; box.innerHTML = `<span class="tl-jz">${icon('camera', 11)}実写</span><div class="tl-strip"></div>`; body.append(box); strip = box.querySelector('.tl-strip'); }
         strip.append(shotEl(s)); continue;
@@ -85,6 +92,60 @@ function draw(view, cards, shots) {
     const b = e.target.closest('.tl-shot'), s = b && shotById.get(b.dataset.shot); if (!s) return;
     openShot(s, { onGone: () => listShots().then(list => { known = list; if (!onTimeline()) return; const y = scrollY; draw(view, cards, list); scrollTo(0, y); }).catch(() => {}) });
   });
+}
+
+// ---- お店の記録（2026-12-07 くりた「今日来た居酒屋にログインしてみたい」。本番の形はあとで。まずは記録だけ残せる形） ----
+const kindName = k => (SHOP_KINDS.find(x => x[0] === k) || SHOP_KINDS.at(-1))[1];
+function shopEl(h, redraw) {
+  const b = document.createElement('button'); b.className = 'tl-card tl-shop'; b.setAttribute('aria-label', `${h.name}の記録を開く`);
+  const sky = skyText(h);
+  b.innerHTML = `<div class="art"><span class="tl-shopk">${esc(kindName(h.kind))}</span></div><div class="t"><span class="tm">${fmtTime(h.at)}</span><b>${esc(h.name)}</b><small>${esc([sky, h.lat != null ? '位置あり' : ''].filter(Boolean).join(' ・ '))}</small>${h.memo ? `<small class="memo">${esc(h.memo)}</small>` : ''}</div>`;
+  b.onclick = () => openShopForm(h, { onDone: redraw });
+  return b;
+}
+// datetime-local の値（このスマホの時刻）
+const localVal = iso => { const d = new Date(iso); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+// お店のチェックイン（h が null）と、記録の直し（h あり）。位置は「チェックイン」を押したときに1回だけ取る。天気は、到着と同じく Open-Meteo で調べる
+export function openShopForm(h, { onDone } = {}) {
+  document.querySelector('.shopf')?.remove();
+  const now = new Date().toISOString(), edit = !!h;
+  const root = document.createElement('div'); root.className = 'shopf'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'お店の記録');
+  root.innerHTML = `<form class="shopf-box">
+    <h2>${edit ? 'お店の記録' : 'お店にチェックイン'}</h2>
+    <label>お店の名前<input name="name" required maxlength="60" autocomplete="off" placeholder="例：〇〇屋 宮崎店" value="${esc(h?.name || '')}"></label>
+    <label>しゅるい<select name="kind">${SHOP_KINDS.map(([k, n]) => `<option value="${k}"${(h?.kind || 'izakaya') === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+    <label>日時<input name="at" type="datetime-local" value="${localVal(h?.at || now)}"></label>
+    <label>メモ（食べた物・飲んだ物など）<textarea name="memo" rows="3" maxlength="400">${esc(h?.memo || '')}</textarea></label>
+    ${edit ? `<p class="shopf-note">${esc([skyText(h), h.lat != null ? '位置を記録ずみ' : '位置なし'].filter(Boolean).join(' ・ '))}</p>`
+      : `<label class="shopf-chk"><input name="pos" type="checkbox" checked>いまの場所と空（天気）も残す</label>`}
+    <div class="shopf-btns">${edit ? `<button type="button" data-a="del">消す</button>` : ''}<button type="button" data-a="close">やめる</button><button type="submit" class="pri">${edit ? 'なおす' : 'チェックイン'}</button></div>
+  </form>`;
+  document.body.append(root);
+  const f = root.querySelector('form'), E = n => f.elements.namedItem(n); let busy = false;
+  const shut = () => root.remove();
+  root.addEventListener('click', e => {
+    if (e.target === root) return shut();
+    const a = e.target.closest('button')?.dataset.a;
+    if (a === 'close') shut();
+    else if (a === 'del' && confirm(`「${h.name}」の記録を消しますか？`)) { removeShop(h.id); toast('お店の記録を消しました'); shut(); onDone?.(); }
+  });
+  f.onsubmit = async e => {
+    e.preventDefault(); if (busy) return;
+    const name = E('name').value.trim(); if (!name) return;
+    const at = E('at').value ? new Date(E('at').value).toISOString() : now;
+    const v = { name, kind: E('kind').value, memo: E('memo').value.trim(), at };
+    if (edit) { updateShop(h.id, v); toast('なおしました'); shut(); onDone?.(); return; }
+    busy = true; f.querySelector('.pri').textContent = '場所をたしかめています…';
+    if (E('pos').checked) {
+      let pos = current(); if (!pos?.fake) { const r = await locate(); pos = r.error ? null : r.pos; }
+      if (pos) Object.assign(v, { lat: pos.lat, lng: pos.lng, acc: Math.round(pos.acc || 0) });
+      const sky = await skyAt(pos).catch(() => null);
+      Object.assign(v, { timeReal: timeAt(new Date(at), sky?.sun || null), weather: sky?.weather || 'unknown', weatherSrc: sky?.weatherSrc || 'none' });
+      if (!pos) toast('場所がわからなかったので、名前と日時だけ残します', 3200);
+    } else v.timeReal = timeAt(new Date(at), null);
+    addShop(v); toast(`${name}にチェックインしました`); shut(); onDone?.();
+  };
+  setTimeout(() => (edit ? null : E('name').focus()), 50);
 }
 
 // 帯の中の実写1枚（小さい絵・時刻・時間帯と空。名所の中で撮った1枚には、名所の名前の荷札。荷札はせまいので、名前の（ ）の中ははぶく）

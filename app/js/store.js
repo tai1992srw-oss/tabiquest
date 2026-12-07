@@ -10,7 +10,7 @@ export const VERSION_DATA = 2;
 
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-const empty = () => ({ v: VERSION_DATA, cards: [], items: {}, points: 0, seq: {}, goals: {} });
+const empty = () => ({ v: VERSION_DATA, cards: [], items: {}, points: 0, seq: {}, goals: {}, shops: [] });
 
 // v1（名所ごとに visits と variants を持つ形）から v2 へ移す
 export function migrate(b) {
@@ -82,6 +82,18 @@ export function setPhoto(cardId, photo, look, m = mode()) {
   const c = books[m].cards.find(x => x.id === cardId); if (!c) return false;
   c.photo = photo; if (look) c.look = look; save(m); return true;
 }
+
+// ---- お店の記録（2026-12-07。居酒屋などの、名所ではないお店。まずはかんたんな形：名前・種類・メモ・日時・位置・空） ----
+//   book.shops：[{ id, at, name, kind, memo, lat, lng, acc, timeReal, weather, weatherSrc }]。ポイントや持ち物は、まだ出さない
+export const SHOP_KINDS = [['izakaya', '居酒屋'], ['bar', 'バー'], ['food', 'ごはん'], ['cafe', 'カフェ'], ['other', 'そのほか']];
+export const shopsOf = (m = mode()) => (books[m].shops ||= []);
+export function addShop(v, m = mode()) {
+  const s = { id: `shop-${Date.now().toString(36)}`, at: v.at || new Date().toISOString(), name: v.name, kind: v.kind || 'izakaya', memo: v.memo || '',
+    lat: v.lat ?? null, lng: v.lng ?? null, acc: v.acc ?? null, timeReal: v.timeReal || null, weather: v.weather || 'unknown', weatherSrc: v.weatherSrc || 'none' };
+  shopsOf(m).push(s); save(m); return s;
+}
+export function updateShop(id, patch, m = mode()) { const s = shopsOf(m).find(x => x.id === id); if (!s) return null; Object.assign(s, patch); save(m); return s; }
+export function removeShop(id, m = mode()) { const b = books[m]; b.shops = shopsOf(m).filter(x => x.id !== id); save(m); }
 
 // アチーブメントの達成を記録する（1回だけ）。ポイントも足す
 export function markGoal(id, pts, m = mode()) {
