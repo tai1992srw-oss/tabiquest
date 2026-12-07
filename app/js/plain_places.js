@@ -20768,7 +20768,7 @@ export const PLAIN_PLACES = [
  "city": "宮崎市",
  "lat": 31.8772,
  "lng": 131.4479,
- "radius": 500,
+ "radius": 1500,
  "categories": [
   "テーマパーク・施設"
  ],
