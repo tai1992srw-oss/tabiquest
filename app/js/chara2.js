@@ -100,8 +100,8 @@ const SMALL = false;
 export async function loadLook(P, L) {
   const D2 = P.big?.D2; if (!D2) return false; let k = null; try { k = d2KeysForLook(P, fixLook(P, L)); } catch { k = null; } if (!k) return false;
   const need = [...k].filter(n => D2._names.has(n) && !D2._loaded.has(n)); if (!need.length) return false;
-  await D2._load(need); P.cache.clear(); return true; }
-export const loadPartsFull = () => loadParts().then(P => (P.big?.full || Promise.resolve()).then(() => { if (!P._fullDone) { P._fullDone = true; P.cache.clear(); } return P; }));   // 全部そろったら、それまでに組んだ絵の覚え（足りない絵のまま組んだかもしれない）を消す
+  await D2._load(need); P.cache.clear(); P.gen = (P.gen | 0) + 1; return true; }
+export const loadPartsFull = () => loadParts().then(P => (P.big?.full || Promise.resolve()).then(() => { if (!P._fullDone) { P._fullDone = true; P.cache.clear(); P.gen = (P.gen | 0) + 1; } return P; }));   // 全部そろったら、それまでに組んだ絵の覚え（足りない絵のまま組んだかもしれない）を消す
 // その見た目に使う絵の名前（デバッグ2版の子のときだけ。ほかの子は null ＝ ぜんぶ読む）
 function d2KeysForLook(P, L) {
   const D2 = P.big.D2, N = D2._names, cfg = D2.cfg, G = cfg[L.big]; if (!G) return null;
@@ -493,8 +493,12 @@ function indexed(P, L, frames) {
   const r = { tex: t, pal, size: [fw, fh] }; P.tex.set(key, r); return r;
 }
 // カードのキャラに、その見た目の絵を入れる。返り値：その絵の色の表（名所ごとの色づけは、呼ぶ側でかける）。ch：card.js の makeChara の返り値
+// 2026-12-08 くりた「撮影などで、ちょいちょい服が消える」：絵がそろう前に組んだ見た目（服の絵がなくて素体のまま）を、絵を読んだあとも同じ見た目として使いまわしていた。
+//   絵を読むたびに P.gen を1つ進めて、組み直す目じるしに入れる。その見た目の絵がまだなければ、すぐ読みはじめて、読めたら ch.onParts（場面の apply しなおし）を呼ぶ
+export const lookReady = (P, st) => loadLook(P, lookOf(P, st)).catch(() => false);   // その見た目の絵を読む（新しく読んだら true）
 export function applyParts(P, ch, st) {
-  const L = lookOf(P, st), key = JSON.stringify(L);
+  const L = lookOf(P, st), key = JSON.stringify(L) + '|' + (P.gen | 0);
+  if (!P._fullDone && L.big) loadLook(P, L).then(n => { if (n) ch.onParts?.(); }).catch(() => {});
   if (ch.partsKey !== key) { ch.partsKey = key; const r = indexed(P, L, ch.frames || 1); ch.pal2 = r.pal; ch.ext = 0; ch.setLods([{ s: 2, tex: r.tex, size: r.size }]); }
   return ch.pal2;
 }

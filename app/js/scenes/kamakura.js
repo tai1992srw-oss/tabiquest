@@ -56,6 +56,7 @@ export async function build() {
   // キャラの絵：はじめはいまの見た目の分だけで組んで、ぜんぶ読めたら色の表を作り直す（2026-12-02 アンドロイド版：ぜんぶ読み終えるまで景色が出ず、ホームの背景がうす青のままだった）
   let CP = await loadParts().catch(() => null), lastSt = null;
   loadPartsFull().then(P => { CP = P; if (lastSt) self.apply(lastSt); }).catch(() => {});
+  ch.onParts = () => { if (lastSt) self.apply(lastSt); };   // 見た目の絵を読み終えたら、組み直す（chara2.js の applyParts）
 
   // どの空を使うか：曇り・雨・雪は曇り空、晴れは時間帯の空（冬の昼は富士山の見える空）
   function skyOf(st) {

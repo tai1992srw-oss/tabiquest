@@ -1,6 +1,7 @@
 // カード描画の共通部分（canva_layers / chukagai_canva の page.html から移したもの）
 // 絵は Canva の見本を写し取った層だけを使う。ここでは背景を描き足さない。
 import { seasonOf } from './places.js';
+import { loadParts, lookReady } from './chara2.js';
 const THREE = window.THREE;
 // RS：カードを描く細かさ（背景の1ドット＝RS×RS の画面のマス）。キャラは背景の RS 倍の細かさのドット絵（2026-11-25）
 export const RS = 2;
@@ -291,6 +292,7 @@ class Engine {
   // 一覧・図鑑の小さな絵（止まった1コマ）を作る
   async snapshot(id, state) {
     state = drawState(state); const s = await this.get(id);
+    await loadParts().then(P => lookReady(P, state)).catch(() => {});   // 服などの絵を読んでから写す（読む前に写すと、服のない絵が一覧に残った。2026-12-08）
     const keep = s === this.cur ? [...s.layers, s.ch.chara].map(m => m.material.uniforms.uReveal.value).concat([s.drop, s.ch.shadow.material.opacity]) : null;
     this.fit(s); s.apply(state); this.reset(s); s.frame(0, 0, true, true, state); this.present(s, state);
     if (keep) { [...s.layers, s.ch.chara].forEach((m, i) => { m.material.uniforms.uReveal.value = keep[i]; }); s.drop = keep.at(-2); s.ch.shadow.material.opacity = keep.at(-1); }
