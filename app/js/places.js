@@ -2352,6 +2352,26 @@ const DOT = [
     item: { id: 'chiba-037-omiyage', name: '白い観音さまのお守り' },
     alt: '石段の下の広場に分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。宮崎ブーゲンビリア空港の白いターミナルと、ヤシの木
+    id: 'miyazaki-026', kind: 'dot', no: '045-26', name: '宮崎ブーゲンビリア空港', pref: '宮崎県', city: '宮崎市',
+    lat: 31.8772, lng: 131.4479, radius: 1500, categories: ['テーマパーク・施設'],
+    scene: 'mzairport', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '宮崎の空の玄関。ヤシの木が並ぶ南国の空港',
+    welcome: 'ようこそ、宮崎ブーゲンビリア空港へ！',
+    item: { id: 'miyazaki-026-omiyage', name: '宮崎ブーゲンビリア空港のおみやげ（仮）' },
+    alt: 'ターミナルの前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。道の駅から見る、深い谷にかかる白いアーチの青雲橋
+    id: 'miyazaki-027', kind: 'dot', no: '045-27', name: '青雲橋（道の駅青雲橋）', pref: '宮崎県', city: '日之影町',
+    lat: 32.66, lng: 131.3893, radius: 600, categories: ['自然・絶景'],
+    scene: 'seiunkyo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '谷から137mの高さにかかる長さ410mのアーチ橋。たもとの道の駅からながめられる',
+    welcome: 'ようこそ、青雲橋（道の駅青雲橋）へ！',
+    item: { id: 'miyazaki-027-omiyage', name: '青雲橋（道の駅青雲橋）のおみやげ（仮）' },
+    alt: '道の駅の展望の道に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ

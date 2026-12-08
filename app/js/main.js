@@ -16,7 +16,7 @@ import { renderHome } from './home.js';
 import { PERSONAS, charaPersona, setCharaPersona, loadSerifu, pick } from './serifu.js';
 import * as photo from './scenes/photo.js';
 
-export const VERSION = '0.10.537';
+export const VERSION = '0.10.538';
 // 名所の絵は、出すときに読む（2026-12-02 アンドロイド版：はじめに98この scenes をぜんぶ読んで、起動が遅かった）
 engine.register('minatomirai', () => import('./scenes/minatomirai.js').then(m => m.build()));
 engine.register('chukagai', () => import('./scenes/chukagai.js').then(m => m.build()));
@@ -251,6 +251,8 @@ engine.register('tanjoji', () => import('./scenes/tanjoji.js').then(m => m.build
 engine.register('maihama', () => import('./scenes/maihama.js').then(m => m.build()));
 engine.register('toronzaka', () => import('./scenes/toronzaka.js').then(m => m.build()));
 engine.register('wankannon', () => import('./scenes/wankannon.js').then(m => m.build()));
+engine.register('mzairport', () => import('./scenes/mzairport.js').then(m => m.build()));
+engine.register('seiunkyo', () => import('./scenes/seiunkyo.js').then(m => m.build()));
 engine.register('kamakura', () => import('./scenes/kamakura.js').then(m => m.build()));
 for (const p of PLACES) if (p.kind === 'photo') engine.register(p.scene, () => photo.build(p));
 // 絵のない名所は、写真の名所のしくみに空の絵を渡して使う
