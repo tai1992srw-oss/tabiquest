@@ -34,7 +34,7 @@ const PART_THUMBS = new Map();
 export function openDress({ look, home = null, title = 'お着替え', note = '', onChange, onSave, onClose } = {}) {
   document.querySelector('.dressup')?.remove();
   let wf = 'set';   // 服の絞りこみ
-  let wg = '', wc = null;   // 服のジャンルの絞りこみ（'' ＝ すべて）・「キャラの服」をひらいているか（null ＝ えらんでいる服があればひらく）
+  let wg = '', wc = null, wo = null;   // 服のジャンルの絞りこみ（'' ＝ すべて）・「キャラの服」をひらいているか（null ＝ えらんでいる服があればひらく）
   let hatOpen = false, glassOpen = false;   // glassOpen：メガネの位置と大きさの欄（2026-12-02 くりた「眼鏡もサイズと位置変えられるようにした方が良さそうだね」）   // 帽子の位置と大きさの欄をひらいているか（2026-12-02 くりた「Aなんだけど、プルダウン的に閉じれるようにしたい」）
   let hc = '';   // 髪型の絞りこみ（'' ＝ キャラの髪。ほかは髪型カタログのカテゴリの字 S・B・M・L・T・A）
   let P = null, first = null, L = null, homeL = null, TABS = DRESS, tab = TABS[0], hist = [], whole = false, faceMode = false;
@@ -74,7 +74,9 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
       const open = wc ?? G.chara.some(([k]) => bigWearOn(P, L, f, k));
       const mainHtml = G.main.filter(([g]) => !wg || !g || g === wg).map(([g, l]) => `${g && !wg ? `<div class="du-gh">${esc(g)}</div>` : ''}<div class="du-grid body">${l.map(item).join('')}</div>`).join('');
       const charaHtml = G.chara.length ? `<button class="du-fold" data-a="wfold" aria-expanded="${open}"><b>${open ? '▾' : '▸'} キャラの服</b><span>${G.chara.length}${f === 'set' ? '着' : 'こ'}</span></button>${open ? `<div class="du-grid body">${G.chara.map(item).join('')}</div>` : ''}` : '';
-      if (full) body.innerHTML = `<div class="du-chips">${[['set', 'セット'], ...WEAR15_PARTS.filter(([k]) => bigParts(P, k).length)].map(([k, n]) => `<button data-wf="${k}" aria-pressed="${k === f}">${n}</button>`).join('')}</div>${genres.length ? `<div class="du-chips du-genre">${[['', 'すべて'], ...genres.map(g => [g, g])].map(([k, n]) => `<button data-wg="${esc(k)}" aria-pressed="${k === wg}">${esc(n)}</button>`).join('')}</div>` : ''}${mainHtml}${charaHtml}`;
+      const openO = wo ?? G.old.some(([k]) => bigWearOn(P, L, f, k));   // しまった服（前の素体の形のまま。2026-12-09）：いちばん下にたたむ
+      const oldHtml = G.old.length ? `<button class="du-fold" data-a="wofold" aria-expanded="${openO}"><b>${openO ? '▾' : '▸'} 前の服（前の素体の形）</b><span>${G.old.length}${f === 'set' ? '着' : 'こ'}</span></button>${openO ? `<div class="du-grid body">${G.old.map(item).join('')}</div>` : ''}` : '';
+      if (full) body.innerHTML = `<div class="du-chips">${[['set', 'セット'], ...WEAR15_PARTS.filter(([k]) => bigParts(P, k).length)].map(([k, n]) => `<button data-wf="${k}" aria-pressed="${k === f}">${n}</button>`).join('')}</div>${genres.length ? `<div class="du-chips du-genre">${[['', 'すべて'], ...genres.map(g => [g, g])].map(([k, n]) => `<button data-wg="${esc(k)}" aria-pressed="${k === wg}">${esc(n)}</button>`).join('')}</div>` : ''}${mainHtml}${charaHtml}${oldHtml}`;
       cpanel();   // 服の色・トップスを中に入れる・ボトムスのはば は、上のキャラの横の「色」の板（2026-12-01 くりた「服の色設定、一番上にあると邪魔」→ 案A）
       const jobs = [];
       body.querySelectorAll('[data-w15]').forEach(b => { const v = b.dataset.w15; b.setAttribute('aria-pressed', String(bigWearOn(P, L, f, v))); if (!full) return; const t = f === 'set' ? clone(L) : { big: L.big, w15: 'parts', p15: v ? { [f]: v } : {} }; if (f === 'set') bigPickWear(P, t, f, v); delete t.colors; jobs.push([b, t, `${L.big}|${f}|${v}|${f === 'set' ? `${L.tuck15 ? 1 : 0}|${L.bw15 || 0}` : ''}`]); });
@@ -205,9 +207,10 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
     else if (b.dataset.chara) { const t = fixLook(P, charaLook(P, b.dataset.chara)); if (!same(t, fixLook(P, L))) change(x => { for (const k of Object.keys(x)) delete x[k]; Object.assign(x, t); }); }
     else if (b.dataset.c !== undefined) { const k = b.closest('.du-colors').dataset.k; if ((L.colors?.[k] || '') !== b.dataset.c) change(x => setColor(x, k, b.dataset.c)); }
     else if (b.dataset.it !== undefined) { const id = b.dataset.it; if (id) change(x => toggleItem(P, x, id)); else if ((L.items || []).length) change(x => { delete x.items; }); }
-    else if (b.dataset.wf) { wf = b.dataset.wf; wg = ''; wc = null; renderBody(); }
+    else if (b.dataset.wf) { wf = b.dataset.wf; wg = ''; wc = null; wo = null; renderBody(); }
     else if (b.dataset.wg !== undefined) { wg = b.dataset.wg; renderBody(); }
     else if (a === 'wfold') { wc = b.getAttribute('aria-expanded') !== 'true'; renderBody(); }
+    else if (a === 'wofold') { wo = b.getAttribute('aria-expanded') !== 'true'; renderBody(); }
     else if (b.dataset.hc !== undefined) { hc = b.dataset.hc; renderBody(); }
     else if (b.dataset.w !== undefined) { if (!wearOn(P, L, wf, b.dataset.w)) change(x => pickWear(P, x, wf, b.dataset.w)); }
     else if (b.dataset.v !== undefined) { if (cur(L, tab.id) !== b.dataset.v) change(x => pick(x, tab.id, b.dataset.v)); }
