@@ -2572,6 +2572,366 @@ const DOT = [
     item: { id: 'kanagawa-072-omiyage', name: '三つ池のポシェット' },
     alt: '池のほとりの道に分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大阪城の内堀と高い石垣、その上の天守閣
+    id: 'osaka-001', kind: 'dot', no: '027-01', name: '大阪城', pref: '大阪府', city: '大阪市中央区',
+    lat: 34.687222, lng: 135.525833, radius: 500, categories: ['城・史跡'],
+    scene: 'osakajo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '豊臣秀吉が築いた城。いまの天守は昭和の再建',
+    welcome: 'ようこそ、大阪城へ！',
+    item: { id: 'osaka-001-omiyage', name: '千成びょうたんの腰かざり' },
+    alt: '内堀ぞいの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。道頓堀川と戎橋、両岸にならぶ大きな看板（文字なし）
+    id: 'osaka-002', kind: 'dot', no: '027-02', name: '道頓堀（戎橋）', pref: '大阪府', city: '大阪市中央区',
+    lat: 34.669056, lng: 135.501361, radius: 300, categories: ['食・市場', '街並み・港', '夜景'],
+    scene: 'dotonbori', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '大きな看板とネオンが並ぶ川ぞいの繁華街。たこ焼きなどの店',
+    welcome: 'ようこそ、道頓堀（戎橋）へ！',
+    item: { id: 'osaka-002-omiyage', name: '舟皿のたこ焼き' },
+    alt: '川ぞいの遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。新世界の串かつの店がならぶ通りと、そのおくの通天閣
+    id: 'osaka-003', kind: 'dot', no: '027-03', name: '通天閣', pref: '大阪府', city: '大阪市浪速区',
+    lat: 34.652222, lng: 135.506111, radius: 250, categories: ['夜景', '街並み・港'],
+    scene: 'tsutenkaku', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '新世界に立つ展望塔。串かつの店が並ぶ',
+    welcome: 'ようこそ、通天閣へ！',
+    item: { id: 'osaka-003-omiyage', name: '串かつ' },
+    alt: '新世界の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。住吉大社の、半円のように高くそった朱色の反橋と池、奥の本殿
+    id: 'osaka-004', kind: 'dot', no: '027-04', name: '住吉大社', pref: '大阪府', city: '大阪市住吉区',
+    lat: 34.612513, lng: 135.492934, radius: 300, categories: ['神社・寺'],
+    scene: 'sumiyoshi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '全国の住吉神社の総本社。赤い反橋',
+    welcome: 'ようこそ、住吉大社へ！',
+    item: { id: 'osaka-004-omiyage', name: '反橋のカチューシャ' },
+    alt: '池のほとりの石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。万博記念公園の太陽の塔（金色の顔・白い体・赤いすじ）
+    id: 'osaka-005', kind: 'dot', no: '027-05', name: '太陽の塔（万博記念公園）', pref: '大阪府', city: '吹田市',
+    lat: 34.8096, lng: 135.532, radius: 400, categories: ['テーマパーク・施設', '城・史跡'],
+    scene: 'taiyonoto', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '1970年の大阪万博のシンボルの塔',
+    welcome: 'ようこそ、太陽の塔（万博記念公園）へ！',
+    item: { id: 'osaka-005-omiyage', name: '万博の記念メダル' },
+    alt: '太陽の塔の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。海遊館の太平洋の大水そう（屋内）
+    id: 'osaka-006', kind: 'dot', no: '027-06', name: '海遊館', pref: '大阪府', city: '大阪市港区',
+    lat: 34.65447, lng: 135.42889, radius: 300, categories: ['テーマパーク・施設', '街並み・港'],
+    scene: 'kaiyukan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ジンベエザメの泳ぐ大きな水槽のある水族館。となりに大観覧車',
+    welcome: 'ようこそ、海遊館へ！',
+    item: { id: 'osaka-006-omiyage', name: 'ジンベエザメのリュック' },
+    alt: '大水そうの前に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。梅田スカイビルの、上でつながった2つの塔と空中庭園
+    id: 'osaka-007', kind: 'dot', no: '027-07', name: '梅田スカイビル（空中庭園）', pref: '大阪府', city: '大阪市北区',
+    lat: 34.70528, lng: 135.48972, radius: 200, categories: ['夜景', 'テーマパーク・施設'],
+    scene: 'umedasky', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '2つのビルを上でつないだ展望台から、大阪の夜景を見る',
+    welcome: 'ようこそ、梅田スカイビル（空中庭園）へ！',
+    item: { id: 'osaka-007-omiyage', name: '双子ビルのヘアクリップ' },
+    alt: '足もとの庭の小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。天王寺の駅前から見上げる、段々のガラスのあべのハルカス
+    id: 'osaka-008', kind: 'dot', no: '027-08', name: 'あべのハルカス', pref: '大阪府', city: '大阪市阿倍野区',
+    lat: 34.64595, lng: 135.51427, radius: 200, categories: ['夜景', 'テーマパーク・施設'],
+    scene: 'harukas', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '高さ300mのビル。最上階の展望台「ハルカス300」',
+    welcome: 'ようこそ、あべのハルカスへ！',
+    item: { id: 'osaka-008-omiyage', name: '段々ビルのブローチ' },
+    alt: '天王寺の駅前の歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。黒門市場の、魚屋と果物屋がならぶアーケード
+    id: 'osaka-009', kind: 'dot', no: '027-09', name: '黒門市場', pref: '大阪府', city: '大阪市中央区',
+    lat: 34.66533, lng: 135.50698, radius: 300, categories: ['食・市場'],
+    scene: 'kuromon', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「大阪の台所」と呼ばれる、魚や果物の店が並ぶ屋根つきの市場',
+    welcome: 'ようこそ、黒門市場へ！',
+    item: { id: 'osaka-009-omiyage', name: '大トロの串' },
+    alt: '市場のアーケードの中に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。四天王寺の五重塔と金堂、青銅の香炉
+    id: 'osaka-010', kind: 'dot', no: '027-10', name: '四天王寺', pref: '大阪府', city: '大阪市天王寺区',
+    lat: 34.6539, lng: 135.51645, radius: 400, categories: ['神社・寺'],
+    scene: 'shitennoji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '聖徳太子が建てたと伝わる寺。五重塔と石の鳥居',
+    welcome: 'ようこそ、四天王寺へ！',
+    item: { id: 'osaka-010-omiyage', name: '太子さまの笏' },
+    alt: '中心伽藍の白い砂利に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。土佐堀川ごしに見る、中之島の赤れんがの中央公会堂
+    id: 'osaka-011', kind: 'dot', no: '027-11', name: '中之島（中央公会堂）', pref: '大阪府', city: '大阪市北区',
+    lat: 34.69353, lng: 135.504, radius: 300, categories: ['街並み・港', '夜景'],
+    scene: 'nakanoshima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '川にはさまれた中之島に立つ、赤れんがの公会堂',
+    welcome: 'ようこそ、中之島（中央公会堂）へ！',
+    item: { id: 'osaka-011-omiyage', name: '赤れんが洋館のバッグ' },
+    alt: '川ぞいの遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大阪天満宮の朱色の表大門と、方位の干支の円盤
+    id: 'osaka-012', kind: 'dot', no: '027-12', name: '大阪天満宮（天神橋筋商店街）', pref: '大阪府', city: '大阪市北区',
+    lat: 34.69602, lng: 135.51262, radius: 300, categories: ['神社・寺', '食・市場'],
+    scene: 'tenmangu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「天満の天神さん」。そばに約2.6km続く天神橋筋商店街',
+    welcome: 'ようこそ、大阪天満宮（天神橋筋商店街）へ！',
+    item: { id: 'osaka-012-omiyage', name: '天神祭の手持ち花火' },
+    alt: '表大門の前に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。鶴橋の高架の駅と、その下の焼肉の店と市場の入口
+    id: 'osaka-013', kind: 'dot', no: '027-13', name: '鶴橋（焼肉と市場の町）', pref: '大阪府', city: '大阪市天王寺区',
+    lat: 34.6653, lng: 135.53, radius: 300, categories: ['食・市場', '街並み・港'],
+    scene: 'tsuruhashi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '駅の前に焼肉の店と、韓国料理・食べ物の市場の路地が広がる',
+    welcome: 'ようこそ、鶴橋（焼肉と市場の町）へ！',
+    item: { id: 'osaka-013-omiyage', name: 'ホットク' },
+    alt: '駅の前の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。仁徳天皇陵古墳の拝所の鳥居と濠、森におおわれた大きな古墳
+    id: 'osaka-014', kind: 'dot', no: '027-14', name: '仁徳天皇陵（大仙陵古墳）', pref: '大阪府', city: '堺市堺区',
+    lat: 34.56392, lng: 135.4873, radius: 600, categories: ['城・史跡'],
+    scene: 'nintoku', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '日本でいちばん大きな前方後円墳。世界遺産',
+    welcome: 'ようこそ、仁徳天皇陵（大仙陵古墳）へ！',
+    item: { id: 'osaka-014-omiyage', name: '前方後円墳ポシェット' },
+    alt: '拝所の前の砂利に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。箕面大滝と滝つぼ、まわりのもみじの山
+    id: 'osaka-015', kind: 'dot', no: '027-15', name: '箕面大滝', pref: '大阪府', city: '箕面市',
+    lat: 34.85389, lng: 135.47194, radius: 300, categories: ['自然・絶景', '食・市場'],
+    scene: 'minoo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '渓谷の道の奥の落差33mの滝。もみじの天ぷらの店が並ぶ',
+    welcome: 'ようこそ、箕面大滝へ！',
+    item: { id: 'osaka-015-omiyage', name: 'もみじの天ぷら' },
+    alt: '滝の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。勝尾寺の朱色の本堂へのぼる石段と、ならんだ小さなだるま、池
+    id: 'osaka-016', kind: 'dot', no: '027-16', name: '勝尾寺', pref: '大阪府', city: '箕面市',
+    lat: 34.86585, lng: 135.49106, radius: 300, categories: ['神社・寺'],
+    scene: 'katsuoji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「勝ちだるま」の寺。境内のあちこちにだるまが置かれる',
+    welcome: 'ようこそ、勝尾寺へ！',
+    item: { id: 'osaka-016-omiyage', name: '赤いだるま' },
+    alt: '山門の前の参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。岸和田城の白い天守と石垣、手前の堀
+    id: 'osaka-017', kind: 'dot', no: '027-17', name: '岸和田城', pref: '大阪府', city: '岸和田市',
+    lat: 34.45882, lng: 135.37078, radius: 300, categories: ['城・史跡'],
+    scene: 'kishiwada', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'だんじり祭の町の城。天守は昭和の再建',
+    welcome: 'ようこそ、岸和田城へ！',
+    item: { id: 'osaka-017-omiyage', name: 'だんじりのはちまき' },
+    alt: '堀ばたの広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。さきしまコスモタワーの展望台から見る、大阪湾と港の街
+    id: 'osaka-018', kind: 'dot', no: '027-18', name: 'さきしまコスモタワー展望台', pref: '大阪府', city: '大阪市住之江区',
+    lat: 34.63833, lng: 135.415, radius: 200, categories: ['夜景', '街並み・港'],
+    scene: 'cosmotower', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '大阪湾のそばの高いビルの上の展望台。港と夕日と夜景',
+    welcome: 'ようこそ、さきしまコスモタワー展望台へ！',
+    item: { id: 'osaka-018-omiyage', name: '湾のパノラマめがね' },
+    alt: '展望台のまどべに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。ほしだ園地の、森の谷にかかる長い赤い吊り橋
+    id: 'osaka-019', kind: 'dot', no: '027-19', name: '星のブランコ（ほしだ園地）', pref: '大阪府', city: '交野市',
+    lat: 34.75285, lng: 135.68532, radius: 400, categories: ['自然・絶景'],
+    scene: 'hoshinoburanko', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '森の谷にかかる長さ約280mの人が歩く吊り橋',
+    welcome: 'ようこそ、星のブランコ（ほしだ園地）へ！',
+    item: { id: 'osaka-019-omiyage', name: '星のかけらステッキ' },
+    alt: '吊り橋の手前の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。金剛山の山頂の広場から見る、大阪平野と山なみ
+    id: 'osaka-020', kind: 'dot', no: '027-20', name: '金剛山（山頂）', pref: '大阪府', city: '千早赤阪村',
+    lat: 34.40569, lng: 135.66258, radius: 500, categories: ['自然・絶景', '神社・寺'],
+    scene: 'kongosan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '大阪府でいちばん高い山。山頂近くに葛木神社と転法輪寺',
+    welcome: 'ようこそ、金剛山（山頂）へ！',
+    item: { id: 'osaka-020-omiyage', name: 'かんじきのリュック' },
+    alt: '山頂の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。観心寺の朱色の金堂と香炉、まわりの杉の森
+    id: 'osaka-021', kind: 'dot', no: '027-21', name: '観心寺', pref: '大阪府', city: '河内長野市',
+    lat: 34.43722, lng: 135.59833, radius: 300, categories: ['神社・寺'],
+    scene: 'kanshinji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '楠木正成ゆかりの寺。国宝の金堂',
+    welcome: 'ようこそ、観心寺へ！',
+    item: { id: 'osaka-021-omiyage', name: '菊水の旗' },
+    alt: '金堂の前の境内に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。富田林寺内町の、白かべと格子の古い町家がならぶ通り
+    id: 'osaka-022', kind: 'dot', no: '027-22', name: '富田林寺内町', pref: '大阪府', city: '富田林市',
+    lat: 34.50033, lng: 135.60275, radius: 400, categories: ['街並み・港'],
+    scene: 'tondabayashi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '江戸時代の町家が残る、寺を中心にした古い町並み',
+    welcome: 'ようこそ、富田林寺内町へ！',
+    item: { id: 'osaka-022-omiyage', name: 'いぶし瓦のヘアクリップ' },
+    alt: '町なみの石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。日本でいちばん古いダム式のため池、狭山池と堤の桜並木
+    id: 'osaka-023', kind: 'dot', no: '027-23', name: '狭山池', pref: '大阪府', city: '大阪狭山市',
+    lat: 34.50295, lng: 135.5496, radius: 500, categories: ['自然・絶景', '城・史跡'],
+    scene: 'sayamaike', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '飛鳥時代につくられたといわれるため池。堤は桜並木',
+    welcome: 'ようこそ、狭山池へ！',
+    item: { id: 'osaka-023-omiyage', name: '桜堤のピクニックかご' },
+    alt: '池の堤の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。造幣局の桜の通り抜けの並木と、れんがの古い建物
+    id: 'osaka-024', kind: 'dot', no: '027-24', name: '造幣局（桜の通り抜け）', pref: '大阪府', city: '大阪市北区',
+    lat: 34.6968, lng: 135.521, radius: 300, categories: ['テーマパーク・施設', '自然・絶景'],
+    scene: 'zoheikyoku', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'お金をつくる造幣局。春は構内の桜並木を通り抜けられる',
+    welcome: 'ようこそ、造幣局（桜の通り抜け）へ！',
+    item: { id: 'osaka-024-omiyage', name: '桜の金貨の首かざり' },
+    alt: '通り抜けの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。犬鳴山の行者の滝と赤い橋、山の中の七宝瀧寺
+    id: 'osaka-025', kind: 'dot', no: '027-25', name: '犬鳴山温泉', pref: '大阪府', city: '泉佐野市',
+    lat: 34.3385, lng: 135.37594, radius: 500, categories: ['温泉', '神社・寺'],
+    scene: 'inunaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '修験道の七宝瀧寺がある渓谷の温泉',
+    welcome: 'ようこそ、犬鳴山温泉へ！',
+    item: { id: 'osaka-025-omiyage', name: '義犬のぬいぐるみ' },
+    alt: '渓流ぞいの参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。道明寺天満宮の石の鳥居と本殿
+    id: 'osaka-026', kind: 'dot', no: '027-26', name: '道明寺天満宮', pref: '大阪府', city: '藤井寺市',
+    lat: 34.56931, lng: 135.61761, radius: 300, categories: ['神社・寺'],
+    scene: 'domyoji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '菅原道真ゆかりの天満宮。梅園で知られる',
+    welcome: 'ようこそ、道明寺天満宮へ！',
+    item: { id: 'osaka-026-omiyage', name: '道明寺の桜餅' },
+    alt: '鳥居の前の参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。新大阪駅のガラスの駅舎と、まわりのビル
+    id: 'osaka-027', kind: 'dot', no: '027-27', name: '新大阪駅', pref: '大阪府', city: '大阪市淀川区',
+    lat: 34.7334, lng: 135.5, radius: 500, categories: ['街並み・港'],
+    scene: 'shinosaka', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '東海道新幹線と山陽新幹線がつながる大阪の新幹線の玄関',
+    welcome: 'ようこそ、新大阪駅へ！',
+    item: { id: 'osaka-027-omiyage', name: '新大阪駅のおみやげ' },
+    alt: '駅前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。伊丹空港の展望デッキから見る、滑走路と旅客機、奥の山
+    id: 'osaka-028', kind: 'dot', no: '027-28', name: '大阪国際空港（伊丹空港）', pref: '大阪府', city: '豊中市',
+    lat: 34.78398, lng: 135.43904, radius: 1500, categories: ['テーマパーク・施設'],
+    scene: 'itami', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '町なかの空港。展望デッキから飛行機が近くに見える',
+    welcome: 'ようこそ、大阪国際空港（伊丹空港）へ！',
+    item: { id: 'osaka-028-omiyage', name: '大阪国際空港（伊丹空港）のおみやげ' },
+    alt: '展望デッキに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。海の上の関西空港の、長いターミナルと滑走路、大阪湾
+    id: 'osaka-029', kind: 'dot', no: '027-29', name: '関西国際空港', pref: '大阪府', city: '泉佐野市',
+    lat: 34.4342, lng: 135.22252, radius: 2500, categories: ['テーマパーク・施設'],
+    scene: 'kix', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海の上につくった島の空港',
+    welcome: 'ようこそ、関西国際空港へ！',
+    item: { id: 'osaka-029-omiyage', name: '関西国際空港のおみやげ' },
+    alt: '展望ホールの前に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大阪の映画のテーマパークの、ラグーンとジェットコースター、古い町なみ
+    id: 'osaka-030', kind: 'dot', no: '027-30', name: '大阪の映画のテーマパーク', pref: '大阪府', city: '大阪市此花区',
+    lat: 34.6654, lng: 135.4323, radius: 800, categories: ['テーマパーク・施設'],
+    scene: 'usj', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '映画の世界の乗り物とショーが集まる、海ぞいの大きなテーマパーク',
+    welcome: 'ようこそ、大阪の映画のテーマパークへ！',
+    item: { id: 'osaka-030-omiyage', name: 'ポップコーンのバケツ' },
+    alt: 'ラグーンぞいの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。天保山の大観覧車と、海遊館の建物、港
+    id: 'osaka-031', kind: 'dot', no: '027-31', name: '天保山大観覧車', pref: '大阪府', city: '大阪市港区',
+    lat: 34.6563, lng: 135.4317, radius: 400, categories: ['夜景', '街並み・港'],
+    scene: 'tempozan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海遊館のとなりの港に立つ大きな観覧車。夜は灯りの色で次の日の天気を知らせる',
+    welcome: 'ようこそ、天保山大観覧車へ！',
+    item: { id: 'osaka-031-omiyage', name: '天気の灯りのヘアピン' },
+    alt: '港ぞいの広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。アメリカ村の、カラフルな店と三角公園、ビルの上の自由の女神
+    id: 'osaka-032', kind: 'dot', no: '027-32', name: '心斎橋・アメリカ村', pref: '大阪府', city: '大阪市中央区',
+    lat: 34.6727, lng: 135.4995, radius: 500, categories: ['食・市場', '街並み・港'],
+    scene: 'shinsaibashi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'アーケードの心斎橋筋と、古着の店が集まるアメリカ村の三角公園',
+    welcome: 'ようこそ、心斎橋・アメリカ村へ！',
+    item: { id: 'osaka-032-omiyage', name: '古着のバケットハット' },
+    alt: '三角公園のそばの通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。法善寺横丁の、苔におおわれた水かけ不動と、ちょうちん
+    id: 'osaka-033', kind: 'dot', no: '027-33', name: '法善寺横丁', pref: '大阪府', city: '大阪市中央区',
+    lat: 34.6679, lng: 135.5021, radius: 300, categories: ['神社・寺', '食・市場'],
+    scene: 'hozenji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '石だたみの細い横丁と、水をかけてお参りする苔むしたお不動さん',
+    welcome: 'ようこそ、法善寺横丁へ！',
+    item: { id: 'osaka-033-omiyage', name: '苔のお不動さんのお守り' },
+    alt: '横丁の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。今宮戎神社の朱色の表門と、両わきの赤いちょうちん
+    id: 'osaka-034', kind: 'dot', no: '027-34', name: '今宮戎神社', pref: '大阪府', city: '大阪市浪速区',
+    lat: 34.6578, lng: 135.4986, radius: 300, categories: ['神社・寺'],
+    scene: 'imamiya', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「えべっさん」とよばれる商売の神さま。1月の十日戎は福笹を求める人でにぎわう',
+    welcome: 'ようこそ、今宮戎神社へ！',
+    item: { id: 'osaka-034-omiyage', name: '福笹' },
+    alt: '表門の前に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。うめきた公園（大阪駅前）の芝生と大屋根、まわりのガラスのビル
+    id: 'osaka-035', kind: 'dot', no: '027-35', name: 'うめきた公園（大阪駅前）', pref: '大阪府', city: '大阪市北区',
+    lat: 34.7058, lng: 135.4935, radius: 500, categories: ['自然・絶景', '夜景'],
+    scene: 'umekita', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '大阪駅の北にできた、ビルにかこまれた大きな芝生の公園',
+    welcome: 'ようこそ、うめきた公園（大阪駅前）へ！',
+    item: { id: 'osaka-035-omiyage', name: '芝生のレジャーシート' },
+    alt: '公園の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。天王寺動物園のキリンの草原と池、奥の通天閣
+    id: 'osaka-036', kind: 'dot', no: '027-36', name: '天王寺動物園', pref: '大阪府', city: '大阪市天王寺区',
+    lat: 34.651, lng: 135.5086, radius: 500, categories: ['テーマパーク・施設'],
+    scene: 'tennojizoo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '通天閣が見える町なかの動物園。キリンやカバのいる広い園',
+    welcome: 'ようこそ、天王寺動物園へ！',
+    item: { id: 'osaka-036-omiyage', name: 'キリンのリュック' },
+    alt: '園内の道に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ
