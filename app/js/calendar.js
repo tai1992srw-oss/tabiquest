@@ -117,7 +117,8 @@ export function openShopForm(h, { onDone } = {}) {
   const nameF = `<label>お店の名前<input name="name" required maxlength="60" autocomplete="off" placeholder="例：〇〇屋 宮崎店" value="${esc(h?.name || '')}"></label>`;
   const kindF = `<label>しゅるい<select name="kind">${SHOP_KINDS.map(([k, n]) => `<option value="${k}"${(h?.kind || 'izakaya') === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
   const paste = `<p class="shopf-lbl">マップのリンクを貼る<small>Google マップで店をひらいて「共有」→「コピー」</small></p>
-      <div class="shopf-paste"><textarea name="paste" rows="2" aria-label="マップのリンクを貼る" placeholder="ここに貼ると、店の名前が入ります"></textarea><button type="button" data-a="paste">貼る</button></div>`;
+      <div class="shopf-paste"><textarea name="paste" rows="2" aria-label="マップのリンクを貼る" placeholder="ここを長押しして「貼り付け」"></textarea><button type="button" data-a="paste">貼る</button></div>
+      <p class="shopf-msg" role="status" aria-live="polite" hidden></p>`;
   const mapF = `<div class="shopf-map"><a class="shopf-go" target="_blank" rel="noopener">${icon('map', 18)}<span></span></a>
       ${edit ? `<details class="shopf-pd"><summary>マップのリンクを貼りなおす</summary>${paste}</details>` : paste}
       <p class="shopf-got" hidden></p></div>`;
@@ -147,18 +148,22 @@ export function openShopForm(h, { onDone } = {}) {
     got.innerHTML = `${link.addr ? `<span>${icon('place', 14)}${esc(link.addr)}</span>` : ''}${link.url ? `<span>${icon('map', 14)}${isMapsUrl(link.url) ? 'Google マップのリンクあり' : 'リンクあり'}</span>` : ''}<button type="button" data-a="unlink">はずす</button>`;
     setGo();
   }
+  // 貼った結果やヒントは、フォームの中に出す（下に出るお知らせ（toast）は、このフォームの後ろにかくれて見えないので。2026-12-10 くりた「欄に貼れないかも」）
+  const msg = root.querySelector('.shopf-msg');
+  const say = (text, warn = false) => { msg.textContent = text; msg.hidden = !text; msg.classList.toggle('warn', warn); };
   // 貼った文を読む。リンクも住所もなければ、読まない（false）
   function take(text) {
     const r = parseShare(text); if (!r.url && !r.addr) return false;
     link.url = r.url; link.addr = r.addr; E('paste').value = '';
-    if (r.name) E('name').value = r.name;
+    if (r.name) { E('name').value = r.name; E('paste').blur(); E('name').classList.remove('hit'); void E('name').offsetWidth; E('name').classList.add('hit'); }
     showGot();
-    toast(r.name ? `「${r.name}」を入れました。名前はなおせます` : 'リンクを入れました。店の名前がわからなかったので、名前を打ってください', 3600);
+    say(r.name ? `「${r.name}」を、お店の名前に入れました（なおせます）` : 'リンクを入れました。店の名前がわからなかったので、お店の名前の欄に打ってください');
     if (!r.name) E('name').focus();
     return true;
   }
-  E('paste').addEventListener('input', () => { if (/https?:\/\//.test(E('paste').value)) take(E('paste').value); });
-  E('paste').addEventListener('blur', () => { const t = E('paste').value.trim(); if (t && !take(t)) toast('マップのリンクが見つかりませんでした。Google マップの「共有」→「コピー」の文を貼ってください', 3600); });
+  // 貼ったらすぐ読む（Google マップのリンクが入っているときだけ。ほかのリンクは、欄からはなれたときに読む）
+  E('paste').addEventListener('input', () => { const t = E('paste').value; if (/https?:\/\//.test(t) && parseShare(t).maps) take(t); });
+  E('paste').addEventListener('blur', () => { const t = E('paste').value.trim(); if (t && !take(t)) say('マップのリンクが見つかりませんでした。Google マップで店をひらいて「共有」→「コピー」した文を貼ってください', true); });
   E('kind').addEventListener('change', setGo);
   E('name').addEventListener('input', () => { if (edit && !link.url) setGo(); });
   showGot();
@@ -167,10 +172,13 @@ export function openShopForm(h, { onDone } = {}) {
     const a = e.target.closest('button')?.dataset.a;
     if (a === 'close') shut();
     else if (a === 'del' && confirm(`「${h.name}」の記録を消しますか？`)) { removeShop(h.id); toast('お店の記録を消しました'); shut(); onDone?.(); }
-    else if (a === 'unlink') { link.url = ''; link.addr = ''; showGot(); }
-    else if (a === 'paste') {   // コピーした文を読む。読めないとき（許可がない・アプリの中など）は、欄を長押しして貼ってもらう
-      try { const t = await navigator.clipboard.readText(); if (t) { if (!take(t)) toast('コピーした文に、マップのリンクがありませんでした', 3200); return; } } catch (err) { /* 読めない */ }
-      E('paste').focus(); toast('ここを長押しして「貼り付け」をえらんでください', 3200);
+    else if (a === 'unlink') { link.url = ''; link.addr = ''; showGot(); say(''); }
+    else if (a === 'paste') {   // コピーした文を読む。読めないとき（許可がない・アプリの中など。返事がないこともあるので2秒で見切る）は、欄を長押しして貼ってもらう
+      try {
+        const t = await Promise.race([navigator.clipboard.readText(), new Promise((_, ng) => setTimeout(() => ng(new Error('返事がない')), 2000))]);
+        if (t) { if (!take(t)) say('コピーした文に、マップのリンクがありませんでした', true); return; }
+      } catch (err) { /* 読めない */ }
+      E('paste').focus(); say('「貼る」ではコピーした文を読めませんでした。上の欄を長押しして「貼り付け」をえらんでください', true);
     }
   });
   f.onsubmit = async e => {
