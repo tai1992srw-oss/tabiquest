@@ -880,7 +880,7 @@ function composeD2(P, L) {
     if (CoS) { for (const a of [...new Set([side.R[0], side.L[0]])].sort()) if (a !== 'down') put(Co.zCoatExtra ?? Co.zCoat, D[`${cd}/torso_extra_${a}`]);
       for (const s of 'RL') { const a = side[s][0]; put(a === 'up' || a === 'front' ? zUp(Co.zCoatArm) : Co.zCoatArm, D[`${cd}/arm_${a}_${s}`]); if (a === 'up' || a === 'front') put(Co.zCoatFore, D[`${cd}/arm_${a}_${s}_fore`]); } } }
   const chk = D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')], skHex = L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT;
-  const CK = L.cheekSkin !== false && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') && skHex.toUpperCase() !== '#FCD9C9' ? d2Tint(D, chk, skHex) : chk; hput(D2Z.cheek, CK); hput(D2Z.hairFront, HFT); d2FaceZ(D, G, L, faceImg, hput, HG);   // ほおも肌と同じ割合で色をかえる（2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」→「この案で入れる」。cheekSkin: false で前のピンクのまま）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
+  const CK = L.cheekSkin !== false && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') && skHex.toUpperCase() !== '#FCD9C9' ? d2Tint(D, chk, skHex) : chk; hput(D2Z.cheek, CK); hput(D2Z.hairFront, HFT); { let bi = 0; d2FaceZ(D, G, L, faceImg, (z, im, o) => { if (im !== faceImg) ROLE.set(im, { k: 'face', band: bi }); bi++; hput(z, im, o); }, HG); }   // 帯に切ったときは、帯の番号（0 まゆ・1 目・2 鼻と口）を覚えておく（頭の向きで、その帯の部品を出す。目かくれの髪で顔が動かなかった 2026-12-09）   // ほおも肌と同じ割合で色をかえる（2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」→「この案で入れる」。cheekSkin: false で前のピンクのまま）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
   if (!WO) for (const it of itemsOn15(P, L).map(q => P.big.J.items.find(x => x.id === q)).filter(q => q?.d2 && !q.d2.hold)) {   // 小物（look.items15。ないときはその子のふだんの小物）
     const q = it.d2, OG = q.catalog ? { dir: '', headOffset: { dy: 0 } } : d2Of(P, q.owner); if (!OG || (q.standOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) continue;   // standOnly（手首の小物）：両うでが立ちのときだけ。catalog：小物カタログの物（1-1 の場所で作ってある）
     let im = q.catalog ? D[q.file] : D[`${OG.dir}/${q.file}`]; const dy = q.head ? (G.headOffset?.dy || 0) - (OG.headOffset?.dy || 0) : 0, dx = q.head ? (G.headOffset?.dx || 0) - (OG.headOffset?.dx || 0) : 0;
@@ -899,8 +899,8 @@ function composeD2(P, L) {
     const S = { head: P32(D[`${dir}/head_nokubi`]), hf: P32(HF), hb: P32(HB), face: P32(faceImg), ck: P32(CK) };
     const rk = `lookR|${pk(D[`${dir}/head_nokubi`])}|${pk(HF)}|${pk(HB)}`, R = D[rk] || (D[rk] = prepLook(LKC, S)), O = lookPose(LKC, R, S, LKV[0], LKV[1]), done = new Map();
     LKW = (r, im) => {
-      const k = r.k + '|' + (r.y0 ?? '') + '|' + (r.y1 ?? '') + '|' + d2Key(im); if (done.has(k)) return done.get(k);
-      let a = r.k === 'hb' ? O.hb : r.k === 'head' ? O.head : r.k === 'ck' ? O.ck : r.k === 'face' ? O.parts : r.k === 'hf' ? O.hf : r.k === 'item' ? O.item(P32(im)) : null, c;
+      const k = r.k + '|' + (r.y0 ?? '') + '|' + (r.y1 ?? '') + '|' + (r.band ?? '') + '|' + d2Key(im); if (done.has(k)) return done.get(k);
+      let a = r.k === 'hb' ? O.hb : r.k === 'head' ? O.head : r.k === 'ck' ? O.ck : r.k === 'face' ? (r.band != null ? O.band(r.band) : O.parts) : r.k === 'hf' ? O.hf : r.k === 'item' ? O.item(P32(im)) : null, c;
       if (a && r.k === 'hf' && (r.y0 != null || r.y1 != null)) { a = a.slice(); if (r.y1 != null) a.fill(0, r.y1 * 512); if (r.y0 != null) a.fill(0, 0, r.y0 * 512); }
       if (a) c = toCanvas(a); else { c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, Math.round(O.eyeShift[0]), Math.round(O.eyeShift[1])); }   // めがねは目といっしょに
       done.set(k, c); return c; };

@@ -237,5 +237,7 @@ export function lookPose(cfg, R, S, tx, ty) {
   let inner = new Uint8Array(W * H); for (let i = 0; i < face.length; i++) inner[i] = face[i] >>> 24 ? 1 : 0;
   for (let it = 0; it < 2; it++) { const n = new Uint8Array(W * H); for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; n[i] = inner[i] && inner[i - 1] && inner[i + 1] && inner[i - W] && inner[i + W] ? 1 : 0; } inner = n; }
   const ck = d(out.ck); for (let i = 0; i < ck.length; i++) if (!inner[i]) ck[i] = 0;
-  return { head: over(d(out.ear), face), hf: d(out.hf), hb: d(out.hb), ck, parts, item: a => { const [dx, dy] = itemD(a); return roll(a, dx, dy + drop); }, eyeShift: (() => { const b0 = bbox(over(S.fp.eye_L, S.fp.eye_R)), b1 = bbox(over(d(out.eye_L), d(out.eye_R))); return b0 && b1 ? [b1.mx - b0.mx, b1.my - b0.my] : [0, 0]; })() };
+  // 顔を帯に切って重ねる子（目を前髪の下に置くとき。d2FaceZ）は、帯ごとに部品をえらぶ：0＝まゆ、1＝目、2＝鼻・口
+  const BANDS = [['brow_L', 'brow_R'], ['eye_L', 'eye_R'], ['nose', 'mouth']], band = i => BANDS[i].reduce((p, k) => over(p, d(out[k])), empty());
+  return { head: over(d(out.ear), face), hf: d(out.hf), hb: d(out.hb), ck, parts, band, item: a => { const [dx, dy] = itemD(a); return roll(a, dx, dy + drop); }, eyeShift: (() => { const b0 = bbox(over(S.fp.eye_L, S.fp.eye_R)), b1 = bbox(over(d(out.eye_L), d(out.eye_R))); return b0 && b1 ? [b1.mx - b0.mx, b1.my - b0.my] : [0, 0]; })() };
 }
