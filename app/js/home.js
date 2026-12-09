@@ -135,13 +135,14 @@ export function renderHome(view, { header } = {}) {
   let look = 0, lookTo = 0, nextLook = performance.now() + 5000, lookBack = 0;
   // タップした方を見る（2026-12-09 くりた「シームレスに右上とか左下とか、いろいろ向けると嬉しい」「タップした方を見る」）
   //   頭のまん中からタップした所への向きで、横・上下の向き（いちばん大きくて 0.5＝研究の「半分の量」）。1コマに 1/16 ずつ近づき、しばらくしたら正面へ
-  const GAZE_MAX = .5, GAZE_STEP = 1 / 16, HEAD_AT = [257, 165];   // HEAD_AT：512×768 の絵の中の頭のまん中（1-1）
+  const GAZE_MAX = .5, GAZE_STEP = 1 / 8, HEAD_AT = [257, 165];   // HEAD_AT：512×768 の絵の中の頭のまん中（1-1）
   let gaze = [0, 0], gazeTo = [0, 0], gazeBack = 0;
   const gazeAt = (cx, cy) => {
     if (!C) return; const r = cv.getBoundingClientRect(), k = C.k || 2;   // frameCanvas：512×768 の絵をそのまま、OFF（8, 4）の k 倍ずらして入れる
     const hx = r.left + (8 * k + HEAD_AT[0]) * r.width / C.fw, hy = r.top + (4 * k + HEAD_AT[1]) * r.height / C.fh;
-    const q = v => Math.round(Math.max(-GAZE_MAX, Math.min(GAZE_MAX, v)) / GAZE_STEP) * GAZE_STEP, R = Math.max(120, r.width * .6);
-    gazeTo = [q((cx - hx) / R * GAZE_MAX * 1.6), q((cy - hy) / R * GAZE_MAX * 1.6)]; gazeBack = performance.now() + 3500;
+    //   頭から少しはなれた所（約 90px より外）は、その向きにいちばん大きく向く（はなれ具合で量を決めると、スマホではほとんど向かなかった。2026-12-09 くりた「目線が動かない」）
+    const q = v => Math.round(v / GAZE_STEP) * GAZE_STEP, vx = cx - hx, vy = cy - hy, d = Math.hypot(vx, vy) || 1, m = GAZE_MAX * Math.min(1, d / 90);
+    gazeTo = [q(vx / d * m), q(vy / d * m)]; gazeBack = performance.now() + 4000;
   };
   const fit = () => {
     if (!C) return;
@@ -164,8 +165,11 @@ export function renderHome(view, { header } = {}) {
     const key = f + '|' + look + '|' + gaze;
     if (key !== cv.dataset.p) { cv.dataset.p = key; draw(f, look, gaze); }
   };
+  // 向きの絵は1まい作るのに時間がかかる（スマホでは数百ミリ秒）。ひまな時に、よく使う向き（いちばん外の8方向と、そのとちゅう）を先に作っておく
+  const warm = () => { const L = []; for (const m of [GAZE_MAX, GAZE_MAX / 2]) for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, g = [Math.round(Math.cos(a) * m / GAZE_STEP) * GAZE_STEP, Math.round(Math.sin(a) * m / GAZE_STEP) * GAZE_STEP]; if (!L.some(q => q[0] === g[0] && q[1] === g[1])) L.push(g); }
+    const idle = window.requestIdleCallback || (f => setTimeout(f, 200)), next = () => { if (!alive || !C || !L.length) return; idle(() => { if (!alive || !C) return; try { C.get(homeFace(), 0, L.shift()); } catch (e) {} next(); }); }; next(); };
   const showChara = () => loadChara().then(c => {
-    if (!alive) return; C = c; cv.width = c.fw; cv.height = c.fh; fit(); cv.dataset.p = ''; meEl.classList.add('on');
+    if (!alive) return; C = c; warm(); cv.width = c.fw; cv.height = c.fh; fit(); cv.dataset.p = ''; meEl.classList.add('on');
     cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
   }).catch(() => { meEl.hidden = true; });
   showChara();
@@ -173,8 +177,12 @@ export function renderHome(view, { header } = {}) {
 
   // キャラを押すと喜ぶ（ばんざい・ピース、ぴょんと跳ねる）。ふきだしも次の話に
   const JOYS = ['grin', 'wink', 'shy'];
-  meEl.addEventListener('click', () => {
-    if (!C) return; face = JOYS[Math.floor(Math.random() * JOYS.length)]; joyUntil = performance.now() + 1800;
+  meEl.addEventListener('click', e => {
+    if (!C) return;
+    // キャラの絵のない所（ボタンの中のすき間）をタップしたときは、喜ばずにそっちを見る（キャラのボタンは大きいので、景色のつもりのタップがよく当たった。2026-12-09 くりた「ジャンプしちゃう」）
+    { const r = cv.getBoundingClientRect(), px = Math.floor((e.clientX - r.left) / r.width * cv.width), py = Math.floor((e.clientY - r.top) / r.height * cv.height);
+      let hit = false; if (px >= 0 && py >= 0 && px < cv.width && py < cv.height) { const d = cv.getContext('2d').getImageData(Math.max(0, px - 2), Math.max(0, py - 2), 5, 5).data; for (let i = 3; i < d.length; i += 4) if (d[i]) { hit = true; break; } }
+      if (!hit) { gazeAt(e.clientX, e.clientY); return; } } face = JOYS[Math.floor(Math.random() * JOYS.length)]; joyUntil = performance.now() + 1800;
     if (!reduceMotion()) { meEl.classList.remove('hop'); void meEl.offsetWidth; meEl.classList.add('hop'); }
     talk();
   });
