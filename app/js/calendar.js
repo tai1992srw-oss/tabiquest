@@ -11,6 +11,7 @@ import { snapshot } from './card.js';
 import { img, esc, fmtTime, fmtDate, prefCity, icon, toast } from './ui.js';
 import { zukanTabs, zukanHead } from './zukan.js';
 import { listShots, shotImages, deleteShot, bufUrl, toPhone, shotName } from './shots.js';
+import { searchWord, searchUrl, safeUrl, isMapsUrl, parseShare } from './shoplink.js';
 
 const pad = n => String(n).padStart(2, '0');
 const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -106,14 +107,23 @@ function shopEl(h, redraw) {
 // datetime-local の値（このスマホの時刻）
 const localVal = iso => { const d = new Date(iso); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 // お店のチェックイン（h が null）と、記録の直し（h あり）。位置は「チェックイン」を押したときに1回だけ取る。天気は、到着と同じく Open-Meteo で調べる
+//   Google マップから入れる（2026-12-10、K-33。API なし）：「近くの○○を Google マップで開く」→ 店をえらんで「共有」→「コピー」→ ここに貼ると、
+//   名前の欄に店の名前が入り、住所とリンクも記録に残る（js/shoplink.js）。名前は本人がなおせる。貼らずに手で打つのも、いままでどおり
 export function openShopForm(h, { onDone } = {}) {
   document.querySelector('.shopf')?.remove();
   const now = new Date().toISOString(), edit = !!h;
+  const link = { url: safeUrl(h?.url), addr: h?.addr || '' };   // 貼った文から読んだ住所とリンク（貼りなおすと入れかわる）
   const root = document.createElement('div'); root.className = 'shopf'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'お店の記録');
+  const nameF = `<label>お店の名前<input name="name" required maxlength="60" autocomplete="off" placeholder="例：〇〇屋 宮崎店" value="${esc(h?.name || '')}"></label>`;
+  const kindF = `<label>しゅるい<select name="kind">${SHOP_KINDS.map(([k, n]) => `<option value="${k}"${(h?.kind || 'izakaya') === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
+  const paste = `<p class="shopf-lbl">マップのリンクを貼る<small>Google マップで店をひらいて「共有」→「コピー」</small></p>
+      <div class="shopf-paste"><textarea name="paste" rows="2" aria-label="マップのリンクを貼る" placeholder="ここに貼ると、店の名前が入ります"></textarea><button type="button" data-a="paste">貼る</button></div>`;
+  const mapF = `<div class="shopf-map"><a class="shopf-go" target="_blank" rel="noopener">${icon('map', 18)}<span></span></a>
+      ${edit ? `<details class="shopf-pd"><summary>マップのリンクを貼りなおす</summary>${paste}</details>` : paste}
+      <p class="shopf-got" hidden></p></div>`;
   root.innerHTML = `<form class="shopf-box">
     <h2>${edit ? 'お店の記録' : 'お店にチェックイン'}</h2>
-    <label>お店の名前<input name="name" required maxlength="60" autocomplete="off" placeholder="例：〇〇屋 宮崎店" value="${esc(h?.name || '')}"></label>
-    <label>しゅるい<select name="kind">${SHOP_KINDS.map(([k, n]) => `<option value="${k}"${(h?.kind || 'izakaya') === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+    ${edit ? nameF + kindF + mapF : kindF + mapF + nameF}
     <label>日時<input name="at" type="datetime-local" value="${localVal(h?.at || now)}"></label>
     <label>メモ（食べた物・飲んだ物など）<textarea name="memo" rows="3" maxlength="400">${esc(h?.memo || '')}</textarea></label>
     ${edit ? `<p class="shopf-note">${esc([skyText(h), h.lat != null ? '位置を記録ずみ' : '位置なし'].filter(Boolean).join(' ・ '))}</p>`
@@ -123,17 +133,51 @@ export function openShopForm(h, { onDone } = {}) {
   document.body.append(root);
   const f = root.querySelector('form'), E = n => f.elements.namedItem(n); let busy = false;
   const shut = () => root.remove();
-  root.addEventListener('click', e => {
+  // Google マップのボタン：記録にリンクがあれば、その店を開く。チェックインのときは、えらんだしゅるいを近くでさがす。リンクのない記録は、名前でさがす
+  const go = root.querySelector('.shopf-go'), got = root.querySelector('.shopf-got');
+  function setGo() {
+    let href, text;
+    if (edit && link.url) { href = link.url; text = isMapsUrl(link.url) ? 'Google マップで店を開く' : 'リンクを開く'; }
+    else if (edit) { href = searchUrl([E('name').value.trim() || h.name, link.addr].filter(Boolean).join(' ')); text = 'Google マップで店をさがす'; }
+    else { const w = searchWord(E('kind').value); href = searchUrl(w); text = `近くの${w}を Google マップで開く`; }
+    go.href = href; go.querySelector('span').textContent = text;
+  }
+  function showGot() {
+    got.hidden = !link.url && !link.addr;
+    got.innerHTML = `${link.addr ? `<span>${icon('place', 14)}${esc(link.addr)}</span>` : ''}${link.url ? `<span>${icon('map', 14)}${isMapsUrl(link.url) ? 'Google マップのリンクあり' : 'リンクあり'}</span>` : ''}<button type="button" data-a="unlink">はずす</button>`;
+    setGo();
+  }
+  // 貼った文を読む。リンクも住所もなければ、読まない（false）
+  function take(text) {
+    const r = parseShare(text); if (!r.url && !r.addr) return false;
+    link.url = r.url; link.addr = r.addr; E('paste').value = '';
+    if (r.name) E('name').value = r.name;
+    showGot();
+    toast(r.name ? `「${r.name}」を入れました。名前はなおせます` : 'リンクを入れました。店の名前がわからなかったので、名前を打ってください', 3600);
+    if (!r.name) E('name').focus();
+    return true;
+  }
+  E('paste').addEventListener('input', () => { if (/https?:\/\//.test(E('paste').value)) take(E('paste').value); });
+  E('paste').addEventListener('blur', () => { const t = E('paste').value.trim(); if (t && !take(t)) toast('マップのリンクが見つかりませんでした。Google マップの「共有」→「コピー」の文を貼ってください', 3600); });
+  E('kind').addEventListener('change', setGo);
+  E('name').addEventListener('input', () => { if (edit && !link.url) setGo(); });
+  showGot();
+  root.addEventListener('click', async e => {
     if (e.target === root) return shut();
     const a = e.target.closest('button')?.dataset.a;
     if (a === 'close') shut();
     else if (a === 'del' && confirm(`「${h.name}」の記録を消しますか？`)) { removeShop(h.id); toast('お店の記録を消しました'); shut(); onDone?.(); }
+    else if (a === 'unlink') { link.url = ''; link.addr = ''; showGot(); }
+    else if (a === 'paste') {   // コピーした文を読む。読めないとき（許可がない・アプリの中など）は、欄を長押しして貼ってもらう
+      try { const t = await navigator.clipboard.readText(); if (t) { if (!take(t)) toast('コピーした文に、マップのリンクがありませんでした', 3200); return; } } catch (err) { /* 読めない */ }
+      E('paste').focus(); toast('ここを長押しして「貼り付け」をえらんでください', 3200);
+    }
   });
   f.onsubmit = async e => {
     e.preventDefault(); if (busy) return;
     const name = E('name').value.trim(); if (!name) return;
     const at = E('at').value ? new Date(E('at').value).toISOString() : now;
-    const v = { name, kind: E('kind').value, memo: E('memo').value.trim(), at };
+    const v = { name, kind: E('kind').value, memo: E('memo').value.trim(), at, addr: link.addr, url: link.url };
     if (edit) { updateShop(h.id, v); toast('なおしました'); shut(); onDone?.(); return; }
     busy = true; f.querySelector('.pri').textContent = '場所をたしかめています…';
     if (E('pos').checked) {
