@@ -16,7 +16,7 @@ import { renderHome } from './home.js';
 import { PERSONAS, charaPersona, setCharaPersona, loadSerifu, pick } from './serifu.js';
 import * as photo from './scenes/photo.js';
 
-export const VERSION = '0.10.548';
+export const VERSION = '0.10.549';
 // 名所の絵は、出すときに読む（2026-12-02 アンドロイド版：はじめに98この scenes をぜんぶ読んで、起動が遅かった）
 engine.register('minatomirai', () => import('./scenes/minatomirai.js').then(m => m.build()));
 engine.register('chukagai', () => import('./scenes/chukagai.js').then(m => m.build()));
@@ -465,6 +465,9 @@ async function renderSettings() {
   const pv = view.querySelector('.persona .pv'), sample = () => loadSerifu().then(d => { pv.textContent = `「${pick(d.places.minatomirai)[0]}」`; }).catch(() => {});
   sample();
   view.querySelectorAll('[data-persona]').forEach(bt => bt.onclick = () => { setCharaPersona(bt.dataset.persona); view.querySelectorAll('[data-persona]').forEach(x => x.setAttribute('aria-pressed', String(x === bt))); sample(); });
+  { let n = 0, t = 0; view.querySelector('#ver').onclick = () => {   // 版名を5回つづけて押す＝最新の版を読む（2026-12-09 くりた「バージョン名を連打したら更新」）。いまが最新なら、もう5回で保存を消して読みなおす
+      const now = Date.now(); n = now - t < 1500 ? n + 1 : 1; t = now;
+      if (n >= 5) { n = 0; reloadLatest(); } else if (n >= 3) toast(`あと${5 - n}回で、最新の版を読みます`); }; }
   const dbgBox = view.querySelector('#dbg');
   if (DEBUG) renderDebug(dbgBox, () => { header(); renderSettings(); });   // デバッグ版（?debug を付けて開いたとき）だけ
   const file = view.querySelector('#importFile');
