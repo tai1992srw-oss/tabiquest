@@ -1,7 +1,7 @@
 {
  "id": "onepiece_jirai_check_pink",
  "name": "ピンクと黒のチェックのシャツワンピース（肩の落ちたオーバーサイズ・小さなシャツのえり・むねの黒い大きなリボン・ふくらんだ長そでとチェックのカフス・すそが広がる形・黒いレッグウォーマー〔ピンクの花のボタンと銀のくさり〕・黒い厚ぞこのレースアップブーツ）",
- "note": "1-1 の着せ替え服（地雷系・量産型のコンペ jirai2 案 H）。ワンピースは上下を分けない：えり〜すそまでを1つの部品 outer にした（inner・ボトムスなし）。肩が落ちた服なので、うでの部品はそでに落ちた肩の布ごと。レッグウォーマーは くつ（7）の上にかぶるので z 7.1（地雷の黒いブラウスと赤チェックのスカートと同じ。chara2.js の zSocks）。sotai_cut_socks あり（レッグウォーマーのまわりからのぞく脚を消す）。作り方：research/style/roster/wear_jirai_h_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "note": "1-1 の着せ替え服（地雷系・量産型のコンペ jirai2 案 H）。ワンピースは上下を分けない：えり〜すそまでを1つの部品 outer にした（inner・ボトムスなし）。肩が落ちた服なので、うでの部品はそでに落ちた肩の布ごと。レッグウォーマーは くつ（7）の上にかぶるので z 7.1（地雷の黒いブラウスと赤チェックのスカートと同じ。chara2.js の zSocks）。sotai_cut_socks あり（レッグウォーマーのまわりからのぞく脚を消す）。作り方：research/style/roster/wear_jirai_h_line/（作業メモ.md、スキル tabiquest-wear-line） 2026-12-09：シルエットを直すため agy（Antigravity・Nano Banana）で作り直し：アプリの素体の部品をなぞった素体の絵（design/nb3-layer/sotai_app/）に、先に4ポーズを着せた絵 → ポーズごとに層に分ける → ドット（design/nb3-layer/jiraiH/）。前の物は research/style/roster/wear_jirai_h_line/。",
  "parts": {
   "socks": {
    "file": "socks",
@@ -29,7 +29,8 @@
    },
    "extra_z": 9,
    "label": "ピンクと黒のチェックのシャツワンピース",
-   "genre": "onepiece"
+   "genre": "onepiece",
+   "note": "胴は立ちの胴。up・front・back は torso_extra_<角度> に、そのポーズの胴のうち立ちの胴にない所だけ（z9 で上にのせる。チェックの線がポーズでずれないように）"
   }
  },
  "arms": {
@@ -60,7 +61,7 @@
  },
  "sotai_cut_socks": {
   "file": "sotai_cut_socks",
-  "note": "くつ下（socks＝レッグウォーマー）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（レッグウォーマーの内がわ・くつのあいだからのぞく素体の脚 108点）"
+  "note": "くつ下（socks＝レッグウォーマー）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（レッグウォーマーの上のはしより下の脚）"
  },
  "label": "ピンクと黒のチェックのシャツワンピース",
  "genre": "onepiece",
