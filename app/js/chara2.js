@@ -845,7 +845,7 @@ function composeD2(P, L) {
   const LC = [Lg?.legsCut && D[`${Lg.dir}/${Lg.legsCut}`], Bt?.pantsCut && D[`${Bt.dir}/${Bt.pantsCut}`], So?.socksCut && D[`${So.dir}/${So.socksCut}`]].filter(Boolean);   // タイツ・パンツの外に出る素体の脚・こし（宮崎の冬服 H の sotai_cut_legs、ニット F2 の sotai_cut_pants、ニット E の sotai_cut_socks）：着ているときは、トップスがなくても、どのポーズでも消す（2026-12-01 くりた「タイツのしたみえてるよ」）
   if (BD && LC.length) { const k = `${Lg?.legsCut ? Lg.dir : ''}|${Bt?.pantsCut ? Bt.dir : ''}|${So?.socksCut ? So.dir : ''}|legcut|${SD}|${cutK && T.dir}|${cutK}|${coK}`; if (!D[k]) { const c = document.createElement('canvas'); c.width = BD.width; c.height = BD.height; const x = c.getContext('2d'); x.drawImage(BD, 0, 0); x.globalCompositeOperation = 'destination-out'; for (const m of LC) x.drawImage(m, 0, 0); D[k] = c; } BD = D[k]; }
   if (FPD) { const od = FPD.O.dir, id = FPD.fp.id, sb = D[`sotai/fp${id}`], msk = (k, m, op) => { if (!sb) return null; if (D[k]) return D[k]; const c = document.createElement('canvas'); c.width = sb.width; c.height = sb.height; const x = c.getContext('2d'); x.drawImage(sb, 0, 0); if (m) { x.globalCompositeOperation = op; x.drawImage(m, 0, 0); } return D[k] = c; };   // 全身ポーズ：素体（服のふちからはみ出す所を消す）→ 服の1まい → 服より前の素体（胴の前のうで・ほおの手）
-    if (!WO) { put(D2Z.body, msk(`${od}|fpbody|${id}`, D[`${od}/fp${id}_cut`], 'destination-out')); const fm = D[`${od}/fp${id}_front`]; if (fm) put(D2Z.hand, msk(`${od}|fpfront|${id}`, fm, 'destination-in')); }
+    if (!WO) { put(D2Z.body, msk(`${od}|fpbody|${id}`, D[`${od}/fp${id}_cut`], 'destination-out')); const fm = D[`${od}/fp${id}_front`]; if (fm) put(D2Z.hand, msk(`${od}|fpfront|${id}`, fm, 'destination-in')); } const fo = !WO && D[`${od}/fp${id}_over`]; if (fo) put(D2Z.hand + .5, fo);
     put(D2Z.outer, D[`${od}/fp${id}`]); }
   if (!WO && !FPD) put(D2Z.body, BD);   // 上を着て両うでが立ちのときは、こしの横のはみ出しを消した体
   let BtIm = null; if (!FPD) {
@@ -931,7 +931,7 @@ function d2PartInfo(W, key) { const o = {}, top = W.outer || W.inner || W.torso,
 // しまった服（2026-12-09 くりた「全部素体からずれてしまうので、すべての洋服を…しまっちゃって」「表には今は、素体と T シャツしかない状態に」）：
 //   新しい素体（v0.10.552）に合わせて作り直した服だけを、お着替えの一覧に出す。ほかの服のファイルはそのまま（もどすときは WEAR_SHOW を null に。前の版は git のタグ wear-old-sotai）
 //   作り直したら、ここに '<キャラ>.<服>' を足す
-const WEAR_SHOW = ['c1_1.tee_white_denim'];
+const WEAR_SHOW = ['c1_1.tee_white_denim', 'c1_1.onepiece_knit_black_turquoise'];
 const wearShown = id => !WEAR_SHOW || WEAR_SHOW.some(w => id === w || String(id).startsWith(w + '.'));
 function wearCatalog(J) {
   const parts = [], sets = [];
@@ -1101,7 +1101,7 @@ async function loadBig() {
         if (!noTop || W.coat) oadd('sotai_cut'); if (W.coat) oadd('coat'); if (O.coatWin) oadd('coat_window'); if (W.acc_AN) oadd('acc_AN'); if (O.outFile) oadd(O.outFile); if (O.outSwap) Object.values(O.outSwap).forEach(oadd); if (O.tuckF) Object.values(O.tuckF).filter(Boolean).forEach(oadd); if (O.split) [...(O.noInner ? [] : ['inner']), ...(O.hasOuter ? ['outer'] : []), ...(O.zAN != null ? ['acc_AN'] : [])].forEach(oadd); else if (W.torso) oadd('torso');
         if (bt) oadd(O.bottomFile); for (const k of ['socks', 'shoes', 'legs']) if (W[k]) oadd(k); if (O.legsCut) oadd(O.legsCut); if (O.pantsCut) oadd(O.pantsCut); if (O.pantsOver) { const v = O.pantsOver; oadd(v.file); for (const q of Object.values(v.poses || {})) { oadd(q.file); if (q.under) oadd(q.under.file); } } if (O.socksCut) oadd(O.socksCut);   // pants.over：ショートパンツをはいているときだけ重ねるサスペンダーなど（2026-12-05 量産型 P）。socksCut はレッグウォーマーの内がわの素体の脚を消す絵（2026-12-09 コメントの中に入っていて読まれていなかった）
         if (O.armCut) for (const a of ['down', 'up', 'front', 'back']) oadd(O.armCut.replace('<角度>', a));
-        if (Array.isArray(Wj.fullPoses)) { O.fullPoses = Wj.fullPoses; for (const q of Wj.fullPoses) { for (const f of ['', '_cut', '_front']) oadd(`fp${q.id}${f}`); names.add(`sotai/fp${q.id}`); } }   // 全身ポーズ（2026-12-09 白いT）：うでと足がいっしょのポーズ。服の絵 fp<n>・素体から消す所 fp<n>_cut・服より前の素体 fp<n>_front、素体は sotai/fp<n>
+        if (Array.isArray(Wj.fullPoses)) { O.fullPoses = Wj.fullPoses; for (const q of Wj.fullPoses) { for (const f of ['', '_cut', '_front', '_over']) oadd(`fp${q.id}${f}`); names.add(`sotai/fp${q.id}`); } }   // 全身ポーズ（2026-12-09 白いT）：うでと足がいっしょのポーズ。服の絵 fp<n>・素体から消す所 fp<n>_cut・服より前の素体 fp<n>_front、素体は sotai/fp<n>
         if (!O.bareArms && (!noTop || O.coatSleeves)) { for (const a of ['up', 'front', 'back']) oadd('torso_extra_' + a); for (const s of 'RL') { for (const a of ['down', 'up', 'front', 'back']) oadd(`arm_${a}_${s}`); for (const a of ['up', 'front']) oadd(`arm_${a}_${s}_fore`); } }
         (G.outfits = G.outfits && !Array.isArray(G.outfits) ? G.outfits : {})[oid] = O; }
       for (const O of Object.values(G.outfits && !Array.isArray(G.outfits) ? G.outfits : {})) if (O.pairTop) { const Q = Object.values(G.outfits).find(q => q.dir === `${G.dir}/${O.pairTop}`); O.pairTop = Q?.wear.top || null; O.pairWear = Q?.wear || null; }   // pairTop（フォルダの名前）を、その服のトップスの番号に
