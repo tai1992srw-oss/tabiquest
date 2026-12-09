@@ -931,7 +931,7 @@ function d2PartInfo(W, key) { const o = {}, top = W.outer || W.inner || W.torso,
 // しまった服（2026-12-09 くりた「全部素体からずれてしまうので、すべての洋服を…しまっちゃって」「表には今は、素体と T シャツしかない状態に」）：
 //   新しい素体（v0.10.552）に合わせて作り直した服だけを、お着替えの一覧に出す。ほかの服のファイルはそのまま（もどすときは WEAR_SHOW を null に。前の版は git のタグ wear-old-sotai）
 //   作り直したら、ここに '<キャラ>.<服>' を足す
-const WEAR_SHOW = ['c1_1.tee_white_denim', 'c1_1.onepiece_knit_black_turquoise'];
+const WEAR_SHOW = ['c1_1.tee_white_denim', 'c1_1.onepiece_knit_black_turquoise', 'c1_1.hoodie_gray'];
 const wearShown = id => !WEAR_SHOW || WEAR_SHOW.some(w => id === w || String(id).startsWith(w + '.'));
 function wearCatalog(J) {
   const parts = [], sets = [];
