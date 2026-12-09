@@ -911,10 +911,16 @@ const GENRE_FLAT = new Set(['socks', 'legs']);   // くつ下・タイツは数�
 const SAME_GENRE = new Set(['onepiece', 'wafuku', 'swim']);   // 上と下が同じジャンルの服
 const shortName = s => String(s || '').split('（')[0].trim();
 function d2PartInfo(W, key) { const o = {}, top = W.outer || W.inner || W.torso, bt = W.skirt || W.pants; if (top?.[key]) o.top = top[key]; if (bt?.[key]) o.bottom = bt[key]; for (const k of ['socks', 'shoes', 'legs', 'coat']) if ((k === 'shoes' ? W.legwear || W.shoes : W[k])?.[key]) o[k] = (k === 'shoes' ? W.legwear || W.shoes : W[k])[key]; return o; }
+// しまった服（2026-12-09 くりた「全部素体からずれてしまうので、すべての洋服を…しまっちゃって」「表には今は、素体と T シャツしかない状態に」）：
+//   新しい素体（v0.10.552）に合わせて作り直した服だけを、お着替えの一覧に出す。ほかの服のファイルはそのまま（もどすときは WEAR_SHOW を null に。前の版は git のタグ wear-old-sotai）
+//   作り直したら、ここに '<キャラ>.<服>' を足す
+const WEAR_SHOW = ['c1_1.tee_white_denim'];
+const wearShown = id => !WEAR_SHOW || WEAR_SHOW.some(w => id === w || String(id).startsWith(w + '.'));
 function wearCatalog(J) {
   const parts = [], sets = [];
   for (const [c, C] of Object.entries(J.chars)) for (const [w, W] of Object.entries(C.wears || {})) {
     if (oldWearHidden(J, c)) continue;   // 差し替えた前の子の服は、新しい子に服があれば出さない
+    if (!wearShown(`${c}.${w}`)) continue;   // しまった服
     const ps = {}; for (const [k, f] of Object.entries(W.parts || {})) { if (k === 'topTuck') continue; const id = `${c}.${w}.${k}`; ps[k] = id; const pn = W.partNames?.[k] || WEAR15_PARTS.find(q => q[0] === k)?.[1] || k, main = c === MAIN_WEAR; parts.push({ id, kind: k, file: f, name: main ? W.partLabels?.[k] || shortName(pn) : `${/^c\d+_\d+$/.test(c) && C.name || shortName(W.name || w)} の${shortName(pn)}`, main, genre: main ? (W.partGenres?.[k] || (k === 'top' || k === 'bottom' && SAME_GENRE.has(W.genre) ? W.genre : '')) || '' : '', owner: c, arms: k === 'top' ? W.arms || null : null, ...(k === 'top' && (W.tuckable || W.tuckWaist?.length) ? { tuckable: true, ...(W.tuckWaist ? { tuckWaist: W.tuckWaist } : {}) } : {}), ...(k === 'top' && W.parts.topTuck ? { tuckFile: W.parts.topTuck } : {}) }); }   // arms：うでのポーズの部品（トップスの胴と、うで 角度×右左）。tuckFile：中に入れたとき用の短い胴（topTuck。6番〜）
     if (W.pairTop && !ps.top) ps.top = W.pairTop;   // ボトムスだけの服：セットでは、合わせるトップス（pairTop）も着る
     if (W.pairWear && ps.coat) for (const [k, v] of Object.entries(W.pairWear)) if (!ps[k]) ps[k] = v;   // アウターだけの服（w10I のテディのコート）：セットでは、合わせる服のボトムス・くつなども着る（2026-12-05）
@@ -924,7 +930,7 @@ function wearCatalog(J) {
 }
 // 服のひとそろいの一覧（お着替えの「セット」）：[番号, 名前]。'tshirt'・そのキャラのデザインの服・みんなの服・'sotai'（素体＝なにも着ない）
 const TSHIRT_SET = 'c0.tshirt';   // 分けたTシャツ（2026-11-27）。あれば、前の1枚の Tシャツ（wear/tshirt.png）のかわりに使う
-export const bigWears = (P, id) => { const C = P.big.J.chars[id]; return [...(P.big.wears.sets.some(q => q.id === TSHIRT_SET) ? [] : [['tshirt', 'Tシャツ']]), ...P.big.wears.sets.map(s => [s.id, s.name]), ...(C.design && !C.wears ? [['design', 'デザインの服']] : []), ['sotai', '素体']]; };
+export const bigWears = (P, id) => { const C = P.big.J.chars[id]; return [...(WEAR_SHOW || P.big.wears.sets.some(q => q.id === TSHIRT_SET) ? [] : [['tshirt', 'Tシャツ']]), ...P.big.wears.sets.map(s => [s.id, s.name]), ...(C.design && !C.wears ? [['design', 'デザインの服']] : []), ['sotai', '素体']]; };
 // お着替えの一覧を、メイン（ジャンルごと）とキャラの服に分ける：{ main: [[ジャンル, [[番号, 名前]…]]…], chara: [[番号, 名前]…] }。kind ＝ 'set' か部分
 export const bigWearGroups = (P, id, kind) => {
   const B = P.big.wears, src = kind === 'set' ? B.sets : B.parts.filter(q => q.kind === kind), GL = WEAR_GENRES[kind] || [], gi = g => { const i = GL.findIndex(([k, n]) => k === g || n === g); return i < 0 ? GL.length : i; }, gn = g => GL.find(([k, n]) => k === g || n === g)?.[1] || g, flat = GENRE_FLAT.has(kind);
@@ -934,7 +940,7 @@ export const bigWearGroups = (P, id, kind) => {
   const mine = src.filter(q => q.main && q !== defQ).map((q, i) => [q, i]).sort((a, b) => gi(a[0].genre) - gi(b[0].genre) || a[1] - b[1]).map(([q]) => q);   // ジャンルの順（同じジャンルの中は作った順）
   for (const q of mine) { const g = flat || !q.genre ? '' : gn(q.genre); if (!main.has(g)) main.set(g, []); main.get(g).push([q.id, q.name]); }
   for (const q of src) if (!q.main) chara.push([q.id, q.name]);
-  if (kind === 'set' && !B.sets.some(q => q.id === TSHIRT_SET)) chara.unshift(['tshirt', 'Tシャツ']);
+  if (kind === 'set' && !WEAR_SHOW && !B.sets.some(q => q.id === TSHIRT_SET)) chara.unshift(['tshirt', 'Tシャツ']);
   return { main: [...main].filter(([, l]) => l.length), chara }; };
 export const bigParts = (P, kind) => P.big.wears.parts.filter(q => q.kind === kind).map(q => [q.id, q.name]);   // 部分ごとの一覧
 // えらんでいるか・えらぶ（kind：'set' か 部分。v：番号）
@@ -1153,7 +1159,7 @@ async function loadBig() {
 function bigLook(P, id) {
   const C = P.big.J.chars[id], w = Object.keys(C.wears || {})[0], its = (C.items || []).filter(q => P.big.J.items.some(x => x.id === q));
   const old = !w && Object.keys(REPLACED15).find(k => REPLACED15[k] === id), ow = old && Object.keys(P.big.J.chars[old]?.wears || {})[0];   // 差し替えた子で服がまだないときは、前の子の服（0番＝Tシャツ）
-  const s = (w && P.big.wears.sets.find(q => q.id === `${id}.${w}`)) || (ow && P.big.wears.sets.find(q => q.id === `${old}.${ow}`)), o = s ? { big: id, w15: 'parts', p15: { ...s.parts }, ...(s.tuck ? { tuck15: true } : {}) } : { big: id, w15: C.design ? 'design' : 'tshirt' };
+  const s = (w && P.big.wears.sets.find(q => q.id === `${id}.${w}`)) || (ow && P.big.wears.sets.find(q => q.id === `${old}.${ow}`)), s1 = s || (WEAR_SHOW && P.big.wears.sets.find(q => q.id === WEAR_SHOW[0])), o = s1 ? { big: id, w15: 'parts', p15: { ...s1.parts }, ...(s1.tuck ? { tuck15: true } : {}) } : { big: id, w15: C.design ? 'design' : 'tshirt' };   // しまった服のときは、出している服（白T）
   if (its.length) o.items15 = its; return o;   // その子のふだんの装飾品（chars.<c>.items）
 }
 // 作り直して差し替えたキャラ（2026-11-27 くりた「0番も差し替え」）：前の子はえらべる一覧から外し、前の子の見た目は新しい子で読む。
@@ -1181,9 +1187,10 @@ function fixBig(P, L) {
   // 前の形（w15 にそのキャラの服の名前・off15＝ぬいでいる部分）は、部分の組み合わせに直す
   let w = L.w15, p15 = L.p15;
   if (w === 'tshirt' && B.wears.sets.some(q => q.id === TSHIRT_SET)) { w = 'parts'; p15 = { ...B.wears.sets.find(q => q.id === TSHIRT_SET).parts }; }   // 前の1枚の Tシャツは、分けた Tシャツに
-  if (C.wears?.[w]) { const s = B.wears.sets.find(q => q.id === `${L.big}.${w}`); p15 = { ...s.parts }; for (const k of L.off15 || []) delete p15[k]; w = 'parts'; }
+  if (C.wears?.[w]) { const s = B.wears.sets.find(q => q.id === `${L.big}.${w}`); if (s) { p15 = { ...s.parts }; for (const k of L.off15 || []) delete p15[k]; w = 'parts'; } else w = ''; }   // しまった服 → はじめの見た目
   if (w === 'sotai') { w = 'parts'; p15 = {}; }
   if (w === 'design' && !(C.design && !C.wears)) w = '';
+  if (WEAR_SHOW && (w === 'tshirt' || w === 'design')) w = '';   // しまった服（前の1枚の Tシャツ・デザインの服）→ はじめの見た目
   if (w === 'parts' && Object.values(p15 || {}).some(v => v && !B.wears.parts.some(x => x.id === v))) { const d = bigLook(P, L.big); w = d.w15; p15 = d.p15; }   // 消した子の服を着ていた見た目は、そのキャラのはじめの服に（2026-11-30 ボツの子を部品ごと消した）
   if (w === 'tshirt' || w === 'design') o.w15 = w;
   else if (w === 'parts') { o.w15 = 'parts'; const q = {}; for (const [k] of WEAR15_PARTS) if (B.wears.parts.some(x => x.id === p15?.[k] && x.kind === k)) q[k] = p15[k]; o.p15 = q; }
