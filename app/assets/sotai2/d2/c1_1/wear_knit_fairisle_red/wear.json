@@ -1,7 +1,7 @@
 {
  "id": "knit_fairisle_red",
  "name": "ニット（赤いフェアアイルのクルーネックニット・ベージュのショートパンツ・黒いタイツ・茶色のレースアップブーツ）",
- "note": "1-1 の着せ替え服（ニットのコンペ1回目 案 C）。しくみは 1-1 の制服・宮崎の冬服 H と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはセーターの胴1つ（outer。inner なし。すそは外に出す）。バンザイは廃止なので作らない。作り方：research/style/c1_1_wearKnitC/（作業メモ.md）",
+ "note": "1-1 の着せ替え服（ニットのコンペ1回目 案 C）。しくみは 1-1 の制服・宮崎の冬服 H と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはセーターの胴1つ（outer。inner なし。すそは外に出す）。バンザイは廃止なので作らない。作り方：research/style/c1_1_wearKnitC/（作業メモ.md） 2026-12-09：agy（Antigravity・Nano Banana）で作り直し：先に4ポーズを着せた絵 → ポーズごとに層に分ける → ドット（design/nb3-layer/agy6/）。",
  "parts": {
   "legs": {
    "file": "legs",
@@ -34,7 +34,8 @@
     "back": "torso_extra_back"
    },
    "extra_z": 9,
-   "label": "赤いフェアアイルニット"
+   "label": "赤いフェアアイルニット",
+   "note": "胴は立ちの胴。up・front・back は torso_extra_<角度> にそのポーズの胴をまるごと（z9 で上にのせる）"
   }
  },
  "arms": {
