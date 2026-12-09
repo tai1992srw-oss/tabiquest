@@ -7,6 +7,7 @@
 //   v は、キャラ1を ±0 とした差（ドット）。はじめの値は、輪郭ごとのプリセット（parts.json の preset を、キャラ1との差に直した物）
 //   前のキャラ（ななめ向き・6ポーズ・色変え）は archive/chara-v1/ と、git のタグ chara-v1
 import { settings } from './store.js';
+import { LOOK_CFG, prepLook, lookPose, px32, toCanvas } from './look2d.js';
 const THREE = window.THREE;
 const BASE = 'assets/chara2/';
 export const SLOTS = [['rin', '輪郭'], ['eye', '目'], ['brow', 'まゆ'], ['mouth', '口'], ['cheek', 'ほお'], ['hairF', '前髪'], ['hairB', '後ろ髪'], ['wear', '服']];
@@ -361,7 +362,7 @@ function rotate(src, deg, px, py, y1) {
 //   L.tilt：首のかしげ（度。−12〜12）、L.turn：顔の向き（−1〜1。小数も可）、L.lean：腰からかたむける（度。−10〜10。いまは撮影でえらべない）、L.wind：風（−2〜2。＋で右へなびく）。どれも撮影でえらぶ。0 ＝ なし
 export function compose(P, L) {
   const key = JSON.stringify(L); if (P.cache.has(key)) return P.cache.get(key);
-  if (L.big && isBig(P, L.big)) { const b = composeBig(P, L); if (P.cache.size > 40) P.cache.delete(P.cache.keys().next().value); P.cache.set(key, b); return b; }
+  if (L.big && isBig(P, L.big)) { const b = composeBig(P, L); if (L.look) return b; if (P.cache.size > 40) P.cache.delete(P.cache.keys().next().value); P.cache.set(key, b); return b; }   // 頭の向き（look）の絵は数が多いのでここにはためない（3倍の絵は大きい。ホームが1倍の絵をためる）
   const { J, IM } = P, [W, H] = J.size, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d', { willReadFrequently: true }), R = J.chars[L.rin], col = L.colors || {};
   const v = { ...L.v }; for (const k of FACE_KEYS) v[k] = P.base[k] + (L.v[k] | 0);   // キャラ1の数字を足して、絵の中の行・はばにもどす
@@ -821,7 +822,7 @@ function composeD2(P, L) {
   const HGEO = d2HeadGeo(D, G), tilt = Math.max(-12, Math.min(12, +L.tilt || 0)), wind = Math.max(-2, Math.min(2, +L.wind || 0)), ha = hairAdj(L);
   const HB = d2HairFx(D, HB0, ha, HGEO, wind, 7), HF = d2HairFx(D, HF0, ha, HGEO, wind, 3.5);
   // 重ね順は「強さ」z（小さい数から順に重ねる。research/style/重ね順_強さ.md、2026-11-30 くりた）。同じ数は入れた順
-  const WO = !!L.wearOnly, Z = [], put = (z, im, o) => { if (im) Z.push([z, Z.length, im, o]); }, HEADS = new Set(), hput = (z, im, o) => { if (im && !WO) { HEADS.add(im); put(z, im, o); } }, SD = G.sotaiDir || 'sotai';   // wearOnly：服だけ（お着替えの服の一覧の絵。体・頭・髪・顔・素体のうで・小物を出さない。2026-12-01 くりた「服一覧、キャラクターいらない」）
+  const ROLE = new Map(), WO = !!L.wearOnly, Z = [], put = (z, im, o) => { if (im) Z.push([z, Z.length, im, o]); }, HEADS = new Set(), hput = (z, im, o) => { if (im && !WO) { HEADS.add(im); put(z, im, o); } }, SD = G.sotaiDir || 'sotai';   // wearOnly：服だけ（お着替えの服の一覧の絵。体・頭・髪・顔・素体のうで・小物を出さない。2026-12-01 くりた「服一覧、キャラクターいらない」）
   const HOLD = WO ? null : itemsOn15(P, L).map(q => P.big.J.items.find(x => x.id === q)).find(q => q?.d2?.hold), HD = HOLD?.d2.hold, HB2 = HD?.s === 'RL' && side.R[0] === 'front' && side.L[0] === 'front';   // 持つ品：片手はその手の絵を品の手に、両手（両うでがむねの前）は両手の絵をかくして、品の手をそでの前（16.1）に
   if (HB2) for (const s of 'RL') side[s][1] = 'gu';
   const noTie = !WO && itemsOn15(P, L).some(q => P.big.J.items.find(x => x.id === q)?.d2?.tie);   // 首の品（蝶ネクタイ・マフラー、catalog の tie）を着けたら、服のリボンタイ（acc_AN）を描かない（2026-12-05 牧野の蝶ネクタイ）
@@ -832,7 +833,7 @@ function composeD2(P, L) {
   const hB = HG.hairBehind ? HG.hairBehind + hdy : 0;   // 前髪を切る高さは、髪の持ち主の物
   let HFT = HF; if (!OH && hB && HF && !['R', 'L'].every(s => ['down', 'back'].includes(side[s][0]))) {   // 2-1：上げる・むねの前・バンザイのときは、あごより下の前髪を体の後ろに（2026-11-30 くりた。立ちと後ろ手は前のまま）
     const cut = (y0, y1) => { const c = document.createElement('canvas'); c.width = HF.width; c.height = HF.height; const x = c.getContext('2d'); x.beginPath(); x.rect(0, y0, c.width, y1 - y0); x.clip(); x.drawImage(HF, 0, 0); return c; };
-    HFT = cut(0, hB); hput(D2Z.hairBack + .1, cut(hB, HF.height)); }
+    HFT = cut(0, hB); const lo = cut(hB, HF.height); ROLE.set(HFT, { k: 'hf', y1: hB }); ROLE.set(lo, { k: 'hf', y0: hB }); hput(D2Z.hairBack + .1, lo); }
   const OS = T?.outSwap && !(L.w15 === 'design' ? T.tuckDefault : L.tuck15) ? T.outSwap : null, osw = n => OS?.[n] || n;   // outSwap：外に出した形のときだけ、後ろのそで・胴の足し・素体のうでの切りを _out の物に（2026-12-05 ストライプシャツ）
   const AT = CoS ? Co : T, SA = !AT || AT.bareArms || AT.sotaiArms, AZ = AT?.sotaiArms ? AT.sotaiArmsZ || {} : {};   // AT：うでの持ち主（そでつきのアウターを着たら、アウター）   // 素体のうでを出すか（服なし・そでなしの水着・sotaiArms＝服のうでの下に素体のうで。1-1 v2 など）。AZ：sotaiArms の子の素体のうでの z（manifest の wear.sotaiArmsZ）
   const ac = (n, a) => { const im = D[`${SD}/${n}`]; if (!im || !AT?.sotaiArms || !AT.armCut) return im; const cn0 = AT.armCut.replace('<角度>', a), cn = AT === T ? osw(cn0) : cn0, cut = D[`${AT.dir}/${cn}`]; if (!cut) return im; const k = `${AT.dir}|armcut|${cn}|${SD}/${n}`; if (D[k]) return D[k];   // sotaiArmCut：服を着ているとき、素体のうで（手はのぞく）から、服の目じるしの所を消す
@@ -879,16 +880,32 @@ function composeD2(P, L) {
     if (CoS) { for (const a of [...new Set([side.R[0], side.L[0]])].sort()) if (a !== 'down') put(Co.zCoatExtra ?? Co.zCoat, D[`${cd}/torso_extra_${a}`]);
       for (const s of 'RL') { const a = side[s][0]; put(a === 'up' || a === 'front' ? zUp(Co.zCoatArm) : Co.zCoatArm, D[`${cd}/arm_${a}_${s}`]); if (a === 'up' || a === 'front') put(Co.zCoatFore, D[`${cd}/arm_${a}_${s}_fore`]); } } }
   const chk = D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')], skHex = L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT;
-  hput(D2Z.cheek, L.cheekSkin !== false && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') && skHex.toUpperCase() !== '#FCD9C9' ? d2Tint(D, chk, skHex) : chk); hput(D2Z.hairFront, HFT); d2FaceZ(D, G, L, faceImg, hput, HG);   // ほおも肌と同じ割合で色をかえる（2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」→「この案で入れる」。cheekSkin: false で前のピンクのまま）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
+  const CK = L.cheekSkin !== false && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') && skHex.toUpperCase() !== '#FCD9C9' ? d2Tint(D, chk, skHex) : chk; hput(D2Z.cheek, CK); hput(D2Z.hairFront, HFT); d2FaceZ(D, G, L, faceImg, hput, HG);   // ほおも肌と同じ割合で色をかえる（2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」→「この案で入れる」。cheekSkin: false で前のピンクのまま）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
   if (!WO) for (const it of itemsOn15(P, L).map(q => P.big.J.items.find(x => x.id === q)).filter(q => q?.d2 && !q.d2.hold)) {   // 小物（look.items15。ないときはその子のふだんの小物）
     const q = it.d2, OG = q.catalog ? { dir: '', headOffset: { dy: 0 } } : d2Of(P, q.owner); if (!OG || (q.standOnly && !(side.R[0] === 'down' && side.L[0] === 'down'))) continue;   // standOnly（手首の小物）：両うでが立ちのときだけ。catalog：小物カタログの物（1-1 の場所で作ってある）
     let im = q.catalog ? D[q.file] : D[`${OG.dir}/${q.file}`]; const dy = q.head ? (G.headOffset?.dy || 0) - (OG.headOffset?.dy || 0) : 0, dx = q.head ? (G.headOffset?.dx || 0) - (OG.headOffset?.dx || 0) : 0;
     if (im && (dy || dx)) { const k = `${OG.dir}|${dir}|item|${q.file}`; if (!D[k]) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, dx, dy); D[k] = c; } im = D[k]; }
     if (q.hat) im = d2HairFx(D, im, hatAdj(L, it.id), HGEO, 0, 0);
     else if (adjKind15(it) === 'glasses') im = d2LineFx(D, im, hatAdj(L, it.id), d2CenterGeo(D, im));   // メガネの位置・大きさ（look.hat15 に入れる。2026-12-02 くりた「眼鏡もサイズと位置変えられるようにした方が良さそうだね」）：メガネのまん中（ブリッジ）を軸に   // 帽子の位置・大きさ（look.hat15。2026-12-02 くりた「帽子は位置とサイズ変更できるようにしておいた方がよさそう」）：髪の調整と同じく、頭のてっぺんのまん中を軸に、ドットがくずれないようにのばす。かしげは頭といっしょ
+    if (q.head && im) ROLE.set(im, { k: adjKind15(it) === 'glasses' || /(^|\/)acc_AG$/.test(q.file) ? 'glasses' : 'item' });
     (q.head ? hput : put)(/(^|\/)acc_AG$/.test(q.file) && zOf15(P, L, 'eyeZ15') !== 'under' ? D2Z.face + .1 : q.z, im); }   // めがね（acc_AG、4-2 は 11.97＝目と前髪のあいだ）：目が前髪の上の子がかけるときは、顔の上（13.1）にして目でふちが切れないように
   const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
-  for (let [, , im, o] of Z.sort((a, b) => a[0] - b[0] || a[1] - b[1])) { if (tilt && HEADS.has(im)) im = d2Rot(D, im, tilt, HGEO);
+  // 頭の向き（L.look＝[横, 上下]。−1〜1、＋で画面の右・下）：頭の部品を球としてまわす（js/look2d.js。2026-12-09 くりた「タップした方を見る」）
+  const LKV = Array.isArray(L.look) ? L.look.map(v => Math.max(-1, Math.min(1, +v || 0))) : null, LKC = !WO && LKV && (LKV[0] || LKV[1]) && LOOK_CFG[dir];
+  let LKW = null;
+  if (LKC) {
+    ROLE.set(HB, { k: 'hb' }); ROLE.set(D[`${dir}/head_nokubi`], { k: 'head' }); ROLE.set(CK, { k: 'ck' }); ROLE.set(faceImg, { k: 'face' }); if (!ROLE.has(HFT)) ROLE.set(HFT, { k: 'hf' });
+    const pk = im => im ? d2Key(im) : 0, P32 = im => { if (!im) return new Uint32Array(512 * 768); const k = `px32|${d2Key(im)}`; return D[k] || (D[k] = px32(im)); };
+    const S = { head: P32(D[`${dir}/head_nokubi`]), hf: P32(HF), hb: P32(HB), face: P32(faceImg), ck: P32(CK) };
+    const rk = `lookR|${pk(D[`${dir}/head_nokubi`])}|${pk(HF)}|${pk(HB)}`, R = D[rk] || (D[rk] = prepLook(LKC, S)), O = lookPose(LKC, R, S, LKV[0], LKV[1]), done = new Map();
+    LKW = (r, im) => {
+      const k = r.k + '|' + (r.y0 ?? '') + '|' + (r.y1 ?? '') + '|' + d2Key(im); if (done.has(k)) return done.get(k);
+      let a = r.k === 'hb' ? O.hb : r.k === 'head' ? O.head : r.k === 'ck' ? O.ck : r.k === 'face' ? O.parts : r.k === 'hf' ? O.hf : r.k === 'item' ? O.item(P32(im)) : null, c;
+      if (a && r.k === 'hf' && (r.y0 != null || r.y1 != null)) { a = a.slice(); if (r.y1 != null) a.fill(0, r.y1 * 512); if (r.y0 != null) a.fill(0, 0, r.y0 * 512); }
+      if (a) c = toCanvas(a); else { c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, Math.round(O.eyeShift[0]), Math.round(O.eyeShift[1])); }   // めがねは目といっしょに
+      done.set(k, c); return c; };
+  }
+  for (let [, , im, o] of Z.sort((a, b) => a[0] - b[0] || a[1] - b[1])) { const hd0 = HEADS.has(im); if (LKW && ROLE.has(im)) im = LKW(ROLE.get(im), im); if (tilt && hd0) im = d2Rot(D, im, tilt, HGEO);
     x.drawImage(im, (o ? o[1] : 0) * 3, ((o ? o[0] : 0) - (hd0 ? G.headLift || 0 : 0)) * 3, 1536, 2304); }   // headLift：頭まわり（後ろ髪・頭・ほお・前髪・顔・頭の小物）をまとめて上げるドット数（1-1 は 4（D2C）。新しい素体で、頭の絵に焼きこんだ4ドット下げ（コンペの絵の首の短さに合わせた物）を打ち消して、白T・ニットの最初の絵とあごの高さ 206 をそろえる。2026-12-09 くりた「プラマイゼロ」）
   c.d2 = 3; return c;   // 3倍の絵のしるし（frameCanvas がもとの大きさにもどす）
 }

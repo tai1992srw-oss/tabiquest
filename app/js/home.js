@@ -55,9 +55,10 @@ function loadChara() {
     let bot = 0; for (let y = 0; y < im.fh; y++) for (let i = 0; i < im.fw; i++) if (d.data[(y * c.width + i) * 4 + 3]) { bot = y; break; }
     let top = im.fh; for (let y = 0; y < im.fh && top === im.fh; y++) for (let i = 0; i < im.fw; i++) if (d.data[(y * c.width + i) * 4 + 3]) { top = y; break; }
     // 表情ごとの絵は、はじめて使うときに作る（get('grin') など。'blink' ＝ まばたき）
-    const cache = new Map([['|0', c]]);
+    const cache = new Map([['|0|', c]]);
     // 表情 f と顔の向き t（−1〜1、1/8 ずつ）の絵。'blink' ＝ まばたき
-    const get = (f, t = 0) => { const k = f + '|' + t; if (!cache.has(k)) cache.set(k, frameCanvas(P, { ...(f === 'blink' ? { ...L, blink: 1 } : { ...L, face: f || undefined }), turn: t || undefined })); return cache.get(k); };
+    //   lk：頭の向き [横, 上下]（タップした方を見る。js/look2d.js）。向きの絵はたくさんできるので、古い物から捨てる
+    const get = (f, t = 0, lk = null) => { const look = lk && (lk[0] || lk[1]) ? lk : undefined, k = f + '|' + t + '|' + (look || ''); if (!cache.has(k)) { if (cache.size > 60) for (const q of cache.keys()) if (q !== '|0||') { cache.delete(q); break; } cache.set(k, frameCanvas(P, { ...(f === 'blink' ? { ...L, blink: 1 } : { ...L, face: f || undefined }), turn: t || undefined, look })); } return cache.get(k); };
     return Object.assign(c, { poses: ['立ち'], top, bot: bot + 1, get });
   })().catch(e => { charaImg = null; throw e; }));
 }
@@ -132,12 +133,22 @@ export function renderHome(view, { header } = {}) {
   // ときどき、ぬるっと横を向いて、しばらくしてもどる（きょろきょろ）。look：いまの向き、lookTo：向かう先
   const LOOK_AROUND = false;   // 2026-11-27 くりた「顔の向きはナシに」：きょろきょろはしない（もどすときは true）
   let look = 0, lookTo = 0, nextLook = performance.now() + 5000, lookBack = 0;
+  // タップした方を見る（2026-12-09 くりた「シームレスに右上とか左下とか、いろいろ向けると嬉しい」「タップした方を見る」）
+  //   頭のまん中からタップした所への向きで、横・上下の向き（いちばん大きくて 0.5＝研究の「半分の量」）。1コマに 1/16 ずつ近づき、しばらくしたら正面へ
+  const GAZE_MAX = .5, GAZE_STEP = 1 / 16, HEAD_AT = [257, 165];   // HEAD_AT：512×768 の絵の中の頭のまん中（1-1）
+  let gaze = [0, 0], gazeTo = [0, 0], gazeBack = 0;
+  const gazeAt = (cx, cy) => {
+    if (!C) return; const r = cv.getBoundingClientRect(), k = C.k || 2;   // frameCanvas：512×768 の絵をそのまま、OFF（8, 4）の k 倍ずらして入れる
+    const hx = r.left + (8 * k + HEAD_AT[0]) * r.width / C.fw, hy = r.top + (4 * k + HEAD_AT[1]) * r.height / C.fh;
+    const q = v => Math.round(Math.max(-GAZE_MAX, Math.min(GAZE_MAX, v)) / GAZE_STEP) * GAZE_STEP, R = Math.max(120, r.width * .6);
+    gazeTo = [q((cx - hx) / R * GAZE_MAX * 1.6), q((cy - hy) / R * GAZE_MAX * 1.6)]; gazeBack = performance.now() + 3500;
+  };
   const fit = () => {
     if (!C) return;
     const room = root.clientHeight - 96 - 110, s = Math.min(2, room / (C.bot - C.top));   // 上の札と、下のナビのぶんを空ける
     Object.assign(cv.style, { width: C.fw * s + 'px', height: C.fh * s + 'px', marginBottom: -(C.fh - C.bot) * s + 'px' });
   };
-  const draw = (f, t) => { const im = C.get(f, t), x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0); };
+  const draw = (f, t, g) => { const im = C.get(f, t, g && (g[0] || g[1]) ? g.slice() : null), x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0); };
   const tick = t => {
     if (!alive) return; raf = requestAnimationFrame(tick);
     const rm = reduceMotion();
@@ -148,8 +159,10 @@ export function renderHome(view, { header } = {}) {
     if (LOOK_AROUND && !rm && t > nextLook) { lookTo = Math.random() < .5 ? -1 : 1; lookBack = t + 2200 + Math.random() * 1800; nextLook = t + 11000 + Math.random() * 9000; }
     if (lookBack && t > lookBack) { lookTo = 0; lookBack = 0; }
     if (look !== lookTo) look = Math.round((look + Math.sign(lookTo - look) / 8) * 8) / 8;   // 1コマに 1/8 ずつ（約 0.13 秒で向く）
-    const key = f + '|' + look;
-    if (key !== cv.dataset.p) { cv.dataset.p = key; draw(f, look); }
+    if (gazeBack && t > gazeBack) { gazeTo = [0, 0]; gazeBack = 0; }
+    if (rm) gaze = gazeTo.slice(); else gaze = gaze.map((v, i) => Math.abs(gazeTo[i] - v) < 1e-6 ? gazeTo[i] : Math.round((v + Math.sign(gazeTo[i] - v) * GAZE_STEP) / GAZE_STEP) * GAZE_STEP);
+    const key = f + '|' + look + '|' + gaze;
+    if (key !== cv.dataset.p) { cv.dataset.p = key; draw(f, look, gaze); }
   };
   const showChara = () => loadChara().then(c => {
     if (!alive) return; C = c; cv.width = c.fw; cv.height = c.fh; fit(); cv.dataset.p = ''; meEl.classList.add('on');
@@ -167,6 +180,7 @@ export function renderHome(view, { header } = {}) {
   });
 
   view.onclick = e => {
+    if (root.contains(e.target) && !e.target.closest('button, a, .hp, .hm-pick, .bubble')) gazeAt(e.clientX, e.clientY);   // 景色をタップ → そっちを見る
     const t = e.target.closest('button[data-a]'); if (!t) return;
     const a = t.dataset.a;
     if (a === 'login') { const pts = claimLogin(b, new Date()); if (pts) { toast(`ログインボーナス +${pts}pt`); header?.(); } t.remove(); }
