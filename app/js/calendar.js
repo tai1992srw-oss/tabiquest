@@ -11,7 +11,7 @@ import { snapshot } from './card.js';
 import { img, esc, fmtTime, fmtDate, prefCity, icon, toast } from './ui.js';
 import { zukanTabs, zukanHead } from './zukan.js';
 import { listShots, shotImages, deleteShot, bufUrl, toPhone, shotName } from './shots.js';
-import { searchWord, searchUrl, safeUrl, isMapsUrl, isShortMaps, parseShare } from './shoplink.js';
+import { searchWord, searchUrl, safeUrl, isMapsUrl, isShortMaps, canExpandShort, expandShort, parseShare } from './shoplink.js';
 import { SHOP_PHOTO_MAX, shrinkPhoto, addShopPhoto, shopPhotoMetas, shopPhotoView, deleteShopPhotos } from './shopphotos.js';
 
 const pad = n => String(n).padStart(2, '0');
@@ -316,8 +316,23 @@ export function openShopForm(h, { onDone } = {}) {
     link.url = r.url; link.addr = r.addr; E('paste').value = '';
     if (r.name) { E('name').value = r.name; E('paste').blur(); E('name').classList.remove('hit'); void E('name').offsetWidth; E('name').classList.add('hit'); }
     showGot();
+    const shortOnly = 'Google マップのリンクを入れました。この短いリンクだけでは店の名前がわからないので、お店の名前の欄に打ってください（リンクは記録に残ります）';
+    // 短いリンクだけのとき：アンドロイド版のアプリなら、リンクの行き先から名前と住所を読む（記録に残すのは短いリンクのまま）
+    if (!r.name && isShortMaps(r.url) && canExpandShort()) {
+      say('リンクの行き先から、店の名前を読んでいます…');
+      expandShort(r.url).then(long => {
+        if (!root.isConnected || link.url !== r.url) return;
+        const p = long ? parseShare(long) : { name: '', addr: '' };
+        if (!p.name) { say(shortOnly); if (!E('name').value.trim()) E('name').focus(); return; }
+        if (p.addr && !link.addr) { link.addr = p.addr; showGot(); }
+        if (E('name').value.trim()) { say(`リンクの店は「${p.name}」でした（お店の名前は、打った名前のままです）`); return; }
+        E('name').value = p.name; E('name').classList.remove('hit'); void E('name').offsetWidth; E('name').classList.add('hit');
+        say(`「${p.name}」を、お店の名前に入れました（なおせます）`);
+      }).catch(e => { console.warn('[shop] 短いリンクの行き先が読めませんでした', e); if (root.isConnected && link.url === r.url) { say(shortOnly); if (!E('name').value.trim()) E('name').focus(); } });
+      return true;
+    }
     say(r.name ? `「${r.name}」を、お店の名前に入れました（なおせます）`
-      : isShortMaps(r.url) ? 'Google マップのリンクを入れました。この短いリンクだけでは店の名前がわからないので、お店の名前の欄に打ってください（リンクは記録に残ります）'
+      : isShortMaps(r.url) ? shortOnly
       : 'リンクを入れました。店の名前がわからなかったので、お店の名前の欄に打ってください');
     if (!r.name) E('name').focus();
     return true;

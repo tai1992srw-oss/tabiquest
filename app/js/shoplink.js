@@ -55,6 +55,29 @@ function placeInUrl(u) {
 }
 // 短いリンク（maps.app.goo.gl・goo.gl/maps）か。短いリンクだけでは、店の名前はわからない
 export const isShortMaps = u => { try { const h = new URL(u).hostname; return h === 'maps.app.goo.gl' || h === 'goo.gl'; } catch { return false; } };
+// 短いリンクの行き先（長いリンク）を読めるか：アンドロイド版のアプリの中だけ（Capacitor のネイティブの HTTP を使う。お金0・API なし）。
+//   ブラウザでは、よそのサイトの行き先は読めない（CORS）ので、店の名前は手で打つ
+const capNative = () => { const c = globalThis.Capacitor; return c && typeof c.nativePromise === 'function' && c.getPlatform?.() === 'android' ? c : null; };
+export const canExpandShort = () => !!capNative();
+// 短いリンクの行き先を読む（2026-12-10 くりたのスマホの「コピー」は短いリンクだけ。行き先の長いリンクに「〒・住所・店の名前」が入っている）。
+//   行き先へは進まず、返事の Location だけを読む（3回まで）。読めなければ ''
+export async function expandShort(u, ms = 6000) {
+  const cap = capNative(); if (!cap || !isShortMaps(u)) return '';
+  let cur = u;
+  for (let hop = 0; hop < 3; hop++) {
+    const r = await Promise.race([
+      cap.nativePromise('CapacitorHttp', 'request', { url: cur, method: 'GET', headers: {}, params: {}, disableRedirects: true, connectTimeout: ms, readTimeout: ms }),
+      new Promise((_, no) => setTimeout(() => no(new Error('時間切れ')), ms + 500)),
+    ]);
+    const hd = r?.headers || {}, k = Object.keys(hd).find(x => x && x.toLowerCase() === 'location');
+    if (!k) return '';
+    let next; try { next = safeUrl(new URL(String(hd[k]).split(',')[0].trim(), cur).href); } catch { return ''; }
+    if (!next || !isMapsUrl(next)) return '';
+    if (!isShortMaps(next)) return next;
+    cur = next;
+  }
+  return '';
+}
 
 // 貼った文を読む。戻り値：{ name, addr, url, maps（Google マップのリンクか） }。読めた物がなければ、それぞれ ''
 export function parseShare(text) {
