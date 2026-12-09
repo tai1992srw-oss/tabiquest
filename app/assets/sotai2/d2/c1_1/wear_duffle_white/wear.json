@@ -1,10 +1,10 @@
 {
  "id": "duffle_white",
  "name": "白いダッフルコート（えりもとがV字に開いた白いダッフルコート・赤いチェックのミニスカート・白いタイツ・茶色のショートブーツ）",
- "note": "1-1 の着せ替え服（冬服コンペ1回目 案 A。v0.10.358 の立ちえりを、見本どおりのV字のえりもとに直した版）。しくみは 1-1 の制服・キャメルのコートと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはコートの胴1つ（outer。inner なし）。バンザイは廃止なので作らない。作り方：research/style/roster/wear_duffle_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "note": "1-1 の着せ替え服（冬服コンペ1回目 案 A、見本 research/style/roster/winter1/A/p.png）。2026-12-09 に新しい素体（白Tの形）に合わせて作り直した（スキル tabiquest-wear-1-1、作業 design/nb3-layer/duffleW/）。トップスはコートの胴1つ（outer。えりもとはV字に開いて首の肌が見える）。タイツは白Tのくつ下と同じしくみの socks（前の版の legs から変えた：全身ポーズは legs を着ていると出ないため）",
  "parts": {
-  "legs": {
-   "file": "legs",
+  "socks": {
+   "file": "socks",
    "z": 5,
    "name": "白いタイツ",
    "label": "白いタイツ",
@@ -40,16 +40,15 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "そでの布とそで口のボタンつきベルトだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+  "note": "白いコートのそでの布と、そで口のベルト・茶色のボタンだけ（肌も手もなし）。上げるは、そでぜんぶ arm_up_<s>（z10）で arm_up_<s>_fore は空。むねの前は y304 から下が arm_front_<s>_fore（z16）"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
-  "down": 9.5,
+  "down": 7.9,
   "upper": 7.9,
   "fore": 15,
   "back": 2
  },
- "sotaiArmsZ_note": "down だけ制服（7.9）とちがう：キャメルのコートと同じく、コートのすそが広がっていて、立ちの素体の手が z9 のコートにかくれる。9.5 でコートの上・服のうで（z10）の下に出す",
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
   "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
@@ -61,15 +60,50 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（いまは消す所なし）"
- },
- "sotai_cut_legs": {
-  "file": "sotai_cut_legs",
-  "note": "タイツ（legs）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（スカート・ブーツの所と、4つのポーズの胴がどれも重なる所）"
  },
  "label": "白いダッフルコート",
  "genre": "coat",
  "seasons": [
   "冬"
- ]
+ ],
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "タイツ（socks）を着ているときは、どのポーズでも・トップスがなくても sotai/body からこの絵の不透明な所を消す（白Tのくつ下と同じしくみ）"
+ },
+ "fullPoses": [
+  {
+   "id": "2",
+   "name": "はね上げ",
+   "arms": [
+    "up",
+    "up"
+   ]
+  },
+  {
+   "id": "3",
+   "name": "足クロス",
+   "arms": [
+    "back",
+    "back"
+   ]
+  },
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "fullPoses_note": "全身ポーズ（白Tと同じしくみ）：服の絵 fp<n>（タイツ・スカート・ブーツ・コート・そでを1まい）、素体は sotai/fp<n>（頭なし）、fp<n>_cut＝素体から消す所、fp<n>_front＝服より前に出す素体、fp<n>_over＝そでだけ（髪と手より前、z15.5。はね上げ・ほっぺに手）。作り方：design/nb3-layer/duffleW/（build_app4.py・build_fp2.py・patch_json.py）"
 }
