@@ -940,7 +940,7 @@ function d2PartInfo(W, key) { const o = {}, top = W.outer || W.inner || W.torso,
 // しまった服（2026-12-09 くりた「全部素体からずれてしまうので、すべての洋服を…しまっちゃって」「表には今は、素体と T シャツしかない状態に」）：
 //   新しい素体（v0.10.552）に合わせて作り直した服だけを、お着替えの一覧に出す。ほかの服のファイルはそのまま（もどすときは WEAR_SHOW を null に。前の版は git のタグ wear-old-sotai）
 //   作り直したら、ここに '<キャラ>.<服>' を足す
-const WEAR_SHOW = ['c1_1.tee_white_denim', 'c1_1.onepiece_knit_black_turquoise', 'c1_1.hoodie_gray', 'c1_1.onepiece_shirt_blue', 'c1_1.vest_blue_cable'];
+const WEAR_SHOW = ['c1_1.tee_white_denim', 'c1_1.onepiece_knit_black_turquoise', 'c1_1.hoodie_gray', 'c1_1.onepiece_shirt_blue', 'c1_1.vest_blue_cable', 'c1_1.mountain_parka_red'];
 const wearShown = id => !WEAR_SHOW || WEAR_SHOW.some(w => id === w || String(id).startsWith(w + '.'));
 function wearCatalog(J) {
   const parts = [], sets = [];
@@ -1053,7 +1053,7 @@ export const UNIQUE_POSE = 'unique';
 //   その服の上・下・くつ下・くつを、そろえて着ているときだけえらべる（アウター・タイツなしで）。arms は髪・小物のあつかいを決めるうでの角度（絵はその服の1まい）
 const FP_RE = /^fp:(\w+)$/;
 function d2FPOutfit(P, L) { if (L?.w15 !== 'parts') return null; const p = L.p15 || {}, [c, w] = String(p.top || '').split('.'), G = d2Of(P, c), O = G && w && w !== 'uniform' && G.outfits && !Array.isArray(G.outfits) ? G.outfits[w] : null;
-  if (!O?.fullPoses || p.coat || p.legs) return null; for (const k of ['top', 'bottom', 'socks', 'shoes']) if ((p[k] || null) !== (O.wear[k] || null)) return null; return O; }
+  if (!O?.fullPoses || p.coat) return null; for (const k of ['top', 'bottom', 'socks', 'shoes', 'legs']) if ((p[k] || null) !== (O.wear[k] || null)) return null; return O; }
 function d2FullPose(P, L) { const m = String(L?.pose15 || '').match(FP_RE), O = m && d2FPOutfit(P, L), fp = O?.fullPoses.find(q => String(q.id) === m[1]); return fp ? { O, fp } : null; }
 // うでの角度の一覧（細かくえらぶ欄）：[角度, 名前]。いまの服で着られないときは []
 export const bigArmAngles = (P, L) => { const J = P.big?.J; if (!J?.arms || !(isD2(P, L) || poseOf(P, { ...L, pose15: 'up-up' }))) return []; return J.arms.angles.filter(a => a !== 'banzai' || D2_BANZAI || !isD2(P, L)).map(a => [a, J.arms.names?.[a] || a]); };

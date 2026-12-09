@@ -1,7 +1,7 @@
 {
  "id": "mountain_parka_red",
  "name": "赤いマウンテンパーカー（前を開けて羽織った赤いマウンテンパーカーと中のクリームのボアフリース・ベージュのショートパンツ・黒いタイツとグレーのくつ下・ブラウンのトレッキングブーツ）",
- "note": "1-1 の服（アウトドアのコンペ 案 A）。しくみは 1-1 の制服・ニット C と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはパーカー＋中のフリースの胴1つ（outer。inner なし。すそは外に出す）。立ち・上げる・むねの前のうで（肩からひじ。上げるは _fore も）は、胴に重なる所を消してある（むねのひも・ボタンは胴の部品が見せる）。バンザイは廃止なので作らない。作り方：research/style/roster/wear_mtparka_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "note": "1-1 の服（アウトドアのコンペ 案 A、見本 research/style/roster/wear_mtparka_line/design.png）。2026-12-09 に新しい素体（白Tの形）で作り直した。しくみは白いT と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはパーカー＋中のフリースの胴1つ（outer。すそは外に出す）。タイツとくつ下は1つの部品（legs）。作り方：design/nb3-layer/mparkaR/（スキル tabiquest-wear-1-1）",
  "parts": {
   "legs": {
    "file": "legs",
@@ -40,7 +40,7 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "そでの布とそで口のタブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+  "note": "長そでの布とそで口のタブだけ（肌も手もなし）。上げるは、そでぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の arm_front_<s>_fore（z16）は y304 から下"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
@@ -51,7 +51,7 @@
  },
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
-  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+  "note": "白いT と同じしくみ。角度は down・up・front・back。そでの布の下のうでを消す"
  },
  "hands": {
   "file": "sotai/hand_<角度>_<s>_<手>",
@@ -60,15 +60,50 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（宮崎の冬服 H と同じ）"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（パンツ・くつ・4つのポーズの胴の重なり）"
  },
  "sotai_cut_legs": {
   "file": "sotai_cut_legs",
-  "note": "タイツ（legs）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（宮崎の冬服 H と同じしくみ）"
+  "note": "タイツ（legs）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
  },
  "label": "赤いマウンテンパーカー",
  "genre": "sport",
  "seasons": [
   "冬"
- ]
+ ],
+ "fullPoses": [
+  {
+   "id": "2",
+   "name": "はね上げ",
+   "arms": [
+    "up",
+    "up"
+   ]
+  },
+  {
+   "id": "3",
+   "name": "足クロス",
+   "arms": [
+    "back",
+    "back"
+   ]
+  },
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "fullPoses_note": "全身ポーズ（白いT と同じしくみ）：服の絵 fp<n>（タイツ・くつ・パンツ・胴・そでを1まい）、素体は sotai/fp<n>、fp<n>_cut＝素体から消す所、fp<n>_front＝服より前に出す素体、fp2・fp4 の fp<n>_over＝そでだけ（髪と手より前）。作り方：design/nb3-layer/mparkaR/build_fp2.py"
 }
