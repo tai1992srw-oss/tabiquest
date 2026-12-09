@@ -1,7 +1,7 @@
 {
  "id": "knit_border_navy",
  "name": "ボーダーニットとワイドパンツ（ネイビーと白のボーダーのボートネックニット・ベージュのワイドパンツ・白いスニーカー）",
- "note": "1-1 の服（ニットのコンペ knit1 の F2）。しくみは 1-1 の制服・宮崎の冬服と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニットの胴1つ（outer。inner なし）。バンザイは廃止なので作らない。作り方：research/style/c1_1_wearKnitF2/（作業メモ.md）",
+ "note": "1-1 の服（ニットのコンペ knit1 の F2）。しくみは 1-1 の制服・宮崎の冬服と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニットの胴1つ（outer。inner なし）。バンザイは廃止なので作らない。作り方：research/style/c1_1_wearKnitF2/（作業メモ.md）。2026-12-09 に服ぜんぶ（胴・パンツ・くつ・そで）を Nano Banana 3（Gemini API）で作り直した物に入れかえ（作り方 design/nb3-layer/api1・api3、前の絵は research/style/c1_1_wearKnitF2/dot3_before_nb3/）",
  "parts": {
   "socks": {
    "file": "socks",
@@ -36,7 +36,8 @@
     "back": "torso_extra_back"
    },
    "extra_z": 9,
-   "label": "ネイビーのボーダーニット"
+   "label": "ネイビーのボーダーニット",
+   "note": "胴は肩まで描いてあるので、torso_extra_<角度> は空の絵（2026-12-09）"
   }
  },
  "arms": {
@@ -62,7 +63,7 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服（KnitF2）を着ているときは、どのポーズでも sotai/body から消す（くつ・くつ下・パンツの外に1〜2マス出る素体の足のふち・こしの横。H の宮崎の冬服と同じ）"
+  "note": "この服（KnitF2）を着ているときは、どのポーズでも sotai/body から消す（くつ・くつ下・パンツの外に1〜2マス出る素体の足のふち・こしの横。H の宮崎の冬服と同じ）。2026-12-09：NB3 の服で、わきと足もとに出る素体の点を足した"
  },
  "sotai_cut_pants": {
   "file": "sotai_cut_pants",
