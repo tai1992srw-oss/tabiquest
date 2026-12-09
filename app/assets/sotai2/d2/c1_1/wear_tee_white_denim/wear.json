@@ -70,5 +70,40 @@
  "genre": "tee",
  "seasons": [
   "夏"
- ]
+ ],
+ "fullPoses": [
+  {
+   "id": "2",
+   "name": "はね上げ",
+   "arms": [
+    "up",
+    "up"
+   ]
+  },
+  {
+   "id": "3",
+   "name": "足クロス",
+   "arms": [
+    "back",
+    "back"
+   ]
+  },
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "fullPoses_note": "全身ポーズ（2026-12-09）：うでと足がいっしょのポーズ。服の絵 fp<n>（くつ下・くつ・パンツ・胴・そでを1まい）、素体は sotai/fp<n>（頭なし）、fp<n>_cut＝素体から消す所、fp<n>_front＝服より前に出す素体。arms は髪（あごより下の前髪を体の後ろに）と手首の小物のあつかい。作り方：design/nb3-layer/teeW/（素体6ポーズ → 着せた絵 → ポーズごとに胴・そで・パンツ・くつ下・くつの層 → build_fp.py）"
 }
