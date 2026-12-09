@@ -2382,6 +2382,196 @@ const DOT = [
     item: { id: 'fukuoka-043-omiyage', name: '小倉駅のおみやげ（仮）' },
     alt: 'モノレールが駅ビルへ入っていく小倉駅のデッキに分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。伊勢山皇大神宮の大きな白木の鳥居と石段、神明造りの社殿
+    id: 'iseyama', kind: 'dot', no: '014-12', name: '伊勢山皇大神宮', pref: '神奈川県', city: '横浜市西区',
+    lat: 35.450278, lng: 139.626111, radius: 150, categories: ['神社・寺'],
+    scene: 'iseyama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「関東のお伊勢さま」。桜木町駅から坂を上ってすぐ',
+    welcome: 'ようこそ、伊勢山皇大神宮へ！',
+    item: { id: 'iseyama-omiyage', name: '千木と鰹木の髪かざり' },
+    alt: '大鳥居の前の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。野毛山動物園の、フラミンゴの池とキリン
+    id: 'nogeyama-zoo', kind: 'dot', no: '014-13', name: '野毛山動物園', pref: '神奈川県', city: '横浜市西区',
+    lat: 35.446556, lng: 139.622873, radius: 200, categories: ['テーマパーク・施設', '自然・絶景'],
+    scene: 'nogeyama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '入園無料の動物園。レッサーパンダ。月曜休園',
+    welcome: 'ようこそ、野毛山動物園へ！',
+    item: { id: 'nogeyama-zoo-omiyage', name: 'レッサーパンダのしっぽ' },
+    alt: '園内の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。箱根湯本の早川と石の橋、川ぞいの温泉宿
+    id: 'kanagawa-039', kind: 'dot', no: '014-18', name: '箱根湯本温泉', pref: '神奈川県', city: '箱根町',
+    lat: 35.233371, lng: 139.103664, radius: 600, categories: ['温泉', '街並み・港'],
+    scene: 'yumoto', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '箱根の玄関口の温泉街。日帰り温泉と商店街',
+    welcome: 'ようこそ、箱根湯本温泉へ！',
+    item: { id: 'kanagawa-039-omiyage', name: '寄木細工のポシェット' },
+    alt: '早川ぞいの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。八景島の、ガラスのピラミッドの水族館とジェットコースター、海
+    id: 'kanagawa-047', kind: 'dot', no: '014-19', name: '八景島の海の遊園地', pref: '神奈川県', city: '横浜市金沢区',
+    lat: 35.337442, lng: 139.647333, radius: 500, categories: ['テーマパーク・施設'],
+    scene: 'hakkeijima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '島まるごとの水族館と遊園地',
+    welcome: 'ようこそ、八景島の海の遊園地へ！',
+    item: { id: 'kanagawa-047-omiyage', name: 'シロイルカの浮き輪' },
+    alt: '島の海ぞいの遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。宮ヶ瀬ダムの大きなコンクリートの壁と、観光放流
+    id: 'kanagawa-053', kind: 'dot', no: '014-25', name: '宮ヶ瀬湖（宮ヶ瀬ダム）', pref: '神奈川県', city: '愛川町',
+    lat: 35.540472, lng: 139.252611, radius: 500, categories: ['自然・絶景'],
+    scene: 'miyagase', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '神奈川の水がめのダム湖。ダムの放流見学と、冬のイルミネーション',
+    welcome: 'ようこそ、宮ヶ瀬湖（宮ヶ瀬ダム）へ！',
+    item: { id: 'kanagawa-053-omiyage', name: 'ツリーの光の首かざり' },
+    alt: 'ダムの下の公園に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。寒川神社の大きな神門と、門のむこうの御社殿
+    id: 'kanagawa-056', kind: 'dot', no: '014-28', name: '寒川神社', pref: '神奈川県', city: '寒川町',
+    lat: 35.37979, lng: 139.383612, radius: 300, categories: ['神社・寺'],
+    scene: 'samukawa', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '相模国一之宮。八方除けの神社',
+    welcome: 'ようこそ、寒川神社へ！',
+    item: { id: 'kanagawa-056-omiyage', name: '八方位のペンダント' },
+    alt: '神門の前の参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。湯河原の千歳川と木の橋、川ぞいの古い温泉宿
+    id: 'kanagawa-057', kind: 'dot', no: '014-29', name: '湯河原温泉', pref: '神奈川県', city: '湯河原町',
+    lat: 35.145278, lng: 139.074444, radius: 600, categories: ['温泉'],
+    scene: 'yugawara', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '万葉集にも詠まれた温泉。「独歩の湯」など',
+    welcome: 'ようこそ、湯河原温泉へ！',
+    item: { id: 'kanagawa-057-omiyage', name: 'たぬきの湯おけ帽' },
+    alt: '千歳川ぞいの石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。新横浜のラーメンの博物館の中の、昭和の夕暮れの町なみ
+    id: 'kanagawa-058', kind: 'dot', no: '014-30', name: '新横浜のラーメンの博物館', pref: '神奈川県', city: '横浜市港北区',
+    lat: 35.509874, lng: 139.614537, radius: 150, categories: ['食・市場', 'テーマパーク・施設'],
+    scene: 'ramen', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '昭和33年の街並みを再現した館内でご当地ラーメン',
+    welcome: 'ようこそ、新横浜のラーメンの博物館へ！',
+    item: { id: 'kanagawa-058-omiyage', name: 'ミニラーメンのどんぶり' },
+    alt: '昭和の町なみの路地に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。みなとみらいの、赤茶色の四角いカップめんの博物館と、うしろの観覧車
+    id: 'kanagawa-059', kind: 'dot', no: '014-31', name: 'みなとみらいのカップめんの博物館', pref: '神奈川県', city: '横浜市中区',
+    lat: 35.455475, lng: 139.638867, radius: 150, categories: ['テーマパーク・施設'],
+    scene: 'cupnoodle', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'オリジナルのカップめんが作れる博物館',
+    welcome: 'ようこそ、みなとみらいのカップめんの博物館へ！',
+    item: { id: 'kanagawa-059-omiyage', name: '空気ぶくろのカップ麺' },
+    alt: '博物館の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。港の見える丘公園から見る、横浜の港とベイブリッジ
+    id: 'kanagawa-060', kind: 'dot', no: '014-32', name: '港の見える丘公園', pref: '神奈川県', city: '横浜市中区',
+    lat: 35.439889, lng: 139.655, radius: 250, categories: ['夜景', '自然・絶景'],
+    scene: 'minatonomieru', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山手の丘の上の公園。ベイブリッジの眺め。バラ園',
+    welcome: 'ようこそ、港の見える丘公園へ！',
+    item: { id: 'kanagawa-060-omiyage', name: 'バラのかご' },
+    alt: '展望台の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。掃部山公園の井伊直弼の銅像と、うしろのランドマークタワー
+    id: 'kanagawa-062', kind: 'dot', no: '014-33', name: '掃部山公園', pref: '神奈川県', city: '横浜市西区',
+    lat: 35.453056, lng: 139.625556, radius: 150, categories: ['自然・絶景', '城・史跡'],
+    scene: 'kamonyama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '井伊直弼の銅像がある小さな公園。桜',
+    welcome: 'ようこそ、掃部山公園へ！',
+    item: { id: 'kanagawa-062-omiyage', name: '赤い軍配' },
+    alt: '銅像の前の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。横浜橋通商店街のアーケードと、ならぶ八百屋・魚屋
+    id: 'kanagawa-064', kind: 'dot', no: '014-34', name: '横浜橋通商店街', pref: '神奈川県', city: '横浜市南区',
+    lat: 35.436861, lng: 139.628306, radius: 200, categories: ['食・市場', '街並み・港'],
+    scene: 'yokohamabashi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'アーケードの下町商店街。総菜と食材の店',
+    welcome: 'ようこそ、横浜橋通商店街へ！',
+    item: { id: 'kanagawa-064-omiyage', name: '揚げたての紙袋' },
+    alt: 'アーケードの入口に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。六角橋商店街の、古い店がならぶせまいアーケード
+    id: 'kanagawa-065', kind: 'dot', no: '014-35', name: '六角橋商店街', pref: '神奈川県', city: '横浜市神奈川区',
+    lat: 35.487788, lng: 139.626222, radius: 200, categories: ['食・市場', '街並み・港'],
+    scene: 'rokkakubashi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '昭和の雰囲気の細い路地「ふれあい通り」。夏の夜は「ドッキリヤミ市場」',
+    welcome: 'ようこそ、六角橋商店街へ！',
+    item: { id: 'kanagawa-065-omiyage', name: '裸電球のランプ' },
+    alt: 'アーケードの中のれんがの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。弘明寺の、緑の銅板の屋根の本堂と山門、石段
+    id: 'kanagawa-066', kind: 'dot', no: '014-36', name: '弘明寺', pref: '神奈川県', city: '横浜市南区',
+    lat: 35.424167, lng: 139.597417, radius: 200, categories: ['神社・寺', '街並み・港'],
+    scene: 'gumyoji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '横浜でいちばん古い寺と言われる。門前に弘明寺商店街',
+    welcome: 'ようこそ、弘明寺へ！',
+    item: { id: 'kanagawa-066-omiyage', name: 'なた彫りの首かざり' },
+    alt: '石段の下に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。師岡熊野神社の石の鳥居と社殿
+    id: 'kanagawa-067', kind: 'dot', no: '014-37', name: '師岡熊野神社', pref: '神奈川県', city: '横浜市港北区',
+    lat: 35.524167, lng: 139.635556, radius: 150, categories: ['神社・寺'],
+    scene: 'morooka', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '熊野三山の流れをくむ古い神社。サッカーの神様（八咫烏）',
+    welcome: 'ようこそ、師岡熊野神社へ！',
+    item: { id: 'kanagawa-067-omiyage', name: '八咫烏のボール' },
+    alt: '鳥居の前の参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。本牧山頂公園の丘から見る、横浜の港とベイブリッジ
+    id: 'kanagawa-068', kind: 'dot', no: '014-38', name: '本牧山頂公園', pref: '神奈川県', city: '横浜市中区',
+    lat: 35.425472, lng: 139.660639, radius: 400, categories: ['自然・絶景'],
+    scene: 'honmoku', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '丘の上の広い公園。春は横浜緋桜',
+    welcome: 'ようこそ、本牧山頂公園へ！',
+    item: { id: 'kanagawa-068-omiyage', name: '横浜緋桜の髪どめ' },
+    alt: '丘の上の芝生に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。洪福寺松原商店街の、三角の旗がつらなる道と、ならぶ店
+    id: 'kanagawa-069', kind: 'dot', no: '014-39', name: '洪福寺松原商店街', pref: '神奈川県', city: '横浜市保土ケ谷区',
+    lat: 35.457528, lng: 139.605333, radius: 250, categories: ['食・市場', '街並み・港'],
+    scene: 'kofukuji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「ハマのアメ横」と呼ばれる安さの商店街',
+    welcome: 'ようこそ、洪福寺松原商店街へ！',
+    item: { id: 'kanagawa-069-omiyage', name: '呼びこみのメガホン' },
+    alt: '商店街の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。岡村天満宮の朱ぬりの社殿と朱の灯籠、牛の像
+    id: 'kanagawa-071', kind: 'dot', no: '014-41', name: '岡村天満宮', pref: '神奈川県', city: '横浜市磯子区',
+    lat: 35.415972, lng: 139.613139, radius: 150, categories: ['神社・寺'],
+    scene: 'okamura', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '磯子の丘の天満宮。梅と学業成就',
+    welcome: 'ようこそ、岡村天満宮へ！',
+    item: { id: 'kanagawa-071-omiyage', name: 'なで牛の角カチューシャ' },
+    alt: '参道の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。三ツ池公園の池と、まわりの桜の木
+    id: 'kanagawa-072', kind: 'dot', no: '014-42', name: '県立三ツ池公園', pref: '神奈川県', city: '横浜市鶴見区',
+    lat: 35.522889, lng: 139.660306, radius: 500, categories: ['自然・絶景'],
+    scene: 'mitsuike', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '3つの池のある県立公園。「日本さくら名所100選」',
+    welcome: 'ようこそ、県立三ツ池公園へ！',
+    item: { id: 'kanagawa-072-omiyage', name: '三つ池のポシェット' },
+    alt: '池のほとりの道に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ
