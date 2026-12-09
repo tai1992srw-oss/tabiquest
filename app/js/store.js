@@ -86,12 +86,13 @@ export function setPhoto(cardId, photo, look, m = mode()) {
 // ---- お店の記録（2026-12-07。居酒屋などの、名所ではないお店。まずはかんたんな形：名前・種類・メモ・日時・位置・空） ----
 //   book.shops：[{ id, at, name, kind, memo, lat, lng, acc, timeReal, weather, weatherSrc, addr, url }]。ポイントや持ち物は、まだ出さない
 //   addr・url（2026-12-10、K-33）：Google マップの「共有」で貼った文から読んだ住所と、店のリンク（なければ ''）
+//   photos（2026-12-10、K-33）：写真の id の並び（4まいまで。絵そのものは js/shopphotos.js の IndexedDB。1まい目が旅の記録の札の表紙）
 export const SHOP_KINDS = [['izakaya', '居酒屋'], ['bar', 'バー'], ['food', 'ごはん'], ['cafe', 'カフェ'], ['other', 'そのほか']];
 export const shopsOf = (m = mode()) => (books[m].shops ||= []);
 export function addShop(v, m = mode()) {
   const s = { id: `shop-${Date.now().toString(36)}`, at: v.at || new Date().toISOString(), name: v.name, kind: v.kind || 'izakaya', memo: v.memo || '',
     lat: v.lat ?? null, lng: v.lng ?? null, acc: v.acc ?? null, timeReal: v.timeReal || null, weather: v.weather || 'unknown', weatherSrc: v.weatherSrc || 'none',
-    addr: v.addr || '', url: v.url || '' };
+    addr: v.addr || '', url: v.url || '', photos: v.photos || [] };
   shopsOf(m).push(s); save(m); return s;
 }
 export function updateShop(id, patch, m = mode()) { const s = shopsOf(m).find(x => x.id === id); if (!s) return null; Object.assign(s, patch); save(m); return s; }

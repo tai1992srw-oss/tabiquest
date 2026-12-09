@@ -31,17 +31,30 @@ const isNoise = s => /[★☆]/.test(s) || /^[\d.,]+\s*([(（·]|$)/.test(s) || 
 const cleanAddr = s => s.replace(/^日本[、,]\s*/, '').trim();
 const COORD = /^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/;
 
-// 長いリンクの中にある店の名前（/maps/place/<名前>/… や ?q=<名前>）。なければ ''
-function nameInUrl(u) {
+// 「〒882-0815 宮崎県延岡市柳沢町１丁目４−１ 地鶏ももやき専門（炭火焼） 鳥の屋」のように、住所と名前がつながった文を分ける
+//   （2026-12-10、くりたのスマホの Google マップの「コピー」は短いリンクだけで、そのリンクの行き先がこの形だった）。
+//   はじめの「〒」と、住所らしいかたまり（都道府県ではじまる・番地の数字や丁目・〇F）を住所に、のこりを名前にする
+const ADDR_TAIL = /^([0-9０-９]+[-−‐－ー]?)+([0-9０-９]+)?$|^[0-9０-９]+[FＦ階]$|丁目|番地/;
+export function splitPlace(text) {
+  const t = String(text || '').trim().split(/\s+/).filter(Boolean); let i = 0;
+  if (/^〒?\s*\d{3}-?\d{4}$/.test(t[0] || '') || /^〒$/.test(t[0] || '')) i++;
+  if (i < t.length && RE_ADDR.test(t[i])) { i++; while (i < t.length - 1 && ADDR_TAIL.test(t[i])) i++; }
+  else if (i === 0) return { name: t.join(' '), addr: '' };
+  return { name: t.slice(i).join(' '), addr: cleanAddr(t.slice(0, i).join(' ')) };
+}
+// 長いリンクの中にある店の名前と住所（/maps/place/<名前>/… や ?q=<名前>）。なければ ''
+function placeInUrl(u) {
   try {
     const x = new URL(u);
     const m = x.pathname.match(/\/maps\/place\/([^/]+)/);
-    if (m) { const n = decodeURIComponent(m[1].replace(/\+/g, ' ')).trim(); if (n && !COORD.test(n) && !n.startsWith('@')) return n; }
+    if (m) { const n = decodeURIComponent(m[1].replace(/\+/g, ' ')).trim(); if (n && !COORD.test(n) && !n.startsWith('@')) return splitPlace(n); }
     const q = (x.searchParams.get('query') || x.searchParams.get('q') || '').trim();
-    if (q && !COORD.test(q) && !/^place_id:/.test(q)) return q;
+    if (q && !COORD.test(q) && !/^place_id:/.test(q)) return splitPlace(q);
   } catch { /* 読めないリンク */ }
-  return '';
+  return { name: '', addr: '' };
 }
+// 短いリンク（maps.app.goo.gl・goo.gl/maps）か。短いリンクだけでは、店の名前はわからない
+export const isShortMaps = u => { try { const h = new URL(u).hostname; return h === 'maps.app.goo.gl' || h === 'goo.gl'; } catch { return false; } };
 
 // 貼った文を読む。戻り値：{ name, addr, url, maps（Google マップのリンクか） }。読めた物がなければ、それぞれ ''
 export function parseShare(text) {
@@ -58,6 +71,6 @@ export function parseShare(text) {
     if (isNoise(s) || isAddr(s)) continue;
     if (!name) name = s;
   }
-  if (!name && url) name = nameInUrl(url);
+  if (url && (!name || !addr)) { const p = placeInUrl(url); name ||= p.name; addr ||= p.addr; }
   return { name: name.slice(0, 60), addr: addr.slice(0, 120), url, maps: !!url && isMapsUrl(url) };
 }
