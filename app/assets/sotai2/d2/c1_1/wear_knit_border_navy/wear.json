@@ -42,7 +42,7 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "そでの布とそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+  "note": "そでの布とそで口のリブだけ（肌も手もなし）。2026-12-09 に Nano Banana 3（Gemini API）で作り直したそでに入れかえ（素体4ポーズの台紙を1回でわたしてそでだけ描かせた。作り方 design/nb3-layer/api3/）。前のそでは research/style/c1_1_wearKnitF2/dot3_before_nb3/。up・front は arm_<角度>_<s>_fore（z 16。up は y337 より上・front は y304 から下）"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
