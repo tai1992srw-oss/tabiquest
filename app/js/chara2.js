@@ -187,7 +187,7 @@ export function fixLook(P, L) {
 }
 // ふだんの見た目（ホームのお着替え）と、そのカードの見た目（カードに残してあればそれ）
 export const homeLook = P => fixLook(P, settings.chara2);
-export const lookOf = (P, st) => { const L = st?.look?.rin || st?.look?.big ? fixLook(P, st.look) : homeLook(P), o = {}; for (const k of ['tilt', 'lean', 'wind']) if (+st?.photo?.[k]) o[k] = +st.photo[k]; if (st?.photo?.face && isFace(st.photo.face)) o.face = st.photo.face; if (L.big && typeof st?.photo?.pose15 === 'string' && st.photo.pose15) o.pose15 = st.photo.pose15; return Object.keys(o).length ? { ...L, ...o } : L; };   // 首のかしげ・腰・風は、撮影の設定（photo）から
+export const lookOf = (P, st) => { const L = st?.look?.rin || st?.look?.big ? fixLook(P, st.look) : homeLook(P), o = {}; for (const k of ['tilt', 'lean', 'wind']) if (+st?.photo?.[k]) o[k] = +st.photo[k]; if (st?.photo?.face && isFace(st.photo.face)) o.face = st.photo.face; if (L.big && typeof st?.photo?.pose15 === 'string' && st.photo.pose15) o.pose15 = st.photo.pose15; if (Array.isArray(st?.photo?.look) && (+st.photo.look[0] || +st.photo.look[1])) o.look = [+st.photo.look[0] || 0, +st.photo.look[1] || 0]; return Object.keys(o).length ? { ...L, ...o } : L; };   // 首のかしげ・腰・風・頭の向き（photo.look＝[横, 上下]。2026-12-10 くりた「撮影にもこの機能」）は、撮影の設定（photo）から
 export const has = (P, k, c) => k !== 'cheek' || !!P.J.chars[c].pieces.cheekL;
 export const itemName = (P, k, c) => (c === '' ? NONE[k] : k === 'wear' ? P.J.chars[c].wear : k === 'rin' ? `${P.J.chars[c].name}（${P.J.chars[c].rin}）` : P.J.chars[c].name);
 
@@ -476,14 +476,23 @@ function indexed(P, L, frames) {
   const n = new Map(); for (let q = 0; q < d.length; q += 4) if (d[q + 3] >= 128) { const k = (d[q] << 16) | (d[q + 1] << 8) | d[q + 2]; n.set(k, (n.get(k) || 0) + 1); }
   //   256色をこえるとき（デバッグ2版の32番は500色くらい）は、多い順だけでなく、表の色とはっきりちがう色を先に入れる（黒目のピンクなど、ドットは少ないが目立つ色が消えないように。2026-11-29 くりた「撮影のところ変わってなくない？」）
   const dist = (a, b) => 2 * ((a >> 16) - (b >> 16)) ** 2 + 4 * (((a >> 8) & 255) - ((b >> 8) & 255)) ** 2 + 3 * ((a & 255) - (b & 255)) ** 2;
+  //   頭の向き（L.look）だけちがう絵は、色がほぼ同じ（ちがうのは数色）なので、向きのない絵の色の表を使い回す（256色をえらぶのが1秒ちかくかかり、撮影の「向き」をなぞると重かった。2026-12-10）
+  const pk = JSON.stringify({ ...L, look: undefined }) + '|' + frames, PC = P.palc || (P.palc = new Map()), hit = L.look && PC.get(pk);
+  if (hit) return texOf(P, key, d, fw, fh, frames, half, srcs.length, hit.pal, hit.ids, n);
   const keys0 = [...n.keys()].sort((a, b) => n.get(b) - n.get(a)); let keys = keys0;
   if (keys0.length > 256) { const pick = [], used = new Set();
     for (let T = 2400; pick.length < 256 && T >= 1; T >>= 1) for (const k of keys0) { if (pick.length >= 256) break; if (used.has(k)) continue; if (pick.every(p => dist(p, k) >= T)) { pick.push(k); used.add(k); } }
     keys = [...pick, ...keys0.filter(k => !used.has(k))]; }
   const pal = keys.slice(0, 256).map(k => [k >> 16, (k >> 8) & 255, k & 255]), ids = new Map(keys.slice(0, 256).map((k, i) => [k, i]));
-  for (const k of keys.slice(256)) { const r = k >> 16, g = (k >> 8) & 255, b = k & 255; let best = 0, bd = 1e9; pal.forEach((c, j) => { const e = 2 * (c[0] - r) ** 2 + 4 * (c[1] - g) ** 2 + 3 * (c[2] - b) ** 2; if (e < bd) { bd = e; best = j; } }); ids.set(k, best); }
+  for (const k of keys.slice(256)) ids.set(k, nearPal(pal, k));
+  if (PC.size > 8) PC.delete(PC.keys().next().value); PC.set(pk, { pal, ids });
+  return texOf(P, key, d, fw, fh, frames, half, srcs.length, pal, ids, n);
+}
+const nearPal = (pal, k) => { const r = k >> 16, g = (k >> 8) & 255, b = k & 255; let best = 0, bd = 1e9; pal.forEach((c, j) => { const e = 2 * (c[0] - r) ** 2 + 4 * (c[1] - g) ** 2 + 3 * (c[2] - b) ** 2; if (e < bd) { bd = e; best = j; } }); return best; };
+function texOf(P, key, d, fw, fh, frames, half, ns, pal, ids, n) {
+  for (const k of n.keys()) if (!ids.has(k)) ids.set(k, nearPal(pal, k));   // 使い回した表にない色は、いちばん近い色に
   const out = new ImageData(fw * frames, fh), o = out.data, N = fw * fh * 4;
-  for (let f = 0; f < frames; f++) { const off = (srcs.length > 1 && f >= half ? 1 : 0) * N;
+  for (let f = 0; f < frames; f++) { const off = (ns > 1 && f >= half ? 1 : 0) * N;
     for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) {
       const q = off + (y * fw + x) * 4; if (d[q + 3] < 128) continue; const t = (y * fw * frames + f * fw + x) * 4;
       o[t] = ids.get((d[q] << 16) | (d[q + 1] << 8) | d[q + 2]); o[t + 3] = 255;

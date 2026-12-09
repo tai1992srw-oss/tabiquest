@@ -874,6 +874,10 @@ body.du-open{overflow:hidden}
 .viewer .cam .orb.turn::before,.viewer .cam .orb.turn::after{content:"";position:absolute;top:12px;width:3px;height:4px;border-radius:2px;background:#2B2A4C;left:calc(50% - 6px + var(--t,0px))}
 .viewer .cam .orb.turn::after{left:calc(50% + 3px + var(--t,0px))}
 .viewer .cam .orb.u-2{--t:-5px} .viewer .cam .orb.u-1{--t:-2px} .viewer .cam .orb.u1{--t:2px} .viewer .cam .orb.u2{--t:5px}
+/* 撮影の「向き」の四角（2026-12-10）：中をタップ・なぞった方へ頭を向ける。点がいまの向き */
+.viewer .cam .lpad{flex:none;position:relative;width:104px;height:62px;border-radius:14px;background:rgba(20,19,41,.45);box-shadow:0 0 0 1px rgba(255,253,248,.35);touch-action:none;cursor:pointer}
+.viewer .cam .lpad s{position:absolute;left:50%;top:8px;bottom:8px;border-left:1px dashed rgba(255,253,248,.3)}.viewer .cam .lpad::before{content:"";position:absolute;top:50%;left:8px;right:8px;border-top:1px dashed rgba(255,253,248,.3)}
+.viewer .cam .lpad b{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#FFD66B;box-shadow:0 0 0 2px rgba(20,19,41,.5);pointer-events:none}
 .du-chips{display:flex;flex-shrink:0;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .du-chips button{flex:none;min-height:34px;padding:3px 14px;border-radius:999px;font-size:12.5px;background:var(--paper2);color:var(--ink)}
 .du-chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}

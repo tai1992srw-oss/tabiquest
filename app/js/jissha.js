@@ -42,7 +42,8 @@ import { FILMS, ADJ, ADJ0, isPlain, toneOf, gradedCopy, filmThumb, svgFilter, se
 const WORK = 1920;      // 写真の長い辺（K-13 の「小さく」の目安と同じ）
 const SOFT = 0.01;      // 手前の物のふちのやわらかさ
 // 「色」の調整は、バーをたてにぜんぶならべる（2026-12-02 夜 くりたがボードでえらんだ：案B。名前をえらんでバーを1本だけ出す案A は、えらばれなかった）
-const MODES = [['fit', '合わせ方'], ['depth', '奥行き'], ['color', '色'], ['pose', 'ポーズ'], ['face', '表情'], ['tilt', 'かしげ']];
+const LOOK_MAX = .5;   // 向きのいちばん大きい所（ホームの「タップした方を見る」と同じ）
+const MODES = [['fit', '合わせ方'], ['depth', '奥行き'], ['color', '色'], ['pose', 'ポーズ'], ['face', '表情'], ['look', '向き'], ['tilt', 'かしげ']];   // 向き：頭をその方へ向ける（st.look＝[横, 上下]。四角の中をタップ・なぞる。2026-12-10 くりた「撮影にもこの機能」。1-1 だけ）
 // 奥のぼかしのバーは、「奥行き」の中の2本め（2026-12-02 夜 くりたがボードでえらんだ：案A。列に「ぼかし」を足す案B は、えらばれなかった）
 const BLUR_ROW = '<label class="jz-blur"><span>奥のぼかし</span><input type="range" data-blur min="0" max="100" step="1" aria-label="奥のぼかし（右ほど強い）"></label>';
 const line = (d, s = 30, w = 1.9) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -192,7 +193,7 @@ export function openJissha({ onClose } = {}) {
   findWhere();
 
   // いまの見た目（ホームの服のまま。「着替え」で、この1枚だけ変えられる）
-  const look = () => ({ ...fixLook(P, cur && Object.keys(cur).length ? cur : settings.chara2), pose15: st.pose15 || undefined, face: st.face || undefined, tilt: st.tilt || undefined });
+  const look = () => ({ ...fixLook(P, cur && Object.keys(cur).length ? cur : settings.chara2), pose15: st.pose15 || undefined, face: st.face || undefined, tilt: st.tilt || undefined, look: st.look || undefined });
   // 絵の中で、キャラのいる所（0〜1）。小さくして、すけていない所をさがす
   const boxes = new WeakMap();
   function boxOf(im) {
@@ -463,7 +464,8 @@ export function openJissha({ onClose } = {}) {
     } else if (mode === 'face') {
       strip.innerHTML = facesOf(P, base).map(([id, n]) => opt('face', id, n, '<canvas></canvas>', 'face')).join('');
       strip.querySelectorAll('.opt.face').forEach(b => { try { drawLook(b.querySelector('canvas'), P, { ...base, face: b.dataset.face || undefined }, 'face'); } catch (e) {} });
-    } else strip.innerHTML = `<span class="gl">首</span>${TILTS.map(([v, n, c]) => opt('tilt', v, n, `<b class="orb tilt ${c}"></b>`)).join('')}`;
+    } else if (mode === 'look') strip.innerHTML = `<span class="gl">向き</span><div class="lpad" role="slider" aria-label="頭の向き（四角の中をタップ・なぞる）" aria-valuetext="正面"><s></s><b></b></div>${opt('lk', '0', '正面', '<b class="orb turn"></b>')}`;
+    else strip.innerHTML = `<span class="gl">首</span>${TILTS.map(([v, n, c]) => opt('tilt', v, n, `<b class="orb tilt ${c}"></b>`)).join('')}`;
     strip.scrollLeft = 0; marks(); syncDepth();
   }
   function syncColor() {   // 色のバーと名前を、いまの数字に合わせる
@@ -473,7 +475,18 @@ export function openJissha({ onClose } = {}) {
   function marks() {   // えらんでいるものに印
     const on = (sel, f) => strip.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(f(b.dataset))));
     on('[data-fit]', q => q.fit === (phase === 'live' ? pre : st.fit)); on('[data-pose15]', q => q.pose15 === (st.pose15 || '')); on('[data-face]', q => q.face === (st.face || '')); on('[data-tilt]', q => +q.tilt === (+st.tilt || 0)); on('[data-film]', q => q.film === (st.film || ''));
+    const [lx, ly] = st.look || [0, 0], pad = strip.querySelector('.lpad'); on('[data-lk]', () => !lx && !ly);
+    if (pad) { const dot = pad.querySelector('b'); dot.style.left = `calc(9px + ${(lx / LOOK_MAX + 1) / 2} * (100% - 18px))`; dot.style.top = `calc(9px + ${(ly / LOOK_MAX + 1) / 2} * (100% - 18px))`;   // 点は四角の中におさめる
+      pad.setAttribute('aria-valuetext', !lx && !ly ? '正面' : `${lx < 0 ? '左' : lx > 0 ? '右' : ''}${ly < 0 ? '上' : ly > 0 ? '下' : ''}`); }
   }
+  // 向きの四角：指の所へ頭を向ける。1/8 きざみで、変わったときだけ描き直す（zukan.js の撮影と同じ）
+  const setLookAt = (pad, e) => { const r = pad.getBoundingClientRect(), q = v => Math.round(Math.max(-1, Math.min(1, v)) * LOOK_MAX * 8) / 8;
+    const v = [q(((e.clientX - r.left) / r.width) * 2 - 1), q(((e.clientY - r.top) / r.height) * 2 - 1)], o = st.look || [0, 0];
+    if (v[0] === o[0] && v[1] === o[1]) return; if (v[0] || v[1]) st.look = v; else delete st.look; marks(); redraw(); };
+  strip.addEventListener('pointerdown', e => { const pad = e.target.closest('.lpad'); if (!pad) return; e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch (err) {} pad.dataset.on = '1'; setLookAt(pad, e); });
+  strip.addEventListener('pointermove', e => { const pad = e.target.closest('.lpad'); if (pad?.dataset.on) setLookAt(pad, e); });
+  const padUp = e => { const pad = e.target.closest?.('.lpad'); if (pad) delete pad.dataset.on; };
+  strip.addEventListener('pointerup', padUp); strip.addEventListener('pointercancel', padUp);
   function syncDepth() {   // 奥行きのスライダーを、いまの数字に合わせる（左＝手前、右＝奥）
     const r = strip.querySelector('.jz-depth input[data-c]'), b = strip.querySelector('.jz-depth input[data-blur]');
     if (r) { r.value = Math.round((1 - st.c) * 1000); strip.querySelector('[data-a="auto"]').disabled = st.auto; }
@@ -580,6 +593,7 @@ export function openJissha({ onClose } = {}) {
     else if (q.pose15 !== undefined) { st.pose15 = q.pose15; marks(); applyFit(); redraw(); }
     else if (q.face !== undefined) { st.face = q.face; marks(); redraw(); }
     else if (q.tilt !== undefined) { st.tilt = +q.tilt; marks(); redraw(); }
+    else if (q.lk !== undefined) { delete st.look; marks(); redraw(); }   // 向き：正面にもどす
     else if (q.film !== undefined) { st.film = q.film; marks(); applyTone(); }
     else if (q.a === 'adj0all') { st.adj = ADJ0(); syncColor(); applyTone(); }
   });

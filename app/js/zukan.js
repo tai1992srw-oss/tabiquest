@@ -8,7 +8,8 @@ import { book, cardsOf, cardById, setPhoto, defaultLook, shown, setFav, settings
 import { openDress } from './dress.js';
 import { engine, snapshot, clearSnaps, RS, reduceMotion } from './card.js';
 // 撮影でえらぶもの（下の列に出す。着替えは、お着替えの画面をひらく）。顔の向き（photo.turn）は、2026-11-27 くりた「うまくいってないのでナシに」でえらべなくした（前のカードも正面で出る）
-const MODES = [['pose', 'ポーズ'], ['face', '表情'], ['tilt', 'かしげ'], ['wind', '風'], ['light', '光']];   // 腰（photo.lean）は、えらべなくした（前に残したカードは、そのまま出る）   // かしげ：首をかしげる（photo.tilt）。ポーズと表情は、新しいキャラではまだない
+const MODES = [['pose', 'ポーズ'], ['face', '表情'], ['look', '向き'], ['tilt', 'かしげ'], ['wind', '風'], ['light', '光']];   // 向き：頭をその方へ向ける（photo.look＝[横, 上下]。四角の中をタップ・なぞる。2026-12-10 くりた「撮影にもこの機能入れたいね」。1-1 だけ）   // 腰（photo.lean）は、えらべなくした（前に残したカードは、そのまま出る）   // かしげ：首をかしげる（photo.tilt）。ポーズと表情は、新しいキャラではまだない
+const LOOK_MAX = .5;   // 向きのいちばん大きい所（ホームの「タップした方を見る」と同じ）
 const TURNS = [[-1, '左を向く', 'u-2'], [0, '正面', 'u0'], [1, '右を向く', 'u2']];   // 1段だけ
 const LEANS = [[-8, '左に大きく', 't-2'], [-4, '左に', 't-1'], [0, 'まっすぐ', 't0'], [4, '右に', 't1'], [8, '右に大きく', 't2']];
 const WINDS = [[-2, '←強い', 'w-2'], [-1, '←弱い', 'w-1'], [0, 'なし', 'w0'], [1, '弱い→', 'w1'], [2, '強い→', 'w2']];
@@ -180,7 +181,7 @@ export function openViewer({ cardId, preview, onClose, posing = false }) {
     strip.setAttribute('aria-label', MODES.find(m => m[0] === mode)[1]);
     cam.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
     const row = (k, gl, list, cls) => `<span class="gl">${gl}</span>${list.map(([v, n, c]) => opt(k, v, n, `<b class="orb ${cls} ${c}"></b>`)).join('')}`;
-    strip.innerHTML = mode === 'pose' ? '<span class="gl">読みこみ中</span>' : mode === 'face' ? FACES.map(([id, n]) => opt('face', id, n, '<canvas></canvas>', 'face')).join('') : mode === 'turn' ? row('turn', '顔', TURNS, 'turn') : mode === 'lean' ? row('lean', '腰', LEANS, 'lean') : mode === 'wind' ? row('wind', '風', WINDS, 'wind') : mode === 'tilt' ? `<span class="gl">首</span>${TILTS.map(([v, n, c]) => opt('tilt', v, n, `<b class="orb tilt ${c}"></b>`)).join('')}` : `<span class="gl">光</span>${orbs('rim', [[0, '無光', 'r0'], [3, '順光', 'r3'], [4, '半順光', 'r4'], [1, '半逆光', 'r1'], [2, '逆光', 'r2']])}<span class="gl">グロー</span>${orbs('glow', [[0, 'なし', 'g0'], [1, '弱い', 'g1'], [2, '強い', 'g2']])}<span class="gl">明るさ</span>${orbs('light', [['bright', '明るいまま', 'lb'], ['blend', 'なじませる', 'ln']])}`;
+    strip.innerHTML = mode === 'pose' ? '<span class="gl">読みこみ中</span>' : mode === 'face' ? FACES.map(([id, n]) => opt('face', id, n, '<canvas></canvas>', 'face')).join('') : mode === 'turn' ? row('turn', '顔', TURNS, 'turn') : mode === 'lean' ? row('lean', '腰', LEANS, 'lean') : mode === 'wind' ? row('wind', '風', WINDS, 'wind') : mode === 'look' ? `<span class="gl">向き</span><div class="lpad" role="slider" aria-label="頭の向き（四角の中をタップ・なぞる）" aria-valuetext="正面"><s></s><b></b></div>${opt('lk', '0', '正面', '<b class="orb turn"></b>')}` : mode === 'tilt' ? `<span class="gl">首</span>${TILTS.map(([v, n, c]) => opt('tilt', v, n, `<b class="orb tilt ${c}"></b>`)).join('')}` : `<span class="gl">光</span>${orbs('rim', [[0, '無光', 'r0'], [3, '順光', 'r3'], [4, '半順光', 'r4'], [1, '半逆光', 'r1'], [2, '逆光', 'r2']])}<span class="gl">グロー</span>${orbs('glow', [[0, 'なし', 'g0'], [1, '弱い', 'g1'], [2, '強い', 'g2']])}<span class="gl">明るさ</span>${orbs('light', [['bright', '明るいまま', 'lb'], ['blend', 'なじませる', 'ln']])}`;
     strip.scrollLeft = 0; paint(); marks();
   }
   function paint() {   // 表情の列：いまの見た目・向き・かしげのまま、顔のあたりの小さな絵
@@ -213,7 +214,20 @@ export function openViewer({ cardId, preview, onClose, posing = false }) {
     on('[data-face]', d => d.face === (ph.face || ''));
     on('[data-tilt]', d => +d.tilt === (+ph.tilt || 0)); on('[data-lean]', d => +d.lean === (+ph.lean || 0)); on('[data-turn]', d => +d.turn === Math.sign(+ph.turn || 0)); on('[data-wind]', d => +d.wind === (+ph.wind || 0));
     on('[data-rim]', d => +d.rim === (ph.rim | 0)); on('[data-glow]', d => +d.glow === (ph.glow | 0));
+    const [lx, ly] = ph.look || [0, 0], pad = strip.querySelector('.lpad'); on('[data-lk]', () => !lx && !ly);
+    if (pad) { const dot = pad.querySelector('b'); dot.style.left = `calc(9px + ${(lx / LOOK_MAX + 1) / 2} * (100% - 18px))`; dot.style.top = `calc(9px + ${(ly / LOOK_MAX + 1) / 2} * (100% - 18px))`;   // 点は四角の中におさめる
+      pad.setAttribute('aria-valuetext', !lx && !ly ? '正面' : `${lx < 0 ? '左' : lx > 0 ? '右' : ''}${ly < 0 ? '上' : ly > 0 ? '下' : ''}`); }
   };
+  // 向きの四角：指の所へ頭を向ける。1/8 きざみで、変わったときだけ描き直す（描くのが重いので、1コマに1回まで）
+  let lookRaf = 0;
+  const setLookAt = (pad, e) => { const r = pad.getBoundingClientRect(), q = v => Math.round(Math.max(-1, Math.min(1, v)) * LOOK_MAX * 8) / 8;
+    const v = [q(((e.clientX - r.left) / r.width) * 2 - 1), q(((e.clientY - r.top) / r.height) * 2 - 1)], o = ph.look || [0, 0];
+    if (v[0] === o[0] && v[1] === o[1]) return; if (v[0] || v[1]) ph.look = v; else delete ph.look; marks();
+    if (!lookRaf) lookRaf = requestAnimationFrame(() => { lookRaf = 0; sync(); }); };
+  strip.addEventListener('pointerdown', e => { const pad = e.target.closest('.lpad'); if (!pad) return; e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch (err) {} pad.dataset.on = '1'; setLookAt(pad, e); });
+  strip.addEventListener('pointermove', e => { const pad = e.target.closest('.lpad'); if (pad?.dataset.on) setLookAt(pad, e); });
+  const padUp = e => { const pad = e.target.closest?.('.lpad'); if (pad) delete pad.dataset.on; };
+  strip.addEventListener('pointerup', padUp); strip.addEventListener('pointercancel', padUp);
   const btn = a => root.querySelector(`.side [data-a="${a}"]`);
 
   function load(i) {
@@ -332,6 +346,7 @@ export function openViewer({ cardId, preview, onClose, posing = false }) {
       turnRaf = requestAnimationFrame(step);
     }
     else if (['tilt', 'turn', 'lean', 'wind'].some(q => b.dataset[q] !== undefined)) { const k = ['tilt', 'turn', 'lean', 'wind'].find(q => b.dataset[q] !== undefined); ph[k] = +b.dataset[k]; if (!ph[k]) delete ph[k]; sync(); paint(); }
+    else if (b.dataset.lk !== undefined) { delete ph.look; sync(); }   // 向き：正面にもどす
     else if (b.dataset.more !== undefined) { poseMore = !poseMore; paint(); }
     else if (b.dataset.pose15 !== undefined) { if (b.dataset.pose15) ph.pose15 = b.dataset.pose15; else delete ph.pose15; sync(); paint(); }
     else if (['armr', 'arml', 'handr', 'handl'].some(k => b.dataset[k] !== undefined)) {   // 細かくいじれる欄：片方のうで・手だけ変える（うでの角度を変えたら、その側の手はグーにもどす）
