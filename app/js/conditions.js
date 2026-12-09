@@ -34,13 +34,13 @@ const NEAR = { morning: ['morning', 'day', 'evening', 'night'], day: ['day', 'mo
 export const renderTime = (place, real) => NEAR[real].find(t => place.times.includes(t)) || place.times[0];
 
 async function fetchWeather(lat, lng) {
-  const u = `https://api.open-meteo.com/v1/forecast?latitude=${round2(lat)}&longitude=${round2(lng)}&current=weather_code,cloud_cover&daily=sunrise,sunset&forecast_days=1&timezone=auto`;
+  const u = `https://api.open-meteo.com/v1/forecast?latitude=${round2(lat)}&longitude=${round2(lng)}&current=weather_code,cloud_cover,temperature_2m&daily=sunrise,sunset&forecast_days=1&timezone=auto`;
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 6000);
   try {
     const r = await fetch(u, { signal: ctl.signal, cache: 'no-store' }); if (!r.ok) throw new Error(r.status);
     const j = await r.json();
     const sun = j.daily?.sunrise?.[0] ? { rise: new Date(j.daily.sunrise[0]), set: new Date(j.daily.sunset[0]) } : null;
-    return { code: j.current?.weather_code ?? null, cover: j.current?.cloud_cover ?? null, sun };
+    return { code: j.current?.weather_code ?? null, cover: j.current?.cloud_cover ?? null, temp: j.current?.temperature_2m ?? null, sun };   // temp：気温（℃。デコの「気温」のシールに使う。2026-12-10）
   } catch (e) { return null; } finally { clearTimeout(to); }
 }
 
@@ -56,6 +56,7 @@ export async function conditionsAt(place, pos) {
     time: renderTime(place, timeReal), timeReal, weather,
     weatherSrc: wantWeather ? 'debug' : w ? `open-meteo:${w.code}${w.cover != null ? '/' + w.cover : ''}` : 'none',
     season: dbg && settings.season && settings.season !== 'auto' ? settings.season : seasonOf(now), lat: pos?.lat ?? null, lng: pos?.lng ?? null,
+    temp: w?.temp ?? null,
   };
 }
 

@@ -15,6 +15,7 @@ const LEANS = [[-8, '左に大きく', 't-2'], [-4, '左に', 't-1'], [0, 'ま�
 const WINDS = [[-2, '←強い', 'w-2'], [-1, '←弱い', 'w-1'], [0, 'なし', 'w0'], [1, '弱い→', 'w1'], [2, '強い→', 'w2']];
 const TILTS = [[-10, '左に大きく', 't-2'], [-5, '左に', 't-1'], [0, 'まっすぐ', 't0'], [5, '右に', 't1'], [10, '右に大きく', 't2']];   // 新しいキャラは立ち1つ・表情1つなので、ポーズと表情はまだない（前のキャラにはあった）
 import { cardEl, img, esc, fmtDate, fmtTime, cardNo, toast, icon, drawHud } from './ui.js';
+import { openDeco, chekiView, cardArt, chekiImage } from './deco.js';
 
 // 図鑑・旅の記録・称号の上に出す切り替え（同じ図鑑タブの中の3つの見方）
 export function zukanTabs(on) {
@@ -28,10 +29,10 @@ export function zukanHead(sub, ratio) {
     <div class="ring" role="img" aria-label="${Math.round(ratio * 100)}%"><svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="29" cy="29" r="24" fill="none" stroke="var(--teal)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${d} ${c}" transform="rotate(-90 29 29)"/></svg><span>${Math.round(ratio * 100)}%</span></div></div>`;
 }
 
-// カードの小さな絵（文字は重ねない。名前などは下に帯で出す）
+// カードの小さな絵（文字は重ねない。名前などは下に帯で出す）。デコのあるカードは、チェキの絵（2026-12-10）
 function art(p, c, cls = '') {
-  const el = document.createElement('div'); el.className = 'pic ' + cls;
-  snapshot(p.scene, c).then(u => el.prepend(img(u, p.alt))); return el;
+  const el = document.createElement('div'); el.className = 'pic ' + cls + (c.deco ? ' dc' : '');
+  cardArt(p, c).then(u => el.prepend(img(u, p.alt))); return el;
 }
 const ROT = [-3, 2, -1, 3, -2, 1], TAPE = ['rgba(255,182,206,.8)', 'rgba(150,200,255,.75)', 'rgba(255,214,107,.8)', 'rgba(190,170,255,.75)'];
 
@@ -121,7 +122,7 @@ export function renderPlace(view, id) {
   else if (p.kind === 'plain') hero.prepend(img(PLAIN_BG, ''));
   else snapshot(p.scene, { time: 'day', weather: 'clear' }).then(u => hero.prepend(img(u, '')));
   const stack = view.querySelector('.pv-stack');
-  if (stack) cs.slice(0, 3).reverse().forEach((c, i, arr) => snapshot(p.scene, c).then(u => { const im = img(u, ''); im.style.setProperty('--i', arr.length - 1 - i); stack.prepend(im); }));
+  if (stack) cs.slice(0, 3).reverse().forEach((c, i, arr) => cardArt(p, c).then(u => { const im = img(u, ''); if (c.deco) im.classList.add('dc'); im.style.setProperty('--i', arr.length - 1 - i); stack.prepend(im); }));
   const grid = view.querySelector('.shelf');
   cs.forEach((c, i) => {
     const a = document.createElement('a'); a.href = `#/card/${c.id}`; a.className = 'pola sm'; a.style.setProperty('--rot', ROT[i % ROT.length] * .6 + 'deg'); a.setAttribute('aria-label', `${cardNo(p, c)}${c.fav ? '（お気に入り）' : ''} を開く`);
@@ -150,6 +151,7 @@ export function openViewer({ cardId, preview, onClose, posing = false }) {
         <button data-a="photo" aria-pressed="false"><i aria-hidden="true">◎</i>撮影</button>
         <button data-a="dress"><i aria-hidden="true">♥</i>着替え</button>
         ${preview ? '' : '<button class="fav" data-a="fav" aria-pressed="false"><i aria-hidden="true">★</i>お気に入り</button>'}
+        ${preview ? '' : '<button data-a="deco"><i aria-hidden="true">✎</i>デコ</button>'}
         <button data-a="clean" aria-pressed="false"><i aria-hidden="true">Aa</i>文字</button>
         <button data-a="save"><i aria-hidden="true">↓</i>保存</button>
       </div>
@@ -234,21 +236,28 @@ export function openViewer({ cardId, preview, onClose, posing = false }) {
     idx = i; card = list[i]; p = placeById(card.placeId);
     ph = { x: 0, y: 0, s: 1, r: 0, light: 'bright', pose: 0, rim: 0, glow: 0, ...(card.photo || {}) };
     cur = card.look?.rin || card.look?.big ? JSON.parse(JSON.stringify(card.look)) : null;   // この撮影のお着替え。残すまではカードに書かない（前のキャラの見た目のカードは、ふだんの見た目で出る）
-    stage.innerHTML = ''; el = cardEl(p, card); stage.append(el);
-    if (btn('clean').getAttribute('aria-pressed') === 'true') el.classList.add('clean');
+    mount(false);
     btn('fav')?.setAttribute('aria-pressed', String(!!card.fav));
     root.setAttribute('aria-label', `${p.name}のカード`);
     root.querySelector('.bars').innerHTML = list.map((_, j) => `<i class="${j < idx ? 'seen' : j === idx ? 'now' : ''}"></i>`).join('');
     root.querySelector('.nm').textContent = p.name;
     root.querySelector('.when').textContent = preview ? '試し見（記録には入りません）' : `${fmtDate(card.at)} ${fmtTime(card.at)}`;
     root.querySelector('.tap.prev').hidden = idx === 0; root.querySelector('.tap.next').hidden = idx === list.length - 1;
-    engine.show(el, p.scene, card).then(() => { engine.canvas.setAttribute('role', 'img'); engine.canvas.setAttribute('aria-label', p.alt); });
     if (!preview && location.hash !== `#/card/${card.id}`) history.replaceState(null, '', `#/card/${card.id}`);
     setPosing(false);
+  }
+  // カードを置く。デコのあるカードは、チェキで出す（撮影の間は、元のカードのまま。raw）
+  function mount(raw) {
+    stage.innerHTML = ''; el = cardEl(p, card); stage.append(el);
+    const ck = !raw && card.deco ? chekiView(el, card, p) : null;
+    if (!ck && btn('clean').getAttribute('aria-pressed') === 'true') el.classList.add('clean');
+    btn('clean').hidden = !!ck;   // チェキには題字などの文字を出さないので、「文字」のボタンはいらない
+    engine.show(ck ? ck.win : el, p.scene, card).then(() => { engine.canvas.setAttribute('role', 'img'); engine.canvas.setAttribute('aria-label', p.alt); if (ck) ck.fit(engine.canvas.height / engine.canvas.width); });
   }
   const sync = () => { engine.setState({ ...card, photo: { ...ph }, look: look() }); marks(); };
   const dirty = () => JSON.stringify([ph, cur]) !== snap0;
   function setPosing(on) {
+    if (card.deco && el?.classList.contains('dc') === on) mount(on);   // 撮影に入るときは元のカードに、出るときはチェキにもどす
     cam.hidden = camf.hidden = !on; root.classList.toggle('posing', on); root.classList.remove('camhide'); btn('photo').setAttribute('aria-pressed', String(on));
     el?.classList.toggle('posing', on); clearTimeout(coachT);
     if (!on) return;
@@ -295,21 +304,24 @@ export function openViewer({ cardId, preview, onClose, posing = false }) {
   // 保存：文字あり（題字・県と番号・下の名前と札。ボタンなどは入れない）か、絵だけ（2026-11-27 くりた「2種類できるように」）
   function askSave() {
     const s = document.createElement('div'); s.className = 'savepick'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-label', '保存のしかた');
-    s.innerHTML = `<div class="sp-box"><b>保存のしかた</b><button data-s="text">文字ありで保存<small>題字・名前・時間帯などの札も入れる</small></button><button data-s="plain">絵だけで保存<small>文字はなにも入れない</small></button><button data-s="" class="sp-x">やめる</button></div>`;
-    s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b && e.target !== s) return; s.remove(); if (b?.dataset.s) saveImage(b.dataset.s === 'text'); });
+    const ck = card.deco && !root.classList.contains('posing');
+    s.innerHTML = `<div class="sp-box"><b>保存のしかた</b>${ck ? '<button data-s="cheki">チェキで保存<small>デコもいっしょに入れる</small></button>' : ''}<button data-s="text">文字ありで保存<small>題字・名前・時間帯などの札も入れる${ck ? '（デコは入れない）' : ''}</small></button><button data-s="plain">絵だけで保存<small>文字はなにも入れない${ck ? '（デコも入れない）' : ''}</small></button><button data-s="" class="sp-x">やめる</button></div>`;
+    s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b && e.target !== s) return; s.remove(); if (b?.dataset.s) saveImage(b.dataset.s); });
     document.body.append(s);
   }
-  async function saveImage(withText = false) {
-    const src = engine.canvas, k = Math.max(1, Math.round(4 / RS)), c = document.createElement('canvas'); c.width = src.width * k; c.height = src.height * k;
+  async function saveImage(how = 'plain') {
+    const withText = how === 'text';
+    const src = engine.canvas, k = Math.max(1, Math.round(4 / RS)); let c = document.createElement('canvas'); c.width = src.width * k; c.height = src.height * k;
     const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(src, 0, 0, c.width, c.height);
-    if (withText && el) { await document.fonts?.ready; el.classList.add('savehud'); try { const box = src.getBoundingClientRect(); drawHud(el, x, box, c.width / box.width); } finally { el.classList.remove('savehud'); } }
-    const blob = await new Promise(r => c.toBlob(r, 'image/png')); const name = `tabiquest-${p.id}-${fmtDate(card.at, '')}${withText ? '' : '-e'}.png`;
+    if (how === 'cheki') c = await chekiImage(p, card, src);
+    else if (withText && el) { await document.fonts?.ready; el.classList.add('savehud'); try { const box = src.getBoundingClientRect(); drawHud(el, x, box, c.width / box.width); } finally { el.classList.remove('savehud'); } }
+    const blob = await new Promise(r => c.toBlob(r, 'image/png')); const name = `tabiquest-${p.id}-${fmtDate(card.at, '')}${how === 'cheki' ? '-c' : withText ? '' : '-e'}.png`;
     const file = new File([blob], name, { type: 'image/png' });
     if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], title: p.name }); return; } catch (e) { if (e.name === 'AbortError') return; } }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
   // キー：お着替えの画面が出ている間は何もしない。撮影中の Esc は撮影をやめるだけ、左右のキーは使わない
-  const onKey = e => { if (document.querySelector('.dressup')) return; const posingNow = root.classList.contains('posing');
+  const onKey = e => { if (document.querySelector('.dressup, .deco')) return; const posingNow = root.classList.contains('posing');
     if (e.key === 'Escape') { if (posingNow) quit(); else { close(); onClose(); } } else if (posingNow) return;
     else if (e.key === 'ArrowLeft' && idx > 0) load(idx - 1); else if (e.key === 'ArrowRight' && idx < list.length - 1) load(idx + 1); };
   const close = () => { document.removeEventListener('keydown', onKey); clearTimeout(coachT); engine.stop(); root.remove(); };
@@ -328,10 +340,11 @@ export function openViewer({ cardId, preview, onClose, posing = false }) {
       toast(on ? 'お気に入りにしました。この名所のいちばん上に出ます' : 'お気に入りをはずしました');
     }
     else if (a === 'save') askSave();
+    else if (a === 'deco') decoNow();
     else if (a === 'dress') {   // この撮影だけのお着替え。カードの画面からひらいたときは、決定でこのカードに残す。撮影の中からひらいたときは、「残す」を押すまで残さない（試し見は残さない）
       const inCam = root.classList.contains('posing'), before = look(), apply = L => { cur = L; sync(); paint(); };
       openDress({ look: before, home: defaultLook(), title: 'お着替え', note: preview ? '試し見なので、残りません' : inCam ? '「残す」を押すと、このカードに残ります' : 'この撮影だけ。ホームのお着替えは変わりません',
-        onChange: apply, onSave: L => { apply(L); if (!preview && !inCam) { const k = look(); setPhoto(card.id, card.photo ?? null, k); card.look = k; clearSnaps(); toast('このカードのお着替えを残しました'); } } });
+        onChange: apply, onSave: L => { apply(L); if (!preview && !inCam) { const k = look(); setPhoto(card.id, card.photo ?? null, k); card.look = k; clearSnaps(); if (card.deco) mount(false); toast('このカードのお着替えを残しました'); } } });   // チェキの推しの顔のシールも、新しい服で描きなおす
     }
     else if (b.dataset.mode) { mode = b.dataset.mode; fillStrip(); }
     else if (b.dataset.light) { ph.light = b.dataset.light; sync(); }
@@ -359,8 +372,18 @@ export function openViewer({ cardId, preview, onClose, posing = false }) {
       if (preview) toast('試し見なので、カードには残りません');
       else { const k = look(); setPhoto(card.id, { ...ph }, k); card.photo = { ...ph }; card.look = k; clearSnaps(); toast('この配置をカードに残しました'); }
       const f = root.querySelector('.cflash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); setPosing(false);
+      if (!preview && !card.deco) setTimeout(askDeco, 450);   // 撮ったあと、そのままデコるか聞く（K-34。「あとで」なら、カードの画面の「デコ」からいつでも。もうデコのあるカードは聞かない）
     }
   });
+  // デコ（K-34）：カードをチェキにして飾る。できたら、カードの画面もチェキにする
+  const decoNow = () => openDeco({ card, place: p, onDone: () => mount(false) });
+  function askDeco() {
+    if (!root.isConnected) return;
+    const s = document.createElement('div'); s.className = 'savepick'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-label', 'デコる？');
+    s.innerHTML = `<div class="sp-box"><b>このカードをデコる？</b><button data-s="deco">デコる<small>チェキにして、ペン・文字・シールで飾る</small></button><button data-s="" class="sp-x">あとで</button></div>`;
+    s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b && e.target !== s) return; s.remove(); if (b?.dataset.s) decoNow(); });
+    document.body.append(s);
+  }
   document.addEventListener('keydown', onKey);
   load(idx);
   if (posing) setPosing(true);

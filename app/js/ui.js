@@ -133,6 +133,7 @@ const ICONS = {
   face: '<circle cx="12" cy="12" r="8.5"/><path d="M9 10v.6M15 10v.6M8.5 14.3c1 1.4 2.2 2.1 3.5 2.1s2.5-.7 3.5-2.1"/>',
   pose: '<circle cx="12" cy="5" r="2.2"/><path d="M12 8.5v6M12 14.5l-3.5 6M12 14.5l3.5 6M12 10.5L6.5 6M12 10.5l5.5-1.5"/>',
   close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>', undo: '<path d="M5 9h9.5a5 5 0 0 1 0 10H9"/><path d="M8.5 5.5L5 9l3.5 3.5"/>',
+  trash: '<path d="M4 7h16M10 3.5h4M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>',   // デコのごみ箱（2026-12-10）
 };
 export const icon = (k, size = 20) => `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ''}</svg>`;
 

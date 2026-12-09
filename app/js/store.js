@@ -72,6 +72,7 @@ export function arrive(place, v, m = mode()) {
   const n = (b.seq[place.id] || 0) + 1; b.seq[place.id] = n;
   const card = { id: `${place.id}-${n}`, placeId: place.id, n, at, time: v.time, timeReal: v.timeReal ?? v.time, weather: v.weather, weatherSrc: v.weatherSrc || null, season: v.season,
     lat: v.lat ?? null, lng: v.lng ?? null, pose: null, friends: [], look: defaultLook() };
+  if (v.temp != null) card.temp = Math.round(v.temp * 10) / 10;   // 気温（℃）。わからないときは入れない
   b.cards.push(card); b.points += points; save(m);
   return { first, count: before.length + 1, points, item, card };
 }
@@ -81,6 +82,17 @@ export function arrive(place, v, m = mode()) {
 export function setPhoto(cardId, photo, look, m = mode()) {
   const c = books[m].cards.find(x => x.id === cardId); if (!c) return false;
   c.photo = photo; if (look) c.look = look; save(m); return true;
+}
+
+// デコ（K-34、2026-12-10）：カードをチェキにして飾ったもの。元のカードはそのままで、デコだけ別に残す。null や空ならデコを消す（ふつうのカードにもどる）
+export function setDeco(cardId, deco, m = mode()) {
+  const c = books[m].cards.find(x => x.id === cardId); if (!c) return false;
+  if (deco) c.deco = deco; else delete c.deco; save(m); return true;
+}
+// 前のカードの気温を、あとから調べて入れる（デコの「気温」のシール）
+export function setTemp(cardId, temp, m = mode()) {
+  const c = books[m].cards.find(x => x.id === cardId); if (!c || temp == null) return false;
+  c.temp = Math.round(temp * 10) / 10; save(m); return true;
 }
 
 // ---- お店の記録（2026-12-07。居酒屋などの、名所ではないお店。まずはかんたんな形：名前・種類・メモ・日時・位置・空） ----

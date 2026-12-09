@@ -7,7 +7,7 @@ import { placeById, LABEL, PLACES } from './places.js';
 import { book, shopsOf, addShop, updateShop, removeShop, SHOP_KINDS } from './store.js';
 import { locate, current } from './geo.js';
 import { skyAt, timeAt } from './conditions.js';
-import { snapshot } from './card.js';
+import { cardArt } from './deco.js';
 import { img, esc, fmtTime, fmtDate, prefCity, icon, toast } from './ui.js';
 import { zukanTabs, zukanHead } from './zukan.js';
 import { listShots, shotImages, deleteShot, bufUrl, toPhone, shotName } from './shots.js';
@@ -85,7 +85,7 @@ function draw(view, cards, shots) {
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; io.unobserve(e.target);
     const a = e.target, c = byId.get(a.dataset.id), p = placeById(c.placeId);
-    snapshot(a.dataset.scene, c).then(u => a.querySelector('.art').append(img(u, p.alt)));
+    cardArt(p, c).then(u => { const art = a.querySelector('.art'); art.classList.toggle('dc', !!c.deco); art.append(img(u, p.alt)); });   // デコのあるカードは、チェキの絵（K-34）
   }), { rootMargin: '300px' });
   ol.querySelectorAll('a.tl-card').forEach(a => io.observe(a));
   fillShopCovers(ol);   // お店の札の表紙（写真の小さい絵）
