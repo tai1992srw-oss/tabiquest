@@ -314,8 +314,9 @@ export function openDeco({ card, place, onDone = () => {} }) {
     <div class="dk-top"><button class="dk-x" data-a="x" aria-label="やめる">${icon('close', 20)}</button>
       <button class="dk-tb" data-a="undo" aria-label="ひとつもどす" disabled>${icon('undo', 18)}<span>もどす</span></button>
       <button class="dk-tb" data-a="clear">ぜんぶ消す</button><button class="dk-ok" data-a="done">できた</button></div>
-    <div class="dk-stage"><div class="dk-ck"><canvas class="dk-cv" role="img" aria-label="デコ中のチェキ"></canvas></div><div class="dk-trash" aria-hidden="true">${icon('trash', 22)}</div></div>
-    <div class="dk-panel"><div class="dk-opts"></div><div class="dk-tabs" role="tablist">${TABS.map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="false">${n}</button>`).join('')}</div></div>`;
+    <div class="dk-stage"><div class="dk-ck"><canvas class="dk-cv" role="img" aria-label="デコ中のチェキ"></canvas></div></div>
+    <div class="dk-panel"><div class="dk-opts"></div><div class="dk-tabs" role="tablist">${TABS.map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="false">${n}</button>`).join('')}</div></div>
+    <div class="dk-trash" aria-hidden="true">${icon('trash', 24)}</div>`;   // ごみ箱は下の道具の上（チェキの白い所とかさならないように）
   document.body.append(root);
   const stage = root.querySelector('.dk-stage'), ckEl = root.querySelector('.dk-ck'), cv = root.querySelector('.dk-cv'), opts = root.querySelector('.dk-opts'), trash = root.querySelector('.dk-trash'), undoB = root.querySelector('[data-a="undo"]');
   const push = () => { hist.push(JSON.stringify(deco)); if (hist.length > 60) hist.shift(); undoB.disabled = false; };
@@ -413,7 +414,7 @@ export function openDeco({ card, place, onDone = () => {} }) {
     const dx = x - it.x, dy = y - it.y, c = Math.cos(-(it.r || 0)), s = Math.sin(-(it.r || 0)), lx = dx * c - dy * s, ly = dx * s + dy * c, m = .025;
     if (Math.abs(lx) <= L.w / 2 + m && Math.abs(ly) <= L.h / 2 + m) return i; } return -1; };
   const two = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, a: Math.atan2(b[1] - a[1], b[0] - a[0]), mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2 }; };
-  const overTrash = (x, y) => { const r = trash.getBoundingClientRect(); return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) < 46; };
+  const overTrash = (x, y) => { const r = trash.getBoundingClientRect(); return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) < r.width / 2 + 16; };
   stage.addEventListener('pointerdown', e => {
     if (e.target.closest('.dk-trash')) return;
     pts.set(e.pointerId, [e.clientX, e.clientY]); try { stage.setPointerCapture(e.pointerId); } catch (err) {}
@@ -449,14 +450,14 @@ export function openDeco({ card, place, onDone = () => {} }) {
     if (drag.moved < 6) return;
     if (!drag.pushed) { push(); drag.pushed = true; const it = deco.items.splice(drag.i, 1)[0]; deco.items.push(it); drag.i = deco.items.length - 1; }   // 動かすと、いちばん前へ
     const it = deco.items[drag.i]; it.x = clamp(drag.x0 + dx / W, -.1, 1.1); it.y = clamp(drag.y0 + dy / W, -.1, RATIO + .1);
-    stage.classList.add('dragging'); drag.overTrash = overTrash(e.clientX, e.clientY); trash.classList.toggle('on', drag.overTrash); redraw();
+    root.classList.add('dragging'); drag.overTrash = overTrash(e.clientX, e.clientY); trash.classList.toggle('on', drag.overTrash); redraw();
   });
   const end = e => {
     if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId);
     if (pinch) { if (pts.size < 2) { pinch = null; if (drag) drag.moved = 99; } if (pts.size) return; }
     if (cur) { if (e.type !== 'pointercancel') { cur.p = simplify(cur.p, 1.2); push(); deco.items.push(cur); penDirty = true; } cur = null; redraw(); return; }
     if (crop0) { crop0 = null; return; }
-    const d = drag; drag = null; stage.classList.remove('dragging'); trash.classList.remove('on');
+    const d = drag; drag = null; root.classList.remove('dragging'); trash.classList.remove('on');
     if (!d || e.type === 'pointercancel') { redraw(); return; }
     if (d.overTrash && d.i >= 0) { deco.items.splice(d.i, 1); redraw(); return; }   // ごみ箱で消す（push は動かしはじめにした）
     if (d.moved < 8) {   // たたいた
