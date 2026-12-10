@@ -1,10 +1,10 @@
 {
  "id": "coat_nocollar_camel",
  "name": "キャメルのノーカラーのウールコート（低い立ちえり・金ボタンを上まで全部とめる・ななめのポケット・ひざ上丈のAライン・こげ茶のプリーツスカート・茶色のタイツ・こげ茶のローファー）",
- "note": "1-1 の着せ替え服（宮崎の冬服コンペ 案 C）。しくみは白いダッフル・キャメルのコートと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはコートの胴1つ（outer。inner なし）。作り方：research/style/roster/wear_woolcoat_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "note": "1-1 の着せ替え服（宮崎の冬服コンペ 案 C、見本 research/style/roster/wear_woolcoat_line/design.png）。2026-12-11 に新しい素体（白Tの形）に合わせて作り直した（スキル tabiquest-wear-1-1、作業 design/nb3-layer/coatNC/）。トップスはコートの胴1つ（outer。前のボタンを上まで全部とめるので inner なし）。タイツは白Tのくつ下と同じしくみの socks（前の版の legs から変えた：全身ポーズは legs を着ていると出ないため）",
  "parts": {
-  "legs": {
-   "file": "legs",
+  "socks": {
+   "file": "socks",
    "z": 5,
    "name": "茶色のタイツ",
    "label": "茶色のタイツ",
@@ -40,16 +40,15 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "そでの布と、金ボタンつきの折り返しのカフスだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）。後ろのうでは、胴に重なる所を消してある"
+  "note": "コートのそでの布と、金ボタンつきの折り返しのカフスだけ（肌も手もなし）。上げるは、そでぜんぶ arm_up_<s>（z10）で arm_up_<s>_fore は空。むねの前は y304 から下が arm_front_<s>_fore（z16）"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
-  "down": 9.5,
+  "down": 7.9,
   "upper": 7.9,
   "fore": 15,
   "back": 2
  },
- "sotaiArmsZ_note": "down はダッフル・キャメルのコートと同じ 9.5（コートのすその上に、立ちの素体の手を出す）",
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
   "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
@@ -61,15 +60,40 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
- },
- "sotai_cut_legs": {
-  "file": "sotai_cut_legs",
-  "note": "タイツ（legs）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（スカート・くつの所と、4つのポーズの胴がどれも重なる所）"
  },
  "label": "キャメルのノーカラーコート",
  "genre": "coat",
  "seasons": [
   "冬"
- ]
+ ],
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "タイツ（socks）を着ているときは、どのポーズでも・トップスがなくても sotai/body からこの絵の不透明な所を消す（白Tのくつ下と同じしくみ）"
+ },
+ "upperPoses": [
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "legPoses": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "poses_note": "上半身のポーズ（up<n>＝胴＋そで。ほっぺに手 4・さしだす 5）と下半身のポーズ（<部品>_l<n>。片足はね上げ 2・足クロス 3・内また 4・片足を横に 5）。全身ポーズの絵（fp<n>）を作って確かめてから分けた（design/nb3-layer/coatNC/split_fp_nc.py・make_export.py）。スカートの l2・l4・l5 は立ちのスカートと同じ絵（層にはコートのすその下の帯しか描かれていないため）。はね上げのうで＝両手を上げる、足クロスのうで＝おすまし は、ふだんのうでのポーズ"
 }
