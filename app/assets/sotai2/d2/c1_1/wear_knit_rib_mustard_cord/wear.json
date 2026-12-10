@@ -1,7 +1,7 @@
 {
  "id": "knit_rib_mustard_cord",
  "name": "マスタードのリブニットとブラウンのコーデュロイスカート（マスタードの薄手のリブニット〔えりぐりが横に広い・肩は出さない・長そで・スカートに入れた形〕・ブラウンのコーデュロイのロングスカート〔前にスリット〕・ブラウンのショートブーツ〔金のバックル〕）",
- "note": "1-1 の冬服 F の中の服（見本 research/style/roster/winter_stand/F/p.png）。カーディガン（wear_cardigan_cable_ivory）の pairTop。しくみは白いT・ピンクのブラウスと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニット1つの胴（outer）で、スカートに入れた形だけ。torso_extra は中身なし（ニットの胴だけで足りる）。作り方：research/style/roster/wear_winter_f_line/（作業メモ.md、線つきの流れ）",
+ "note": "1-1 の冬服 F の中の服（見本 research/style/roster/winter_stand/F/p.png）。カーディガン（wear_cardigan_cable_ivory）の pairTop。2026-12-10 に新しい素体（白Tの形）で作り直した。しくみは白いT と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニットの胴1つ（outer。すそはスカートに入れた形）。作り方：design/nb3-layer/cardF/（スキル tabiquest-wear-1-1）",
  "parts": {
   "skirt": {
    "file": "skirt",
@@ -34,7 +34,7 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "マスタードのリブのそでとそで口だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）"
+  "note": "マスタードのリブのそでとそで口だけ（肌も手もなし）。上げるは、そでぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の arm_front_<s>_fore（z16）は y304 から下"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
@@ -45,7 +45,7 @@
  },
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
-  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+  "note": "白いT と同じしくみ。角度は down・up・front・back"
  },
  "hands": {
   "file": "sotai/hand_<角度>_<s>_<手>",
@@ -54,12 +54,47 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（スカート・ブーツ・4つのポーズの胴の重なり）"
  },
  "label": "マスタードのニットとコーデュロイスカート",
  "genre": "knit",
  "seasons": [
   "秋",
   "冬"
- ]
+ ],
+ "fullPoses": [
+  {
+   "id": "2",
+   "name": "はね上げ",
+   "arms": [
+    "up",
+    "up"
+   ]
+  },
+  {
+   "id": "3",
+   "name": "足クロス",
+   "arms": [
+    "back",
+    "back"
+   ]
+  },
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "fullPoses_note": "全身ポーズ（白いT と同じしくみ）：服の絵 fp<n>（ブーツ・スカート・胴・そでを1まい）、素体は sotai/fp<n>、fp<n>_cut＝素体から消す所、fp<n>_front＝服より前に出す素体、fp2・fp4 の fp<n>_over＝そでだけ。作り方：design/nb3-layer/cardF/build_fp2.py"
 }
