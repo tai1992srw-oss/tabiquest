@@ -30,7 +30,7 @@
 //     「実写の入り口を、名称のページにはいらないや」「名所の欄に実写、これ並べるのもいらないや」「タイムラインにだけ載ってりゃ十分」。
 //     入口はホームだけ、出す所は旅の記録だけ（K-15・K-17 は、ここで変わった）
 //   写真は、スマホの外に送らない。奥行きの AI は js/depth.js（使うときだけ読みこむ）
-import { loadPartsFull, fixLook, compose, drawLook, bigPoses, facesOf } from './chara2.js';
+import { loadPartsFull, fixLook, compose, drawLook, bigPoses, facesOf, bigLegs, poseLeg, poseUpper, poseWithLeg } from './chara2.js';
 import { settings, defaultLook } from './store.js';
 import { icon, toast, esc } from './ui.js';
 import { openDress } from './dress.js';
@@ -459,8 +459,9 @@ export function openJissha({ onClose } = {}) {
     else if (mode === 'depth') strip.innerHTML = `<div class="jz-depth"><input type="range" data-c min="0" max="1000" step="1" aria-label="推しの奥行き（左が手前、右が奥）"><div><span>← 手前</span><button data-a="auto">自動に戻す</button><span>奥 →</span></div>${BLUR_ROW}</div>`;
     else if (mode === 'pose') {
       const list = bigPoses(P, base);
-      strip.innerHTML = list.length ? list.map(([v, n]) => opt('pose15', v, n, '<canvas></canvas>', 'pose')).join('') : '<span class="jz-note">この服では、ポーズはまだえらべません</span>';
-      strip.querySelectorAll('.opt.pose').forEach(b => { try { drawLook(b.querySelector('canvas'), P, { ...base, pose15: b.dataset.pose15 || undefined }, 'bust'); } catch (e) {} });
+      const legs = bigLegs(P, base), lg = poseLeg(st.pose15);   // 足（下半身のポーズ。2026-12-11 上下べつ）
+      strip.innerHTML = list.length ? list.map(([v, n]) => opt('pose15', v, n, '<canvas></canvas>', 'pose')).join('') + (legs.length ? [['', '立ち'], ...legs].map(([v, n]) => opt('leg', v, '足：' + n, '<canvas></canvas>', 'pose leg')).join('') : '') : '<span class="jz-note">この服では、ポーズはまだえらべません</span>';
+      strip.querySelectorAll('.opt.pose').forEach(b => { try { if (b.dataset.leg !== undefined) drawLook(b.querySelector('canvas'), P, { ...base, pose15: poseWithLeg(st.pose15, b.dataset.leg) || undefined }, 'body'); else drawLook(b.querySelector('canvas'), P, { ...base, pose15: poseWithLeg(b.dataset.pose15, lg) || undefined }, 'bust'); } catch (e) {} });
     } else if (mode === 'face') {
       strip.innerHTML = facesOf(P, base).map(([id, n]) => opt('face', id, n, '<canvas></canvas>', 'face')).join('');
       strip.querySelectorAll('.opt.face').forEach(b => { try { drawLook(b.querySelector('canvas'), P, { ...base, face: b.dataset.face || undefined }, 'face'); } catch (e) {} });
@@ -474,7 +475,7 @@ export function openJissha({ onClose } = {}) {
   }
   function marks() {   // えらんでいるものに印
     const on = (sel, f) => strip.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(f(b.dataset))));
-    on('[data-fit]', q => q.fit === (phase === 'live' ? pre : st.fit)); on('[data-pose15]', q => q.pose15 === (st.pose15 || '')); on('[data-face]', q => q.face === (st.face || '')); on('[data-tilt]', q => +q.tilt === (+st.tilt || 0)); on('[data-film]', q => q.film === (st.film || ''));
+    on('[data-fit]', q => q.fit === (phase === 'live' ? pre : st.fit)); on('[data-pose15]', q => q.pose15 === poseUpper(st.pose15)); on('[data-leg]', q => q.leg === poseLeg(st.pose15)); on('[data-face]', q => q.face === (st.face || '')); on('[data-tilt]', q => +q.tilt === (+st.tilt || 0)); on('[data-film]', q => q.film === (st.film || ''));
     const [lx, ly] = st.look || [0, 0], pad = strip.querySelector('.lpad'); on('[data-lk]', () => !lx && !ly);
     if (pad) { const dot = pad.querySelector('b'); dot.style.left = `calc(9px + ${(lx / LOOK_MAX + 1) / 2} * (100% - 18px))`; dot.style.top = `calc(9px + ${(ly / LOOK_MAX + 1) / 2} * (100% - 18px))`;   // 点は四角の中におさめる
       pad.setAttribute('aria-valuetext', !lx && !ly ? '正面' : `${lx < 0 ? '左' : lx > 0 ? '右' : ''}${ly < 0 ? '上' : ly > 0 ? '下' : ''}`); }
@@ -585,12 +586,13 @@ export function openJissha({ onClose } = {}) {
     else if (q.a === 'ai') { if (busy) return; busy = true; try { localStorage.removeItem(AI_OK); } catch (err) {} analyze(false, fromLive ? pre : null).then(() => { busy = false; if (alive) { if (d) say(why()); fillStrip(); redraw(); } }); }
     else if (q.a === 'dress') {   // この1枚だけのお着替え
       openDress({ look: cur && Object.keys(cur).length ? cur : defaultLook(), home: defaultLook(), title: 'お着替え', note: 'この1枚だけの見た目です',
-        onSave: L => { cur = L; if (st.pose15 && !bigPoses(P, look()).some(([v]) => v === st.pose15)) st.pose15 = ''; fillStrip(); applyFit(); redraw(); } });
+        onSave: L => { cur = L; if (st.pose15 && !bigPoses(P, look()).some(([v]) => v === poseUpper(st.pose15))) st.pose15 = poseWithLeg('', poseLeg(st.pose15)); if (poseLeg(st.pose15) && !bigLegs(P, look()).some(([v]) => v === poseLeg(st.pose15))) st.pose15 = poseUpper(st.pose15); fillStrip(); applyFit(); redraw(); } });
     }
     else if (q.mode) { mode = q.mode; fillStrip(); if (phase === 'live' && mode === 'fit') say(preHint()); }
     else if (q.fit !== undefined && phase === 'live') { pre = pre === q.fit ? null : q.fit; st.moved = false; place(pre || 'stand'); marks(); say(preHint()); }   // 撮る前にえらぶ（同じ物をもう一度押すと、AI にまかせる）
     else if (q.fit !== undefined) { st.fit = q.fit; by = 'hand'; st.auto = true; st.moved = false; place(st.fit); applyFit(); marks(); say(''); redraw(); }
-    else if (q.pose15 !== undefined) { st.pose15 = q.pose15; marks(); applyFit(); redraw(); }
+    else if (q.pose15 !== undefined) { st.pose15 = poseWithLeg(q.pose15, poseLeg(st.pose15)); marks(); applyFit(); redraw(); }
+    else if (q.leg !== undefined) { st.pose15 = poseWithLeg(st.pose15, q.leg); marks(); applyFit(); redraw(); }
     else if (q.face !== undefined) { st.face = q.face; marks(); redraw(); }
     else if (q.tilt !== undefined) { st.tilt = +q.tilt; marks(); redraw(); }
     else if (q.lk !== undefined) { delete st.look; marks(); redraw(); }   // 向き：正面にもどす

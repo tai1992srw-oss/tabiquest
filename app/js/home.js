@@ -9,7 +9,7 @@ import { PLACES, LABEL, seasonOf } from './places.js';
 import { book, mode, settings, saveBook, saveSettings, defaultLook } from './store.js';
 import { openDress } from './dress.js';
 import { engine, clearSnaps, reduceMotion } from './card.js';
-import { loadParts, homeLook, frameCanvas, FACES, facesOf, drawLook, bigPoses, bigArmAngles, bigHands, armsOfPose, handsOfPose, poseStr } from './chara2.js';
+import { loadParts, homeLook, frameCanvas, FACES, facesOf, drawLook, bigPoses, bigArmAngles, bigHands, armsOfPose, handsOfPose, poseStr, bigLegs, poseLeg, poseUpper, poseWithLeg } from './chara2.js';
 import { current, distance } from './geo.js';
 import { conditionsAt, renderTime, timeOfDay } from './conditions.js';
 import { esc, toast, icon } from './ui.js';
@@ -198,22 +198,24 @@ export function renderHome(view, { header } = {}) {
       let more = false;
       const set = v => { if (v) settings.homePose = v; else delete settings.homePose; saveSettings(); charaImg = null; showChara(); paintPose(); };
       const paintPose = () => loadParts().then(P => {
-        const base = homeLook(P), cur = settings.homePose || '', list = bigPoses(P, base);
+        const base = homeLook(P), cur = settings.homePose || '', cu = poseUpper(cur), lg = poseLeg(cur), legs = bigLegs(P, base), list = bigPoses(P, base);   // cu：上半身のポーズ、lg：下半身のポーズ（2026-12-11 上下べつ）
         if (!list.length) { bx.innerHTML = '<p class="note">いまの服では、ポーズはまだえらべません。</p>'; return; }
         const ang = bigArmAngles(P, base), [r, l] = armsOfPose(cur), [hr, hl] = handsOfPose(cur), now = { ...base, pose15: cur || undefined }, hR = bigHands(P, now, 'R'), hL = bigHands(P, now, 'L');
         const chip = (k, v, n, on) => `<button class="hp-chip" data-${k}="${esc(v)}" aria-pressed="${on}">${esc(n)}</button>`;
-        const open = more || !list.some(([v]) => v === cur);   // プリセットにないポーズのときは、はじめから開く
-        bx.innerHTML = `<div class="hp-grid">${list.map(([v, n]) => `<button class="hp-opt" data-pose="${esc(v)}" aria-pressed="${v === cur}"><canvas></canvas><span>${esc(n)}</span></button>`).join('')}</div>`
+        const open = more || !list.some(([v]) => v === cu);   // プリセットにないポーズのときは、はじめから開く
+        bx.innerHTML = `<div class="hp-grid">${list.map(([v, n]) => `<button class="hp-opt" data-pose="${esc(v)}" aria-pressed="${v === cu}"><canvas></canvas><span>${esc(n)}</span></button>`).join('')}</div>`
+          + (legs.length ? `<div class="hp-row"><span>足</span>${[['', '立ち'], ...legs].map(([v, n]) => chip('leg', v, n, v === lg)).join('')}</div>` : '')
           + ((ang.length || hR.length || hL.length) ? `<button class="hp-more" data-more aria-expanded="${open}">${open ? '細かく変える ▾' : '細かく変える ▸'}</button>` : '')
           + (open ? [['右うで', ang.map(([v, n]) => chip('armr', v, n, v === r))], ['左うで', ang.map(([v, n]) => chip('arml', v, n, v === l))], ['右手', hR.map(([v, n]) => chip('handr', v, n, v === (hr || 'gu')))], ['左手', hL.map(([v, n]) => chip('handl', v, n, v === (hl || 'gu')))]]
             .filter(([, c]) => c.length).map(([t, c]) => `<div class="hp-row"><span>${t}</span>${c.join('')}</div>`).join('') : '');
         bx.querySelectorAll('.hp-opt').forEach(o => { try { drawLook(o.querySelector('canvas'), P, { ...base, pose15: o.dataset.pose || undefined }, 'bust'); } catch (err) {} });
       }).catch(() => { bx.textContent = 'キャラを読みこめませんでした'; });
-      bx.onclick = ev => { const q = ev.target.closest('button'); if (!q) return; const d = q.dataset, cur = settings.homePose || '', [r, l] = armsOfPose(cur), [hr, hl] = handsOfPose(cur);
+      bx.onclick = ev => { const q = ev.target.closest('button'); if (!q) return; const d = q.dataset, cur = settings.homePose || '', lg = poseLeg(cur), [r, l] = armsOfPose(cur), [hr, hl] = handsOfPose(cur);
         if (d.more !== undefined) { more = !more; paintPose(); }
-        else if (d.pose !== undefined) set(d.pose);
+        else if (d.pose !== undefined) set(poseWithLeg(d.pose, lg));
+        else if (d.leg !== undefined) set(poseWithLeg(cur, d.leg));   // 足（下半身のポーズ）だけ変える
         else { const rr = d.armr ?? (l === 'banzai' && d.arml ? 'down' : r), ll = d.arml ?? (r === 'banzai' && d.armr ? 'down' : l);   // バンザイは両うでいっしょ：片うでを変えたら、もう片方は下ろす
-          set(poseStr(rr, ll, d.armr !== undefined ? '' : d.handr ?? hr, d.arml !== undefined ? '' : d.handl ?? hl)); } };   // うでの角度を変えたら、その側の手ははじめの手に
+          set(poseWithLeg(poseStr(rr, ll, d.armr !== undefined ? '' : d.handr ?? hr, d.arml !== undefined ? '' : d.handl ?? hl), lg)); } };   // うでの角度を変えたら、その側の手ははじめの手に
       paintPose(); sheet('ポーズ', bx, null, true); document.querySelector('.hm-pick')?.classList.add('pose');   // キャラが見えるように、低いシート
     }
     else if (a === 'face') {   // ホームのキャラの表情をえらぶ（ポーズと同じ、暗くしないシート）

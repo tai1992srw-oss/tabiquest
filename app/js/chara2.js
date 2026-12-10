@@ -783,7 +783,7 @@ function d2HairFx(D, im, a, g, wind, f) {
 function d2Wide(D, im, name, n) { if (!im || !(n > 0)) return im; n = Math.min(BW15_MAX, n); const k = `wide|${name}|${n}|${d2Key(im)}`; return D[k] || (D[k] = widenBottom({}, Object.assign(d2Cv(im), { src: k }), n)); }
 // 服の色（2026-12-01）：部品のむれ（トップス・ボトムス）の中で、いちばん多い色の系統（色み＝r:g:b の割合が近い）だけを、えらんだ色にぬりかえる（明るさの割合はそのまま）。
 //   線（#211012 に近い色）・ふち・ボタン・柄など、ほかの色はそのまま。暗い影は色みの見分けをゆるく、線とのきわは「地より暗い点」だけ2マス広げる（ボード research/style/wear_color/ボード_服の色かえ_2.png）
-const D2_WEAR_TOP = /^(inner|outer|torso|torso_banzai|inner_banzai|outer_banzai|inner_bust|torso_extra_\w+|arm_\w+)$/, D2_WEAR_BOT = /^(skirt|pants|skirt_\w+)$/;
+const D2_WEAR_TOP = /^(inner|outer|torso|torso_banzai|inner_banzai|outer_banzai|inner_bust|torso_extra_\w+|arm_\w+|up\d+(_over)?)$/, D2_WEAR_BOT = /^(skirt|pants|skirt_\w+|pants_l\d+)$/;
 const d2Line = (r, g, b) => Math.hypot(r - 33, g - 16, b - 18) < 28;
 function d2WearDom(P, dir, re) {   // そのむれの、いちばん多い色の系統（もとの絵で数える）
   const B = P.big.D2, W = B._wcDom || (B._wcDom = new Map()), key = dir + '|' + re.source; if (W.has(key)) return W.get(key);
@@ -807,11 +807,15 @@ function d2WearCol(P, D, k, dir, re, hex, mode = 'dom', base = '') {   // mode�
   for (let p = 0; p < W * H; p++) { if (!on[p]) continue; const i = p * 4, f = lum(i) / dm.l; d[i] = Math.min(255, t[0] * f); d[i + 1] = Math.min(255, t[1] * f); d[i + 2] = Math.min(255, t[2] * f); }
   x.putImageData(id, 0, 0); return D[ck] = c; }
 function composeD2(P, L) {
+  { const raw = String(L.pose15 || ''), fm = poseUpper(raw).match(FP_RE); let lg = poseLeg(raw), up = poseUpper(raw);
+    if (fm && d2UpperOutfit(P, L)) { if (!LEG_RE.test(raw)) lg = fm[1]; if (fm[1] === '2') up = 'up-up'; else if (fm[1] === '3') up = 'back-back'; }   // 前の全身ポーズ fp:<n>（'|l' なし）は、上半身＋同じ番号の下半身に読みかえる。はね上げ＝両手を上げる、足クロス＝おすまし
+    L = { ...L, pose15: up || undefined, _leg: lg }; }
   const G = d2Of(P, L.big), D = d2SkinD(P, G, L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT), dir = G.dir, ux = String(L.face || '').startsWith('u:') ? L.face.slice(2) : '', ex = EXPR15[L.face] || {};
   let e = ux || (L.face === 'smile' ? 'egao' : '') || ex.e || ex.m || 'normal'; if (!D[`${dir}/face_${e}`]) e = 'normal';
   const fk = d2FaceKey(D, G, L), faceImg = d2FaceAdj(D, d2Brow(D, G, d2BrowKind(D, G, L, e, d2EyeCol(D, G, L, L.blink ? d2Blink(D, G, e, fk) : D[fk(e)])), L.colors?.brow), faceAdj(L));   // 眉の種類（look.brows）   // 顔のパーツの位置（look.fp15）   // 目の種類（look.eyes）があれば、その顔の絵（ない表情はいまの絵）   // まばたき：目の帯だけ「目を閉じる」に（口・まゆはいまの顔のまま。2026-11-30 くりた OK）
   const ag = [...(ARMS15(L.pose15) || ['down', 'down'])], hs = handsOfPose(L.pose15), side = {}, ok = ['down', 'up', 'front', 'back', 'banzai'];
   const FPD = d2FullPose(P, L); if (FPD) for (let i = 0; i < 2; i++) ag[i] = FPD.fp.arms?.[i] || 'down';   // 全身ポーズ：髪（あごより下の前髪）・小物は、このうでの角度のあつかい
+  const UPD = !FPD && (() => { const m = String(L.pose15 || '').match(FP_RE), O = m && d2UpperOutfit(P, L), up = O?.upperPoses.find(q => String(q.id) === m[1]); return up ? { O, up } : null; })(), LEG = !FPD && L._leg && d2LegIds(P, L).includes(L._leg) ? L._leg : '', FPU = FPD || UPD; if (UPD) for (let i = 0; i < 2; i++) ag[i] = UPD.up.arms?.[i] || 'front';   // UPD：上半身のポーズ（胴＋そでが1まい）。LEG：下半身のポーズの番号
   if (!D2_BANZAI) ag.forEach((a, i) => { if (a === 'banzai') ag[i] = 'up'; });
   if ((ag[0] === 'banzai') !== (ag[1] === 'banzai')) ag.forEach((a, i) => { if (a === 'banzai') ag[i] = 'up'; });   // バンザイは両うでいっしょのときだけ（胴が両うで用）
   ['R', 'L'].forEach((s, i) => { const a = ok.includes(ag[i]) ? ag[i] : 'down', h = D2_HANDS[a]?.includes(hs[i]) ? hs[i] : (D2_HANDS[a] || [''])[0]; side[s] = [a, h]; });
@@ -840,7 +844,7 @@ function composeD2(P, L) {
   const noTie = !WO && itemsOn15(P, L).some(q => P.big.J.items.find(x => x.id === q)?.d2?.tie);   // 首の品（蝶ネクタイ・マフラー、catalog の tie）を着けたら、服のリボンタイ（acc_AN）を描かない（2026-12-05 牧野の蝶ネクタイ）
   const hIm0 = (a, s, h) => h === 'coffee' ? (s === 'R' ? D[`${SD}/hand_front_RL_coffee`] || D['sotai/hand_front_RL_coffee'] : null) : D[`${SD}/hand_${a}_${s}_${h}`];   // コーヒーの手は1まいで両手（右手の所に1回だけ出す）   // SD：素体の体・うで・手のフォルダ（manifest の wear.sotaiDir。いまは使う子なし。肌の色は d2SkinD）
   const hIm = (a, s, h) => HB2 && a === 'front' ? null : HD && HD.s === s && HD.a === a ? (HOLD.d2.zFront != null ? null : D[HOLD.d2.file]) : hIm0(a, s, h); if (HB2) put(D2Z.fore + .1, D[HOLD.d2.file]);
-  const HON = !!HD && !FPD && (HB2 || HD.s.length === 1 && side[HD.s][0] === HD.a);   // 持つ品を、いま手に持っているか（そのポーズのとき）
+  const HON = !!HD && !FPU && (HB2 || HD.s.length === 1 && side[HD.s][0] === HD.a);   // 持つ品を、いま手に持っているか（そのポーズのとき）
   if (HON && HOLD.d2.back) put(HOLD.d2.zBack, D[HOLD.d2.back]);   // 持つ品の後ろの層（傘のかさの布）：キャラのいちばん奥（後ろ髪 1・ボトムスの後ろ 0.9 より後ろ）。2026-12-10 くりた「本体はキャラの前と後ろでレイヤーを分ける」
   const TALL = new Set(); let EXT = 0; if (HON) for (const k of [HOLD.d2.file, HOLD.d2.back]) { const im = k && D[k]; if (im && im.height > 768) { TALL.add(im); EXT = Math.max(EXT, im.height - 768); } }   // 上にはみ出す持つ品（傘。絵が 512×838＝上に70ドット長い）：絵ぜんたいを EXT ドット上にのばして、キャラは EXT ドット下に描く。返す絵の top に、のばした高さ（3倍の目もり）。2026-12-10 くりた「いれちゃって！」
   if (HON && !HB2 && HOLD.d2.zFront != null) put(HOLD.d2.zFront, D[HOLD.d2.file]);   // zFront：手首から先＋品を、そでより前のいちばん前に（傘のこぶし＋柄）
@@ -854,7 +858,7 @@ function composeD2(P, L) {
   const AT = CoS ? Co : T, SA = !AT || AT.bareArms || AT.sotaiArms, AZ = AT?.sotaiArms ? AT.sotaiArmsZ || {} : {};   // AT：うでの持ち主（そでつきのアウターを着たら、アウター）   // 素体のうでを出すか（服なし・そでなしの水着・sotaiArms＝服のうでの下に素体のうで。1-1 v2 など）。AZ：sotaiArms の子の素体のうでの z（manifest の wear.sotaiArmsZ）
   const ac = (n, a) => { const im = D[`${SD}/${n}`]; if (!im || !AT?.sotaiArms || !AT.armCut) return im; const cn0 = AT.armCut.replace('<角度>', a), cn = AT === T ? osw(cn0) : cn0, cut = D[`${AT.dir}/${cn}`]; if (!cut) return im; const k = `${AT.dir}|armcut|${cn}|${SD}/${n}`; if (D[k]) return D[k];   // sotaiArmCut：服を着ているとき、素体のうで（手はのぞく）から、服の目じるしの所を消す
     const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'destination-out'; x.drawImage(cut, 0, 0); return D[k] = c; };
-  if (SA && !WO && !FPD) for (const s of 'RL') if (side[s][0] === 'back') put(AZ.back ?? D2Z.armBack, ac(`arm_back_${s}`, 'back'));
+  if (SA && !WO && !FPU) for (const s of 'RL') if (side[s][0] === 'back') put(AZ.back ?? D2Z.armBack, ac(`arm_back_${s}`, 'back'));
   const cutK = T && bz ? 'bodyCutBanzai' : T && (T.cutAll || side.R[0] === 'down' && side.L[0] === 'down') ? 'bodyCut' : '';
   let BD = SD === 'sotai' ? (cutK ? D[`${T.dir}/${cutK}`] : D['sotai/body']) : d2Body(D, SD, cutK && T.dir, cutK === 'bodyCutBanzai');
   let coK = ''; if (BD && Co && !bz && (Co.cutAll || side.R[0] === 'down' && side.L[0] === 'down')) { const cc = D[`${Co.dir}/sotai_cut`]; if (cc) { const k = `${Co.dir}|coatcut|${SD}|${cutK && T.dir}|${cutK}`; if (!D[k]) { const c = document.createElement('canvas'); c.width = BD.width; c.height = BD.height; const x = c.getContext('2d'); x.drawImage(BD, 0, 0); x.globalCompositeOperation = 'destination-out'; x.drawImage(cc, 0, 0, BD.width, BD.height); D[k] = c; } BD = D[k]; coK = Co.dir; } }   // アウターの sotai_cut も消す（中の服の切りとあわせる）
@@ -863,23 +867,28 @@ function composeD2(P, L) {
   if (FPD) { const od = FPD.O.dir, id = FPD.fp.id, sb = D[`sotai/fp${id}`], msk = (k, m, op) => { if (!sb) return null; if (D[k]) return D[k]; const c = document.createElement('canvas'); c.width = sb.width; c.height = sb.height; const x = c.getContext('2d'); x.drawImage(sb, 0, 0); if (m) { x.globalCompositeOperation = op; x.drawImage(m, 0, 0); } return D[k] = c; };   // 全身ポーズ：素体（服のふちからはみ出す所を消す）→ 服の1まい → 服より前の素体（胴の前のうで・ほおの手）
     if (!WO) { put(D2Z.body, msk(`${od}|fpbody|${id}`, D[`${od}/fp${id}_cut`], 'destination-out')); const fm = D[`${od}/fp${id}_front`]; if (fm) put(D2Z.hand, msk(`${od}|fpfront|${id}`, fm, 'destination-in')); } const fo = !WO && D[`${od}/fp${id}_over`]; if (fo) put(D2Z.hand + .5, fo);
     put(D2Z.outer, D[`${od}/fp${id}`]); }
-  if (!WO && !FPD) put(D2Z.body, BD);   // 上を着て両うでが立ちのときは、こしの横のはみ出しを消した体
-  let BtIm = null; if (!FPD) {
-  if (Lg) put(Lg.zLegs ?? D2Z.socks, D[`${Lg.dir}/legs`]);   // タイツ（宮崎の冬服 H）
-  if (So) put(So.zSocks ?? D2Z.socks, D[`${So.dir}/socks`]);
-  BtIm = Bt ? d2Wide(D, DW[`${Bt.dir}/${Bt.bottomFile || 'skirt'}`], `${Bt.dir}/${Bt.bottomFile || 'skirt'}`, Math.round(+L.bw15 || 0)) : null; if (Bt) put(Bt.zBottom ?? D2Z.bottom, BtIm); if (Bt?.bottomBack) put(Bt.bottomBack.z, DW[`${Bt.dir}/${Bt.bottomBack.file}`]);   // ボトムスの2まいめ（5-3 の背中のリボン、z 0.9＝いちばんうしろ）   // スカート（2-1 はパンツ pants）
-  if (Sh) put(Sh.zShoes ?? D2Z.shoes, D[`${Sh.dir}/${Sh.shoesFile || 'shoes'}`]);
+  const rows = (im, top) => { if (!im) return im; const k = `${d2Key(im)}|rows|${top}`; if (!D[k]) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'), y = Math.round(D2_WAIST * im.height / 768); x.beginPath(); x.rect(0, top ? 0 : y, c.width, top ? y : c.height - y); x.clip(); x.drawImage(im, 0, 0); D[k] = c; } return D[k]; };   // 体を、こしの切れ目で上・下に切る
+  if (UPD) { const od = UPD.O.dir, id = UPD.up.id, sb = D[`sotai/up${id}`], msk = (k, m, op) => { if (!sb) return null; if (D[k]) return D[k]; const c = document.createElement('canvas'); c.width = sb.width; c.height = sb.height; const x = c.getContext('2d'); x.drawImage(sb, 0, 0); if (m) { x.globalCompositeOperation = op; x.drawImage(m, 0, 0); } return D[k] = c; };   // 上半身のポーズ：素体の上半身（服のふちからはみ出す所を消す）→ 服（胴＋そで）→ 服より前の素体（ほおの手）
+    if (!WO) { put(D2Z.body, msk(`${od}|upbody|${id}`, D[`${od}/up${id}_cut`], 'destination-out')); const fm = D[`${od}/up${id}_front`]; if (fm) put(D2Z.hand, msk(`${od}|upfront|${id}`, fm, 'destination-in')); const fo = DW[`${od}/up${id}_over`]; if (fo) put(D2Z.hand + .5, fo); }   // 手より前のそで（up<n>_over）も、トップスの色で
+    put(D2Z.outer, DW[`${od}/up${id}`]); }
+  if (LEG && !WO) { const sb = D[`sotai/leg${LEG}`], ds = [...new Set([Bt, So, Sh, Lg].filter(Boolean).map(o => o.dir))].filter(d => D[`${d}/l${LEG}_cut`]), k = `legbody|${LEG}|${ds.join('|')}`; if (sb && !D[k]) { const c = document.createElement('canvas'); c.width = sb.width; c.height = sb.height; const x = c.getContext('2d'); x.drawImage(sb, 0, 0); x.globalCompositeOperation = 'destination-out'; for (const d of ds) x.drawImage(D[`${d}/l${LEG}_cut`], 0, 0); D[k] = c; } if (sb) put(D2Z.body, D[k]); }   // 下半身のポーズ：素体のこし＋足（服のふちからはみ出す所を消す）
+  if (!WO && !FPD && !(UPD && LEG)) put(D2Z.body, UPD ? rows(BD, false) : LEG ? rows(BD, true) : BD);   // 上を着て両うでが立ちのときは、こしの横のはみ出しを消した体
+  let BtIm = null; if (!FPD) { const lf = LEG ? `_l${LEG}` : '';   // lf：下半身のポーズの部品（<部品>_l<n>）
+  if (Lg) put(Lg.zLegs ?? D2Z.socks, D[`${Lg.dir}/legs${lf}`]);   // タイツ（宮崎の冬服 H）
+  if (So) put(So.zSocks ?? D2Z.socks, D[`${So.dir}/socks${lf}`]);
+  BtIm = Bt ? d2Wide(D, DW[`${Bt.dir}/${Bt.bottomFile || 'skirt'}${lf}`], `${Bt.dir}/${Bt.bottomFile || 'skirt'}${lf}`, Math.round(+L.bw15 || 0)) : null; if (Bt) put(Bt.zBottom ?? D2Z.bottom, BtIm); if (Bt?.bottomBack) put(Bt.bottomBack.z, DW[`${Bt.dir}/${Bt.bottomBack.file}`]);   // ボトムスの2まいめ（5-3 の背中のリボン、z 0.9＝いちばんうしろ）   // スカート（2-1 はパンツ pants）
+  if (Sh) put(Sh.zShoes ?? D2Z.shoes, D[`${Sh.dir}/${Sh.shoesFile || 'shoes'}${lf}`]);
   if (Bt?.pantsOver) { const v = Bt.pantsOver, bd = Bt.dir; put(v.z, D[`${bd}/${v.file}`]);   // pants.over（量産型 P のサスペンダー・肩のレース）：ボトムスをはいているときだけ。ポーズごとの重ね poses[角度] は、うでの左右べつに絵の半分ずつ（左半分＝右うで R）
     const half = (im, s) => { if (!im) return null; const k = `${d2Key(im)}|half|${s}`; if (!D[k]) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const w = im.width / 2; c.getContext('2d').drawImage(im, s === 'R' ? 0 : w, 0, w, im.height, s === 'R' ? 0 : w, 0, w, im.height); D[k] = c; } return D[k]; };
     if (!bz) for (const s of 'RL') { const q = v.poses?.[side[s][0]]; if (!q) continue; put(q.z, half(D[`${bd}/${q.file}`], s)); if (q.under) put(q.under.z, half(D[`${bd}/${q.under.file}`], s)); } }
   }   // 全身ポーズでないとき
-  if (SA && !WO && !FPD) for (const s of 'RL') { const [a, h] = side[s];   // 上を着ていないとき：素体のうでと手。立ちはうで（10）、上げる・むねの前の二のうでは頭のすぐ下（3.9）、ひじから先と手は顔より上
+  if (SA && !WO && !FPU) for (const s of 'RL') { const [a, h] = side[s];   // 上を着ていないとき：素体のうでと手。立ちはうで（10）、上げる・むねの前の二のうでは頭のすぐ下（3.9）、ひじから先と手は顔より上
     if (a === 'banzai') { const zb = AZ.banzai ?? T?.bareArmsZ?.banzai ?? D2Z.hand; put(zb, ac(`arm_banzai_${s}_upper`, 'banzai')); put(zb, ac(`arm_banzai_${s}_fore`, 'banzai')); put(zb, D[`${SD}/hand_banzai_${s}_${h}`]); }   // bareArmsZ（3-2）：そでのない水着のバンザイのうでは胴の下 7.9
     else if (a === 'down') { const zd = AZ.down ?? D2Z.arm; put(zd, ac(`arm_down_${s}_upper`, 'down')); put(zd, ac(`arm_down_${s}_fore`, 'down')); put(zd, D[`${SD}/hand_down_${s}_${h}`]); }
     else if (a !== 'back') { put(zUp(AZ.upper ?? D2Z.head - .1), ac(`arm_${a}_${s}_upper`, a)); put(AZ.fore ?? D2Z.hand, ac(`arm_${a}_${s}_fore`, a)); put(AZ.fore ?? D2Z.hand, hIm(a, s, h)); } }
   hput(D2Z.head, D[`${dir}/head_nokubi`]);
   const CW = Co?.coatWin && D[`${Co.dir}/coat_window`], cw = im => { if (!CW || !im) return im; const k = `${Co.dir}|win|${d2Key(im)}`; if (!D[k]) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(CW, 0, 0, im.width, im.height); D[k] = c; } return D[k]; };   // アウターの前あき（coat_window）：中の服の胴は、前あき＋すそより下の所だけ（アウターの外へはみ出さない）
-  if (T && !FPD) { const tput = (z, im, o) => put(z, cw(im), o), td = T.dir, tuck = T.zTuck != null && (L.w15 === 'design' ? T.tuckDefault : !!L.tuck15);   // 上の服。インナー・アウターに分かれた子（1-1）は、それぞれの z（シャツを入れるときは zTuck）
+  if (T && !FPU) { const tput = (z, im, o) => put(z, cw(im), o), td = T.dir, tuck = T.zTuck != null && (L.w15 === 'design' ? T.tuckDefault : !!L.tuck15);   // 上の服。インナー・アウターに分かれた子（1-1）は、それぞれの z（シャツを入れるときは zTuck）
     if (bz && T.split) { tput(tuck ? T.zTuck : T.zInner, DW[`${td}/${T.bzInner || 'inner_banzai'}`]); tput(T.zOuter, DW[`${td}/outer_banzai`]); if (T.zAN != null && !noTie) tput(T.zAN, DW[`${td}/acc_AN`]); }   // バンザイの胴（インナー・アウター。リボンタイは立ちと同じ物）
     else if (bz) tput(D2Z.inner, DW[`${td}/torso_banzai`]);
     else if (T.split) { tput(tuck ? T.zTuck : T.zInner, DW[`${td}/inner`]); const tw = T.tuckF && L.w15 === 'parts' && L.tuck15 && Bt ? T.tuckF[d2WaistOf(P, Bt)] : null, TI = tw && DW[`${td}/${tw}`];   // すそを入れた胴（tuckF）：ボトムスのウエストの高さの胴を z はそのまま、ボトムスのうち胴と重なる所だけを胴のすぐ上（+0.05）にもう一度（白いTのためしの取りこみメモ）
@@ -892,7 +901,7 @@ function composeD2(P, L) {
     if (!T.sotaiArms && !CoS) for (const s of 'RL') { const [a, h] = side[s], o = T.hoff[`${a}_${s}`]; if (h === 'coffee') { const r = T.hoff.front_R, l = T.hoff.front_L; if (s === 'R') put(D2Z.hand, hIm(a, s, h), r || l ? [Math.round(((r?.[0] || 0) + (l?.[0] || 0)) / 2), Math.round(((r?.[1] || 0) + (l?.[1] || 0)) / 2)] : undefined); } else if (bz || a === 'up' || a === 'front') put(D2Z.hand, hIm(a, s, h), o); }   // コーヒーの手のずらしは、左右の handOffset の平均   // sotaiArms の子は、手も素体のうでといっしょに上で出した   // 手は、その服の handOffset でずらした素体の手（そでの下）
     if (!CoS) for (const s of 'RL') { const a = side[s][0]; if (bz) put(T.zBzArm ?? D2Z.fore, DW[`${td}/arm_banzai_${s}`]); else { put(a === 'up' || a === 'front' ? zUp(D2Z.arm) : D2Z.arm, DW[`${td}/${osw(`arm_${a}_${s}`)}`]); if (a === 'up' || a === 'front') put(D2Z.fore, DW[`${td}/arm_${a}_${s}_fore`]); } } }   // bareArms（そでのない水着）は、服のうで・胴の足し・手のずらしがない
   }
-  if (Co && !FPD) { const cd = Co.dir; put(Co.zCoat, D[`${cd}/coat`]); if (Co.zCoatBack != null) { const ba = [side.R[0], side.L[0]].find(x => x !== 'down' && D[`${cd}/coat_back_${x}`]); put(Co.zCoatBack, D[`${cd}/coat_back${ba ? '_' + ba : ''}`]); }   // コートの後ろ（首の後ろの弧＋前あきの中の裏地）：中の服より奥（2026-12-10 白いテディ）
+  if (Co && !FPU) { const cd = Co.dir; put(Co.zCoat, D[`${cd}/coat`]); if (Co.zCoatBack != null) { const ba = [side.R[0], side.L[0]].find(x => x !== 'down' && D[`${cd}/coat_back_${x}`]); put(Co.zCoatBack, D[`${cd}/coat_back${ba ? '_' + ba : ''}`]); }   // コートの後ろ（首の後ろの弧＋前あきの中の裏地）：中の服より奥（2026-12-10 白いテディ）
       // アウター：胴（9.5）→ 胴の足し → そで（10.5、上げる・むねの前のひじから先は 16.5）
     if (CoS) { for (const a of [...new Set([side.R[0], side.L[0]])].sort()) if (a !== 'down') put(Co.zCoatExtra ?? Co.zCoat, D[`${cd}/torso_extra_${a}`]);
       for (const s of 'RL') { const a = side[s][0]; put(a === 'up' || a === 'front' ? zUp(Co.zCoatArm) : Co.zCoatArm, D[`${cd}/arm_${a}_${s}`]); if (a === 'up' || a === 'front') put(Co.zCoatFore, D[`${cd}/arm_${a}_${s}_fore`]); } } }
@@ -1006,7 +1015,7 @@ export const bigHairCatalog = (P, cat) => Object.values(P.big?.D2?.hairs || {}).
 export const bigItems = P => P.big.J.items.filter(it => oldItem(P.big.J, it.id) === undefined).map(it => [it.id, it.name || it.id, it.slot || '', it.reward || '']);   // 4つめ：到着ボーナスの品なら名所の id   // 差し替えた前の子のふだんの小物は出さない
 export const itemsOn15 = (P, L) => Array.isArray(L?.items15) ? L.items15 : (P.big?.J.chars[L?.big]?.items || []);   // いま付いている小物（items15 がないときは、その子のふだんの小物）
 export function toggleItem15(P, L, id) { const s = new Set(itemsOn15(P, L)), I = P.big.J.items, it = I.find(q => q.id === id); if (s.has(id)) s.delete(id); else { if (it?.overFace) for (const q of I) if (q.overFace) s.delete(q.id); if (it?.d2) for (const q of I) if (q.d2 && q.slot === it.slot && q.d2.file === it.d2.file) s.delete(q.id); if (it?.d2?.hold) { for (const q of I) if (q.d2?.hold) s.delete(q.id); holdPose(L, it.d2.hold); } if (it?.d2?.clear?.length) for (const q of I) if (q.id !== id && it.d2.clear.includes(q.slot)) s.delete(q.id); s.add(id); } if (s.size) L.items15 = [...s]; else L.items15 = []; }   // [] ＝ ぜんぶはずした（ふだんの装飾品も付けない）。メガネ（overFace）は1つだけ：ほかのをかけたら、前のは外す   // clear：顔までおおう物（熊本城のかぶと）は、着けると頭・顔の小物（ヘアピンなど）をはずす
-function holdPose(L, h) { const [, l] = ARMS15(L.pose15) || ['down', 'down'], [, hl] = handsOfPose(L.pose15); L.pose15 = h.pose.includes('-') ? h.pose : `${h.pose}-${l === 'banzai' ? 'down' : l}${hl && l !== 'banzai' ? '.' + hl : ''}`; }   // 持つ品を着けたとき：その持ち方のポーズに（片手は、もう片方のうではそのまま）
+function holdPose(L, h) { const [, l] = ARMS15(L.pose15) || ['down', 'down'], [, hl] = handsOfPose(L.pose15), lg = poseLeg(L.pose15); L.pose15 = poseWithLeg(h.pose.includes('-') ? h.pose : `${h.pose}-${l === 'banzai' ? 'down' : l}${hl && l !== 'banzai' ? '.' + hl : ''}`, lg); }   // 持つ品を着けたとき：その持ち方のポーズに（片手は、もう片方のうではそのまま）
 export const bigHairs = P => Object.entries(P.big.J.hairPresets).filter(([k]) => !k.startsWith('_')).map(([k, h]) => [k, h.base]);
 // 髪の色（2026-11-27 くりた「髪の色がパッとしない」→ 案A）：あざやかさを上げ、影はむらさき寄り・光は黄色寄りに少しずらす。
 //   灰色に近い色（黒・銀）は色みを動かさない。絵は描き足さず、プリセットの6色だけを変える（parts15.json はそのまま、読みこむときにかける）
@@ -1031,8 +1040,12 @@ function vividHair(pre) {
 //   手（2026-11-27 くりた「ポーズが実装された衣装には勝手に入って欲しい」）：'<右の角度>[.<手>]-<左の角度>[.<手>]'（例 'up.peace-front'）。手は J.arms.hands の物。
 //   服の arms.wrist（手首までのうで）があるときだけ、手首のうでに共通の手（J.arms.handPath）を handOffset だけずらしてのせる。ないとき・グーのときは、手つきのうでのまま
 const POSE15_RE = /^(\w+)(?:\.(\w+))?-(\w+)(?:\.(\w+))?$/;
-const ARMS15 = v => { v = String(v || ''); if (v.startsWith('r_up')) return ['up', 'down']; const m = v.match(POSE15_RE); return m ? [m[1], m[3]] : null; };
-export const handsOfPose = v => { const m = String(v || '').match(POSE15_RE); return m ? [m[2] || '', m[4] || ''] : ['', '']; };
+const LEG_RE = /\|l(\w+)$/;   // 下半身のポーズ（2026-12-11 くりた「上下で別のポーズさせれるように」）：look.pose15 の後ろに '|l<番号>'（例 'up.peace-down|l2'・'fp:4|l3'・'|l5'）。'|l0' は立ち
+export const poseLeg = v => { const m = String(v || '').match(LEG_RE); return m && m[1] !== '0' ? m[1] : ''; };
+export const poseUpper = v => String(v || '').replace(LEG_RE, '');
+export const poseWithLeg = (v, n) => { const u = poseUpper(v); return u === 'unique' ? u : n ? `${u}|l${n}` : /^fp:/.test(u) ? `${u}|l0` : u; };
+const ARMS15 = v => { v = poseUpper(v); if (v.startsWith('r_up')) return ['up', 'down']; const m = v.match(POSE15_RE); return m ? [m[1], m[3]] : null; };
+export const handsOfPose = v => { const m = poseUpper(v).match(POSE15_RE); return m ? [m[2] || '', m[4] || ''] : ['', '']; };
 export const poseStr = (r, l, hr = '', hl = '') => (r === 'down' && l === 'down' ? '' : `${r}${hr ? '.' + hr : ''}-${l}${hl ? '.' + hl : ''}`);
 const handOk = (J, A, a, s, h) => !!(h && h !== 'gu' && A.wrist?.[`${a}_${s}`] && J.arms.hands?.[a]?.includes(h));
 function poseOf(P, L) {
@@ -1051,7 +1064,7 @@ export const bigHands = (P, L, side) => { const J = P.big?.J;
   const hs = (J.arms.hands?.[a] || []).filter(h => h === 'gu' || handOk(J, PZ.A, a, side, h)); return hs.length > 1 ? hs.map(h => [h, J.arms.handNames?.[h] || h]) : []; };
 // えらべるポーズ：[番号, 名前]（プリセット。いまの服で着られる物だけ）。はじめは「立ち」（''）
 export const bigPoses = (P, L) => { const J = P.big?.J; if (!J) return []; const out = [];
-  if (isD2(P, L)) { out.push(...D2_PRESETS.filter(([v]) => v !== 'banzai-banzai' || D2_BANZAI && d2Of(P, L.big).banzai)); for (const q of d2FPOutfit(P, L)?.fullPoses || []) out.push([`fp:${q.id}`, q.name]); }   // バンザイは、バンザイの服がある子だけ   // 全身ポーズ（その服をそろえて着ているとき）
+  if (isD2(P, L)) { out.push(...D2_PRESETS.filter(([v]) => v !== 'banzai-banzai' || D2_BANZAI && d2Of(P, L.big).banzai)); { const U = d2UpperOutfit(P, L); for (const q of U ? U.upperPoses : d2FPOutfit(P, L)?.fullPoses || []) out.push([`fp:${q.id}`, q.name]); } }   // バンザイは、バンザイの服がある子だけ   // 全身ポーズ（その服をそろえて着ているとき）
   else for (const [v, n] of J.arms?.presets || []) { if (v === 'down-down') continue; if (poseOf(P, { ...L, pose15: v })) out.push([v, n]); }   // デバッグ2版の32番：ピース・はーいの入ったポーズ（2026-11-29 くりた「パーもチョキも実装されてない」）
   const U = J.chars[L.big]?.uniquePose; if (U?.img && P.big.IM[U.img]) out.push([UNIQUE_POSE, U.name || 'とくべつなポーズ']);   // そのキャラだけのポーズ（1まい絵）
   return out.length ? [['', '立ち'], ...out] : []; };
@@ -1062,7 +1075,14 @@ export const UNIQUE_POSE = 'unique';
 const FP_RE = /^fp:(\w+)$/;
 function d2FPOutfit(P, L) { if (L?.w15 !== 'parts') return null; const p = L.p15 || {}, [c, w] = String(p.top || '').split('.'), G = d2Of(P, c), O = G && w && w !== 'uniform' && G.outfits && !Array.isArray(G.outfits) ? G.outfits[w] : null;
   if (!O?.fullPoses || p.coat) return null; for (const k of ['top', 'bottom', 'socks', 'shoes', 'legs']) if ((p[k] || null) !== (O.wear[k] || null)) return null; return O; }
-function d2FullPose(P, L) { const m = String(L?.pose15 || '').match(FP_RE), O = m && d2FPOutfit(P, L), fp = O?.fullPoses.find(q => String(q.id) === m[1]); return fp ? { O, fp } : null; }
+function d2FullPose(P, L) { const m = poseUpper(L?.pose15).match(FP_RE), O = m && d2FPOutfit(P, L), fp = O?.fullPoses.find(q => String(q.id) === m[1]); return fp ? { O, fp } : null; }
+// 上半身のポーズ・下半身のポーズ（2026-12-11 くりた「全身ポーズというつもりがなかった」「上下で別のポーズ」）：全身ポーズの絵を、上半身（胴＋そで＝トップスの up<n>・素体 sotai/up<n>）と下半身（ボトムス・くつ下・くつの <部品>_l<n>・素体 sotai/leg<n>）に分けた物。
+//   上半身 look.pose15 ＝ 'fp:<n>'（トップスの wear.json の upperPoses。アウターなしで）。下半身は pose15 の後ろの '|l<n>'（着ている下半身の部品ぜんぶの legPoses にある番号だけ）。こしの切れ目は y＝D2_WAIST
+const D2_WAIST = 350, LEG_NAMES = { 2: '片足はね上げ', 3: '足クロス', 4: '内また', 5: '片足を横に' };
+const d2OutOf = (P, v) => { const [c, w] = String(v || '').split('.'), G = d2Of(P, c); return G && w && w !== 'uniform' && G.outfits && !Array.isArray(G.outfits) ? G.outfits[w] : null; };
+function d2UpperOutfit(P, L) { if (L?.w15 !== 'parts') return null; const p = L.p15 || {}, O = d2OutOf(P, p.top); return O?.upperPoses && !p.coat && O.wear.top === p.top ? O : null; }
+function d2LegIds(P, L) { if (L?.w15 !== 'parts') return []; const p = L.p15 || {}; if (p.coat) return []; let ids = null; for (const k of ['bottom', 'socks', 'shoes', 'legs']) { if (!p[k]) continue; const O = d2OutOf(P, p[k]); if (!O?.legPoses || O.wear[k] !== p[k]) return []; ids = ids ? ids.filter(n => O.legPoses.includes(n)) : [...O.legPoses]; } return ids || []; }
+export const bigLegs = (P, L) => isD2(P, L) ? d2LegIds(P, L).map(n => [n, LEG_NAMES[n] || n]) : [];   // えらべる下半身のポーズ：[番号, 名前]（立ちは ''）
 // うでの角度の一覧（細かくえらぶ欄）：[角度, 名前]。いまの服で着られないときは []
 export const bigArmAngles = (P, L) => { const J = P.big?.J; if (!J?.arms || !(isD2(P, L) || poseOf(P, { ...L, pose15: 'up-up' }))) return []; return J.arms.angles.filter(a => a !== 'banzai' || D2_BANZAI || !isD2(P, L)).map(a => [a, J.arms.names?.[a] || a]); };
 export const armsOfPose = v => ARMS15(v) || ['down', 'down'];
@@ -1120,6 +1140,8 @@ async function loadBig() {
         if (bt) oadd(O.bottomFile); for (const k of ['socks', 'shoes', 'legs']) if (W[k]) oadd(k); if (O.legsCut) oadd(O.legsCut); if (O.pantsCut) oadd(O.pantsCut); if (O.pantsOver) { const v = O.pantsOver; oadd(v.file); for (const q of Object.values(v.poses || {})) { oadd(q.file); if (q.under) oadd(q.under.file); } } if (O.socksCut) oadd(O.socksCut);   // pants.over：ショートパンツをはいているときだけ重ねるサスペンダーなど（2026-12-05 量産型 P）。socksCut はレッグウォーマーの内がわの素体の脚を消す絵（2026-12-09 コメントの中に入っていて読まれていなかった）
         if (O.armCut) for (const a of ['down', 'up', 'front', 'back']) oadd(O.armCut.replace('<角度>', a));
         if (Array.isArray(Wj.fullPoses)) { O.fullPoses = Wj.fullPoses; for (const q of Wj.fullPoses) { for (const f of ['', '_cut', '_front', '_over']) oadd(`fp${q.id}${f}`); names.add(`sotai/fp${q.id}`); } }   // 全身ポーズ（2026-12-09 白いT）：うでと足がいっしょのポーズ。服の絵 fp<n>・素体から消す所 fp<n>_cut・服より前の素体 fp<n>_front、素体は sotai/fp<n>
+        if (Array.isArray(Wj.upperPoses)) { O.upperPoses = Wj.upperPoses; for (const q of Wj.upperPoses) { for (const f of ['', '_cut', '_front', '_over']) oadd(`up${q.id}${f}`); names.add(`sotai/up${q.id}`); } }   // 上半身のポーズ（2026-12-11）：服（胴＋そで）up<n>・素体から消す所 up<n>_cut・服より前の素体 up<n>_front、素体は sotai/up<n>
+        if (Array.isArray(Wj.legPoses)) { O.legPoses = Wj.legPoses.map(String); for (const n of O.legPoses) { if (bt) oadd(`${O.bottomFile}_l${n}`); for (const k of ['socks', 'shoes', 'legs']) if (W[k]) oadd(`${k}_l${n}`); oadd(`l${n}_cut`); names.add(`sotai/leg${n}`); } }   // 下半身のポーズ（2026-12-11）：部品ごとの <部品>_l<n>・素体から消す所 l<n>_cut、素体は sotai/leg<n>
         if (!O.bareArms && (!noTop || O.coatSleeves)) { for (const a of ['up', 'front', 'back']) oadd('torso_extra_' + a); for (const s of 'RL') { for (const a of ['down', 'up', 'front', 'back']) oadd(`arm_${a}_${s}`); for (const a of ['up', 'front']) oadd(`arm_${a}_${s}_fore`); } }
         (G.outfits = G.outfits && !Array.isArray(G.outfits) ? G.outfits : {})[oid] = O; }
       for (const O of Object.values(G.outfits && !Array.isArray(G.outfits) ? G.outfits : {})) if (O.pairTop) { const Q = Object.values(G.outfits).find(q => q.dir === `${G.dir}/${O.pairTop}`); O.pairTop = Q?.wear.top || null; O.pairWear = Q?.wear || null; }   // pairTop（フォルダの名前）を、その服のトップスの番号に
