@@ -2932,6 +2932,456 @@ const DOT = [
     item: { id: 'osaka-036-omiyage', name: 'キリンのリュック' },
     alt: '園内の道に分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。奥の院から見る、清水の舞台と本堂、もみじの谷
+    id: 'kyoto-001', kind: 'dot', no: '026-01', name: '清水寺', pref: '京都府', city: '京都市東山区',
+    lat: 34.994831, lng: 135.785003, radius: 400, categories: ['神社・寺'],
+    scene: 'kiyomizu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '崖にせり出した「清水の舞台」で知られる寺。世界遺産',
+    welcome: 'ようこそ、清水寺へ！',
+    item: { id: 'kyoto-001-omiyage', name: '音羽の滝のひしゃく' },
+    alt: '奥の院の舞台に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。伏見稲荷大社の、朱色の鳥居がつづく千本鳥居
+    id: 'kyoto-002', kind: 'dot', no: '026-02', name: '伏見稲荷大社', pref: '京都府', city: '京都市伏見区',
+    lat: 34.967202, lng: 135.773386, radius: 500, categories: ['神社・寺'],
+    scene: 'fushimiinari', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '朱色の鳥居が山の上まで続く千本鳥居',
+    welcome: 'ようこそ、伏見稲荷大社へ！',
+    item: { id: 'kyoto-002-omiyage', name: 'きつねのお面' },
+    alt: '千本鳥居の中の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。傘松公園から見下ろす、海を分ける松の砂州（天橋立）
+    id: 'kyoto-003', kind: 'dot', no: '026-03', name: '天橋立', pref: '京都府', city: '宮津市',
+    lat: 35.558041, lng: 135.185499, radius: 600, categories: ['自然・絶景'],
+    scene: 'amanohashidate', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海を分けるようにのびる松の砂州。日本三景の一つ',
+    welcome: 'ようこそ、天橋立へ！',
+    item: { id: 'kyoto-003-omiyage', name: '飛龍観のせんす' },
+    alt: '展望台に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。鏡湖池にうつる金閣（鹿苑寺の舎利殿）
+    id: 'kyoto-004', kind: 'dot', no: '026-04', name: '金閣寺（鹿苑寺）', pref: '京都府', city: '京都市北区',
+    lat: 35.0395, lng: 135.7285, radius: 300, categories: ['神社・寺'],
+    scene: 'kinkakuji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '金箔をはった舎利殿が池に映る寺。世界遺産',
+    welcome: 'ようこそ、金閣寺（鹿苑寺）へ！',
+    item: { id: 'kyoto-004-omiyage', name: '金閣のかんざし' },
+    alt: '鏡湖池のほとりに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。桂川にかかる渡月橋と、うしろの嵐山
+    id: 'kyoto-005', kind: 'dot', no: '026-05', name: '嵐山（渡月橋）', pref: '京都府', city: '京都市右京区',
+    lat: 35.012806, lng: 135.677722, radius: 400, categories: ['自然・絶景', '街並み・港'],
+    scene: 'togetsukyo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '桂川にかかる渡月橋と、桜・紅葉の山',
+    welcome: 'ようこそ、嵐山（渡月橋）へ！',
+    item: { id: 'kyoto-005-omiyage', name: '渡る月のブローチ' },
+    alt: '桂川の河原に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。銀閣（慈照寺の観音殿）と、白い砂の銀沙灘・向月台
+    id: 'kyoto-006', kind: 'dot', no: '026-06', name: '銀閣寺（慈照寺）', pref: '京都府', city: '京都市左京区',
+    lat: 35.02667, lng: 135.79833, radius: 300, categories: ['神社・寺'],
+    scene: 'ginkakuji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '足利義政の山荘だった寺。銀閣と白い砂の庭。世界遺産',
+    welcome: 'ようこそ、銀閣寺（慈照寺）へ！',
+    item: { id: 'kyoto-006-omiyage', name: '向月台の帽子' },
+    alt: '庭の小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。南禅寺の、れんがのアーチがならぶ水路閣
+    id: 'kyoto-007', kind: 'dot', no: '026-07', name: '南禅寺', pref: '京都府', city: '京都市左京区',
+    lat: 35.01111, lng: 135.79417, radius: 400, categories: ['神社・寺'],
+    scene: 'nanzenji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '大きな三門と、れんがのアーチの水路閣がある禅寺',
+    welcome: 'ようこそ、南禅寺へ！',
+    item: { id: 'kyoto-007-omiyage', name: '湯豆腐の土鍋' },
+    alt: '水路閣の前の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。永観堂の、もみじの山の上の多宝塔と放生池
+    id: 'kyoto-008', kind: 'dot', no: '026-08', name: '永観堂（禅林寺）', pref: '京都府', city: '京都市左京区',
+    lat: 35.01452, lng: 135.79529, radius: 300, categories: ['神社・寺', '自然・絶景'],
+    scene: 'eikando', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「もみじの永観堂」と呼ばれる紅葉の名所の寺',
+    welcome: 'ようこそ、永観堂（禅林寺）へ！',
+    item: { id: 'kyoto-008-omiyage', name: '見返りもみじのかさ' },
+    alt: '放生池のほとりに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。平安神宮の、朱と緑の大極殿と左右の楼
+    id: 'kyoto-009', kind: 'dot', no: '026-09', name: '平安神宮', pref: '京都府', city: '京都市左京区',
+    lat: 35.01667, lng: 135.78222, radius: 400, categories: ['神社・寺'],
+    scene: 'heianjingu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '朱色の大鳥居と、平安京の宮殿をまねた社殿',
+    welcome: 'ようこそ、平安神宮へ！',
+    item: { id: 'kyoto-009-omiyage', name: '平安の檜扇' },
+    alt: '白い砂利の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。四条通の東のはしに立つ、八坂神社の朱色の西楼門
+    id: 'kyoto-010', kind: 'dot', no: '026-10', name: '八坂神社', pref: '京都府', city: '京都市東山区',
+    lat: 35.00364, lng: 135.77853, radius: 300, categories: ['神社・寺', '夜景'],
+    scene: 'yasakajinja', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '祇園の「八坂さん」。朱色の楼門。となりは円山公園',
+    welcome: 'ようこそ、八坂神社へ！',
+    item: { id: 'kyoto-010-omiyage', name: '山鉾の小旗' },
+    alt: '石段の下に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。祇園の花見小路の、お茶屋の町家がならぶ石だたみの通り
+    id: 'kyoto-011', kind: 'dot', no: '026-11', name: '祇園（花見小路）', pref: '京都府', city: '京都市東山区',
+    lat: 35.00469, lng: 135.7784, radius: 250, categories: ['街並み・港'],
+    scene: 'hanamikoji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '石畳の通りに、お茶屋の町家が並ぶ祇園の通り',
+    welcome: 'ようこそ、祇園（花見小路）へ！',
+    item: { id: 'kyoto-011-omiyage', name: '舞妓さんの花かんざし' },
+    alt: '花見小路の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。石だたみの坂の上に立つ、八坂の塔（法観寺の五重塔）
+    id: 'kyoto-012', kind: 'dot', no: '026-12', name: '八坂の塔（法観寺）', pref: '京都府', city: '京都市東山区',
+    lat: 34.99855, lng: 135.77924, radius: 250, categories: ['神社・寺', '街並み・港'],
+    scene: 'yasakanoto', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '石畳の坂の町並みに立つ五重塔。産寧坂・二年坂のそば',
+    welcome: 'ようこそ、八坂の塔（法観寺）へ！',
+    item: { id: 'kyoto-012-omiyage', name: '五重塔のポシェット' },
+    alt: '八坂通の坂に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。三十三間堂の、とても長い本堂
+    id: 'kyoto-013', kind: 'dot', no: '026-13', name: '三十三間堂', pref: '京都府', city: '京都市東山区',
+    lat: 34.98788, lng: 135.77171, radius: 300, categories: ['神社・寺'],
+    scene: 'sanjusangendo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '1001体の千手観音像が並ぶ、長さ約120mのお堂',
+    welcome: 'ようこそ、三十三間堂へ！',
+    item: { id: 'kyoto-013-omiyage', name: '通し矢の和弓' },
+    alt: 'お堂のよこの砂利道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。京都駅の前に立つ、ろうそくのような白い京都タワー
+    id: 'kyoto-014', kind: 'dot', no: '026-14', name: '京都タワー', pref: '京都府', city: '京都市下京区',
+    lat: 34.9875, lng: 135.75917, radius: 200, categories: ['夜景', 'テーマパーク・施設'],
+    scene: 'kyototower', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '京都駅の前に立つ白い展望タワー',
+    welcome: 'ようこそ、京都タワーへ！',
+    item: { id: 'kyoto-014-omiyage', name: 'ろうそくタワーの灯' },
+    alt: '京都駅の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。東寺の木造の五重塔と、瓢箪池
+    id: 'kyoto-015', kind: 'dot', no: '026-15', name: '東寺', pref: '京都府', city: '京都市南区',
+    lat: 34.98056, lng: 135.74778, radius: 400, categories: ['神社・寺'],
+    scene: 'toji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '空海ゆかりの寺。高さ約55mの木造の五重塔。世界遺産',
+    welcome: 'ようこそ、東寺へ！',
+    item: { id: 'kyoto-015-omiyage', name: '弘法市のがま口' },
+    alt: '瓢箪池のほとりに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。西本願寺の大きな御影堂と、大いちょう
+    id: 'kyoto-016', kind: 'dot', no: '026-16', name: '西本願寺', pref: '京都府', city: '京都市下京区',
+    lat: 34.99205, lng: 135.75161, radius: 400, categories: ['神社・寺'],
+    scene: 'nishihonganji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '浄土真宗本願寺派の本山。大きな御影堂と大いちょう。世界遺産',
+    welcome: 'ようこそ、西本願寺へ！',
+    item: { id: 'kyoto-016-omiyage', name: '大いちょうの葉っぱ' },
+    alt: '白い砂利の境内に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。京都御所の建礼門と、五本線の白い築地塀
+    id: 'kyoto-017', kind: 'dot', no: '026-17', name: '京都御所', pref: '京都府', city: '京都市上京区',
+    lat: 35.02528, lng: 135.76222, radius: 500, categories: ['城・史跡'],
+    scene: 'gosho', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '天皇の住まいだった御所。まわりは広い京都御苑',
+    welcome: 'ようこそ、京都御所へ！',
+    item: { id: 'kyoto-017-omiyage', name: '平安の釵子' },
+    alt: '御苑の砂利道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。二条城の東大手門と隅櫓、石垣と外堀
+    id: 'kyoto-018', kind: 'dot', no: '026-18', name: '二条城', pref: '京都府', city: '京都市中京区',
+    lat: 35.01417, lng: 135.7475, radius: 500, categories: ['城・史跡'],
+    scene: 'nijojo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '徳川家康が建てた城。将軍の御殿だった二の丸御殿。世界遺産',
+    welcome: 'ようこそ、二条城へ！',
+    item: { id: 'kyoto-018-omiyage', name: 'うぐいす張りの笛' },
+    alt: '外堀ぞいの歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。錦市場の、色ガラスの屋根の下の細い市場の通り
+    id: 'kyoto-019', kind: 'dot', no: '026-19', name: '錦市場', pref: '京都府', city: '京都市中京区',
+    lat: 35.00503, lng: 135.76614, radius: 300, categories: ['食・市場'],
+    scene: 'nishiki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「京の台所」と呼ばれる、魚・漬物・惣菜の店が並ぶ屋根つきの通り',
+    welcome: 'ようこそ、錦市場へ！',
+    item: { id: 'kyoto-019-omiyage', name: 'だし巻きたまごの串' },
+    alt: '錦市場の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。先斗町の、ちょうちんがならぶ細い石だたみの路地
+    id: 'kyoto-020', kind: 'dot', no: '026-20', name: '先斗町', pref: '京都府', city: '京都市中京区',
+    lat: 35.00796, lng: 135.77111, radius: 250, categories: ['街並み・港', '食・市場'],
+    scene: 'pontocho', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '鴨川ぞいの細い石畳の路地に、料理屋が並ぶ',
+    welcome: 'ようこそ、先斗町へ！',
+    item: { id: 'kyoto-020-omiyage', name: '千鳥の小提灯' },
+    alt: '先斗町の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。下鴨神社の朱色の楼門と、糺の森
+    id: 'kyoto-021', kind: 'dot', no: '026-21', name: '下鴨神社', pref: '京都府', city: '京都市左京区',
+    lat: 35.03907, lng: 135.77301, radius: 400, categories: ['神社・寺', '自然・絶景'],
+    scene: 'shimogamo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '糺の森の奥の神社。世界遺産',
+    welcome: 'ようこそ、下鴨神社へ！',
+    item: { id: 'kyoto-021-omiyage', name: 'みたらし団子' },
+    alt: '参道の砂利に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。上賀茂神社の細殿と、円すいの立砂
+    id: 'kyoto-022', kind: 'dot', no: '026-22', name: '上賀茂神社', pref: '京都府', city: '京都市北区',
+    lat: 35.06051, lng: 135.75275, radius: 400, categories: ['神社・寺'],
+    scene: 'kamigamo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '円すいの形の立砂が並ぶ神社。世界遺産',
+    welcome: 'ようこそ、上賀茂神社へ！',
+    item: { id: 'kyoto-022-omiyage', name: '葵の葉のかんざし' },
+    alt: '白い砂の庭に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。龍安寺の、白い砂に石を置いた石庭と土塀
+    id: 'kyoto-023', kind: 'dot', no: '026-23', name: '龍安寺', pref: '京都府', city: '京都市右京区',
+    lat: 35.03444, lng: 135.71833, radius: 300, categories: ['神社・寺'],
+    scene: 'ryoanji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '白い砂に15の石を置いた石庭の寺。世界遺産',
+    welcome: 'ようこそ、龍安寺へ！',
+    item: { id: 'kyoto-023-omiyage', name: '石庭もようの帯かざり' },
+    alt: '方丈の縁側に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。北野天満宮の三光門と、梅の木と牛の像
+    id: 'kyoto-024', kind: 'dot', no: '026-24', name: '北野天満宮', pref: '京都府', city: '京都市上京区',
+    lat: 35.0292, lng: 135.73501, radius: 300, categories: ['神社・寺'],
+    scene: 'kitanotenmangu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '菅原道真をまつる天満宮。梅の名所',
+    welcome: 'ようこそ、北野天満宮へ！',
+    item: { id: 'kyoto-024-omiyage', name: '紅白梅の枝' },
+    alt: '参道の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。嵯峨野の、背の高い竹にかこまれた小径
+    id: 'kyoto-025', kind: 'dot', no: '026-25', name: '竹林の小径（嵯峨野）', pref: '京都府', city: '京都市右京区',
+    lat: 35.0168, lng: 135.67127, radius: 300, categories: ['自然・絶景'],
+    scene: 'chikurin', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '天龍寺の北の、背の高い竹にかこまれた道',
+    welcome: 'ようこそ、竹林の小径（嵯峨野）へ！',
+    item: { id: 'kyoto-025-omiyage', name: '竹かごのリュック' },
+    alt: '竹林の小径に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。保津川の渓谷と、岩のあいだを流れる川
+    id: 'kyoto-026', kind: 'dot', no: '026-26', name: '保津川下り（亀岡の乗船場）', pref: '京都府', city: '亀岡市',
+    lat: 35.01721, lng: 135.58693, radius: 300, categories: ['自然・絶景'],
+    scene: 'hozugawa', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '亀岡から嵐山まで、渓谷を舟で下る。乗り場は亀岡',
+    welcome: 'ようこそ、保津川下り（亀岡の乗船場）へ！',
+    item: { id: 'kyoto-026-omiyage', name: '川下りのさお' },
+    alt: '川ぞいの岩に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大原の三千院の、苔の庭とわらべ地蔵、往生極楽院
+    id: 'kyoto-027', kind: 'dot', no: '026-27', name: '三千院', pref: '京都府', city: '京都市左京区',
+    lat: 35.11972, lng: 135.83444, radius: 300, categories: ['神社・寺', '自然・絶景'],
+    scene: 'sanzenin', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '大原の里の寺。苔の庭と小さなわらべ地蔵',
+    welcome: 'ようこそ、三千院へ！',
+    item: { id: 'kyoto-027-omiyage', name: '苔のベレー帽' },
+    alt: '苔の庭の小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。貴船神社の、朱色の灯籠がならぶ石段
+    id: 'kyoto-028', kind: 'dot', no: '026-28', name: '貴船神社', pref: '京都府', city: '京都市左京区',
+    lat: 35.12173, lng: 135.76299, radius: 300, categories: ['神社・寺', '自然・絶景'],
+    scene: 'kifune', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '赤い灯籠が並ぶ石段の、水の神の神社',
+    welcome: 'ようこそ、貴船神社へ！',
+    item: { id: 'kyoto-028-omiyage', name: '川床の流しそうめん' },
+    alt: '石段の下に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。鞍馬山の、鞍馬寺の朱色の仁王門と石段
+    id: 'kyoto-029', kind: 'dot', no: '026-29', name: '鞍馬寺', pref: '京都府', city: '京都市左京区',
+    lat: 35.11806, lng: 135.77074, radius: 400, categories: ['神社・寺', '自然・絶景'],
+    scene: 'kurama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '鞍馬山の中の寺。牛若丸（源義経）が修行したと伝わる',
+    welcome: 'ようこそ、鞍馬寺へ！',
+    item: { id: 'kyoto-029-omiyage', name: '天狗の羽うちわ' },
+    alt: '門の前の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。醍醐寺の古い五重塔と、まわりの桜ともみじ
+    id: 'kyoto-030', kind: 'dot', no: '026-30', name: '醍醐寺', pref: '京都府', city: '京都市伏見区',
+    lat: 34.95111, lng: 135.81944, radius: 500, categories: ['神社・寺'],
+    scene: 'daigoji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '豊臣秀吉の「醍醐の花見」で知られる寺。国宝の五重塔。世界遺産',
+    welcome: 'ようこそ、醍醐寺へ！',
+    item: { id: 'kyoto-030-omiyage', name: '花見の三段重' },
+    alt: '境内の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。伏見の濠川と、白かべと焼き板の酒蔵、柳
+    id: 'kyoto-031', kind: 'dot', no: '026-31', name: '伏見の酒蔵（寺田屋）', pref: '京都府', city: '京都市伏見区',
+    lat: 34.93029, lng: 135.75956, radius: 400, categories: ['街並み・港', '城・史跡'],
+    scene: 'fushimi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '酒蔵の並ぶ伏見の町。坂本龍馬ゆかりの寺田屋と、濠川の十石舟',
+    welcome: 'ようこそ、伏見の酒蔵（寺田屋）へ！',
+    item: { id: 'kyoto-031-omiyage', name: '酒蔵の前かけ' },
+    alt: '濠川ぞいの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。阿字池にうつる平等院鳳凰堂
+    id: 'kyoto-032', kind: 'dot', no: '026-32', name: '平等院', pref: '京都府', city: '宇治市',
+    lat: 34.88944, lng: 135.80778, radius: 300, categories: ['神社・寺'],
+    scene: 'byodoin', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '10円玉の絵の鳳凰堂が池に映る寺。世界遺産',
+    welcome: 'ようこそ、平等院へ！',
+    item: { id: 'kyoto-032-omiyage', name: '鳳凰の髪かざり' },
+    alt: '阿字池のほとりに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。臥雲橋から見る、もみじの谷にかかる東福寺の通天橋
+    id: 'kyoto-033', kind: 'dot', no: '026-33', name: '東福寺（通天橋）', pref: '京都府', city: '京都市東山区',
+    lat: 34.97571, lng: 135.77368, radius: 400, categories: ['神社・寺', '自然・絶景'],
+    scene: 'tofukuji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '谷にかかる通天橋から、もみじの谷を見下ろす禅寺',
+    welcome: 'ようこそ、東福寺（通天橋）へ！',
+    item: { id: 'kyoto-033-omiyage', name: '通天もみじのブローチ' },
+    alt: '臥雲橋の上に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。京都鉄道博物館の、扇形車庫にならぶ蒸気機関車
+    id: 'kyoto-034', kind: 'dot', no: '026-34', name: '京都鉄道博物館', pref: '京都府', city: '京都市下京区',
+    lat: 34.98722, lng: 135.7425, radius: 300, categories: ['テーマパーク・施設'],
+    scene: 'tetsudohaku', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '扇形の車庫に蒸気機関車が並ぶ、鉄道の博物館',
+    welcome: 'ようこそ、京都鉄道博物館へ！',
+    item: { id: 'kyoto-034-omiyage', name: '機関士の帽子' },
+    alt: '転車台のそばに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。仁和寺の五重塔と、背の低い御室桜
+    id: 'kyoto-035', kind: 'dot', no: '026-35', name: '仁和寺', pref: '京都府', city: '京都市右京区',
+    lat: 35.03111, lng: 135.71389, radius: 400, categories: ['神社・寺'],
+    scene: 'ninnaji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '背の低い遅咲きの「御室桜」で知られる寺。世界遺産',
+    welcome: 'ようこそ、仁和寺へ！',
+    item: { id: 'kyoto-035-omiyage', name: '御室桜の花かご' },
+    alt: '境内の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。伊根湾ぞいにならぶ舟屋
+    id: 'kyoto-037', kind: 'dot', no: '026-37', name: '伊根の舟屋', pref: '京都府', city: '伊根町',
+    lat: 35.6752, lng: 135.2867, radius: 500, categories: ['街並み・港'],
+    scene: 'ine', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海ぎわに、1階が舟のしまい場の家が並ぶ漁村',
+    welcome: 'ようこそ、伊根の舟屋へ！',
+    item: { id: 'kyoto-037-omiyage', name: '舟屋のリュック' },
+    alt: '小さな桟橋に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。美山の、かやぶき屋根の家がならぶ山里
+    id: 'kyoto-038', kind: 'dot', no: '026-38', name: '美山かやぶきの里', pref: '京都府', city: '南丹市',
+    lat: 35.31112, lng: 135.62195, radius: 400, categories: ['街並み・港'],
+    scene: 'miyama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'かやぶき屋根の家が数十軒集まる山里',
+    welcome: 'ようこそ、美山かやぶきの里へ！',
+    item: { id: 'kyoto-038-omiyage', name: 'かやぶき屋根の帽子' },
+    alt: '坂の小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。福知山城の天守と石垣
+    id: 'kyoto-039', kind: 'dot', no: '026-39', name: '福知山城', pref: '京都府', city: '福知山市',
+    lat: 35.29675, lng: 135.12963, radius: 300, categories: ['城・史跡'],
+    scene: 'fukuchiyama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '明智光秀が築いた城。天守は昭和の再建',
+    welcome: 'ようこそ、福知山城へ！',
+    item: { id: 'kyoto-039-omiyage', name: '桔梗の髪かざり' },
+    alt: '城山のふもとの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。日本海に面した夕日ヶ浦の砂浜
+    id: 'kyoto-040', kind: 'dot', no: '026-40', name: '夕日ヶ浦温泉', pref: '京都府', city: '京丹後市',
+    lat: 35.661, lng: 134.966, radius: 600, categories: ['温泉', '自然・絶景'],
+    scene: 'yuhigaura', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '日本海に夕日が沈む浜の温泉地',
+    welcome: 'ようこそ、夕日ヶ浦温泉へ！',
+    item: { id: 'kyoto-040-omiyage', name: '夕日色のショール' },
+    alt: '砂浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。光明寺の、もみじのトンネルの参道
+    id: 'kyoto-041', kind: 'dot', no: '026-41', name: '光明寺（長岡京）', pref: '京都府', city: '長岡京市',
+    lat: 34.93847, lng: 135.67519, radius: 300, categories: ['神社・寺', '自然・絶景'],
+    scene: 'komyoji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'もみじのトンネルになる参道で知られる寺',
+    welcome: 'ようこそ、光明寺（長岡京）へ！',
+    item: { id: 'kyoto-041-omiyage', name: 'もみじ参道のマント' },
+    alt: '参道の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。男山の上の、石清水八幡宮の朱色の楼門
+    id: 'kyoto-042', kind: 'dot', no: '026-42', name: '石清水八幡宮', pref: '京都府', city: '八幡市',
+    lat: 34.87972, lng: 135.7, radius: 400, categories: ['神社・寺'],
+    scene: 'iwashimizu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '男山の上の八幡宮。ケーブルカーで登れる。国宝の本殿',
+    welcome: 'ようこそ、石清水八幡宮へ！',
+    item: { id: 'kyoto-042-omiyage', name: '竹の電球' },
+    alt: '楼門の前の砂利に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。三室戸寺の、つつじとあじさいの大きな庭園と杉の山
+    id: 'kyoto-043', kind: 'dot', no: '026-43', name: '三室戸寺', pref: '京都府', city: '宇治市',
+    lat: 34.90048, lng: 135.81919, radius: 300, categories: ['神社・寺'],
+    scene: 'mimurotoji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「あじさい寺」とも呼ばれる、花の庭の寺',
+    welcome: 'ようこそ、三室戸寺へ！',
+    item: { id: 'kyoto-043-omiyage', name: 'あじさいの花まり' },
+    alt: '庭園の小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。将軍塚青龍殿の大舞台から見下ろす京都の街
+    id: 'kyoto-044', kind: 'dot', no: '026-44', name: '将軍塚青龍殿', pref: '京都府', city: '京都市山科区',
+    lat: 35.00224, lng: 135.78743, radius: 300, categories: ['夜景', '神社・寺'],
+    scene: 'shogunzuka', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '東山の上の大きな木の舞台から、京都の街を見わたす',
+    welcome: 'ようこそ、将軍塚青龍殿へ！',
+    item: { id: 'kyoto-044-omiyage', name: '青龍のかんむり' },
+    alt: '大舞台に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。高雄の神護寺の、もみじにかこまれた長い石段と楼門
+    id: 'kyoto-045', kind: 'dot', no: '026-45', name: '神護寺', pref: '京都府', city: '京都市右京区',
+    lat: 35.05502, lng: 135.67087, radius: 400, categories: ['神社・寺', '自然・絶景'],
+    scene: 'jingoji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '高雄の山の上の寺。長い石段ともみじ',
+    welcome: 'ようこそ、神護寺へ！',
+    item: { id: 'kyoto-045-omiyage', name: 'かわらけの首かざり' },
+    alt: '石段の下に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。舞鶴の、赤れんがの倉庫がならぶ港
+    id: 'kyoto-036', kind: 'dot', no: '026-36', name: '舞鶴赤れんがパーク', pref: '京都府', city: '舞鶴市',
+    lat: 35.47556, lng: 135.38285, radius: 400, categories: ['街並み・港', '城・史跡'],
+    scene: 'maizuru', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '明治・大正に海軍が建てた赤れんがの倉庫が並ぶ港',
+    welcome: 'ようこそ、舞鶴赤れんがパークへ！',
+    item: { id: 'kyoto-036-omiyage', name: '海軍さんの水兵帽' },
+    alt: 'れんがの広場に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ
