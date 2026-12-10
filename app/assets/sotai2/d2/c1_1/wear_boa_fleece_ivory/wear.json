@@ -70,5 +70,30 @@
  "genre": "sport",
  "seasons": [
   "冬"
- ]
+ ],
+ "upperPoses": [
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "legPoses": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "poses_note": "上半身のポーズ up<n>（胴＋そで。4＝ほっぺに手、5＝さしだす）・up<n>_cut・up<n>_front・up<n>_over、下半身のポーズ <部品>_l<n>（legs・pants・shoes。2〜5）・l<n>_cut。作り方：design/nb3-layer/boaFleece/（build_fp2.py → fix_fp_review.py → split_fp_b.py）"
 }
