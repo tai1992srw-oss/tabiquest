@@ -1,21 +1,21 @@
 {
  "id": "turtle_cream_pencil_black",
  "name": "クリーム色のタートルネックのニットと黒いストレートスカート（クリーム色の無地のタートルネックのニット〔長そで・スカートに入れた形〕・黒い細身のストレートのロングスカート・黒いタイツ・黒い光沢のひもぐつ）",
- "note": "1-1 の冬服 w10J の中の服（見本 research/style/roster/winter_stand/w10J/p.png）。ロングコート（wear_coat_long_brown）の pairTop。しくみは白いT と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニット1つの胴（outer）で、スカートに入れた形だけ。作り方：research/style/roster/wear_w10J_line/（作業メモ.md、線つきの流れ）",
+ "note": "1-1 の冬服 w10J の中の服（見本 research/style/roster/winter_stand/w10J/p.png）。茶色のロングコート（wear_coat_long_brown）の pairTop。2026-12-10 に新しい素体（白Tの形）で作り直した。しくみは白いT と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニットの胴1つ（outer。すそはスカートに入れた形。タートルのえりも胴にふくめる）。作り方：design/nb3-layer/coatJ2/（スキル tabiquest-wear-1-1）",
  "parts": {
-  "skirt": {
-   "file": "skirt",
-   "z": 6,
-   "name": "黒い細身のストレートのロングスカート",
-   "label": "黒いストレートスカート",
-   "genre": "skirt"
-  },
   "legs": {
    "file": "legs",
    "z": 5,
    "name": "黒いタイツ",
    "label": "黒いタイツ",
    "genre": "tights"
+  },
+  "skirt": {
+   "file": "skirt",
+   "z": 6,
+   "name": "黒い細身のストレートのロングスカート",
+   "label": "黒いストレートスカート",
+   "genre": "skirt"
   },
   "shoes": {
    "file": "shoes",
@@ -41,7 +41,7 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "クリーム色のニットのそでとそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）"
+  "note": "クリーム色のニットのそでとそで口のリブだけ（肌も手もなし）。上げるは、そでぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の arm_front_<s>_fore（z16）は y304 から下"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
@@ -52,7 +52,7 @@
  },
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
-  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+  "note": "白いT と同じしくみ。角度は down・up・front・back"
  },
  "hands": {
   "file": "sotai/hand_<角度>_<s>_<手>",
@@ -61,12 +61,47 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（スカート・タイツ・くつ・4つのポーズの胴の重なり）"
  },
  "label": "クリーム色のタートルと黒いストレートスカート",
  "genre": "knit",
  "seasons": [
   "秋",
   "冬"
- ]
+ ],
+ "fullPoses": [
+  {
+   "id": "2",
+   "name": "はね上げ",
+   "arms": [
+    "up",
+    "up"
+   ]
+  },
+  {
+   "id": "3",
+   "name": "足クロス",
+   "arms": [
+    "back",
+    "back"
+   ]
+  },
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "fullPoses_note": "全身ポーズ（白いT と同じしくみ）：服の絵 fp<n>（タイツ・くつ・スカート・胴・そでを1まい）、素体は sotai/fp<n>、fp<n>_cut＝素体から消す所、fp<n>_front＝服より前に出す素体、fp2・fp4 の fp<n>_over＝そでだけ。作り方：design/nb3-layer/coatJ2/build_fp2.py"
 }

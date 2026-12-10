@@ -1,43 +1,33 @@
 {
  "id": "coat_long_brown",
  "name": "茶色のウールのロングコート（前をあけて着る・テーラードのえり・こしのポケットのふた・ひざ下丈）",
- "note": "1-1 の冬服 w10J のアウター（見本 research/style/roster/winter_stand/w10J/p.png）。アウター（coat）だけの服：coat・coat_window・そで（10.5／ひじから先 16.5）・torso_extra・sotai_arm_cut・sotai_cut。セットの中の服は pairTop、スカート・タイツ・くつはセット用にこのフォルダにも入れた（中の服のフォルダと同じ絵）。作り方：research/style/roster/wear_w10J_line/",
  "label": "茶色のロングコート",
  "genre": "coat",
  "pairTop": "wear_turtle_cream_pencil_black",
+ "note": "1-1 の冬服 w10J のアウター（見本 research/style/roster/winter_stand/w10J/p.png）。2026-12-10 に新しい素体（白Tの形）で作り直した。白いテディのロングコート（wear_coat_teddy_white）と同じ形：coat＝立ちの前（えり・前身ごろ・ポケットのふた、z9.5）、coat_back＝立ちの後ろ（首の後ろの弧＋前あきの中の裏地、z2.5＝中の服より奥）。torso_extra_<up/front/back>・coat_back_<up/front/back> は、どのポーズも立ちの層の流用（えりの形をそろえるため）。そではポーズごと。coat_window はつかわない（window:false）。作り方：design/nb3-layer/coatJ2/（スキル tabiquest-wear-1-1、build_coat.py）",
  "parts": {
   "coat": {
    "file": "coat",
    "z": 9.5,
+   "back": {
+    "file": "coat_back",
+    "z": 2.5,
+    "poses": [
+     "up",
+     "front",
+     "back"
+    ]
+   },
+   "window": false,
    "name": "茶色のウールのロングコート",
    "label": "茶色のロングコート",
-   "genre": "coat"
-  },
-  "skirt": {
-   "file": "skirt",
-   "z": 6,
-   "name": "黒い細身のストレートのロングスカート",
-   "label": "黒いストレートスカート",
-   "genre": "skirt"
-  },
-  "legs": {
-   "file": "legs",
-   "z": 5,
-   "name": "黒いタイツ",
-   "label": "黒いタイツ",
-   "genre": "tights"
-  },
-  "shoes": {
-   "file": "shoes",
-   "z": 7,
-   "name": "黒い光沢のひもぐつ",
-   "label": "黒いひもぐつ",
-   "genre": "loafer"
+   "genre": "coat",
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   }
   }
- },
- "arms": {
-  "file": "arm_<角度>_<R|L>",
-  "note": "コートのそでの布とそで口の折り返し、その下からのぞくニットのリブだけ（肌も手もなし）。z は 10.5、up・front は arm_<角度>_<s>_fore（z 16.5）。後ろのそでも 10.5"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
@@ -47,17 +37,12 @@
   "back": 2
  },
  "sotaiArmCut": {
-  "file": "sotai_arm_cut_<角度>",
-  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
- },
- "hands": {
-  "file": "sotai/hand_<角度>_<s>_<手>",
-  "note": "手は素体の手のまま。handOffset なし"
+  "file": "sotai_arm_cut_<角度>"
  },
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "アウターを着ているときは、中の服の切りとあわせて、どのポーズでも sotai/body から消す"
+  "note": "4つのポーズのコートの胴の重なり"
  },
  "seasons": [
   "秋",
