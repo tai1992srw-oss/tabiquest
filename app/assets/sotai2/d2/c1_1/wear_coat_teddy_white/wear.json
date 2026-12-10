@@ -4,15 +4,30 @@
  "label": "白いテディのロングコート",
  "genre": "coat",
  "pairTop": "wear_turtle_rib_white_wide_greige",
- "note": "1-1 の冬服 w10I のアウター（メインのメモ「アウター部品の形（v0.10.512）」の形）。coat＝胴（前のあきは透明）、coat_window＝外形＋前のあき＋すそより下ぜんぶ。そではアウターのそでの布だけ（中の服のそでは描かない）。作り方：research/style/roster/wear_w10I_line/（作業メモ.md）",
+ "note": "1-1 の冬服 w10I のアウター（メインのメモ「アウター部品の形（v0.10.512）」の形）。2026-12-10 に新しい素体（白Tの形）で作り直した。コートの胴は agy で「前」と「後ろ」の2枚に分けた層（くりた「agyで2枚に分けてみて」）：coat＝立ちの前（えり・前身ごろ・ボタン・ポケット、z9.5）、torso_extra_<up/front/back>・coat_back_<up/front/back>は、どのポーズも立ちの前・後ろの流用（ポーズごとに agy で出すとえりの形がポーズでちがったため。2026-12-10 くりた「この服は立ちの流用でもいい」）。後ろだけは肩〜こしを後ろのポーズの胴のふちに合わせてけずった。coat_back＝立ちの後ろ（首の後ろの弧＋前あきの中の裏地、z2.5＝中の服より奥）。そではポーズごと。タートルのえりはコートの下（中の服の胴にふくめる。acc_AN なし）。coat_window はつかわない（window:false）。そではコートのそでの布だけ。作り方：design/nb3-layer/coatI2/（スキル tabiquest-wear-1-1、build_coat.py）",
  "parts": {
   "coat": {
    "file": "coat",
    "z": 9.5,
+   "back": {
+    "file": "coat_back",
+    "z": 2.5,
+    "poses": [
+     "up",
+     "front",
+     "back"
+    ],
+    "note": "コートの後ろ（首の後ろの背中の弧＋前あきの中の裏地）。中の服より奥。うでが立ちでないときは coat_back_<角度>。chara2.js に足すしくみ（2026-12-10）"
+   },
+   "window": false,
    "name": "白いテディのロングコート",
    "label": "白いテディのロングコート",
    "genre": "coat",
-   "note": "胴の足し（torso_extra）はなし：ポーズの絵のふちの細い線だけだったので消した。そでの部品は胴（coat）の内がわを消して、胴の線を見せる"
+   "extra": {
+    "up": "torso_extra_up",
+    "front": "torso_extra_front",
+    "back": "torso_extra_back"
+   }
   }
  },
  "sotaiArms": true,
@@ -28,7 +43,7 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "消す所 0"
+  "note": "4つのポーズのコートの胴の重なり"
  },
  "seasons": [
   "秋",

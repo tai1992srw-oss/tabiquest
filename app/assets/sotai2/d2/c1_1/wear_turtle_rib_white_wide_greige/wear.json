@@ -1,7 +1,7 @@
 {
  "id": "turtle_rib_white_wide_greige",
  "name": "白いリブのタートルネックとグレージュのワイドパンツ（オフホワイトのリブのタートルネックのニットをハイウエストのグレージュのワイドパンツにイン・白いショートブーツ）",
- "note": "1-1 の着せ替え服（冬服 w10I の中の服。白いテディのロングコート wear_coat_teddy_white の pairTop）。しくみは 1-1 のシャツインの服と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニットの胴1つ（outer）。インの形だけ作った（くりた 12-05 夜のシャツインの方針）。くつは白いショートブーツを z5.9 でパンツ（z6）の下に。作り方：research/style/roster/wear_w10I_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "note": "1-1 の着せ替え服（冬服 w10I の中の服。白いテディのロングコート wear_coat_teddy_white の pairTop）。2026-12-10 に新しい素体（白Tの形）で作り直した。しくみは白いT と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニットの胴1つ（outer。すそはパンツに入れた形）。タートルのえり（首の筒）は胴（outer・torso_extra_*）にふくめる（acc_AN はない。2026-12-10 くりた「えりはコートの下」）。作り方：design/nb3-layer/coatI2/（スキル tabiquest-wear-1-1）",
  "parts": {
   "shoes": {
    "file": "shoes",
@@ -35,7 +35,7 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "リブのそでとそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。up は y337 より上・front は y304 から下）"
+  "note": "リブのそでとそで口だけ（肌も手もなし）。上げるは、そでぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の arm_front_<s>_fore（z16）は y304 から下"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
@@ -46,7 +46,7 @@
  },
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
-  "note": "角度は down・up・front・back。服（胴・そで）にかくれる所と、ポーズの絵で胴とうでのすき間の所"
+  "note": "白いT と同じしくみ。角度は down・up・front・back"
  },
  "hands": {
   "file": "sotai/hand_<角度>_<s>_<手>",
@@ -55,16 +55,47 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（消す所 0）"
- },
- "sotai_cut_pants": {
-  "file": "sotai_cut_pants",
-  "note": "グレージュのワイドパンツ（pants）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（93 点）"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（パンツ・くつ・4つのポーズの胴の重なり）"
  },
  "label": "白いタートルネックとグレージュのワイドパンツ",
  "genre": "knit",
  "seasons": [
   "秋",
   "冬"
- ]
+ ],
+ "fullPoses": [
+  {
+   "id": "2",
+   "name": "はね上げ",
+   "arms": [
+    "up",
+    "up"
+   ]
+  },
+  {
+   "id": "3",
+   "name": "足クロス",
+   "arms": [
+    "back",
+    "back"
+   ]
+  },
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "fullPoses_note": "全身ポーズ（白いT と同じしくみ）：服の絵 fp<n>（くつ・パンツ・胴・そで・えりを1まい）、素体は sotai/fp<n>、fp<n>_cut＝素体から消す所、fp<n>_front＝服より前に出す素体、fp2・fp4 の fp<n>_over＝そでだけ。作り方：design/nb3-layer/coatI2/build_fp2.py"
 }
