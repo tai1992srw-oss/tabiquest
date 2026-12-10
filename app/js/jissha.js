@@ -207,8 +207,8 @@ export function openJissha({ onClose } = {}) {
   }
   // 推しの絵と、写真の中での大きさ・場所
   function chara() {
-    const im = compose(P, look()), W = cv.width, H = cv.height, dh = st.size * H, dw = dh * im.width / im.height, b = boxOf(im);
-    const dx = st.x * W - dw / 2, dy = st.y * H - dh / 2;
+    const im = compose(P, look()), W = cv.width, H = cv.height, dh0 = st.size * H, dh = dh0 * im.height / (im.height - (im.top || 0)), dw = dh * im.width / im.height, b = boxOf(im);   // im.top：傘で上にのびたぶん（キャラの大きさと場所は変えない）
+    const dx = st.x * W - dw / 2, dy = st.y * H - dh0 / 2 - (dh - dh0);
     return { im, b, dw, dh, dx, dy, box: { x0: dx + b.x0 * dw, y0: dy + b.y0 * dh, x1: dx + b.x1 * dw, y1: dy + b.y1 * dh } };
   }
 

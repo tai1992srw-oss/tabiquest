@@ -54,6 +54,7 @@ function loadChara() {
     // 足もと：立ちのコマで、いちばん下のドットの行
     let bot = 0; for (let y = 0; y < im.fh; y++) for (let i = 0; i < im.fw; i++) if (d.data[(y * c.width + i) * 4 + 3]) { bot = y; break; }
     let top = im.fh; for (let y = 0; y < im.fh && top === im.fh; y++) for (let i = 0; i < im.fw; i++) if (d.data[(y * c.width + i) * 4 + 3]) { top = y; break; }
+    { const E = (c.ext || 0) - (ref.ext || 0); bot += E; top += E; }   // 傘で上にのびたコマ：足もとと頭の行を、のびたぶん下へ
     // 表情ごとの絵は、はじめて使うときに作る（get('grin') など。'blink' ＝ まばたき）
     const cache = new Map([['|0|', c]]);
     // 表情 f と顔の向き t（−1〜1、1/8 ずつ）の絵。'blink' ＝ まばたき
@@ -139,7 +140,7 @@ export function renderHome(view, { header } = {}) {
   let gaze = [0, 0], gazeTo = [0, 0], gazeBack = 0;
   const gazeAt = (cx, cy) => {
     if (!C) return; const r = cv.getBoundingClientRect(), k = C.k || 2;   // frameCanvas：512×768 の絵をそのまま、OFF（8, 4）の k 倍ずらして入れる
-    const hx = r.left + (8 * k + HEAD_AT[0]) * r.width / C.fw, hy = r.top + (4 * k + HEAD_AT[1]) * r.height / C.fh;
+    const hx = r.left + (8 * k + HEAD_AT[0]) * r.width / C.fw, hy = r.top + (4 * k + HEAD_AT[1] + (C.ext || 0)) * r.height / C.fh;
     //   頭から少しはなれた所（約 90px より外）は、その向きにいちばん大きく向く（はなれ具合で量を決めると、スマホではほとんど向かなかった。2026-12-09 くりた「目線が動かない」）
     const q = v => Math.round(v / GAZE_STEP) * GAZE_STEP, vx = cx - hx, vy = cy - hy, d = Math.hypot(vx, vy) || 1, m = GAZE_MAX * Math.min(1, d / 90);
     gazeTo = [q(vx / d * m), q(vy / d * m)]; gazeBack = performance.now() + 4000;

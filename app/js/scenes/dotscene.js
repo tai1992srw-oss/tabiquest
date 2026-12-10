@@ -257,7 +257,7 @@ export async function buildDot(cfg) {
       ch.chara.material.uniforms.uOff.value.set(0, rm ? 0 : (Math.floor(f / 9) & 1));
       if (newF) {
         scn.material.uniforms.uF.value = front.material.uniforms.uF.value = sky.material.uniforms.uF.value = rm ? 0 : f;
-        parts.draw(f, st.weather, { leaves: self.leaves && !rm, steam: !rm && self.steam, smoke: !rm && self.smoke, smokeCol: cfg.smokeCol, fume: !rm && self.fume, bubbles: !rm && self.bubbles, petals: !rm && self.petals });
+        parts.draw(f, st.weather, { behind: ch.kasa, leaves: self.leaves && !rm, steam: !rm && self.steam, smoke: !rm && self.smoke, smokeCol: cfg.smokeCol, fume: !rm && self.fume, bubbles: !rm && self.bubbles, petals: !rm && self.petals });
       }
     },
   };

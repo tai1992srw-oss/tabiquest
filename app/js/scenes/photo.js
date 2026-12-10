@@ -73,7 +73,7 @@ export async function build(place) {
       ch.setPose(self.forcePose ?? st.photo?.pose ?? 0, f, rm);   // 到着の演出では forcePose（喜び）が優先
       placeChara(ch, cx, cp.feet, cp.s, H, self.drop, cp.r, st);
       ch.chara.material.uniforms.uOff.value.set(0, rm ? 0 : (Math.floor(f / 9) & 1));
-      if (newF) parts.draw(f, st.weather);
+      if (newF) parts.draw(f, st.weather, { behind: ch.kasa });
     },
   };
   return self;

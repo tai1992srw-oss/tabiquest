@@ -113,7 +113,7 @@ function d2KeysForLook(P, L) {
   if (L.hair15) { if (D2.hairs[L.hair15]) pre.add(D2.hairs[L.hair15].dir + '/'); else addChar(L.hair15); }
   for (const v of Object.values(L.p15 || {})) { if (!v) continue; const [c, w] = String(v).split('.'), g = cfg[c]; if (!g) continue; if (w === 'uniform') addChar(c); else { const O = g.outfits && !Array.isArray(g.outfits) ? g.outfits[w] : null; if (O) pre.add(O.dir + '/'); else addChar(c); } }
   if (L.w15 === 'design') for (const v of Object.values(G.wear || {})) { const [c] = String(v).split('.'); addChar(c); }
-  for (const id of itemsOn15(P, L)) { const q = P.big.J.items.find(x => x.id === id)?.d2; if (!q) continue; if (q.catalog) keys.add(q.file); else { const g = cfg[q.owner]; if (g) keys.add(`${g.dir}/${q.file}`); } }
+  for (const id of itemsOn15(P, L)) { const q = P.big.J.items.find(x => x.id === id)?.d2; if (!q) continue; if (q.catalog) { keys.add(q.file); if (q.back) keys.add(q.back); } else { const g = cfg[q.owner]; if (g) keys.add(`${g.dir}/${q.file}`); } }
   for (const n of N) { const i = n.indexOf('/'); if (own.has(n.slice(0, i)) && n.indexOf('/', i + 1) < 0) keys.add(n); else for (const p of pre) if (n.startsWith(p)) { keys.add(n); break; } }
   return keys; }
 export function loadParts() {
@@ -455,14 +455,16 @@ export function compose(P, L) {
 export const cropOf = (P, L, kind) => { if (L.big && isBig(P, L.big)) { const B = P.big.chars[L.big]; return kind === 'face' ? [B.cx - 48, Math.max(0, B.headTop - 26), 96, 108] : kind === 'bust' ? [B.cx - 64, Math.max(0, B.headTop - 30), 128, 128] : [56, 0, 144, 376]; }   // bust：顔と上げた手（撮影のポーズの列）
   const R = P.J.chars[L.rin]; return kind === 'face' ? [R.cx - 48, Math.max(0, R.headTop - 26), 96, 108] : [56, 0, 144, 376]; };
 // 立ち絵を cv に描く（kind：'face'／'body'）
-export function drawLook(cv, P, L, kind = 'body') {
-  const [x, y, w, h] = cropOf(P, L, kind), im = compose(P, L), k = im.width / P.J.size[0]; cv.width = w * k; cv.height = h * k; cv.getContext('2d').drawImage(im, -x * k, -y * k); return [x, y, w, h];
+//   tall：上にはみ出す持つ品（傘。compose の絵の top）のぶん、cv を上にのばす（お着替えの上のキャラ）。ふだんは、いつもの枠で切る
+export function drawLook(cv, P, L, kind = 'body', tall = false) {
+  let [x, y, w, h] = cropOf(P, L, kind); const im = compose(P, L), k = im.width / P.J.size[0], t = im.top || 0, e = tall ? t : 0; if (e) { x = 0; w = P.J.size[0]; }   // 傘のかさは横にも広いので、絵のはばいっぱいに
+  cv.width = w * k; cv.height = h * k + e; cv.getContext('2d').drawImage(im, -x * k, -y * k - t + e); return [x, y - e / k, w, h + e / k];
 }
 // ホーム用：色のついたコマの絵（1コマ。fw・fh つき）
 export function frameCanvas(P, L) {
-  const im = compose(P, L), dv = im.d2 || 1, k = im.width / dv / P.J.size[0], c = document.createElement('canvas'); c.width = FRAME[0] * k; c.height = FRAME[1] * k;   // dv：デバッグ2版の32番は3倍の絵なので、もとの 512×768 にもどしてわたす（大きすぎると撮影画面でちぢめたときにドットがとんで、砂あらしのようになる）
+  const im = compose(P, L), dv = im.d2 || 1, k = im.width / dv / P.J.size[0], c = document.createElement('canvas'); const E = (im.top || 0) / dv; c.width = FRAME[0] * k; c.height = FRAME[1] * k + E;   // E：上にはみ出す持つ品（傘）のぶん、コマを上にのばす（ext）   // dv：デバッグ2版の32番は3倍の絵なので、もとの 512×768 にもどしてわたす（大きすぎると撮影画面でちぢめたときにドットがとんで、砂あらしのようになる）
   const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(im, OFF[0] * k, OFF[1] * k, im.width / dv, im.height / dv);
-  return Object.assign(c, { fw: c.width, fh: c.height, frames: 1, k });   // 顔が2倍のときは 544×752
+  return Object.assign(c, { fw: c.width, fh: c.height, frames: 1, k, ext: E, kasa: !!im.kasa });   // 顔が2倍のときは 544×752
 }
 // カード用：色番号の絵（R＝番号、A＝ある・なし）と、その色の表。コマは frames 個ならべる（ポーズは1つなので、どのコマも同じ絵）
 function indexed(P, L, frames) {
@@ -478,7 +480,8 @@ function indexed(P, L, frames) {
   const dist = (a, b) => 2 * ((a >> 16) - (b >> 16)) ** 2 + 4 * (((a >> 8) & 255) - ((b >> 8) & 255)) ** 2 + 3 * ((a & 255) - (b & 255)) ** 2;
   //   頭の向き（L.look）だけちがう絵は、色がほぼ同じ（ちがうのは数色）なので、向きのない絵の色の表を使い回す（256色をえらぶのが1秒ちかくかかり、撮影の「向き」をなぞると重かった。2026-12-10）
   const pk = JSON.stringify({ ...L, look: undefined }) + '|' + frames, PC = P.palc || (P.palc = new Map()), hit = L.look && PC.get(pk);
-  if (hit) return texOf(P, key, d, fw, fh, frames, half, srcs.length, hit.pal, hit.ids, n);
+  const fin = r => Object.assign(r, { ext: (cvs[0].ext || 0) / (fh - (cvs[0].ext || 0)), kasa: !!cvs[0].kasa });   // ext：傘で上にのびた割合（scenes/look.js の placeChara が、足もとをそのままに上へのばす）。kasa：傘をさしている
+  if (hit) return fin(texOf(P, key, d, fw, fh, frames, half, srcs.length, hit.pal, hit.ids, n));
   const keys0 = [...n.keys()].sort((a, b) => n.get(b) - n.get(a)); let keys = keys0;
   if (keys0.length > 256) { const pick = [], used = new Set();
     for (let T = 2400; pick.length < 256 && T >= 1; T >>= 1) for (const k of keys0) { if (pick.length >= 256) break; if (used.has(k)) continue; if (pick.every(p => dist(p, k) >= T)) { pick.push(k); used.add(k); } }
@@ -486,7 +489,7 @@ function indexed(P, L, frames) {
   const pal = keys.slice(0, 256).map(k => [k >> 16, (k >> 8) & 255, k & 255]), ids = new Map(keys.slice(0, 256).map((k, i) => [k, i]));
   for (const k of keys.slice(256)) ids.set(k, nearPal(pal, k));
   if (PC.size > 8) PC.delete(PC.keys().next().value); PC.set(pk, { pal, ids });
-  return texOf(P, key, d, fw, fh, frames, half, srcs.length, pal, ids, n);
+  return fin(texOf(P, key, d, fw, fh, frames, half, srcs.length, pal, ids, n));
 }
 const nearPal = (pal, k) => { const r = k >> 16, g = (k >> 8) & 255, b = k & 255; let best = 0, bd = 1e9; pal.forEach((c, j) => { const e = 2 * (c[0] - r) ** 2 + 4 * (c[1] - g) ** 2 + 3 * (c[2] - b) ** 2; if (e < bd) { bd = e; best = j; } }); return best; };
 function texOf(P, key, d, fw, fh, frames, half, ns, pal, ids, n) {
@@ -509,7 +512,7 @@ export const lookReady = (P, st) => loadLook(P, lookOf(P, st)).catch(() => false
 export function applyParts(P, ch, st) {
   const L = lookOf(P, st), key = JSON.stringify(L) + '|' + (P.gen | 0);
   if (!P._fullDone && L.big) loadLook(P, L).then(n => { if (n) ch.onParts?.(); }).catch(() => {});
-  if (ch.partsKey !== key) { ch.partsKey = key; const r = indexed(P, L, ch.frames || 1); ch.pal2 = r.pal; ch.ext = 0; ch.setLods([{ s: 2, tex: r.tex, size: r.size }]); }
+  if (ch.partsKey !== key) { ch.partsKey = key; const r = indexed(P, L, ch.frames || 1); ch.pal2 = r.pal; ch.ext = r.ext || 0; ch.kasa = !!r.kasa; ch.setLods([{ s: 2, tex: r.tex, size: r.size }]); }
   return ch.pal2;
 }
 
@@ -836,7 +839,11 @@ function composeD2(P, L) {
   if (HB2) for (const s of 'RL') side[s][1] = 'gu';
   const noTie = !WO && itemsOn15(P, L).some(q => P.big.J.items.find(x => x.id === q)?.d2?.tie);   // 首の品（蝶ネクタイ・マフラー、catalog の tie）を着けたら、服のリボンタイ（acc_AN）を描かない（2026-12-05 牧野の蝶ネクタイ）
   const hIm0 = (a, s, h) => h === 'coffee' ? (s === 'R' ? D[`${SD}/hand_front_RL_coffee`] || D['sotai/hand_front_RL_coffee'] : null) : D[`${SD}/hand_${a}_${s}_${h}`];   // コーヒーの手は1まいで両手（右手の所に1回だけ出す）   // SD：素体の体・うで・手のフォルダ（manifest の wear.sotaiDir。いまは使う子なし。肌の色は d2SkinD）
-  const hIm = (a, s, h) => HB2 && a === 'front' ? null : HD && HD.s === s && HD.a === a ? D[HOLD.d2.file] : hIm0(a, s, h); if (HB2) put(D2Z.fore + .1, D[HOLD.d2.file]);
+  const hIm = (a, s, h) => HB2 && a === 'front' ? null : HD && HD.s === s && HD.a === a ? (HOLD.d2.zFront != null ? null : D[HOLD.d2.file]) : hIm0(a, s, h); if (HB2) put(D2Z.fore + .1, D[HOLD.d2.file]);
+  const HON = !!HD && !FPD && (HB2 || HD.s.length === 1 && side[HD.s][0] === HD.a);   // 持つ品を、いま手に持っているか（そのポーズのとき）
+  if (HON && HOLD.d2.back) put(HOLD.d2.zBack, D[HOLD.d2.back]);   // 持つ品の後ろの層（傘のかさの布）：キャラのいちばん奥（後ろ髪 1・ボトムスの後ろ 0.9 より後ろ）。2026-12-10 くりた「本体はキャラの前と後ろでレイヤーを分ける」
+  const TALL = new Set(); let EXT = 0; if (HON) for (const k of [HOLD.d2.file, HOLD.d2.back]) { const im = k && D[k]; if (im && im.height > 768) { TALL.add(im); EXT = Math.max(EXT, im.height - 768); } }   // 上にはみ出す持つ品（傘。絵が 512×838＝上に70ドット長い）：絵ぜんたいを EXT ドット上にのばして、キャラは EXT ドット下に描く。返す絵の top に、のばした高さ（3倍の目もり）。2026-12-10 くりた「いれちゃって！」
+  if (HON && !HB2 && HOLD.d2.zFront != null) put(HOLD.d2.zFront, D[HOLD.d2.file]);   // zFront：手首から先＋品を、そでより前のいちばん前に（傘のこぶし＋柄）
   hput(D2Z.hairBack, HB);
   const OH = !!L.armOverHair, zUp = z => OH ? D2Z.hairFront + .1 : z;   // armOverHair（ためし。2026-12-01 くりた「長い髪の子でその見た目だけみてみたい」）：上げたうでをまるごと髪の上にして、前髪は切らない
   const hB = HG.hairBehind ? HG.hairBehind + hdy : 0;   // 前髪を切る高さは、髪の持ち主の物
@@ -899,7 +906,7 @@ function composeD2(P, L) {
     else if (adjKind15(it) === 'glasses') im = d2LineFx(D, im, hatAdj(L, it.id), d2CenterGeo(D, im));   // メガネの位置・大きさ（look.hat15 に入れる。2026-12-02 くりた「眼鏡もサイズと位置変えられるようにした方が良さそうだね」）：メガネのまん中（ブリッジ）を軸に   // 帽子の位置・大きさ（look.hat15。2026-12-02 くりた「帽子は位置とサイズ変更できるようにしておいた方がよさそう」）：髪の調整と同じく、頭のてっぺんのまん中を軸に、ドットがくずれないようにのばす。かしげは頭といっしょ
     if (q.head && im) ROLE.set(im, { k: adjKind15(it) === 'glasses' || /(^|\/)acc_AG$/.test(q.file) ? 'glasses' : 'item' });
     (q.head ? hput : put)(/(^|\/)acc_AG$/.test(q.file) && zOf15(P, L, 'eyeZ15') !== 'under' ? D2Z.face + .1 : q.z, im); }   // めがね（acc_AG、4-2 は 11.97＝目と前髪のあいだ）：目が前髪の上の子がかけるときは、顔の上（13.1）にして目でふちが切れないように
-  const c = document.createElement('canvas'); c.width = 1536; c.height = 2304; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
+  const c = document.createElement('canvas'); c.width = 1536; c.height = 2304 + EXT * 3; const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
   // 頭の向き（L.look＝[横, 上下]。−1〜1、＋で画面の右・下）：頭の部品を球としてまわす（js/look2d.js。2026-12-09 くりた「タップした方を見る」）
   const LKV = Array.isArray(L.look) ? L.look.map(v => Math.max(-1, Math.min(1, +v || 0))) : null, LKC = !WO && LKV && (LKV[0] || LKV[1]) && LOOK_CFG[dir];
   let LKW = null;
@@ -915,9 +922,9 @@ function composeD2(P, L) {
       if (a) c = toCanvas(a); else { c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, Math.round(O.eyeShift[0]), Math.round(O.eyeShift[1])); }   // めがねは目といっしょに
       done.set(k, c); return c; };
   }
-  for (let [, , im, o] of Z.sort((a, b) => a[0] - b[0] || a[1] - b[1])) { const hd0 = HEADS.has(im); if (LKW && ROLE.has(im)) im = LKW(ROLE.get(im), im); if (tilt && hd0) im = d2Rot(D, im, tilt, HGEO);
-    x.drawImage(im, (o ? o[1] : 0) * 3, ((o ? o[0] : 0) - (hd0 ? G.headLift || 0 : 0)) * 3, 1536, 2304); }   // headLift：頭まわり（後ろ髪・頭・ほお・前髪・顔・頭の小物）をまとめて上げるドット数（1-1 は 4（D2C）。新しい素体で、頭の絵に焼きこんだ4ドット下げ（コンペの絵の首の短さに合わせた物）を打ち消して、白T・ニットの最初の絵とあごの高さ 206 をそろえる。2026-12-09 くりた「プラマイゼロ」）
-  c.d2 = 3; return c;   // 3倍の絵のしるし（frameCanvas がもとの大きさにもどす）
+  for (let [, , im, o] of Z.sort((a, b) => a[0] - b[0] || a[1] - b[1])) { const hd0 = HEADS.has(im), th = TALL.has(im) ? im.height - 768 : 0; if (LKW && ROLE.has(im)) im = LKW(ROLE.get(im), im); if (tilt && hd0) im = d2Rot(D, im, tilt, HGEO);
+    x.drawImage(im, (o ? o[1] : 0) * 3, ((o ? o[0] : 0) - (hd0 ? G.headLift || 0 : 0) + EXT - th) * 3, 1536, 2304 + th * 3); }   // headLift：頭まわり（後ろ髪・頭・ほお・前髪・顔・頭の小物）をまとめて上げるドット数（1-1 は 4（D2C）。新しい素体で、頭の絵に焼きこんだ4ドット下げ（コンペの絵の首の短さに合わせた物）を打ち消して、白T・ニットの最初の絵とあごの高さ 206 をそろえる。2026-12-09 くりた「プラマイゼロ」）
+  c.d2 = 3; c.top = EXT * 3; c.kasa = HON && !!HOLD.d2.kasa; return c;   // kasa：傘をさしている（カードの雨をキャラの後ろにする）   // 3倍の絵のしるし（frameCanvas がもとの大きさにもどす）
 }
 const isBig = (P, id) => !!P.big?.J.chars[id];
 export const WEAR15_PARTS = [['top', 'トップス'], ['coat', 'アウター'], ['bottom', 'ボトムス'], ['shoes', 'くつ'], ['socks', 'くつ下'], ['legs', 'タイツ']];   // coat：アウター（2026-12-05 くりた OK。前あきの上着。トップスの上に重ねる）。legs：タイツ（2026-11-28 くりた。新しい部品。体のすぐ上）。socks：くつ下（2026-11-28 くりた「靴と靴下、別にしない？」。足の先まで描いた物。タイツの上・くつの下）
@@ -1120,7 +1127,7 @@ async function loadBig() {
     const HCat = await fj('assets/sotai2/d2/hair/catalog.json'), hairs = {};   // 髪型カタログ（2026-12-01 くりた「髪型全部つくろう」）：キャラから切りはなした髪型。1-1 の頭の場所（headOffset 0）で作ってある
     for (const h of HCat?.hairs || []) { const d = `hair/${h.id}`; hairs[h.id] = { ...h, dir: d, headOffset: { dy: 0 }, catalog: true }; for (const n of ['hair_front', 'hair_back', ...(h.ties || [])]) names.add(`${d}/${n}`); }
     const ACat = await fj('assets/sotai2/d2/acc/catalog.json'), accs = [];   // 小物カタログ（2026-12-02 くりた「カタログを作る」）：キャラからはなした小物。1-1 の場所（headOffset 0）で作ってある。首の小物は体に付くので、どの子もずらさない
-    for (const a of ACat?.items || []) { if (!D2_SLOT[a.slot]) continue; const f = `acc/${a.id}/${a.file || 'acc_' + a.slot}`; accs.push({ ...a, path: f }); names.add(f); }
+    for (const a of ACat?.items || []) { if (!D2_SLOT[a.slot]) continue; const f = `acc/${a.id}/${a.file || 'acc_' + a.slot}`, fb = a.back ? `acc/${a.id}/${a.back}` : null; accs.push({ ...a, path: f, ...(fb ? { backPath: fb } : {}) }); names.add(f); if (fb) names.add(fb); }   // back：持つ品の後ろの層（傘のかさ。キャラのいちばん奥に出す。2026-12-10）
     // 絵は、いるときに読む（2026-12-02 アンドロイド版で、ホームのキャラが出るまで30秒かかった：14人・髪型97こ・服・小物を、ぜんぶ読み終えてから出していた）。
     //   D2._load(keys)：絵を読んで D2[key] に入れ、そのあとの手当て（頭のずらし・服を着た体・まばたきの帯）をする。同じ絵を2回読まない・2回ずらさない
     const PI = (await IX)?.dirs || null;   // 絵のまとめファイル（フォルダ → まとめの名前。公開のときに作る。手もとの開発サーバーにはない → 1まいずつ読む）
@@ -1157,7 +1164,7 @@ async function loadBig() {
       add('acc_AF', D2Z.headItem); if (G.zAB != null) add('acc_AB', G.zAB, { standOnly: G.abStandOnly, name: G.abName }); for (const q of G.acc || []) add(q.file, q.z, q);
       for (const [w, O] of Object.entries(G.outfits && !Array.isArray(G.outfits) ? G.outfits : {})) for (const q of O.items || []) add(q.file, q.z, { ...q, iid: `${id}_${w}_${q.file.split('_').pop()}`, outfit: true });   // 2着目からの服の小物（宮崎の冬服 H のマフラー）。はじめは付けない
     }
-    for (const a of D2.accs || []) { if (!names.has(a.path) || d2items.some(q => q.id === a.id)) continue; const sl = D2_SLOT[a.slot]; d2items.push({ id: a.id, name: a.name || a.id, slot: sl[0], catalog: true, ...(a.reward ? { reward: a.reward } : {}), d2: { owner: '', catalog: true, file: a.path, z: a.z ?? 9.2, head: !!(sl[1] && a.head !== false && a.slot !== 'AN'), hat: a.slot === 'AF', standOnly: false, hold: D2_HOLD[a.slot] || null, clear: (a.clear || []).map(k => D2_SLOT[k]?.[0]).filter(Boolean), tie: !!a.tie } }); }   // reward：名所の到着ボーナスの品（持っている人だけお着替えに出す）。hold：持つ品（片手 H1・両手 H2）。clear：着けるとはずす頭・顔の小物   // hat：頭にかぶる物（帽子）。look.hat15 で位置・大きさを直せる   // 小物カタログの物：はじめはだれにも付けない
+    for (const a of D2.accs || []) { if (!names.has(a.path) || d2items.some(q => q.id === a.id)) continue; const sl = D2_SLOT[a.slot]; d2items.push({ id: a.id, name: a.name || a.id, slot: sl[0], catalog: true, ...(a.reward ? { reward: a.reward } : {}), d2: { owner: '', catalog: true, file: a.path, z: a.z ?? 9.2, head: !!(sl[1] && a.head !== false && a.slot !== 'AN'), hat: a.slot === 'AF', standOnly: false, hold: D2_HOLD[a.slot] || null, ...(a.backPath ? { back: a.backPath, zBack: a.zBack ?? .5 } : {}), ...(a.zFront != null ? { zFront: a.zFront } : {}), ...(a.kasa ? { kasa: true } : {}), clear: (a.clear || []).map(k => D2_SLOT[k]?.[0]).filter(Boolean), tie: !!a.tie } }); }   // reward：名所の到着ボーナスの品（持っている人だけお着替えに出す）。hold：持つ品（片手 H1・両手 H2）。clear：着けるとはずす頭・顔の小物   // hat：頭にかぶる物（帽子）。look.hat15 で位置・大きさを直せる   // 小物カタログの物：はじめはだれにも付けない
     J.items = d2items; for (const id of Object.keys(cfg)) if (J.chars[id]) J.chars[id].items = d2items.filter(q => q.d2.owner === id && !q.outfit).map(q => q.id); }
   const SC = J.shared?.cheek; if (SC) for (const k of Object.keys(SC.kinds)) files.add(SC.path.replace('{kind}', k));
   J.items = J.items || []; for (const it of J.items) for (const k of ['front', 'back']) if (it[k]) files.add(it[k]);   // 小物・装飾品

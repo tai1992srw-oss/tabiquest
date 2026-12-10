@@ -56,11 +56,11 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
   const stage = root.querySelector('.du-stage'), cv = root.querySelector('.du-chara'), body = root.querySelector('.du-body'), panel = root.querySelector('.du-panel');
   // 上のキャラを描く。入りきる大きさで、いちばん大きく（ドットが割り切れる倍率で）
   const paint = () => {
-    if (!P) return; const kind = whole || tab.focus === 'body' ? 'body' : 'face', crop = cropOf(P, L, kind);
+    if (!P) return; const kind = whole || tab.focus === 'body' ? 'body' : 'face', crop = drawLook(cv, P, L, kind, kind === 'body');   // 全身のときは、傘が上にはみ出すぶん上にのばす
     const free = root.clientHeight - root.querySelector('.du-top').offsetHeight, max = Math.min(free * .56, 470), min = Math.min(max, 300);
     panel.style.height = Math.round(Math.max(min, Math.min(max, free - crop[3] * (kind === 'body' ? 1 : 2) - 22))) + 'px';
     const z = Math.max(.5, Math.floor(Math.min((stage.clientHeight - 20) / crop[3], (stage.clientWidth - 16) / crop[2]) * 2) / 2);
-    drawLook(cv, P, L, kind); cv.style.width = crop[2] * z + 'px'; cv.style.height = crop[3] * z + 'px';
+    cv.style.width = crop[2] * z + 'px'; cv.style.height = crop[3] * z + 'px';
   };
   // 絵がまだそろっていないときは、えらんだ物の絵だけ先に読んで出しなおす（loadLook）
   const change = (fn, keep = true) => { if (keep) { hist.push(clone(L)); if (hist.length > 40) hist.shift(); } fn(L); root.querySelector('[data-a=undo]').disabled = !hist.length; const sw = syncTabs(); paint(); renderBody(sw); cpanel(); if (!fullReady && L?.big) loadLook(P, L).then(n => { if (n && root.isConnected) paint(); }).catch(() => {}); onChange?.(clone(L)); };
@@ -149,7 +149,7 @@ export function openDress({ look, home = null, title = 'お着替え', note = ''
   let thumbRun = 0, fullReady = false;
   // その物だけの絵：髪（後ろ髪・前髪・結び目）や小物の絵を重ねて、絵のある所だけを切りぬく。キャラとは重ねない
   const hairKeys = c => { const D2 = P.big?.D2, h = D2?.hairs?.[c]; if (h) return [`${h.dir}/hair_back`, `${h.dir}/hair_front`, ...(h.ties || []).map(n => `${h.dir}/${n}`)]; const g = D2?.cfg?.[c]; return g ? [`${g.dir}/hair_back`, `${g.dir}/hair_front`] : []; };
-  const itemKeys = id => { const q = P.big.J.items.find(x => x.id === id)?.d2; if (!q) return []; if (q.catalog) return [q.file]; const g = P.big.D2?.cfg?.[q.owner]; return g ? [`${g.dir}/${q.file}`] : []; };
+  const itemKeys = id => { const q = P.big.J.items.find(x => x.id === id)?.d2; if (!q) return []; if (q.catalog) return q.back ? [q.file, q.back] : [q.file]; const g = P.big.D2?.cfg?.[q.owner]; return g ? [`${g.dir}/${q.file}`] : []; };
   const showThumb = (b, c) => { const cv = b.querySelector('canvas'); b.classList.toggle('wnone', !c); if (!c) { cv.width = cv.height = 1; return; } cv.width = c.width; cv.height = c.height; const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(c, 0, 0); };
   const partThumb = (b, keys, ck) => { if (PART_THUMBS.has(ck)) return showThumb(b, PART_THUMBS.get(ck)); const D2 = P.big?.D2; if (!D2) return; const ks = keys.filter(k => D2._names.has(k));
     D2._load(ks.filter(k => !D2._loaded.has(k))).then(() => { const ims = ks.map(k => D2[k]).filter(im => im && im.width); if (!ims.length) { PART_THUMBS.set(ck, null); if (b.isConnected) showThumb(b, null); return; }

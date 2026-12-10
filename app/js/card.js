@@ -179,6 +179,7 @@ export function makeParticles(scene, splash) {
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: pTex, transparent: true, depthTest: false })); mesh.position.set(W / 2, H / 2, 5); mesh.renderOrder = 5; scene.add(mesh);
   let seed = 9; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const P = Array.from({ length: 320 }, (_, i) => [rnd() * W, rnd() * H, rnd(), i]);
   function draw(f, w, o = {}) {
+    { const z = o.behind && w === 'rain' ? 3.5 : 5; if (mesh.renderOrder !== z) { mesh.renderOrder = z; mesh.position.z = z; } }   // 傘をさしているとき（o.behind）の雨は、キャラ（4）の後ろ・影（3）の前に（2026-12-10 くりた「傘さしてるときに、雨がキャラの前に出ないようにしたい」）
     pctx.clearRect(0, 0, W, H);
     if (w === 'snow') for (const [x0, y0, q, i] of P) { const big = i < 30, mid = i < 140, sp = big ? 2.2 : mid ? 1.3 : .7, y = Math.floor((y0 + f * sp) % H), x = Math.floor(((x0 + Math.sin(f / 14 + q * 20) * (big ? 6 : 3) + f * .2) % W + W) % W);
       pctx.fillStyle = mid ? '#fff' : 'rgba(215,225,248,.8)'; pctx.fillRect(x, y, big ? 2 : 1, big ? 2 : 1); if (big) { pctx.fillStyle = 'rgba(228,236,252,.8)'; pctx.fillRect(x - 1, y, 1, 1); pctx.fillRect(x + 2, y + 1, 1, 1); } }

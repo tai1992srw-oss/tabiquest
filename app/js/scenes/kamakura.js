@@ -128,7 +128,7 @@ export async function build() {
         scn.material.uniforms.uF.value = front.material.uniforms.uF.value = rm ? 0 : f;
         // 踏切は20秒に1回、5秒だけ鳴る（動きを減らす設定では鳴らさない）
         scn.material.uniforms.uLamp.value = front.material.uniforms.uLamp.value = !rm && f % 240 < 60 ? 1 : 0;
-        parts.draw(f, st.weather, { leaves: self.leaves && !rm });
+        parts.draw(f, st.weather, { behind: ch.kasa, leaves: self.leaves && !rm });
       }
     },
   };
