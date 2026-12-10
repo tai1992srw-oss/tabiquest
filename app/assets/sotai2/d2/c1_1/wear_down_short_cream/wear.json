@@ -1,7 +1,7 @@
 {
  "id": "down_short_cream",
  "name": "クリームのショートダウン（クリーム色のショート丈のダウンジャケット・グレーのケーブルニットのミニスカート・白いハイソックス・ムートンブーツ）",
- "note": "1-1 の服（冬服コンペ1回目 案 D）。しくみは 1-1 の制服・ニット E と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはダウンの胴1つ（outer。inner なし。すそは外に出す）。バンザイは廃止なので作らない。作り方：research/style/roster/wear_shortdown_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "note": "1-1 の服（冬服コンペ1回目 案 D、見本 research/style/roster/winter1/D/p.png）。2026-12-11 に新しい素体（白Tの形）に合わせて作り直した（スキル tabiquest-wear-1-1、作業 design/nb3-layer/downD/）。トップスはダウンの胴1つ（outer。立ちえり・ファスナー・ななめのポケット）",
  "parts": {
   "socks": {
    "file": "socks",
@@ -34,14 +34,13 @@
     "back": "torso_extra_back"
    },
    "extra_z": 9,
-   "label": "クリームのショートダウン",
-   "noteExtra": "上げる・むねの前の torso_extra は、えりだけ（その2ポーズでは前髪が体の後ろに入り、えりの左右のかどと裏地の輪が見えて首がしずんで見えたため、かどをもち上げないえりを上にかさねる）"
+   "label": "クリームのショートダウン"
   }
  },
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "そでの布とそで口の帯だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+  "note": "ダウンのそでの布とそで口の帯だけ（肌も手もなし）。上げるは、そでぜんぶ arm_up_<s>（z10）で arm_up_<s>_fore は空。むねの前は y304 から下が arm_front_<s>_fore（z16）"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
@@ -60,15 +59,50 @@
  },
  "sotai_cut": {
   "file": "sotai_cut",
-  "note": "1-1 の制服と同じ（立ちで、胴の行の素体の体を消す）。いまは中身が空（消す所 0）"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（スカート・ブーツの所と、4つのポーズの胴がどれも重なる所）"
  },
  "sotai_cut_socks": {
   "file": "sotai_cut_socks",
-  "note": "ハイソックス（socks）を着ているときは、どのポーズでも・トップスがなくても sotai/body からこの絵の不透明な所を消す（ソックス・ブーツの外に出る素体の脚。ニット E と同じしくみ）"
+  "note": "ハイソックス（socks）を着ているときは、どのポーズでも・トップスがなくても sotai/body からこの絵の不透明な所を消す（白Tのくつ下と同じしくみ）"
  },
  "label": "クリームのショートダウン",
  "genre": "jacket",
  "seasons": [
   "冬"
- ]
+ ],
+ "fullPoses": [
+  {
+   "id": "2",
+   "name": "はね上げ",
+   "arms": [
+    "up",
+    "up"
+   ]
+  },
+  {
+   "id": "3",
+   "name": "足クロス",
+   "arms": [
+    "back",
+    "back"
+   ]
+  },
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "fullPoses_note": "全身ポーズ（白Tと同じしくみ）：服の絵 fp<n>（くつ下・スカート・ブーツ・ダウン・そでを1まい）、素体は sotai/fp<n>（頭なし）、fp<n>_cut＝素体から消す所、fp<n>_front＝服より前に出す素体、fp<n>_over＝そでだけ（髪と手より前、z15.5。はね上げ・ほっぺに手）。作り方：design/nb3-layer/downD/（build_app4.py・build_fp2.py・patch_json.py）"
 }
