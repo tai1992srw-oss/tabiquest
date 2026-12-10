@@ -1,7 +1,7 @@
 {
  "id": "knit_cable_bluegray",
  "name": "青グレーのケーブルニットと段つきプリーツのロングスカート（ふわふわの青グレーのタートルネックのケーブルニット〔オーバーサイズ・ふくらんだそで〕・グレーの段つきプリーツのロングスカート・グレーのショートブーツ）",
- "note": "1-1 の着せ替え服（冬服の自由な絵 winter10 の C）。しくみは量産型 O のコート（coat_pink_fur）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニットの胴1つ（outer）で、スカートの外に出した形（アウト）。前あきのアウターなし。ブーツはスカートの下（z 5.5）。くつ下なし。バンザイは廃止なので作らない。作り方：research/style/roster/wear_w10C_line/（作業メモ.md、線つきの流れ）",
+ "note": "1-1 の着せ替え服（冬服 winter10/C、見本 research/style/roster/winter_stand/w10C/p.png）。2026-12-10 に新しい素体（白Tの形）で作り直した。しくみは白いT と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニットの胴1つ（outer。タートルのえりもふくむ。すそはスカートの外）。アウターなし。くつ下なし。ブーツはスカートの下。作り方：design/nb3-layer/knitC2/（スキル tabiquest-wear-1-1）",
  "parts": {
   "skirt": {
    "file": "skirt",
@@ -13,15 +13,15 @@
   "shoes": {
    "file": "shoes",
    "z": 5.5,
+   "note": "ロングスカートの下にはく（ブーツのつつはスカートの下にかくれる）ので z 5.5（前の版と同じ）",
    "name": "グレーのショートブーツ（丸いつま先・低いブロックヒール）",
    "label": "グレーのショートブーツ",
-   "genre": "boots",
-   "note": "ロングスカートの下にはく（ブーツのつつはスカートの下にかくれる）ので z 5.5"
+   "genre": "boots"
   },
   "outer": {
    "file": "outer",
    "z": 9,
-   "name": "青グレーのケーブル編みのタートルネックニット（胴。トップスは1つの部品。すそはスカートの外）",
+   "name": "青グレーのケーブル編みのタートルネックニット（胴。タートルのえりもふくむ。トップスは1つの部品。すそはスカートの外）",
    "extra": {
     "up": "torso_extra_up",
     "front": "torso_extra_front",
@@ -35,7 +35,7 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "青グレーのふくらんだそで（落ちた肩の布もふくむ）とそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16）。後ろのそではひじの先で体の後ろへ入る"
+  "note": "ふくらんだそでの布（落ちた肩の布もふくむ）とそで口のリブだけ（肌も手もなし）。上げるは、そでぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の arm_front_<s>_fore（z16）は y304 から下"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
@@ -46,7 +46,7 @@
  },
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
-  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+  "note": "白いT と同じしくみ。角度は down・up・front・back。そでの布の下のうでを消す"
  },
  "hands": {
   "file": "sotai/hand_<角度>_<s>_<手>",
@@ -55,12 +55,47 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（スカート・くつ・4つのポーズの胴の重なり）"
  },
  "label": "青グレーのケーブルニットとプリーツスカート",
  "genre": "knit",
  "seasons": [
   "秋",
   "冬"
- ]
+ ],
+ "fullPoses": [
+  {
+   "id": "2",
+   "name": "はね上げ",
+   "arms": [
+    "up",
+    "up"
+   ]
+  },
+  {
+   "id": "3",
+   "name": "足クロス",
+   "arms": [
+    "back",
+    "back"
+   ]
+  },
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "fullPoses_note": "全身ポーズ（白いT と同じしくみ）：服の絵 fp<n>（くつ・スカート・胴・そでを1まい）、素体は sotai/fp<n>、fp<n>_cut＝素体から消す所、fp<n>_front＝服より前に出す素体、fp<n>_over＝そでだけ（はね上げ・ほっぺに手）。作り方：design/nb3-layer/knitC2/build_fp2.py"
 }
