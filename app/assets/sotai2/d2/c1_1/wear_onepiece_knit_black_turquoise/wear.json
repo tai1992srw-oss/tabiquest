@@ -55,23 +55,7 @@
  "seasons": [
   "冬"
  ],
- "fullPoses": [
-  {
-   "id": "2",
-   "name": "はね上げ",
-   "arms": [
-    "up",
-    "up"
-   ]
-  },
-  {
-   "id": "3",
-   "name": "足クロス",
-   "arms": [
-    "back",
-    "back"
-   ]
-  },
+ "upperPoses": [
   {
    "id": "4",
    "name": "ほっぺに手",
@@ -89,5 +73,12 @@
    ]
   }
  ],
- "fullPoses_note": "全身ポーズ（白Tと同じしくみ）：服の絵 fp<n>（くつ・胴・そでを1まい）、素体は sotai/fp<n>（頭なし）、fp<n>_cut＝素体から消す所、fp<n>_front＝服より前に出す素体（はね上げ・ほっぺに手は手ぜんぶ）、fp<n>_over＝そでだけ（髪と手より前、z15.5。はね上げ・ほっぺに手。パーカーと同じ）。作り方：design/nb3-layer/knitH/（build_app4.py・build_fp2.py・patch_json.py）"
+ "legPoses": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "dress": true,
+ "poses_note": "2026-12-11：全身ポーズ（fp2〜5 の1まい絵）をやめて、上半身のポーズ（up<n>＝胴のこしから上＋そで）と下半身のポーズ（dress_l<n>＝スカート・shoes_l<n>）に分けた。ワンピースは、胴の層をこしの切れ目 y=350 で上と下に分ける（くりた「胴のつなぎ目で分けていいよ」。design/nb3-layer/split_fp.py の dress）。ふだんのうでのポーズ＋下半身のポーズのときは、胴（outer）のこしから上だけを出して、スカートは dress_l<n>"
 }

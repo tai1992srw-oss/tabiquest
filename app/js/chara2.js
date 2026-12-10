@@ -783,7 +783,7 @@ function d2HairFx(D, im, a, g, wind, f) {
 function d2Wide(D, im, name, n) { if (!im || !(n > 0)) return im; n = Math.min(BW15_MAX, n); const k = `wide|${name}|${n}|${d2Key(im)}`; return D[k] || (D[k] = widenBottom({}, Object.assign(d2Cv(im), { src: k }), n)); }
 // 服の色（2026-12-01）：部品のむれ（トップス・ボトムス）の中で、いちばん多い色の系統（色み＝r:g:b の割合が近い）だけを、えらんだ色にぬりかえる（明るさの割合はそのまま）。
 //   線（#211012 に近い色）・ふち・ボタン・柄など、ほかの色はそのまま。暗い影は色みの見分けをゆるく、線とのきわは「地より暗い点」だけ2マス広げる（ボード research/style/wear_color/ボード_服の色かえ_2.png）
-const D2_WEAR_TOP = /^(inner|outer|torso|torso_banzai|inner_banzai|outer_banzai|inner_bust|torso_extra_\w+|arm_\w+|up\d+(_over)?)$/, D2_WEAR_BOT = /^(skirt|pants|skirt_\w+|pants_l\d+)$/;
+const D2_WEAR_TOP = /^(inner|outer|torso|torso_banzai|inner_banzai|outer_banzai|inner_bust|torso_extra_\w+|arm_\w+|up\d+(_over)?|dress_l\d+)$/, D2_WEAR_BOT = /^(skirt|pants|skirt_\w+|pants_l\d+)$/;
 const d2Line = (r, g, b) => Math.hypot(r - 33, g - 16, b - 18) < 28;
 function d2WearDom(P, dir, re) {   // そのむれの、いちばん多い色の系統（もとの絵で数える）
   const B = P.big.D2, W = B._wcDom || (B._wcDom = new Map()), key = dir + '|' + re.source; if (W.has(key)) return W.get(key);
@@ -888,7 +888,8 @@ function composeD2(P, L) {
     else if (a !== 'back') { put(zUp(AZ.upper ?? D2Z.head - .1), ac(`arm_${a}_${s}_upper`, a)); put(AZ.fore ?? D2Z.hand, ac(`arm_${a}_${s}_fore`, a)); put(AZ.fore ?? D2Z.hand, hIm(a, s, h)); } }
   hput(D2Z.head, D[`${dir}/head_nokubi`]);
   const CW = Co?.coatWin && D[`${Co.dir}/coat_window`], cw = im => { if (!CW || !im) return im; const k = `${Co.dir}|win|${d2Key(im)}`; if (!D[k]) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(CW, 0, 0, im.width, im.height); D[k] = c; } return D[k]; };   // アウターの前あき（coat_window）：中の服の胴は、前あき＋すそより下の所だけ（アウターの外へはみ出さない）
-  if (T && !FPU) { const tput = (z, im, o) => put(z, cw(im), o), td = T.dir, tuck = T.zTuck != null && (L.w15 === 'design' ? T.tuckDefault : !!L.tuck15);   // 上の服。インナー・アウターに分かれた子（1-1）は、それぞれの z（シャツを入れるときは zTuck）
+  if (T?.dress && !FPD && (LEG || UPD)) put((T.zOuter ?? D2Z.outer) - .01, LEG ? DW[`${T.dir}/dress_l${LEG}`] : rows(DW[`${T.dir}/outer`], false));   // ワンピースのスカート：下半身のポーズの絵（dress_l<n>）。上半身だけポーズのときは、立ちの胴のこしから下
+  if (T && !FPU) { const DR = T.dress && LEG, tput = (z, im, o) => put(z, cw(DR ? rows(im, true) : im), o), td = T.dir, tuck = T.zTuck != null && (L.w15 === 'design' ? T.tuckDefault : !!L.tuck15);   // 上の服。インナー・アウターに分かれた子（1-1）は、それぞれの z（シャツを入れるときは zTuck）
     if (bz && T.split) { tput(tuck ? T.zTuck : T.zInner, DW[`${td}/${T.bzInner || 'inner_banzai'}`]); tput(T.zOuter, DW[`${td}/outer_banzai`]); if (T.zAN != null && !noTie) tput(T.zAN, DW[`${td}/acc_AN`]); }   // バンザイの胴（インナー・アウター。リボンタイは立ちと同じ物）
     else if (bz) tput(D2Z.inner, DW[`${td}/torso_banzai`]);
     else if (T.split) { tput(tuck ? T.zTuck : T.zInner, DW[`${td}/inner`]); const tw = T.tuckF && L.w15 === 'parts' && L.tuck15 && Bt ? T.tuckF[d2WaistOf(P, Bt)] : null, TI = tw && DW[`${td}/${tw}`];   // すそを入れた胴（tuckF）：ボトムスのウエストの高さの胴を z はそのまま、ボトムスのうち胴と重なる所だけを胴のすぐ上（+0.05）にもう一度（白いTのためしの取りこみメモ）
@@ -1081,7 +1082,8 @@ function d2FullPose(P, L) { const m = poseUpper(L?.pose15).match(FP_RE), O = m &
 const D2_WAIST = 350, LEG_NAMES = { 2: '片足はね上げ', 3: '足クロス', 4: '内また', 5: '片足を横に' };
 const d2OutOf = (P, v) => { const [c, w] = String(v || '').split('.'), G = d2Of(P, c); return G && w && w !== 'uniform' && G.outfits && !Array.isArray(G.outfits) ? G.outfits[w] : null; };
 function d2UpperOutfit(P, L) { if (L?.w15 !== 'parts') return null; const p = L.p15 || {}, O = d2OutOf(P, p.top); return O?.upperPoses && !p.coat && O.wear.top === p.top ? O : null; }
-function d2LegIds(P, L) { if (L?.w15 !== 'parts') return []; const p = L.p15 || {}; if (p.coat) return []; let ids = null; for (const k of ['bottom', 'socks', 'shoes', 'legs']) { if (!p[k]) continue; const O = d2OutOf(P, p[k]); if (!O?.legPoses || O.wear[k] !== p[k]) return []; ids = ids ? ids.filter(n => O.legPoses.includes(n)) : [...O.legPoses]; } return ids || []; }
+function d2LegIds(P, L) { if (L?.w15 !== 'parts') return []; const p = L.p15 || {}; if (p.coat) return []; let ids = null; { const TO = d2OutOf(P, p.top); if (TO?.dress && TO.wear.top === p.top) ids = [...TO.legPoses]; }   // ワンピース（dress）：スカートもポーズごとの絵（dress_l<n>）
+  for (const k of ['bottom', 'socks', 'shoes', 'legs']) { if (!p[k]) continue; const O = d2OutOf(P, p[k]); if (!O?.legPoses || O.wear[k] !== p[k]) return []; ids = ids ? ids.filter(n => O.legPoses.includes(n)) : [...O.legPoses]; } return ids || []; }
 export const bigLegs = (P, L) => isD2(P, L) ? d2LegIds(P, L).map(n => [n, LEG_NAMES[n] || n]) : [];   // えらべる下半身のポーズ：[番号, 名前]（立ちは ''）
 // うでの角度の一覧（細かくえらぶ欄）：[角度, 名前]。いまの服で着られないときは []
 export const bigArmAngles = (P, L) => { const J = P.big?.J; if (!J?.arms || !(isD2(P, L) || poseOf(P, { ...L, pose15: 'up-up' }))) return []; return J.arms.angles.filter(a => a !== 'banzai' || D2_BANZAI || !isD2(P, L)).map(a => [a, J.arms.names?.[a] || a]); };
@@ -1141,7 +1143,7 @@ async function loadBig() {
         if (O.armCut) for (const a of ['down', 'up', 'front', 'back']) oadd(O.armCut.replace('<角度>', a));
         if (Array.isArray(Wj.fullPoses)) { O.fullPoses = Wj.fullPoses; for (const q of Wj.fullPoses) { for (const f of ['', '_cut', '_front', '_over']) oadd(`fp${q.id}${f}`); names.add(`sotai/fp${q.id}`); } }   // 全身ポーズ（2026-12-09 白いT）：うでと足がいっしょのポーズ。服の絵 fp<n>・素体から消す所 fp<n>_cut・服より前の素体 fp<n>_front、素体は sotai/fp<n>
         if (Array.isArray(Wj.upperPoses)) { O.upperPoses = Wj.upperPoses; for (const q of Wj.upperPoses) { for (const f of ['', '_cut', '_front', '_over']) oadd(`up${q.id}${f}`); names.add(`sotai/up${q.id}`); } }   // 上半身のポーズ（2026-12-11）：服（胴＋そで）up<n>・素体から消す所 up<n>_cut・服より前の素体 up<n>_front、素体は sotai/up<n>
-        if (Array.isArray(Wj.legPoses)) { O.legPoses = Wj.legPoses.map(String); for (const n of O.legPoses) { if (bt) oadd(`${O.bottomFile}_l${n}`); for (const k of ['socks', 'shoes', 'legs']) if (W[k]) oadd(`${k}_l${n}`); oadd(`l${n}_cut`); names.add(`sotai/leg${n}`); } }   // 下半身のポーズ（2026-12-11）：部品ごとの <部品>_l<n>・素体から消す所 l<n>_cut、素体は sotai/leg<n>
+        if (Array.isArray(Wj.legPoses)) { O.legPoses = Wj.legPoses.map(String); for (const n of O.legPoses) { if (bt) oadd(`${O.bottomFile}_l${n}`); for (const k of ['socks', 'shoes', 'legs']) if (W[k]) oadd(`${k}_l${n}`); oadd(`l${n}_cut`); names.add(`sotai/leg${n}`); if (Wj.dress) oadd(`dress_l${n}`); } O.dress = !!Wj.dress; }   // 下半身のポーズ（2026-12-11）：部品ごとの <部品>_l<n>・素体から消す所 l<n>_cut、素体は sotai/leg<n>
         if (!O.bareArms && (!noTop || O.coatSleeves)) { for (const a of ['up', 'front', 'back']) oadd('torso_extra_' + a); for (const s of 'RL') { for (const a of ['down', 'up', 'front', 'back']) oadd(`arm_${a}_${s}`); for (const a of ['up', 'front']) oadd(`arm_${a}_${s}_fore`); } }
         (G.outfits = G.outfits && !Array.isArray(G.outfits) ? G.outfits : {})[oid] = O; }
       for (const O of Object.values(G.outfits && !Array.isArray(G.outfits) ? G.outfits : {})) if (O.pairTop) { const Q = Object.values(G.outfits).find(q => q.dir === `${G.dir}/${O.pairTop}`); O.pairTop = Q?.wear.top || null; O.pairWear = Q?.wear || null; }   // pairTop（フォルダの名前）を、その服のトップスの番号に
