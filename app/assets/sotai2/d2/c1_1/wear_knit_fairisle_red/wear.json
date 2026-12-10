@@ -74,5 +74,30 @@
  ],
  "colorMode": {
   "top": "hue"
- }
+ },
+ "upperPoses": [
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "legPoses": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "poses_note": "上半身のポーズ（up<n>＝胴＋そで。ほっぺに手 4・さしだす 5）と下半身のポーズ（<部品>_l<n>。片足はね上げ 2・足クロス 3・内また 4・片足を横に 5）。全身ポーズの絵 fp<n> を作って確かめたあと、design/nb3-layer/split_fp.py の写し（fairisleC/split_fp_local.py）で分けた。はね上げのうで＝両手を上げる、足クロスのうで＝おすまし は、ふだんのうでのポーズ"
 }
