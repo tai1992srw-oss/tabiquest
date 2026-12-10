@@ -2932,6 +2932,66 @@ const DOT = [
     item: { id: 'osaka-036-omiyage', name: 'キリンのリュック' },
     alt: '園内の道に分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。筑紫口から見る博多駅の大きな駅ビルと、上の階の新幹線のホーム
+    id: 'fukuoka-044', kind: 'dot', no: '040-44', name: '博多駅', pref: '福岡県', city: '福岡市博多区',
+    lat: 33.5898, lng: 130.4205, radius: 500, categories: ['街並み・港'],
+    scene: 'hakataeki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '九州新幹線と山陽新幹線がつながる九州いちばんの駅。駅ビルの屋上に広場がある',
+    welcome: 'ようこそ、博多駅へ！',
+    item: { id: 'fukuoka-044-omiyage', name: '博多駅のおみやげ' },
+    alt: '筑紫口の駅前広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。久留米駅の赤れんがのアーチの入口と、からくり時計、大きなタイヤのモニュメント、上を通る新幹線の高架
+    id: 'fukuoka-045', kind: 'dot', no: '040-45', name: '久留米駅', pref: '福岡県', city: '久留米市',
+    lat: 33.32064, lng: 130.5014, radius: 400, categories: ['街並み・港'],
+    scene: 'kurumeeki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'とんこつラーメン発祥の町・久留米の新幹線の駅',
+    welcome: 'ようこそ、久留米駅へ！',
+    item: { id: 'fukuoka-045-omiyage', name: '久留米駅のおみやげ' },
+    alt: '東口の駅前広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。筑後広域公園の芝生から見る、筑後船小屋駅の長い高架と九州芸文館のとがった屋根
+    id: 'fukuoka-046', kind: 'dot', no: '040-46', name: '筑後船小屋駅', pref: '福岡県', city: '筑後市',
+    lat: 33.17815, lng: 130.49244, radius: 400, categories: ['街並み・港'],
+    scene: 'funagoya', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '大きな公園（筑後広域公園）の中にある新幹線の駅',
+    welcome: 'ようこそ、筑後船小屋駅へ！',
+    item: { id: 'fukuoka-046-omiyage', name: '筑後船小屋駅のおみやげ' },
+    alt: '公園の芝生に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。新大牟田駅の白い波のもようのかべと、上の階の新幹線のホーム、うしろの山
+    id: 'fukuoka-047', kind: 'dot', no: '040-47', name: '新大牟田駅', pref: '福岡県', city: '大牟田市',
+    lat: 33.0712, lng: 130.48876, radius: 400, categories: ['街並み・港'],
+    scene: 'shinomuta', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '炭鉱の町・大牟田の新幹線の駅',
+    welcome: 'ようこそ、新大牟田駅へ！',
+    item: { id: 'fukuoka-047-omiyage', name: '新大牟田駅のおみやげ' },
+    alt: '駅前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。福岡空港の展望デッキから見る、滑走路と旅客機、すぐむこうの福岡の街
+    id: 'fukuoka-048', kind: 'dot', no: '040-48', name: '福岡空港', pref: '福岡県', city: '福岡市博多区',
+    lat: 33.5868, lng: 130.44739, radius: 2000, categories: ['テーマパーク・施設'],
+    scene: 'fukuokaap', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '博多駅から地下鉄で約5分。町にとても近い空港',
+    welcome: 'ようこそ、福岡空港へ！',
+    item: { id: 'fukuoka-048-omiyage', name: '福岡空港のおみやげ' },
+    alt: '展望デッキに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。海の上の北九州空港の、滑走路と旅客機、むこうの海と山
+    id: 'fukuoka-049', kind: 'dot', no: '040-49', name: '北九州空港', pref: '福岡県', city: '北九州市小倉南区',
+    lat: 33.83774, lng: 131.03353, radius: 1500, categories: ['テーマパーク・施設'],
+    scene: 'kitakyushuap', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海の上の島につくった、24時間使える空港',
+    welcome: 'ようこそ、北九州空港へ！',
+    item: { id: 'fukuoka-049-omiyage', name: '北九州空港のおみやげ' },
+    alt: '展望デッキに分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ
