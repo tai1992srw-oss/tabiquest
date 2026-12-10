@@ -16,7 +16,7 @@ import { renderHome } from './home.js';
 import { PERSONAS, charaPersona, setCharaPersona, loadSerifu, pick } from './serifu.js';
 import * as photo from './scenes/photo.js';
 
-export const VERSION = '0.10.577';
+export const VERSION = '0.10.579';
 // 名所の絵は、出すときに読む（2026-12-02 アンドロイド版：はじめに98この scenes をぜんぶ読んで、起動が遅かった）
 engine.register('minatomirai', () => import('./scenes/minatomirai.js').then(m => m.build()));
 engine.register('chukagai', () => import('./scenes/chukagai.js').then(m => m.build()));
@@ -354,6 +354,12 @@ engine.register('mimurotoji', () => import('./scenes/mimurotoji.js').then(m => m
 engine.register('shogunzuka', () => import('./scenes/shogunzuka.js').then(m => m.build()));
 engine.register('jingoji', () => import('./scenes/jingoji.js').then(m => m.build()));
 engine.register('maizuru', () => import('./scenes/maizuru.js').then(m => m.build()));
+engine.register('hakataeki', () => import('./scenes/hakataeki.js').then(m => m.build()));
+engine.register('kurumeeki', () => import('./scenes/kurumeeki.js').then(m => m.build()));
+engine.register('funagoya', () => import('./scenes/funagoya.js').then(m => m.build()));
+engine.register('shinomuta', () => import('./scenes/shinomuta.js').then(m => m.build()));
+engine.register('fukuokaap', () => import('./scenes/fukuokaap.js').then(m => m.build()));
+engine.register('kitakyushuap', () => import('./scenes/kitakyushuap.js').then(m => m.build()));
 engine.register('kamakura', () => import('./scenes/kamakura.js').then(m => m.build()));
 for (const p of PLACES) if (p.kind === 'photo') engine.register(p.scene, () => photo.build(p));
 // 絵のない名所は、写真の名所のしくみに空の絵を渡して使う
