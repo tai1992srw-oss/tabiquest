@@ -1,7 +1,7 @@
 {
  "id": "knit_border_navy",
  "name": "ボーダーニットとワイドパンツ（ネイビーと白のボーダーのボートネックニット・ベージュのワイドパンツ・白いスニーカー）",
- "note": "1-1 の服（ニットのコンペ knit1 の F2）。しくみは 1-1 の制服・宮崎の冬服と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニットの胴1つ（outer。inner なし）。バンザイは廃止なので作らない。作り方：research/style/c1_1_wearKnitF2/（作業メモ.md）。2026-12-09 に服ぜんぶ（胴・パンツ・くつ・そで）を Nano Banana 3（Gemini API）で作り直した物に入れかえ（作り方 design/nb3-layer/api1・api3、前の絵は research/style/c1_1_wearKnitF2/dot3_before_nb3/） 2026-12-09：agy（Antigravity・Nano Banana）で、アプリの素体の部品をなぞった新しい素体の絵（design/nb3-layer/sotai_app/）に合わせて作り直し：先に4ポーズを着せた絵 → ポーズごとに層に分ける → ドット（design/nb3-layer/agy8/）。前の物は research/style/c1_1_wearKnitF2/dot_before_newsotai/。",
+ "note": "1-1 の着せ替え服（ニットのコンペ knit1 の F2、見本 research/style/roster/knit_flat/F2/p.png）。2026-12-11 に新しい素体（白Tの形）で作り直した。しくみは白いT と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはニットの胴1つ（outer。inner なし。すそは外に出す）。作り方：design/nb3-layer/borderF/（スキル tabiquest-wear-1-1、作業メモ.md）。前の版の作り方：research/style/c1_1_wearKnitF2/・research/style/roster/knitf2_line/・design/nb3-layer/agy8/",
  "parts": {
   "socks": {
    "file": "socks",
@@ -36,14 +36,13 @@
     "back": "torso_extra_back"
    },
    "extra_z": 9,
-   "label": "ネイビーのボーダーニット",
-   "note": "胴は立ちの胴。up・front・back は torso_extra_<角度> にそのポーズの胴をまるごと（z9 で上にのせる）"
+   "label": "ネイビーのボーダーニット"
   }
  },
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "そでの布とそで口のリブだけ（肌も手もなし）。2026-12-09 に Nano Banana 3（Gemini API）で作り直したそでに入れかえ（素体4ポーズの台紙を1回でわたしてそでだけ描かせた。作り方 design/nb3-layer/api3/）。前のそでは research/style/c1_1_wearKnitF2/dot3_before_nb3/。up・front は arm_<角度>_<s>_fore（z 16。up は y337 より上・front は y304 から下）"
+  "note": "そでの布とそで口のリブだけ（肌も手もなし）。上げるは、そでぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の arm_front_<s>_fore（z16）は y304 から下"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
@@ -54,7 +53,7 @@
  },
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
-  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+  "note": "白いT と同じしくみ。角度は down・up・front・back。そでの布の下のうでを消す"
  },
  "hands": {
   "file": "sotai/hand_<角度>_<s>_<手>",
@@ -63,11 +62,11 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服（KnitF2）を着ているときは、どのポーズでも sotai/body から消す（くつ・くつ下・パンツの外に1〜2マス出る素体の足のふち・こしの横。H の宮崎の冬服と同じ）。2026-12-09：NB3 の服で、わきと足もとに出る素体の点を足した"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（パンツ・くつ・4つのポーズの胴の重なり）"
  },
- "sotai_cut_pants": {
-  "file": "sotai_cut_pants",
-  "note": "新しい：パンツ（pants）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（パンツのこしが素体より数マス細く、わきにショーツの白が出るため。H の sotai_cut_legs と同じ考え）"
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "くつ下（socks）を着ているときは、どのポーズでも・トップスがなくても sotai/body からこの絵の不透明な所を消す（くつ下・くつの外に出る素体の足。ニットE と同じしくみ）"
  },
  "oldId": "KnitF2",
  "label": "ネイビーのボーダーニット",
@@ -78,5 +77,30 @@
  ],
  "colorBase": {
   "top": "#2c3446"
- }
+ },
+ "upperPoses": [
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "legPoses": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "poses_note": "上半身のポーズ（up<n>＝胴＋そで。ほっぺに手 4・さしだす 5）と下半身のポーズ（<部品>_l<n>。片足はね上げ 2・足クロス 3・内また 4・片足を横に 5）。全身ポーズの絵 fp<n> を作って確かめたあと、design/nb3-layer/split_fp.py の写し（borderF/split_fp_local.py）で分けた。はね上げのうで＝両手を上げる、足クロスのうで＝おすまし は、ふだんのうでのポーズ"
 }
