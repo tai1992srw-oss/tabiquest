@@ -559,6 +559,24 @@
    "zFront": 17,
    "kasa": true,
    "compe": "kasa 旧A"
+  },
+  {
+   "id": "a_AF16",
+   "no": "AF-16",
+   "name": "黒いフリルのヘッドドレス",
+   "slot": "AF",
+   "file": "acc_AF",
+   "z": 14.5,
+   "compe": "jirai2/E"
+  },
+  {
+   "id": "a_H106",
+   "no": "H1-06",
+   "name": "黒いハートのハンドバッグ",
+   "slot": "H1",
+   "file": "hand_up_R",
+   "zFront": 17,
+   "compe": "jirai2/E"
   }
  ]
 }
