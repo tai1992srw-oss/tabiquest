@@ -1,7 +1,7 @@
 {
  "id": "onepiece_jirai_shirring_black",
  "name": "黒いシャーリングのワンピース（地雷系。スクエアネックのフリル・むねとウエストのシャーリング・ふんわりした長そで（ビショップスリーブ）・すそはフリルの段と黒いレース・ひざ上丈・黒いチョーカー・黒いハイソックス・黒いストラップシューズ）",
- "note": "1-1 の着せ替え服（地雷系・量産型のコンペ jirai2 案 G。2026-12-05。同じコンペの案 F は wear_onepiece_jirai_black）。ワンピースは上下を分けない：えり〜すそのレースを1つの部品（outer）。チョーカーは首の小物 acc_AN（z9.1）。作り方：research/style/roster/wear_jirai_g_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "note": "1-1 の着せ替え服（地雷系・量産型のコンペ jirai2 案 G、見本 research/style/roster/jirai2_stand/G/p.png）。2026-12-12 に新しい素体（白Tの形）で作り直した。しくみは白いT と同じ：素体のうで＋そでの布だけ（sotaiArms）。ワンピースは、えり〜すそのレースを1つの部品（outer）。チョーカーは首の小物 acc_AN（z9.1。前の版と同じ分け方）。作り方：design/nb3-layer/jiraiG/（スキル tabiquest-wear-1-1、作業メモ.md）。前の版の作り方：research/style/roster/wear_jirai_g_line/",
  "parts": {
   "socks": {
    "file": "socks",
@@ -28,7 +28,8 @@
    },
    "extra_z": 9,
    "label": "黒いシャーリングのワンピース",
-   "genre": "onepiece"
+   "genre": "onepiece",
+   "note": "torso_extra_<角度> は、そのポーズの胴のこしから上（y<370）だけ。すそは立ちの胴（outer）のまま"
   },
   "acc_AN": {
    "file": "acc_AN",
@@ -40,7 +41,7 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "ふんわりした長そでの布と、そで口のフリルだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+  "note": "ふんわりした長そで（肩のパフごと）と、そで口のフリルの布だけ（肌も手もなし）。上げるは、そでぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の arm_front_<s>_fore（z16）は y304 から下"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
@@ -49,10 +50,10 @@
   "fore": 15,
   "back": 2
  },
- "sotaiArmsZ_note": "down だけ 9.5：立ちの素体のうでと手を、ワンピースのスカートの上に出す（ギンガム O・サンタのワンピースと同じ）",
+ "sotaiArmsZ_note": "down は 9.5（スカートの上に、立ちの素体の手を出す。着せた絵でも手はスカートの前。前の版と同じ）",
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
-  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+  "note": "白いT と同じしくみ。角度は down・up・front・back。そでの布の下のうでを消す"
  },
  "hands": {
   "file": "sotai/hand_<角度>_<s>_<手>",
@@ -61,11 +62,11 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（くつ・4つのポーズの胴の重なり）"
  },
  "sotai_cut_socks": {
   "file": "sotai_cut_socks",
-  "note": "くつ下（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（くつ下の横に出る素体の足首）"
+  "note": "くつ下（socks）をはいているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
  },
  "label": "黒いシャーリングのワンピース",
  "genre": "onepiece",
@@ -74,5 +75,31 @@
   "春",
   "秋",
   "冬"
- ]
+ ],
+ "upperPoses": [
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "legPoses": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "dress": true,
+ "poses_note": "上半身のポーズ（up<n>＝胴のこしから上＋そで。ほっぺに手 4・さしだす 5）と下半身のポーズ（dress_l<n>＝スカート・socks_l<n>・shoes_l<n>。片足はね上げ 2・足クロス 3・内また 4・片足を横に 5）。ワンピースは、胴の層をこしの切れ目 y=350 で上と下に分ける（design/nb3-layer/split_fp.py の dress の写し jiraiG/split_fp_local.py）"
 }
