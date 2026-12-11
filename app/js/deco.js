@@ -296,7 +296,7 @@ function lay(it, u, env) {
 }
 function drawItem(g, it, u, env) {
   const L = lay(it, u, env); if (!L) return;
-  g.save(); g.translate(it.x * u, it.y * u); g.rotate(it.r || 0); L.draw(g); g.restore();
+  g.save(); g.translate(it.x * u, it.y * u); g.rotate(it.r || 0); if (it.fx) g.scale(-1, 1); L.draw(g); g.restore();
 }
 
 // チェキを描く。u：チェキのはば（px）。photo：カードの絵（canvas・img）、A：その たて÷よこ。paper：フィルムの紙も描くか
@@ -372,6 +372,12 @@ async function fetchTemp(card, place) {
 //   上：×（やめる）・もどす・ぜんぶ消す・できた。まん中：チェキ。下：写真・ペン・文字・データ・シール
 //   指：シールは動かす・2本指で大きさと角度・下のごみ箱へ持っていくと消す・たたくと前へ（文字はなおす、データは形が変わる）
 const TABS = [['photo', '写真'], ['pen', 'ペン'], ['text', '文字'], ['data', 'データ'], ['sticker', 'シール']];
+// えらんだ飾りのボタン（画面の部品の小さなしるし）
+const sic = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const SELB = [['del', '消す', '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'], ['dup', 'ふやす', '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/>'],
+  ['flip', '反転', '<path d="M12 3.5v17"/><path d="M8.5 7.5L4 12l4.5 4.5z"/><path d="M15.5 7.5L20 12l-4.5 4.5z" fill="currentColor"/>'],
+  ['fwd', '前へ', '<rect x="4" y="4" width="11" height="11" rx="2" fill="currentColor"/><path d="M19 10v8a1 1 0 0 1-1 1h-8"/>'], ['back', '後ろへ', '<path d="M15 5H6a1 1 0 0 0-1 1v9"/><rect x="9" y="9" width="11" height="11" rx="2" fill="currentColor"/>']];
+
 export function openDeco({ card, place, onDone = () => {} }) {
   const orig = JSON.stringify(card.deco || null);
   let deco = card.deco ? JSON.parse(orig) : { v: 1, crop: { ...DEF_CROP }, items: [] };
@@ -380,14 +386,18 @@ export function openDeco({ card, place, onDone = () => {} }) {
   const root = document.createElement('div'); root.className = 'deco'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'カードをデコる');
   root.innerHTML = `<div class="dk-bg" aria-hidden="true"></div>
     <div class="dk-top"><button class="dk-x" data-a="x" aria-label="やめる">${icon('close', 20)}</button>
-      <button class="dk-tb" data-a="undo" aria-label="ひとつもどす" disabled>${icon('undo', 18)}<span>もどす</span></button>
-      <button class="dk-tb" data-a="clear">ぜんぶ消す</button><button class="dk-ok" data-a="done">できた</button></div>
-    <div class="dk-stage"><div class="dk-ck"><canvas class="dk-cv" role="img" aria-label="デコ中のチェキ"></canvas></div></div>
+      <button class="dk-tb" data-a="clear">ぜんぶ消す</button><span class="dk-gap"></span>
+      <button class="dk-ib" data-a="undo" aria-label="ひとつもどす" disabled>${icon('undo', 20)}</button><button class="dk-ib" data-a="redo" aria-label="やりなおす" disabled><span class="dk-flip">${icon('undo', 20)}</span></button>
+      <button class="dk-ok" data-a="done">できた</button></div>
+    <div class="dk-stage"><div class="dk-ck"><canvas class="dk-cv" role="img" aria-label="デコ中のチェキ"></canvas>
+      <div class="dk-selbar" role="toolbar" aria-label="えらんだ飾り" hidden>${SELB.map(([k, n, d]) => `<button data-s="${k}" aria-label="${n}">${sic(d)}<small>${n}</small></button>`).join('')}</div></div></div>
     <div class="dk-panel"><div class="dk-opts"></div><div class="dk-tabs" role="tablist">${TABS.map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="false">${n}</button>`).join('')}</div></div>
     <div class="dk-trash" aria-hidden="true">${icon('trash', 24)}</div>`;   // ごみ箱は下の道具の上（チェキの白い所とかさならないように）
   document.body.append(root);
-  const stage = root.querySelector('.dk-stage'), ckEl = root.querySelector('.dk-ck'), cv = root.querySelector('.dk-cv'), opts = root.querySelector('.dk-opts'), trash = root.querySelector('.dk-trash'), undoB = root.querySelector('[data-a="undo"]');
-  const push = () => { hist.push(JSON.stringify(deco)); if (hist.length > 60) hist.shift(); undoB.disabled = false; };
+  const stage = root.querySelector('.dk-stage'), ckEl = root.querySelector('.dk-ck'), cv = root.querySelector('.dk-cv'), opts = root.querySelector('.dk-opts'), trash = root.querySelector('.dk-trash'), undoB = root.querySelector('[data-a="undo"]'), redoB = root.querySelector('[data-a="redo"]'), selBar = root.querySelector('.dk-selbar');
+  const fut = []; let sel = null, pop = null;   // sel：えらんでいる飾り、pop：置いたばかりの飾り（少しはずむ）
+  const push = () => { hist.push(JSON.stringify(deco)); if (hist.length > 60) hist.shift(); fut.length = 0; undoB.disabled = false; redoB.disabled = true; };
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let penC = null, liveC = null, penDirty = true, cur = null, stroke = null, raf = 0;
   const redraw = () => { if (!raf) raf = requestAnimationFrame(paint); };
   function paint() {
@@ -395,7 +405,25 @@ export function openDeco({ card, place, onDone = () => {} }) {
     if (!penC || penC.width !== cv.width || penC.height !== cv.height) { penC = mk(cv.width, cv.height); penDirty = true; }
     if (penDirty) { renderPens(penC, deco.items, u, env); penDirty = false; }
     let pens = penC; if (cur) { if (!liveC || liveC.width !== cv.width || liveC.height !== cv.height) liveC = mk(cv.width, cv.height); pens = liveC; const pg = pens.getContext('2d'); pg.clearRect(0, 0, pens.width, pens.height); pg.drawImage(penC, 0, 0); drawPen(pg, cur, u, env); }
+    if (sel && !deco.items.includes(sel)) sel = null;
+    let k0 = 0; if (pop) { const q = (performance.now() - pop.t) / 280; if (q >= 1 || !deco.items.includes(pop.it)) pop = null; else { k0 = pop.it.k; pop.it.k = k0 * (1 + .16 * Math.sin(Math.PI * q)); } }
     drawCheki(g, u, deco, env, { photo, A, pens, ghost: drag?.overTrash ? drag.i : -1 });
+    if (pop) { pop.it.k = k0; redraw(); }
+    const SL = sel && !cur && (tab !== 'pen' && tab !== 'photo') ? lay(sel, u, env) : null;
+    if (SL) {   // えらんだ飾りのうすいわく
+      const m = u * .014, w = SL.w * u + m * 2, h = SL.h * u + m * 2;
+      g.save(); g.translate(sel.x * u, sel.y * u); g.rotate(sel.r || 0); g.setLineDash([u / 55, u / 80]); g.lineWidth = Math.max(1.5, u / 220);
+      g.strokeStyle = 'rgba(20,19,41,.55)'; rrect(g, -w / 2, -h / 2 + g.lineWidth * .6, w, h, u * .012); g.stroke();
+      g.strokeStyle = '#FFFDF8'; rrect(g, -w / 2, -h / 2, w, h, u * .012); g.stroke(); g.restore();
+    }
+    const show = !!SL && !root.classList.contains('dragging') && !pinch; if (selBar.hidden === show) selBar.hidden = !show;
+    if (show) {   // ボタンは飾りのすぐ下（下に入らないときは上）
+      const W = ckEl.clientWidth, c = Math.abs(Math.cos(sel.r || 0)), sn = Math.abs(Math.sin(sel.r || 0)), hy = (SL.w * sn + SL.h * c) / 2 * W + 14, bw = selBar.offsetWidth, bh = selBar.offsetHeight;
+      let top = sel.y * W + hy; if (top + bh > W * RATIO + 6) top = sel.y * W - hy - bh; top = clamp(top, -bh - 4, W * RATIO + 6);
+      selBar.style.left = clamp(sel.x * W - bw / 2, -10, W - bw + 10) + 'px'; selBar.style.top = top + 'px';
+      const ix = deco.items.indexOf(sel), np = deco.items.map((it, i) => it.t !== 'pen' ? i : -1).filter(i => i >= 0), canFlip = sel.t === 'face' || (sel.t === 'st' && !FRAME_TEXT[sel.id]);
+      selBar.querySelector('[data-s="flip"]').hidden = !canFlip; selBar.querySelector('[data-s="fwd"]').disabled = ix === np[np.length - 1]; selBar.querySelector('[data-s="back"]').disabled = ix === np[0];
+    }
     if (guide.x !== undefined || guide.y !== undefined || guide.r) {   // ガイドの線
       g.save(); g.strokeStyle = '#FFD66B'; g.lineWidth = Math.max(1, u / 300); g.setLineDash([u / 60, u / 90]); g.shadowColor = 'rgba(20,19,41,.6)'; g.shadowBlur = u / 200; g.beginPath();
       if (guide.x !== undefined) { g.moveTo(guide.x * u, 0); g.lineTo(guide.x * u, RATIO * u); }
@@ -433,8 +461,8 @@ export function openDeco({ card, place, onDone = () => {} }) {
         drawPen(g, { t: 'pen', pen: k === 'e' ? 'n' : k, c: pen.c === '#2B2A4C' ? '#FFFDF8' : pen.c, w: k === 's' ? .004 : k === 'k' ? .03 : .026, p: wave, id: pen.sp, s: 7 }, 96, env); g.globalCompositeOperation = 'source-over';
       }));
     }
-    else if (tab === 'text') opts.innerHTML = `<div class="dk-row c"><button class="dk-btn big" data-a="text">＋ 文字を入れる</button></div><p class="dk-hint">チェキをたたいても入れられます ・ 文字をたたくと、なおせます</p>`;
-    else if (tab === 'data') opts.innerHTML = `<div class="dk-row c wrap">${DATA.map(([k, n]) => `<button class="dk-chip big" data-data="${k}">${n}</button>`).join('')}</div><p class="dk-hint">入れたデータをたたくと、形が変わります</p>`;
+    else if (tab === 'text') opts.innerHTML = `<div class="dk-row c"><button class="dk-btn big" data-a="text">＋ 文字を入れる</button></div><p class="dk-hint">チェキをたたいても入れられます ・ えらんだ文字をもう1回たたくと、なおせます</p>`;
+    else if (tab === 'data') opts.innerHTML = `<div class="dk-row c wrap">${DATA.map(([k, n]) => `<button class="dk-chip big" data-data="${k}">${n}</button>`).join('')}</div><p class="dk-hint">えらんだデータをもう1回たたくと、形が変わります</p>`;
     else {
       const G = ['推し', 'シール', 'テープ', 'わく'];
       opts.innerHTML = `<div class="dk-row c dk-jump">${G.map((n, i) => `<button class="dk-chip" data-jump="${i}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>
@@ -460,7 +488,8 @@ export function openDeco({ card, place, onDone = () => {} }) {
   const spot = kind => { const n = deco.items.filter(i => i.t !== 'pen').length;
     if (kind === 'text') { const y0 = (WY + WH + RATIO) / 2, k = n % 4; return { x: [.5, .5, .3, .7][k], y: [y0, WY + WH * .82, y0, y0][k] }; }
     const [x, y] = SPOTS[n % SPOTS.length]; return { x: WX + x * WW, y: WY + y * WH }; };
-  async function add(it) { await need(env, it); push(); deco.items.push(it); redraw(); }
+  const need2 = () => Promise.all(deco.items.map(it => need(env, it))).catch(() => {});   // もどす・やりなおすで出てきた飾りの絵を読む
+  async function add(it) { await need(env, it); push(); deco.items.push(it); sel = it; if (!calm) pop = { it, t: performance.now() }; redraw(); }   // 置いた物はえらんだ状態で、少しはずむ
 
   // 文字を入れる・なおす（ストーリーズのように、画面の上で打つ）
   function openText(item, at) {
@@ -522,7 +551,7 @@ export function openDeco({ card, place, onDone = () => {} }) {
   const two = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, a: Math.atan2(b[1] - a[1], b[0] - a[0]), mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2 }; };
   const overTrash = (x, y) => { const r = trash.getBoundingClientRect(); return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) < r.width / 2 + 16; };
   stage.addEventListener('pointerdown', e => {
-    if (e.target.closest('.dk-trash')) return;
+    if (e.target.closest('.dk-trash,.dk-selbar')) return;
     pts.set(e.pointerId, [e.clientX, e.clientY]); try { stage.setPointerCapture(e.pointerId); } catch (err) {}
     const [x, y] = toCk(e.clientX, e.clientY);
     if (pts.size === 2) {   // 2本目の指：シールの大きさ・角度、または写真の大きさ
@@ -531,7 +560,7 @@ export function openDeco({ card, place, onDone = () => {} }) {
       else if (tab !== 'pen') {
         let i = drag && drag.i >= 0 ? drag.i : hit(x, y); if (i < 0) { const [mx, my] = toCk(g.mx, g.my); i = near(mx, my); }
         if (i >= 0) { if (!drag) drag = { i, sx: e.clientX, sy: e.clientY, x0: deco.items[i].x, y0: deco.items[i].y, moved: 99, t: performance.now(), x, y, pushed: false };
-          drag.i = i; const it = deco.items[i]; pinch = { ...g, k: it.k, r: it.r || 0, i }; if (!drag.pushed) { push(); drag.pushed = true; } } }
+          drag.i = i; const it = deco.items[i]; sel = it; pinch = { ...g, k: it.k, r: it.r || 0, i }; if (!drag.pushed) { push(); drag.pushed = true; } } }
       redraw(); return;
     }
     if (pts.size > 2) return;
@@ -560,7 +589,7 @@ export function openDeco({ card, place, onDone = () => {} }) {
     if (!drag || drag.i < 0) return;
     const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy; drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
     if (drag.moved < 6) return;
-    if (!drag.pushed) { push(); drag.pushed = true; const it = deco.items.splice(drag.i, 1)[0]; deco.items.push(it); drag.i = deco.items.length - 1; }   // 動かすと、いちばん前へ
+    if (!drag.pushed) { push(); drag.pushed = true; sel = deco.items[drag.i]; }   // 動かした物をえらぶ（重ね順は「前へ・後ろへ」のボタンで）
     const it = deco.items[drag.i]; let nx = clamp(drag.x0 + dx / W, -.1, 1.1), ny = clamp(drag.y0 + dy / W, -.1, RATIO + .1);
     const sn = 6 / W, gy = [WY + WH / 2, RATIO / 2, (WY + WH + RATIO) / 2].find(v => Math.abs(ny - v) < sn), gx = Math.abs(nx - .5) < sn ? .5 : undefined;
     snapNow({ x: gx, y: gy }); it.x = gx ?? nx; it.y = gy ?? ny;
@@ -574,12 +603,13 @@ export function openDeco({ card, place, onDone = () => {} }) {
     const d = drag; drag = null; guide = {}; root.classList.remove('dragging'); trash.classList.remove('on');
     if (!d || e.type === 'pointercancel') { redraw(); return; }
     if (d.overTrash && d.i >= 0) { deco.items.splice(d.i, 1); redraw(); return; }   // ごみ箱で消す（push は動かしはじめにした）
-    if (d.moved < 8) {   // たたいた
+    if (d.moved < 8) {   // たたいた：1回目はえらぶ。えらんだ物をもう1回たたくと、文字はなおす・データは形が変わる
       if (d.i >= 0) { const it = deco.items[d.i];
-        if (it.t === 'text') openText(it);
+        if (sel !== it) sel = it;
+        else if (it.t === 'text') openText(it);
         else if (it.t === 'data') { push(); it.f = DSTYLE[(DSTYLE.indexOf(it.f) + 1) % DSTYLE.length]; }
-        else if (d.i !== deco.items.length - 1) { push(); deco.items.push(deco.items.splice(d.i, 1)[0]); }   // 前へ
-      } else if (tab === 'text') openText(null, { x: clamp(d.x, .1, .9), y: clamp(d.y, .1, RATIO - .1) });
+      } else if (sel) sel = null;   // 何もない所をたたくと、えらぶのをやめる
+      else if (tab === 'text') openText(null, { x: clamp(d.x, .1, .9), y: clamp(d.y, .1, RATIO - .1) });
     }
     redraw();
   };
@@ -603,15 +633,25 @@ export function openDeco({ card, place, onDone = () => {} }) {
   const quit = () => { if (changed() && !confirm('デコをやめて、とじますか？（なおした所は残りません）')) return; close(); };
   const onKey = e => {
     if (root.querySelector('.dk-text')) { if (e.key === 'Escape') root.querySelector('.dk-text').remove(); return; }
-    if (e.key === 'Escape') quit(); else if ((e.ctrlKey || e.metaKey) && e.key === 'z') root.querySelector('[data-a="undo"]').click();
+    if (e.key === 'Escape') quit(); else if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) redoB.click(); else if ((e.ctrlKey || e.metaKey) && e.key === 'z') undoB.click();
+    else if ((e.key === 'Delete' || e.key === 'Backspace') && sel) selBar.querySelector('[data-s="del"]').click();
   };
   document.addEventListener('keydown', onKey);
   root.addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b || b.closest('.dk-text')) return; const d = b.dataset;
-    if (d.tab) { tab = d.tab; fillOpts(); return; }
+    if (d.tab) { tab = d.tab; fillOpts(); redraw(); return; }
+    if (d.s) {   // えらんだ飾りのボタン
+      const i = deco.items.indexOf(sel); if (i < 0) return; const L = deco.items;
+      if (d.s === 'del') { push(); L.splice(i, 1); sel = null; }
+      else if (d.s === 'dup') { push(); const c = JSON.parse(JSON.stringify(sel)); c.x = clamp(c.x + .07, .05, .95); c.y = clamp(c.y + .07, .05, RATIO - .05); L.push(c); sel = c; if (!calm) pop = { it: c, t: performance.now() }; }
+      else if (d.s === 'flip') { push(); if (sel.fx) delete sel.fx; else sel.fx = 1; }
+      else { const up = d.s === 'fwd'; let j = i + (up ? 1 : -1); while (L[j] && L[j].t === 'pen') j += up ? 1 : -1; if (!L[j]) return; push(); L.splice(i, 1); L.splice(j, 0, sel); }
+      redraw(); return;
+    }
     if (d.a === 'x') quit();
     else if (d.a === 'done') done();
-    else if (d.a === 'undo') { if (!hist.length) return; deco = JSON.parse(hist.pop()); penDirty = true; undoB.disabled = !hist.length; redraw(); }
+    else if (d.a === 'undo' || d.a === 'redo') { const from = d.a === 'undo' ? hist : fut, to = d.a === 'undo' ? fut : hist; if (!from.length) return;
+      to.push(JSON.stringify(deco)); deco = JSON.parse(from.pop()); sel = null; penDirty = true; undoB.disabled = !hist.length; redoB.disabled = !fut.length; await need2(); redraw(); }
     else if (d.a === 'clear') { if (!deco.items.length && plainCrop(deco.crop)) return; if (!confirm('デコをぜんぶ消しますか？（チェキのわくもなくなり、元のカードにもどります）')) return; push(); deco = { v: 1, crop: { ...DEF_CROP }, items: [] }; penDirty = true; redraw(); }
     else if (d.a === 'crop0') { if (plainCrop(deco.crop)) return; push(); deco.crop = { ...DEF_CROP }; redraw(); }
     else if (d.a === 'text') openText(null);
