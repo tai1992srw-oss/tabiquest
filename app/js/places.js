@@ -3742,6 +3742,306 @@ const DOT = [
     item: { id: 'hyogo-030-omiyage', name: 'しゃちほこクッション' },
     alt: '公園の芝生に分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。鏡池ごしに見る、東大寺の大仏殿と中門
+    id: 'nara-001', kind: 'dot', no: '029-01', name: '東大寺', pref: '奈良県', city: '奈良市',
+    lat: 34.689167, lng: 135.839722, radius: 500, categories: ['神社・寺'],
+    scene: 'todaiji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '奈良の大仏と大仏殿。奈良公園のシカ。世界遺産',
+    welcome: 'ようこそ、東大寺へ！',
+    item: { id: 'nara-001-omiyage', name: '大仏殿の鴟尾かざり' },
+    alt: '鏡池のほとりの草地に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。法隆寺の西院伽藍の、五重塔と金堂
+    id: 'nara-002', kind: 'dot', no: '029-02', name: '法隆寺', pref: '奈良県', city: '斑鳩町',
+    lat: 34.614444, lng: 135.734167, radius: 400, categories: ['神社・寺', '城・史跡'],
+    scene: 'horyuji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '世界でもっとも古い木造建築といわれる金堂と五重塔。世界遺産',
+    welcome: 'ようこそ、法隆寺へ！',
+    item: { id: 'nara-002-omiyage', name: '柿のポシェット' },
+    alt: '西院伽藍の白い砂利に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。吉野山の尾根の上の、金峯山寺の蔵王堂と山いちめんの木
+    id: 'nara-003', kind: 'dot', no: '029-03', name: '吉野山（金峯山寺）', pref: '奈良県', city: '吉野町',
+    lat: 34.368378, lng: 135.858135, radius: 800, categories: ['自然・絶景', '神社・寺'],
+    scene: 'yoshino', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山いちめんの桜で知られる。金峯山寺の蔵王堂',
+    welcome: 'ようこそ、吉野山（金峯山寺）へ！',
+    item: { id: 'nara-003-omiyage', name: '千本桜の花かんむり' },
+    alt: '花矢倉の展望台に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。春日大社の朱色の南門と、苔むした石灯籠の並び
+    id: 'nara-004', kind: 'dot', no: '029-04', name: '春日大社', pref: '奈良県', city: '奈良市',
+    lat: 34.681336, lng: 135.848348, radius: 400, categories: ['神社・寺'],
+    scene: 'kasuga', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '朱色の社殿とたくさんの灯籠。世界遺産',
+    welcome: 'ようこそ、春日大社へ！',
+    item: { id: 'nara-004-omiyage', name: '吊り灯籠のランタン' },
+    alt: '南門の前の参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大きな石を積んだ、飛鳥の石舞台古墳
+    id: 'nara-005', kind: 'dot', no: '029-05', name: '石舞台古墳', pref: '奈良県', city: '明日香村',
+    lat: 34.466849, lng: 135.826144, radius: 250, categories: ['城・史跡'],
+    scene: 'ishibutai', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '大きな石を積んだ古墳。飛鳥の目印',
+    welcome: 'ようこそ、石舞台古墳へ！',
+    item: { id: 'nara-005-omiyage', name: '石舞台のリュック' },
+    alt: '芝生の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。奈良公園の鷺池にうかぶ六角形のお堂、浮見堂
+    id: 'nara-006', kind: 'dot', no: '029-06', name: '奈良公園（浮見堂）', pref: '奈良県', city: '奈良市',
+    lat: 34.68545, lng: 135.84341, radius: 300, categories: ['自然・絶景'],
+    scene: 'ukimido', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '鷺池に浮かぶ六角形のお堂。まわりにシカ',
+    welcome: 'ようこそ、奈良公園（浮見堂）へ！',
+    item: { id: 'nara-006-omiyage', name: '鹿の角カチューシャ' },
+    alt: '鷺池のほとりに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。猿沢池ごしに見る、興福寺の五重塔と柳
+    id: 'nara-007', kind: 'dot', no: '029-07', name: '興福寺', pref: '奈良県', city: '奈良市',
+    lat: 34.68321, lng: 135.8313, radius: 400, categories: ['神社・寺'],
+    scene: 'kofukunara', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '猿沢池のそばの寺。国宝の五重塔と阿修羅像。世界遺産',
+    welcome: 'ようこそ、興福寺へ！',
+    item: { id: 'nara-007-omiyage', name: '南円堂の藤の花房' },
+    alt: '猿沢池のほとりの石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。格子の町家がならぶ、ならまちの細い通り
+    id: 'nara-008', kind: 'dot', no: '029-08', name: 'ならまち', pref: '奈良県', city: '奈良市',
+    lat: 34.67584, lng: 135.82998, radius: 400, categories: ['街並み・港'],
+    scene: 'naramachi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '格子の町家が並ぶ古い町並み。元興寺のまわり',
+    welcome: 'ようこそ、ならまちへ！',
+    item: { id: 'nara-008-omiyage', name: '蚊帳生地のストール' },
+    alt: 'ならまちの細い通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。若草山の山頂から見下ろす、大仏殿の屋根と奈良の街
+    id: 'nara-009', kind: 'dot', no: '029-09', name: '若草山（山頂）', pref: '奈良県', city: '奈良市',
+    lat: 34.69111, lng: 135.85444, radius: 400, categories: ['夜景', '自然・絶景'],
+    scene: 'wakakusa', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '芝生の山。山頂から奈良の街と大仏殿を見下ろす',
+    welcome: 'ようこそ、若草山（山頂）へ！',
+    item: { id: 'nara-009-omiyage', name: '三笠山のスカーフ' },
+    alt: '山頂の芝生に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。薬師寺の金堂と、東塔・西塔の2つの三重塔
+    id: 'nara-010', kind: 'dot', no: '029-10', name: '薬師寺', pref: '奈良県', city: '奈良市',
+    lat: 34.66836, lng: 135.78431, radius: 400, categories: ['神社・寺'],
+    scene: 'yakushiji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '東塔と西塔の2つの三重塔が並ぶ寺。世界遺産',
+    welcome: 'ようこそ、薬師寺へ！',
+    item: { id: 'nara-010-omiyage', name: 'ふたつの塔のヘアピン' },
+    alt: '白い砂利の庭に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。唐招提寺の、太い柱がならぶ金堂
+    id: 'nara-011', kind: 'dot', no: '029-11', name: '唐招提寺', pref: '奈良県', city: '奈良市',
+    lat: 34.67559, lng: 135.78483, radius: 300, categories: ['神社・寺'],
+    scene: 'toshodaiji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '鑑真が開いた寺。太い柱が並ぶ国宝の金堂。世界遺産',
+    welcome: 'ようこそ、唐招提寺へ！',
+    item: { id: 'nara-011-omiyage', name: 'ハートのうちわ' },
+    alt: '南大門からの砂利の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。平城宮跡の広い原っぱと、復元された朱色の大極殿
+    id: 'nara-012', kind: 'dot', no: '029-12', name: '平城宮跡（大極殿）', pref: '奈良県', city: '奈良市',
+    lat: 34.69111, lng: 135.79556, radius: 600, categories: ['城・史跡'],
+    scene: 'heijokyu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '奈良時代の都の宮殿の跡。復元された大極殿と朱雀門',
+    welcome: 'ようこそ、平城宮跡（大極殿）へ！',
+    item: { id: 'nara-012-omiyage', name: '朱雀の赤い羽' },
+    alt: '宮跡の広い原っぱに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。長谷寺の、屋根つきの長い石段（登廊）とつり灯籠
+    id: 'nara-013', kind: 'dot', no: '029-13', name: '長谷寺', pref: '奈良県', city: '桜井市',
+    lat: 34.53583, lng: 135.90694, radius: 400, categories: ['神社・寺'],
+    scene: 'hasenara', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '屋根つきの長い石段の登廊と、木の舞台の本堂',
+    welcome: 'ようこそ、長谷寺へ！',
+    item: { id: 'nara-013-omiyage', name: 'ぼたんの花かんざし' },
+    alt: '登廊の下の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。室生寺の、杉の森の中の小さな五重塔
+    id: 'nara-014', kind: 'dot', no: '029-14', name: '室生寺', pref: '奈良県', city: '宇陀市',
+    lat: 34.53789, lng: 136.04062, radius: 400, categories: ['神社・寺', '自然・絶景'],
+    scene: 'muroji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「女人高野」と呼ばれる山の寺。小さな国宝の五重塔',
+    welcome: 'ようこそ、室生寺へ！',
+    item: { id: 'nara-014-omiyage', name: 'しゃくなげのブーケ' },
+    alt: '石段の下に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大神神社の大鳥居と、うしろの三輪山
+    id: 'nara-015', kind: 'dot', no: '029-15', name: '大神神社', pref: '奈良県', city: '桜井市',
+    lat: 34.5291, lng: 135.85305, radius: 400, categories: ['神社・寺'],
+    scene: 'omiwa', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '三輪山そのものをご神体とする神社。大きな鳥居',
+    welcome: 'ようこそ、大神神社へ！',
+    item: { id: 'nara-015-omiyage', name: '杉玉のポシェット' },
+    alt: '参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。談山神社の、もみじにかこまれた木の十三重塔
+    id: 'nara-016', kind: 'dot', no: '029-16', name: '談山神社', pref: '奈良県', city: '桜井市',
+    lat: 34.46581, lng: 135.86165, radius: 300, categories: ['神社・寺', '自然・絶景'],
+    scene: 'tanzan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山の中の神社。木造の十三重塔ともみじ',
+    welcome: 'ようこそ、談山神社へ！',
+    item: { id: 'nara-016-omiyage', name: '蹴鞠のまり' },
+    alt: '境内の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。橿原神宮の外拝殿と、うしろの畝傍山
+    id: 'nara-017', kind: 'dot', no: '029-17', name: '橿原神宮', pref: '奈良県', city: '橿原市',
+    lat: 34.48802, lng: 135.78758, radius: 400, categories: ['神社・寺'],
+    scene: 'kashihara', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '畝傍山のふもと、神武天皇をまつる広い神宮',
+    welcome: 'ようこそ、橿原神宮へ！',
+    item: { id: 'nara-017-omiyage', name: '金のとびのブローチ' },
+    alt: '白い砂利の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。江戸時代の町家が残る、今井町の通り
+    id: 'nara-018', kind: 'dot', no: '029-18', name: '今井町', pref: '奈良県', city: '橿原市',
+    lat: 34.5071, lng: 135.78651, radius: 400, categories: ['街並み・港'],
+    scene: 'imaicho', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '江戸時代の町家が多く残る、堀にかこまれた寺内町',
+    welcome: 'ようこそ、今井町へ！',
+    item: { id: 'nara-018-omiyage', name: '町家の行灯' },
+    alt: '今井町の細い通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。飛鳥寺の本堂と、入鹿の首塚の五輪塔
+    id: 'nara-019', kind: 'dot', no: '029-19', name: '飛鳥寺（飛鳥大仏）', pref: '奈良県', city: '明日香村',
+    lat: 34.47873, lng: 135.82021, radius: 250, categories: ['神社・寺', '城・史跡'],
+    scene: 'asukadera', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '飛鳥時代に建った寺。飛鳥大仏がまつられている',
+    welcome: 'ようこそ、飛鳥寺（飛鳥大仏）へ！',
+    item: { id: 'nara-019-omiyage', name: '飛鳥のいにしえ鍋' },
+    alt: '田んぼのあぜ道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。十津川の谷にかかる、長い谷瀬の吊り橋
+    id: 'nara-020', kind: 'dot', no: '029-20', name: '谷瀬の吊り橋', pref: '奈良県', city: '十津川村',
+    lat: 34.10129, lng: 135.76312, radius: 300, categories: ['自然・絶景'],
+    scene: 'tanize', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '十津川にかかる長さ297mの生活用の吊り橋',
+    welcome: 'ようこそ、谷瀬の吊り橋へ！',
+    item: { id: 'nara-020-omiyage', name: '山のしょいこ' },
+    alt: '高い川岸の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。十津川温泉の足湯と、エメラルド色の湖
+    id: 'nara-021', kind: 'dot', no: '029-21', name: '十津川温泉', pref: '奈良県', city: '十津川村',
+    lat: 33.94097, lng: 135.76864, radius: 500, categories: ['温泉'],
+    scene: 'totsukawa', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山の奥の、源泉かけ流しの温泉',
+    welcome: 'ようこそ、十津川温泉へ！',
+    item: { id: 'nara-021-omiyage', name: '柚子のゆべし' },
+    alt: '足湯のわきの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。洞川温泉の、ちょうちんがならぶ木造の宿の通り
+    id: 'nara-022', kind: 'dot', no: '029-22', name: '洞川温泉', pref: '奈良県', city: '天川村',
+    lat: 34.26869, lng: 135.87986, radius: 400, categories: ['温泉', '街並み・港'],
+    scene: 'dorogawa', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '大峯山のふもとの、木造の旅館が並ぶ温泉街',
+    welcome: 'ようこそ、洞川温泉へ！',
+    item: { id: 'nara-022-omiyage', name: '洞川の宿の提灯' },
+    alt: '温泉街の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。曽爾高原の、山いちめんのすすきとお亀池
+    id: 'nara-023', kind: 'dot', no: '029-23', name: '曽爾高原', pref: '奈良県', city: '曽爾村',
+    lat: 34.52022, lng: 136.16206, radius: 500, categories: ['自然・絶景'],
+    scene: 'soni', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山の斜面いちめんにススキが広がる高原',
+    welcome: 'ようこそ、曽爾高原へ！',
+    item: { id: 'nara-023-omiyage', name: 'ススキの穂の束' },
+    alt: '高原の小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。生駒山の上の古い遊園地の、飛行機の乗り物の塔と観覧車
+    id: 'nara-024', kind: 'dot', no: '029-24', name: '生駒山上遊園地', pref: '奈良県', city: '生駒市',
+    lat: 34.67956, lng: 135.67886, radius: 400, categories: ['テーマパーク・施設', '夜景'],
+    scene: 'ikomasanjo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '生駒山の上の古い遊園地。大阪と奈良の両方を見わたす',
+    welcome: 'ようこそ、生駒山上遊園地へ！',
+    item: { id: 'nara-024-omiyage', name: '飛行塔の飛行帽' },
+    alt: '遊園地の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。宝山寺の、大きな岩山の前にたつお堂と石灯籠の石段
+    id: 'nara-025', kind: 'dot', no: '029-25', name: '宝山寺', pref: '奈良県', city: '生駒市',
+    lat: 34.68431, lng: 135.68621, radius: 300, categories: ['神社・寺'],
+    scene: 'hozanji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「生駒の聖天さん」。岩山を背にした寺。参道は石段',
+    welcome: 'ようこそ、宝山寺へ！',
+    item: { id: 'nara-025-omiyage', name: '宝の巾着' },
+    alt: '石段の下に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。信貴山朝護孫子寺の大きな張り子の虎と、のぼりの参道
+    id: 'nara-026', kind: 'dot', no: '029-26', name: '信貴山朝護孫子寺', pref: '奈良県', city: '平群町',
+    lat: 34.6094, lng: 135.67, radius: 400, categories: ['神社・寺'],
+    scene: 'shigisan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '大きな張り子の虎がいる、毘沙門天の寺',
+    welcome: 'ようこそ、信貴山朝護孫子寺へ！',
+    item: { id: 'nara-026-omiyage', name: '張り子の大とら' },
+    alt: '参道の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大和葛城山の山頂の、つつじの株がならぶ斜面
+    id: 'nara-027', kind: 'dot', no: '029-27', name: '大和葛城山', pref: '奈良県', city: '御所市',
+    lat: 34.45849, lng: 135.68697, radius: 500, categories: ['自然・絶景'],
+    scene: 'katsuragi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ロープウェイで登る山。5月は山頂がツツジで赤くなる',
+    welcome: 'ようこそ、大和葛城山へ！',
+    item: { id: 'nara-027-omiyage', name: 'ツツジのストール' },
+    alt: '山頂の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。當麻寺の本堂と、東と西の2つの三重塔
+    id: 'nara-028', kind: 'dot', no: '029-28', name: '當麻寺', pref: '奈良県', city: '葛城市',
+    lat: 34.51608, lng: 135.69464, radius: 300, categories: ['神社・寺'],
+    scene: 'taimadera', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '東と西の2つの三重塔が残る寺。ぼたんの名所',
+    welcome: 'ようこそ、當麻寺へ！',
+    item: { id: 'nara-028-omiyage', name: '蓮糸のショール' },
+    alt: '境内の砂利の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。郡山城跡の堀と石垣、追手門と追手向櫓
+    id: 'nara-029', kind: 'dot', no: '029-29', name: '郡山城跡', pref: '奈良県', city: '大和郡山市',
+    lat: 34.65192, lng: 135.77894, radius: 400, categories: ['城・史跡'],
+    scene: 'koriyama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '石垣と堀が残る城跡。金魚の町',
+    welcome: 'ようこそ、郡山城跡へ！',
+    item: { id: 'nara-029-omiyage', name: '金魚のちょうちん' },
+    alt: '堀ぞいの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大台ケ原の、深い谷につき出た大蛇嵓の岩
+    id: 'nara-030', kind: 'dot', no: '029-30', name: '大台ケ原', pref: '奈良県', city: '上北山村',
+    lat: 34.11, lng: 136.03, radius: 500, categories: ['自然・絶景'],
+    scene: 'odaigahara', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '雨の多い山の上の高原。断崖の大蛇嵓',
+    welcome: 'ようこそ、大台ケ原へ！',
+    item: { id: 'nara-030-omiyage', name: '雨つぶのレインハット' },
+    alt: '尾根の岩の道に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ
