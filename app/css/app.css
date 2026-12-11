@@ -926,9 +926,16 @@ body.du-open{overflow:hidden}
 .viewer.story .card.dc .ck{left:calc(50% - 26px);width:78cqw}   /* カードの画面では、右のボタンにかからないよう少し左へ */
 .viewer.story .side button[hidden]{display:none}
 /* 一覧の小さな絵：チェキの絵は切らずに入れる */
-.pola .pic.dc{background:transparent}
-.pola .pic.dc img.snap,.tl-card .art.dc img.snap{object-fit:contain;object-position:50% 50%;image-rendering:auto;filter:drop-shadow(0 1px 2px rgba(40,30,90,.3))}
-.pv-stack img.dc{object-fit:contain;background:#FFFDF8;image-rendering:auto}
+/* デコのあるカードは、チェキがそのままカードになる（白いわく・テープを重ねない。2026-12-11 くりた「二重フレームもったいない」） */
+.pola:has(.pic.dc){background:transparent;box-shadow:none;padding:0}
+.pola:has(.pic.dc) .tape{display:none}
+.pola .pic.dc{background:transparent;aspect-ratio:54/86;overflow:visible}
+.pola .pic.dc img.snap,.tl-card .art.dc img.snap{object-fit:contain;object-position:50% 50%;image-rendering:auto;filter:drop-shadow(0 3px 6px rgba(40,30,90,.28))}
+.pola:has(.pic.dc) .cnt{top:5px;right:5px}
+.pola:has(.pic.dc) .favm{left:5px;top:5px}
+.tl-card .art.dc{background:transparent}
+.tl-card .art.dc img.snap{inset:6px 4px;width:calc(100% - 8px);height:calc(100% - 12px)}
+.pv-stack img.dc{object-fit:contain;background:transparent;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 3px 6px rgba(40,30,90,.28));image-rendering:auto}
 /* デコの画面 */
 .deco{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;overflow:hidden;background:#14132A;color:#FFFDF8;font-family:var(--sans);touch-action:none;user-select:none;-webkit-user-select:none}
 .deco .dk-bg{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(28px) brightness(.42) saturate(1.1);pointer-events:none}
@@ -965,7 +972,20 @@ body.du-open{overflow:hidden}
 .deco .dk-w{display:flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:999px;background:rgba(255,253,248,.14)}
 .dk-w i{display:block;flex:none;width:var(--d);height:var(--d);border-radius:50%;background:#FFFDF8}
 .dk-w small{font:700 12px var(--sans)}
-.dk-pens{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.dk-pens{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px}
+.deco .dk-pb{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;width:58px;height:50px;padding:5px 2px 3px;border-radius:12px;background:rgba(255,253,248,.1)}
+.dk-pb canvas{display:block;width:48px;height:20px}
+.dk-pb small{font:700 10px/1.2 var(--sans);color:rgba(255,253,248,.8);white-space:nowrap}
+.deco .dk-pb[aria-pressed="true"]{background:rgba(255,253,248,.2);box-shadow:inset 0 0 0 2px #FFD66B}
+.deco .dk-pb[aria-pressed="true"] small{color:#FFD66B}
+.dk-ws{flex:none;gap:6px}
+.deco .dk-w.dk-stab{flex-direction:column;justify-content:center;gap:0;padding:0 10px}
+.dk-stab small{font:700 9px/1.1 var(--sans);opacity:.75}
+.dk-stab b{font:900 12px/1.2 var(--sans)}
+.deco .dk-sp{position:relative;width:38px;height:38px;padding:4px;border-radius:10px;background:rgba(255,253,248,.12);display:grid;place-items:center}
+.dk-sp img{max-width:100%;max-height:100%;display:block}
+.deco .dk-sp[aria-pressed="true"]{box-shadow:0 0 0 2px #FFD66B;background:rgba(255,253,248,.22)}
+.dk-rh{height:38px;display:flex;align-items:center;justify-content:center}
 .dk-jump{gap:6px;margin-bottom:6px}
 .deco .dk-jump .dk-chip{height:28px;padding:0 12px;font-size:11px}
 .dk-strip{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;margin:0 -14px;padding:4px 14px}
@@ -993,3 +1013,9 @@ body.du-open{overflow:hidden}
 .dk-trow{display:flex;flex-direction:column;gap:10px;align-items:center}
 .dk-bgs{display:flex;gap:6px}
 @media (prefers-reduced-motion:reduce){.dk-trash,.dk-st,.dk-top,.dk-panel{transition:none}}
+/* 小さいボタンも、指の当たる所は 44px くらいに（見た目はそのまま） */
+.deco .dk-sw,.deco .dk-chip,.deco .dk-w{position:relative}
+.deco .dk-sw::before{content:"";position:absolute;inset:-7px}
+.deco .dk-jump .dk-chip::before{content:"";position:absolute;inset:-8px -3px}
+.deco .dk-chip::before,.deco .dk-w::before{content:"";position:absolute;inset:-5px -3px}
+.deco .dk-w{position:relative}

@@ -40,7 +40,53 @@ const plainCrop = c => !c || (Math.abs((c.s || 1) - 1) < .01 && Math.abs((c.x ??
 // ---- ペン ----
 export const PEN_COLORS = ['#2B2A4C', '#FFFDF8', '#ff8fb1', '#E2667A', '#ff9f43', '#FFD66B', '#7ed6a0', '#6ec6ff', '#8A6CE0'];
 const PEN_W = [.006, .012, .022];   // 細・中・太
-const PENS = [['n', 'ふつう'], ['o', 'ふちどり'], ['m', 'マーカー'], ['e', 'けしゴム']];
+const PENS = [['n', 'ふつう'], ['o', 'ふちどり'], ['w', '2じゅう'], ['g', 'ネオン'], ['d', '点々'], ['r', 'にじ'], ['k', 'キラキラ'], ['s', 'スタンプ'], ['m', 'マーカー'], ['e', 'けしゴム']];
+const STAMPS = ['heart_pink', 'star', 'sakura', 'onpu', 'clover', 'ashiato'];   // スタンプのペン（線にそってシールの絵がならぶ）
+// 手ブレ補正（1€ フィルター：ゆっくりは強く・速いと弱く）。段階：なし・弱・中・強。min：Hz、beta：速さで弱める量、sig：はなしたあとのならし（px）
+const STAB = [null, { min: 4, beta: .05, sig: 0 }, { min: 2, beta: .02, sig: 2 }, { min: .8, beta: .008, sig: 5 }], STAB_N = ['なし', '弱', '中', '強'];
+function oneEuro(minCut, beta, dCut = 1) {
+  let x, y, dx = 0, dy = 0, tp = null; const A = (fc, te) => 1 / (1 + 1 / (2 * Math.PI * fc * te));
+  return (rx, ry, t) => {
+    if (tp === null) { x = rx; y = ry; tp = t; return [x, y]; }
+    const te = Math.max(t - tp, .001); tp = Math.max(tp, t); const ad = A(dCut, te);
+    dx += ad * ((rx - x) / te - dx); dy += ad * ((ry - y) / te - dy);
+    const a = A(minCut + beta * Math.hypot(dx, dy), te); x += a * (rx - x); y += a * (ry - y); return [x, y];
+  };
+}
+// 線を h px ごとに打ち直す・はなしたあとのならし（両がわの点を使うので、おくれない。はしは動かさない）
+function resample(P, h) {
+  if (P.length < 2) return P.slice(); const out = [P[0]]; let acc = 0;
+  for (let i = 1; i < P.length; i++) { let [ax, ay] = P[i - 1]; const [bx, by] = P[i]; let d = Math.hypot(bx - ax, by - ay);
+    while (acc + d >= h) { const t = (h - acc) / d; ax += (bx - ax) * t; ay += (by - ay) * t; out.push([ax, ay]); d = Math.hypot(bx - ax, by - ay); acc = 0; }
+    acc += d; }
+  const L = P[P.length - 1], q = out[out.length - 1]; if (Math.hypot(L[0] - q[0], L[1] - q[1]) > h * .3) out.push(L); return out;
+}
+function afterSmooth(P, sig, h = 1) {
+  const Q = resample(P, h), n = Q.length; if (!sig || n < 3) return P;
+  const R = Math.ceil(3 * sig / h), out = [Q[0]];
+  for (let i = 1; i < n - 1; i++) { const r = Math.min(R, i, n - 1 - i); let sx = 0, sy = 0, sw = 0;
+    for (let k = -r; k <= r; k++) { const w = Math.exp(-((k * h) ** 2) / (2 * sig * sig)); sx += w * Q[i + k][0]; sy += w * Q[i + k][1]; sw += w; }
+    out.push([sx / sw, sy / sw]); }
+  out.push(Q[n - 1]); return out;
+}
+// 線の種（たね）からの乱数：見るたびに同じキラキラ・スタンプになる
+const rnd = seed => { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+// 描いた形（中点の2次ベジェ）の上の点を、step px ごとに。[x, y, 向き]
+function along(p, u, step) {
+  const n = p.length >> 1, X = i => p[i * 2] / 1000 * u, Y = i => p[i * 2 + 1] / 1000 * u, pts = [];
+  if (n === 1) return [[X(0), Y(0), 0]];
+  let px = X(0), py = Y(0); pts.push([px, py]);
+  const seg = (x0, y0, cx, cy, x1, y1) => { const L = Math.hypot(cx - x0, cy - y0) + Math.hypot(x1 - cx, y1 - cy), k = Math.max(2, Math.ceil(L / 2));
+    for (let j = 1; j <= k; j++) { const t = j / k, m = 1 - t; pts.push([m * m * x0 + 2 * m * t * cx + t * t * x1, m * m * y0 + 2 * m * t * cy + t * t * y1]); } };
+  for (let i = 1; i < n - 1; i++) { const ex = (X(i) + X(i + 1)) / 2, ey = (Y(i) + Y(i + 1)) / 2; seg(px, py, X(i), Y(i), ex, ey); px = ex; py = ey; }
+  seg(px, py, (px + X(n - 1)) / 2, (py + Y(n - 1)) / 2, X(n - 1), Y(n - 1));
+  const out = []; let acc = step;   // 最初の点にも置く
+  for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i], d = Math.hypot(bx - ax, by - ay), ang = Math.atan2(by - ay, bx - ax); let s0 = 0;
+    while (acc + (d - s0) >= step) { s0 += step - acc; acc = 0; const t = s0 / (d || 1); out.push([ax + (bx - ax) * t, ay + (by - ay) * t, ang]); }
+    acc += d - s0; }
+  if (!out.length) out.push([pts[0][0], pts[0][1], 0]); return out;
+}
+const hexRgb = c => { const n = parseInt(String(c).slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; };
 const light = c => { const n = parseInt(String(c).slice(1), 16); return ((n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11) > 170; };
 function strokePath(g, p, u) {
   const n = p.length >> 1, X = i => p[i * 2] / 1000 * u, Y = i => p[i * 2 + 1] / 1000 * u;
@@ -49,19 +95,40 @@ function strokePath(g, p, u) {
   for (let i = 1; i < n - 1; i++) g.quadraticCurveTo(X(i), Y(i), (X(i) + X(i + 1)) / 2, (Y(i) + Y(i + 1)) / 2);
   g.lineTo(X(n - 1), Y(n - 1));
 }
-function drawPen(g, it, u) {
+function drawPen(g, it, u, env) {
   if (!it.p?.length) return;
-  const w = (it.w || PEN_W[1]) * u; g.save(); g.lineCap = g.lineJoin = 'round'; strokePath(g, it.p, u);
-  if (it.pen === 'e') { g.globalCompositeOperation = 'destination-out'; g.lineWidth = w * 2.4; g.strokeStyle = '#000'; g.stroke(); }
-  else if (it.pen === 'm') { g.globalAlpha = .45; g.lineWidth = w * 2.6; g.strokeStyle = it.c; g.stroke(); }
-  else if (it.pen === 'o') { g.lineWidth = w * 2.7; g.strokeStyle = light(it.c) ? '#2B2A4C' : '#FFFDF8'; g.stroke(); g.lineWidth = w; g.strokeStyle = it.c; g.stroke(); }
-  else { g.lineWidth = w; g.strokeStyle = it.c; g.stroke(); }
+  const w = (it.w || PEN_W[1]) * u, c = it.c || '#2B2A4C', P = it.pen; g.save(); g.lineCap = g.lineJoin = 'round';
+  if (P === 'r') {   // にじ：線にそった長さで色がまわる（チェキのはばの半分で1しゅう）
+    const q = along(it.p, u, Math.max(1.5, w * .3)); g.lineWidth = w * 1.3;
+    for (let i = 1; i < q.length; i++) { g.strokeStyle = `hsl(${(i * Math.max(1.5, w * .3) / (u * .5) * 360) % 360},88%,70%)`; g.beginPath(); g.moveTo(q[i - 1][0], q[i - 1][1]); g.lineTo(q[i][0], q[i][1]); g.stroke(); }
+    if (q.length === 1) { g.fillStyle = 'hsl(0,88%,70%)'; g.beginPath(); g.arc(q[0][0], q[0][1], w * .65, 0, 7); g.fill(); }
+  } else if (P === 's') {   // スタンプ：線にそってシールの絵をならべる（足あとは進む向きへ）
+    const im = env?.img.get(it.id || STAMPS[0]); if (im) { const R = rnd(it.s || 1), sz = w * 3.2 + u * .03, H = sz * im.height / im.width;
+      const foot = it.id === 'ashiato';
+      for (const [x, y, a] of along(it.p, u, foot ? H * 1.3 : sz * 1.12)) { const k = foot ? 1 : .85 + R() * .3;
+        g.save(); g.translate(x, y); g.rotate(foot ? a + Math.PI / 2 : (R() - .5) * .7); g.imageSmoothingQuality = 'high'; g.drawImage(im, -sz * k / 2, -H * k / 2, sz * k, H * k); g.restore(); } }
+  } else if (P === 'k') {   // キラキラ：小さな粒（えらんだ色を明るく・暗くゆらす）と、ときどき きらきらのシール
+    const R = rnd(it.s || 1), [r0, g0, b0] = hexRgb(c), im = env?.img.get('kirakira'); let n = 0;
+    for (const [x, y] of along(it.p, u, Math.max(1, w * .32))) {   // 粒は明るめ（暗くするのは少しだけ）
+      for (let j = 0; j < 3; j++) { const a = R() * 6.283, d = Math.sqrt(R()) * w * 1.15, sz = w * (.13 + R() * .3), m = R() * .9 - .22, mix = v => Math.round(m > 0 ? v + (255 - v) * m : v * (1 + m));
+        g.fillStyle = `rgb(${mix(r0)},${mix(g0)},${mix(b0)})`; g.beginPath(); g.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, sz, 0, 6.283); g.fill(); }
+      if (im && ++n % 10 === 5) { const sz = w * 3.4 * (.7 + R() * .6); g.drawImage(im, x - sz / 2 + (R() - .5) * w, y - sz / 2 + (R() - .5) * w, sz, sz); }
+    }
+  } else {
+    strokePath(g, it.p, u);
+    if (P === 'e') { g.globalCompositeOperation = 'destination-out'; g.lineWidth = w * 2.4; g.strokeStyle = '#000'; g.stroke(); }
+    else if (P === 'm') { g.globalAlpha = .45; g.lineWidth = w * 2.6; g.strokeStyle = c; g.stroke(); }
+    else if (P === 'o') { g.lineWidth = w * 2.7; g.strokeStyle = light(c) ? '#2B2A4C' : '#FFFDF8'; g.stroke(); g.lineWidth = w; g.strokeStyle = c; g.stroke(); }
+    else if (P === 'w') { g.lineWidth = w * 4.2; g.strokeStyle = c; g.stroke(); g.lineWidth = w * 2.8; g.strokeStyle = light(c) ? '#2B2A4C' : '#FFFDF8'; g.stroke(); g.lineWidth = w; g.strokeStyle = c; g.stroke(); }
+    else if (P === 'g') { g.shadowColor = c; g.shadowBlur = w * 2.4 + u * .006; g.lineWidth = w * 1.5; g.strokeStyle = c; g.stroke(); g.stroke(); g.shadowBlur = w * .6; g.shadowColor = '#FFFDF8'; g.lineWidth = w * .55; g.strokeStyle = '#FFFDF8'; g.stroke(); }
+    else if (P === 'd') { g.setLineDash([0, w * 2.3]); g.lineWidth = w * 1.4; g.strokeStyle = c; g.stroke(); }
+    else { g.lineWidth = w; g.strokeStyle = c; g.stroke(); }
+  }
   g.restore();
 }
-function renderPens(c, items, u, extra) {
+function renderPens(c, items, u, env) {
   const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
-  for (const it of items) if (it.t === 'pen') drawPen(g, it, u);
-  if (extra) drawPen(g, extra, u);
+  for (const it of items) if (it.t === 'pen') drawPen(g, it, u, env);
   return c;
 }
 // 線をへらす（ほとんどまっすぐな所の点を消す）。記録が大きくならないように
@@ -157,7 +224,8 @@ async function need(env, it) {
   if (it.t === 'st') {
     jobs.push(stImg(it.id).then(i => env.img.set(it.id, i)).catch(() => {}));
     if (FRAME_TEXT[it.id]) jobs.push(loadFont(FRAME_TEXT[it.id].f, frameLines(card, place).join('')));
-  } else if (it.t === 'face') jobs.push(faceCanvas(card, it.face).then(c => env.face.set(it.face || '', c)).catch(() => {}));
+  } else if (it.t === 'pen') { const id = it.pen === 's' ? it.id || STAMPS[0] : it.pen === 'k' ? 'kirakira' : null; if (id) jobs.push(stImg(id).then(i => env.img.set(id, i)).catch(() => {})); }
+  else if (it.t === 'face') jobs.push(faceCanvas(card, it.face).then(c => env.face.set(it.face || '', c)).catch(() => {}));
   else if (it.t === 'text') jobs.push(loadFont(it.f, it.s));
   else if (it.t === 'data') {
     for (const f of DSTYLE) jobs.push(loadFont(DFONT[f], dataLines({ ...it, f }, card, place).join('')));   // 形を変えたときに、すぐ描けるように
@@ -242,7 +310,7 @@ export function drawCheki(g, u, deco, env, { photo = null, A = 16 / 9, paper = t
   }
   const items = deco?.items || [];
   if (pens) g.drawImage(pens, 0, 0);
-  else if (items.some(it => it.t === 'pen')) g.drawImage(renderPens(mk(u, H), items, u), 0, 0);
+  else if (items.some(it => it.t === 'pen')) g.drawImage(renderPens(mk(u, H), items, u, env), 0, 0);
   items.forEach((it, i) => { if (it.t === 'pen') return; g.save(); if (i === ghost) g.globalAlpha = .4; drawItem(g, it, u, env); g.restore(); });
 }
 
@@ -308,7 +376,7 @@ export function openDeco({ card, place, onDone = () => {} }) {
   const orig = JSON.stringify(card.deco || null);
   let deco = card.deco ? JSON.parse(orig) : { v: 1, crop: { ...DEF_CROP }, items: [] };
   const hist = [], env = { img: new Map(), face: new Map(), icon: new Map(), card, place };
-  let tab = 'sticker', pen = { c: '#2B2A4C', w: 1, pen: 'n' }, txt = { f: 'maru', c: '#FFFDF8', bg: 'o' }, photo = null, A = 16 / 9;
+  let tab = 'sticker', pen = { c: '#2B2A4C', w: 1, pen: 'n', st: 2, sp: STAMPS[0], ...(() => { try { return JSON.parse(localStorage.getItem('tq.decoPen')) || {}; } catch (e) { return {}; } })() }, txt = { f: 'maru', c: '#FFFDF8', bg: 'o' }, photo = null, A = 16 / 9;
   const root = document.createElement('div'); root.className = 'deco'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'カードをデコる');
   root.innerHTML = `<div class="dk-bg" aria-hidden="true"></div>
     <div class="dk-top"><button class="dk-x" data-a="x" aria-label="やめる">${icon('close', 20)}</button>
@@ -320,14 +388,20 @@ export function openDeco({ card, place, onDone = () => {} }) {
   document.body.append(root);
   const stage = root.querySelector('.dk-stage'), ckEl = root.querySelector('.dk-ck'), cv = root.querySelector('.dk-cv'), opts = root.querySelector('.dk-opts'), trash = root.querySelector('.dk-trash'), undoB = root.querySelector('[data-a="undo"]');
   const push = () => { hist.push(JSON.stringify(deco)); if (hist.length > 60) hist.shift(); undoB.disabled = false; };
-  let penC = null, penDirty = true, cur = null, raf = 0;
+  let penC = null, liveC = null, penDirty = true, cur = null, stroke = null, raf = 0;
   const redraw = () => { if (!raf) raf = requestAnimationFrame(paint); };
   function paint() {
     raf = 0; const u = cv.width; if (!u) return; const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height);
     if (!penC || penC.width !== cv.width || penC.height !== cv.height) { penC = mk(cv.width, cv.height); penDirty = true; }
-    if (penDirty) { renderPens(penC, deco.items, u); penDirty = false; }
-    let pens = penC; if (cur) { pens = mk(cv.width, cv.height); const pg = pens.getContext('2d'); pg.drawImage(penC, 0, 0); drawPen(pg, cur, u); }
+    if (penDirty) { renderPens(penC, deco.items, u, env); penDirty = false; }
+    let pens = penC; if (cur) { if (!liveC || liveC.width !== cv.width || liveC.height !== cv.height) liveC = mk(cv.width, cv.height); pens = liveC; const pg = pens.getContext('2d'); pg.clearRect(0, 0, pens.width, pens.height); pg.drawImage(penC, 0, 0); drawPen(pg, cur, u, env); }
     drawCheki(g, u, deco, env, { photo, A, pens, ghost: drag?.overTrash ? drag.i : -1 });
+    if (guide.x !== undefined || guide.y !== undefined || guide.r) {   // ガイドの線
+      g.save(); g.strokeStyle = '#FFD66B'; g.lineWidth = Math.max(1, u / 300); g.setLineDash([u / 60, u / 90]); g.shadowColor = 'rgba(20,19,41,.6)'; g.shadowBlur = u / 200; g.beginPath();
+      if (guide.x !== undefined) { g.moveTo(guide.x * u, 0); g.lineTo(guide.x * u, RATIO * u); }
+      if (guide.y !== undefined) { g.moveTo(0, guide.y * u); g.lineTo(u, guide.y * u); }
+      const it = guide.r && deco.items[pinch?.i]; if (it) { g.moveTo((it.x - .45) * u, it.y * u); g.lineTo((it.x + .45) * u, it.y * u); }
+      g.stroke(); g.restore(); }
   }
   function fitCk() {
     const r = stage.getBoundingClientRect(), w = Math.max(120, Math.min(r.width - 28, (r.height - 20) / RATIO)), dpr = Math.min(3, devicePixelRatio || 1);
@@ -343,9 +417,22 @@ export function openDeco({ card, place, onDone = () => {} }) {
     root.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
     stage.dataset.tab = tab;
     if (tab === 'photo') opts.innerHTML = `<p class="dk-hint">指で写真を動かす ・ 2本指で大きさ</p><div class="dk-row c"><button class="dk-btn" data-a="crop0">${icon('undo', 16)}元の画角にもどす</button></div>`;
-    else if (tab === 'pen') opts.innerHTML = `<div class="dk-row sws">${sw('pc', PEN_COLORS, pen.c)}</div>
-      <div class="dk-row c"><span class="dk-ws"><button class="dk-w" data-pw="${(pen.w + 1) % 3}" aria-label="線の太さ：${['細い', 'ふつう', '太い'][pen.w]}（たたくと変わる）"><i style="--d:${[5, 9, 15][pen.w]}px"></i><small>${['細', '中', '太'][pen.w]}</small></button></span>
-      <span class="dk-pens">${PENS.map(([k, n]) => `<button class="dk-chip" data-pen="${k}" aria-pressed="${pen.pen === k}">${n}</button>`).join('')}</span></div>`;
+    else if (tab === 'pen') {
+      const top = pen.pen === 's' ? `<div class="dk-row sws">${STAMPS.map(id => `<button class="dk-sp" data-sp="${id}" aria-label="${(SMALL.find(x => x[0] === id) || [, id])[1]}" aria-pressed="${pen.sp === id}"><img src="assets/deco/${id}.png" alt=""></button>`).join('')}</div>`
+        : pen.pen === 'r' ? '<p class="dk-hint dk-rh">にじ色のペン（色はえらばなくて大丈夫）</p>' : `<div class="dk-row sws">${sw('pc', PEN_COLORS, pen.c)}</div>`;
+      opts.innerHTML = `${top}
+      <div class="dk-row"><span class="dk-ws"><button class="dk-w" data-pw="${(pen.w + 1) % 3}" aria-label="線の太さ：${['細い', 'ふつう', '太い'][pen.w]}（たたくと変わる）"><i style="--d:${[5, 9, 15][pen.w]}px"></i><small>${['細', '中', '太'][pen.w]}</small></button>
+        <button class="dk-w dk-stab" data-ps="${(pen.st + 1) % 4}" aria-label="手ブレ補正：${STAB_N[pen.st]}（たたくと変わる）"><small>補正</small><b>${STAB_N[pen.st]}</b></button></span>
+      <span class="dk-pens">${PENS.map(([k, n]) => `<button class="dk-pb" data-pen="${k}" aria-pressed="${pen.pen === k}" aria-label="${n}"><canvas width="96" height="40"></canvas><small>${n}</small></button>`).join('')}</span></div>`;
+      // ペンの見本（本物の描き方で、いまの色と太さの波線）
+      const wave = []; for (let i = 0; i <= 24; i++) { const x = .08 + i / 24 * .84; wave.push(Math.round(x * 1000), Math.round((.2 + Math.sin(i / 24 * 6.283) * .09) * 1000)); }
+      const ids = [...STAMPS, 'kirakira'];
+      Promise.all(ids.map(id => stImg(id).then(i => env.img.set(id, i)).catch(() => {}))).then(() => opts.querySelectorAll('.dk-pb').forEach(b => {
+        const cvs = b.querySelector('canvas'), g = cvs.getContext('2d'), k = b.dataset.pen; g.clearRect(0, 0, 96, 40);
+        if (k === 'e') { g.fillStyle = 'rgba(255,253,248,.35)'; g.fillRect(8, 12, 80, 16); g.globalCompositeOperation = 'destination-out'; }
+        drawPen(g, { t: 'pen', pen: k === 'e' ? 'n' : k, c: pen.c === '#2B2A4C' ? '#FFFDF8' : pen.c, w: k === 's' ? .004 : k === 'k' ? .03 : .026, p: wave, id: pen.sp, s: 7 }, 96, env); g.globalCompositeOperation = 'source-over';
+      }));
+    }
     else if (tab === 'text') opts.innerHTML = `<div class="dk-row c"><button class="dk-btn big" data-a="text">＋ 文字を入れる</button></div><p class="dk-hint">チェキをたたいても入れられます ・ 文字をたたくと、なおせます</p>`;
     else if (tab === 'data') opts.innerHTML = `<div class="dk-row c wrap">${DATA.map(([k, n]) => `<button class="dk-chip big" data-data="${k}">${n}</button>`).join('')}</div><p class="dk-hint">入れたデータをたたくと、形が変わります</p>`;
     else {
@@ -408,11 +495,30 @@ export function openDeco({ card, place, onDone = () => {} }) {
   }
 
   // 指の操作
-  const pts = new Map(); let drag = null, pinch = null, crop0 = null;
+  const pts = new Map(); let drag = null, pinch = null, crop0 = null, guide = {};
+  // ペン：指の点 → 手ブレ補正 → 線へ。止まっていても毎フレーム最後の位置を入れて、線が指に追いつく
+  const emit = q => { const L = stroke.sp[stroke.sp.length - 1]; if (L && Math.hypot(q[0] - L[0], q[1] - L[1]) < .75) return; stroke.sp.push(q);
+    const R = stroke.r; cur.p.push(Math.round((q[0] - R.left) / R.width * 1000), Math.round((q[1] - R.top) / R.width * 1000)); redraw(); };
+  const feed = (x, y, t) => { stroke.raw = { x, y, t }; emit(stroke.f ? stroke.f(x, y, t) : [x, y]); };
+  const tick = () => { if (!stroke) return; const now = performance.now() / 1000, r = stroke.raw; if (stroke.f && r && now - r.t > .03) emit(stroke.f(r.x, r.y, now)); requestAnimationFrame(tick); };
+  function finish() {
+    const r = stroke.raw; if (stroke.f && r) { let t = Math.max(r.t, performance.now() / 1000); for (let i = 0; i < 40; i++) { t += 1 / 60; const q = stroke.f(r.x, r.y, t); emit(q); if (Math.hypot(q[0] - r.x, q[1] - r.y) < .5) break; } }
+    if (stroke.sig && stroke.sp.length > 2) { const R = stroke.r; cur.p = afterSmooth(stroke.sp, stroke.sig).flatMap(([x, y]) => [Math.round((x - R.left) / R.width * 1000), Math.round((y - R.top) / R.width * 1000)]); }
+    if (!cur.p.length) return; cur.p = simplify(cur.p, 1.2); push(); deco.items.push(cur); penDirty = true;
+  }
+  //   吸いついたときに、ごく短くふるえる（ふるえられるスマホだけ）
+  const snapNow = n => { const was = guide; guide = { ...guide, ...n }; if ((n.x !== undefined && was.x === undefined) || (n.y !== undefined && was.y === undefined) || (n.r && !was.r)) navigator.vibrate?.(8); };
   const toCk = (x, y) => { const r = cv.getBoundingClientRect(); return [(x - r.left) / r.width, (y - r.top) / r.width]; };
-  const hit = (x, y) => { for (let i = deco.items.length - 1; i >= 0; i--) { const it = deco.items[i]; if (it.t === 'pen') continue; const L = lay(it, 1000, env); if (!L) continue;
-    const dx = x - it.x, dy = y - it.y, c = Math.cos(-(it.r || 0)), s = Math.sin(-(it.r || 0)), lx = dx * c - dy * s, ly = dx * s + dy * c, m = .025;
-    if (Math.abs(lx) <= L.w / 2 + m && Math.abs(ly) <= L.h / 2 + m) return i; } return -1; };
+  //   あたり：まず見た目（まわり 2.5%）に当たる前の物。なければ、指のまわり 22px（44px の四角）に入る物の中で、いちばん近い物
+  const hit = (x, y) => { const h = 22 / (cv.getBoundingClientRect().width || 300); let best = -1, bd = 1e9;
+    for (let i = deco.items.length - 1; i >= 0; i--) { const it = deco.items[i]; if (it.t === 'pen') continue; const L = lay(it, 1000, env); if (!L) continue;
+      const dx = x - it.x, dy = y - it.y, c = Math.cos(-(it.r || 0)), s = Math.sin(-(it.r || 0)), lx = dx * c - dy * s, ly = dx * s + dy * c, m = .025;
+      if (Math.abs(lx) <= L.w / 2 + m && Math.abs(ly) <= L.h / 2 + m) return i;
+      const ex = Math.max(0, Math.abs(lx) - L.w / 2), ey = Math.max(0, Math.abs(ly) - L.h / 2);
+      if (ex <= h && ey <= h) { const d = Math.hypot(ex, ey); if (d < bd) { bd = d; best = i; } } }
+    return best; };
+  //   2本指の相手：指の下の物 → 2本の指のまん中にいちばん近い物（チェキのはばの 30% まで）
+  const near = (x, y) => { let best = -1, bd = .3; deco.items.forEach((it, i) => { if (it.t === 'pen') return; const d = Math.hypot(it.x - x, it.y - y); if (d < bd) { bd = d; best = i; } }); return best; };
   const two = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, a: Math.atan2(b[1] - a[1], b[0] - a[0]), mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2 }; };
   const overTrash = (x, y) => { const r = trash.getBoundingClientRect(); return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) < r.width / 2 + 16; };
   stage.addEventListener('pointerdown', e => {
@@ -420,13 +526,20 @@ export function openDeco({ card, place, onDone = () => {} }) {
     pts.set(e.pointerId, [e.clientX, e.clientY]); try { stage.setPointerCapture(e.pointerId); } catch (err) {}
     const [x, y] = toCk(e.clientX, e.clientY);
     if (pts.size === 2) {   // 2本目の指：シールの大きさ・角度、または写真の大きさ
-      cur = null; const g = two();
+      cur = null; stroke = null; const g = two();
       if (tab === 'photo') pinch = { ...g, s: deco.crop.s, cx: deco.crop.x, cy: deco.crop.y };
-      else if (drag && drag.i >= 0) { const it = deco.items[drag.i]; pinch = { ...g, k: it.k, r: it.r || 0, i: drag.i }; if (!drag.pushed) { push(); drag.pushed = true; } }
+      else if (tab !== 'pen') {
+        let i = drag && drag.i >= 0 ? drag.i : hit(x, y); if (i < 0) { const [mx, my] = toCk(g.mx, g.my); i = near(mx, my); }
+        if (i >= 0) { if (!drag) drag = { i, sx: e.clientX, sy: e.clientY, x0: deco.items[i].x, y0: deco.items[i].y, moved: 99, t: performance.now(), x, y, pushed: false };
+          drag.i = i; const it = deco.items[i]; pinch = { ...g, k: it.k, r: it.r || 0, i }; if (!drag.pushed) { push(); drag.pushed = true; } } }
       redraw(); return;
     }
     if (pts.size > 2) return;
-    if (tab === 'pen') { cur = { t: 'pen', pen: pen.pen, c: pen.c, w: PEN_W[pen.w], p: [Math.round(x * 1000), Math.round(y * 1000)] }; drag = null; redraw(); return; }
+    if (tab === 'pen') {   // 描きはじめ。点は手ブレ補正を通してから、画面の px → チェキの数（×1000）
+      const P = pen.pen === 'e' ? STAB[1] : STAB[pen.st];
+      cur = { t: 'pen', pen: pen.pen, c: pen.c, w: PEN_W[pen.w], p: [] }; if (pen.pen === 's') cur.id = pen.sp; if (pen.pen === 's' || pen.pen === 'k') cur.s = 1 + Math.floor(Math.random() * 1e9);
+      stroke = { f: P ? oneEuro(P.min, P.beta) : null, sig: P?.sig || 0, r: cv.getBoundingClientRect(), raw: null, sp: [] };
+      feed(e.clientX, e.clientY, e.timeStamp / 1000); drag = null; requestAnimationFrame(tick); return; }
     if (tab === 'photo') { crop0 = { ...cropBox(deco.crop, A), px: e.clientX, py: e.clientY, pushed: false }; return; }
     const i = hit(x, y);
     drag = { i, sx: e.clientX, sy: e.clientY, x0: i >= 0 ? deco.items[i].x : 0, y0: i >= 0 ? deco.items[i].y : 0, moved: 0, t: performance.now(), x, y, pushed: false };
@@ -437,27 +550,28 @@ export function openDeco({ card, place, onDone = () => {} }) {
     if (pinch && pts.size === 2) {
       const g = two();
       if (tab === 'photo') { const s = pinch.s * g.d / pinch.d, b = cropBox({ s, x: pinch.cx - (g.mx - pinch.mx) / W / (WW * s), y: pinch.cy - (g.my - pinch.my) / W / (WW * s * A) }, A); if (!pinch.pushed) { push(); pinch.pushed = true; } deco.crop = { s: b.s, x: b.x, y: b.y }; }
-      else { const it = deco.items[pinch.i]; if (it) { it.k = clamp(pinch.k * g.d / pinch.d, it.t === 'text' || it.t === 'data' ? .025 : .05, it.t === 'text' || it.t === 'data' ? .4 : 1.6); it.r = pinch.r + (g.a - pinch.a); } }
+      else { const it = deco.items[pinch.i]; if (it) { it.k = clamp(pinch.k * g.d / pinch.d, it.t === 'text' || it.t === 'data' ? .025 : .05, it.t === 'text' || it.t === 'data' ? .4 : 1.6); let r = pinch.r + (g.a - pinch.a); const r0 = Math.round(r / (Math.PI * 2)) * Math.PI * 2; snapNow({ r: Math.abs(r - r0) < .052 }); it.r = guide.r ? r0 : r; } }
       redraw(); return;
     }
     if (pts.size !== 1) return;
-    if (cur) { const [x, y] = toCk(e.clientX, e.clientY), p = cur.p, X = Math.round(x * 1000), Y = Math.round(y * 1000);
-      if (Math.hypot(X - p[p.length - 2], Y - p[p.length - 1]) >= 4) { p.push(X, Y); redraw(); } return; }
+    if (cur) { const list = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const ev of (list.length ? list : [e])) feed(ev.clientX, ev.clientY, ev.timeStamp / 1000); return; }
     if (crop0) { const dx = (e.clientX - crop0.px) / W, dy = (e.clientY - crop0.py) / W; if (!crop0.pushed && Math.hypot(dx, dy) > .005) { push(); crop0.pushed = true; }
       const b = cropBox({ s: crop0.s, x: crop0.x - dx / crop0.w, y: crop0.y - dy / crop0.h }, A); deco.crop = { s: b.s, x: b.x, y: b.y }; redraw(); return; }
     if (!drag || drag.i < 0) return;
     const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy; drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
     if (drag.moved < 6) return;
     if (!drag.pushed) { push(); drag.pushed = true; const it = deco.items.splice(drag.i, 1)[0]; deco.items.push(it); drag.i = deco.items.length - 1; }   // 動かすと、いちばん前へ
-    const it = deco.items[drag.i]; it.x = clamp(drag.x0 + dx / W, -.1, 1.1); it.y = clamp(drag.y0 + dy / W, -.1, RATIO + .1);
+    const it = deco.items[drag.i]; let nx = clamp(drag.x0 + dx / W, -.1, 1.1), ny = clamp(drag.y0 + dy / W, -.1, RATIO + .1);
+    const sn = 6 / W, gy = [WY + WH / 2, RATIO / 2, (WY + WH + RATIO) / 2].find(v => Math.abs(ny - v) < sn), gx = Math.abs(nx - .5) < sn ? .5 : undefined;
+    snapNow({ x: gx, y: gy }); it.x = gx ?? nx; it.y = gy ?? ny;
     root.classList.add('dragging'); drag.overTrash = overTrash(e.clientX, e.clientY); trash.classList.toggle('on', drag.overTrash); redraw();
   });
   const end = e => {
     if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId);
-    if (pinch) { if (pts.size < 2) { pinch = null; if (drag) drag.moved = 99; } if (pts.size) return; }
-    if (cur) { if (e.type !== 'pointercancel') { cur.p = simplify(cur.p, 1.2); push(); deco.items.push(cur); penDirty = true; } cur = null; redraw(); return; }
+    if (pinch) { if (pts.size < 2) { pinch = null; guide.r = false; if (drag) { drag.moved = 99; const it = deco.items[drag.i], [px, py] = [...pts.values()][0] || [0, 0]; if (it) { drag.x0 = it.x; drag.y0 = it.y; drag.sx = px; drag.sy = py; } } } if (pts.size) return; }
+    if (cur) { if (e.type !== 'pointercancel') finish(); cur = null; stroke = null; redraw(); return; }
     if (crop0) { crop0 = null; return; }
-    const d = drag; drag = null; root.classList.remove('dragging'); trash.classList.remove('on');
+    const d = drag; drag = null; guide = {}; root.classList.remove('dragging'); trash.classList.remove('on');
     if (!d || e.type === 'pointercancel') { redraw(); return; }
     if (d.overTrash && d.i >= 0) { deco.items.splice(d.i, 1); redraw(); return; }   // ごみ箱で消す（push は動かしはじめにした）
     if (d.moved < 8) {   // たたいた
@@ -501,9 +615,10 @@ export function openDeco({ card, place, onDone = () => {} }) {
     else if (d.a === 'clear') { if (!deco.items.length && plainCrop(deco.crop)) return; if (!confirm('デコをぜんぶ消しますか？（チェキのわくもなくなり、元のカードにもどります）')) return; push(); deco = { v: 1, crop: { ...DEF_CROP }, items: [] }; penDirty = true; redraw(); }
     else if (d.a === 'crop0') { if (plainCrop(deco.crop)) return; push(); deco.crop = { ...DEF_CROP }; redraw(); }
     else if (d.a === 'text') openText(null);
-    else if (d.pc) { pen.c = d.pc; if (pen.pen === 'e') pen.pen = 'n'; fillOpts(); }
-    else if (d.pw) { pen.w = +d.pw; fillOpts(); }
-    else if (d.pen) { pen.pen = d.pen; fillOpts(); }
+    else if (d.pc || d.pw || d.pen || d.ps || d.sp) {
+      if (d.pc) { pen.c = d.pc; if (pen.pen === 'e') pen.pen = 'n'; } else if (d.pw) pen.w = +d.pw; else if (d.pen) pen.pen = d.pen; else if (d.ps) pen.st = +d.ps; else pen.sp = d.sp;
+      try { localStorage.setItem('tq.decoPen', JSON.stringify(pen)); } catch (err) {} fillOpts();
+    }
     else if (d.data) {
       if ((d.data === 'temp' || d.data === 'all') && card.temp == null) {
         toast('その日の気温を調べています…'); const t = await fetchTemp(card, place);
@@ -518,3 +633,6 @@ export function openDeco({ card, place, onDone = () => {} }) {
   fillOpts(); requestAnimationFrame(fitCk);
   return close;
 }
+
+// ためし・ボードの見本を作るため（手ブレ補正とペンの描き方を、そのまま外から使う）
+export const penLab = { oneEuro, afterSmooth, simplify, drawPen, STAB, PEN_W, stImg };
