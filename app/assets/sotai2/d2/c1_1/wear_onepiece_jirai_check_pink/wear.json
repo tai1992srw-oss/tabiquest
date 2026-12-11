@@ -97,5 +97,10 @@
   "5"
  ],
  "dress": true,
- "poses_note": "上半身のポーズ（up<n>＝胴のこしから上＋そで。ほっぺに手 4・さしだす 5）と下半身のポーズ（dress_l<n>＝スカート・socks_l<n>・shoes_l<n>。片足はね上げ 2・足クロス 3・内また 4・片足を横に 5）。ワンピースは、胴の層をこしの切れ目 y=350 で上と下に分ける（design/nb3-layer/split_fp.py の dress の写し jiraiH2/split_fp_local.py）"
+ "poses_note": "上半身のポーズ（up<n>＝胴のこしから上＋そで。ほっぺに手 4・さしだす 5）と下半身のポーズ（dress_l<n>＝スカート・socks_l<n>・shoes_l<n>。片足はね上げ 2・足クロス 3・内また 4・片足を横に 5）。ワンピースは、胴の層をこしの切れ目 y=350 で上と下に分ける（design/nb3-layer/split_fp.py の dress の写し jiraiH2/split_fp_local.py）",
+ "setItems": [
+  "a_AF15",
+  "a_AB01"
+ ],
+ "setItems_note": "お着替えのセットでいっしょに着く装飾品（2026-12-12 くりた）。黒い猫耳のカチューシャ・ピンクのハートのショルダーバッグ（肩掛け）。手に持つ品は入れない"
 }
