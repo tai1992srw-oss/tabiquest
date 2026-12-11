@@ -1,7 +1,7 @@
 {
  "id": "onepiece_jirai_pink",
  "name": "ピンクのブラウスと黒いコルセットスカート（ピンクの半そでのパフスリーブのブラウス・黒いリボンとパールのブローチ・肩に黒いフリルのサスペンダー・黒い編み上げコルセット・ひざ上丈のふんわりスカート・こげ茶のハイソックス・リボンのローファー）",
- "note": "1-1 の着せ替え服（地雷系コンペ jirai2 案 C）。ブラウスはスカートに入れた形（イン）だけ。ブラウスとコルセットスカートは上下を分けず、えり〜すそを1つの部品 outer にした。inner・ボトムスなし。しくみはフレンチメイド服（wear_onepiece_maid_french）と同じ：素体のうで＋そでの布だけ（sotaiArms）、半そで。作り方：research/style/roster/wear_jirai_c_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "note": "1-1 の着せ替え服（地雷系コンペ jirai2 案 C、見本 research/style/roster/jirai2_stand/C/p.png）。2026-12-12 に新しい素体（白Tの形）で作り直した。ブラウスはスカートに入れた形（イン）だけ。しくみは白いT と同じ：素体のうで＋そでの布だけ（sotaiArms）、半そで。ブラウス＋サスペンダー＋コルセットスカートは、えり〜すそを1つの部品（outer）。肩の黒いフリルのサスペンダーは胴の絵の中なので、上半身のポーズ（up4・up5）でもずれない。作り方：design/nb3-layer/jiraiC/（スキル tabiquest-wear-1-1、作業メモ.md）。前の版の作り方：research/style/roster/wear_jirai_c_line/",
  "parts": {
   "socks": {
    "file": "socks",
@@ -20,7 +20,7 @@
   "outer": {
    "file": "outer",
    "z": 9,
-   "name": "ピンクのブラウスと黒いコルセットスカート（胴。えり〜すそまで1つの部品。上下を分けない）",
+   "name": "ピンクのブラウスと黒いコルセットスカート（胴。えり〜すそまで1つの部品。黒いリボンとパールのブローチ・むねのフリル・肩の黒いフリルのサスペンダー・編み上げコルセット・スカートをふくむ）",
    "extra": {
     "up": "torso_extra_up",
     "front": "torso_extra_front",
@@ -34,7 +34,7 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "半そでのパフスリーブとそで口のピンクのフリルの布だけ（肌も手もなし）。肩の黒いフリルにかくれる所はない（胴の部品のフリルが見える）。上げる・むねの前のそでも、前腕（z15）より後ろにするため、ぜんぶ arm_<角度>_<s>（z10）で、arm_<角度>_<s>_fore は空（半そでのTシャツと同じ）"
+  "note": "半そでのパフスリーブとそで口のピンクのフリルの布だけ（肌も手もなし。肩の黒いフリルは胴の部品）。上げるは、そでぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の arm_front_<s>_fore（z16）は y304 から下"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
@@ -43,10 +43,10 @@
   "fore": 15,
   "back": 2
  },
- "sotaiArmsZ_note": "down は浴衣・コートと同じ 9.5（スカートの上に、立ちの素体の手を出す）",
+ "sotaiArmsZ_note": "down は 9.5（スカートの上に、立ちの素体の手を出す。着せた絵でも手はスカートの前。前の版と同じ）",
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
-  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+  "note": "白いT と同じしくみ。角度は down・up・front・back。そでの布の下のうでを消す"
  },
  "hands": {
   "file": "sotai/hand_<角度>_<s>_<手>",
@@ -55,11 +55,11 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（胴のわきの外に出る素体のこし 37点）"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（くつ・4つのポーズの胴の重なり）"
  },
  "sotai_cut_socks": {
   "file": "sotai_cut_socks",
-  "note": "くつ下（socks）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（くつ下の口より下で、くつ下・くつの横からはみ出す素体の足 197点）"
+  "note": "くつ下（socks）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
  },
  "label": "ブラウスとコルセットスカート",
  "genre": "onepiece",
@@ -68,5 +68,31 @@
   "夏",
   "秋",
   "冬"
- ]
+ ],
+ "upperPoses": [
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "legPoses": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "dress": true,
+ "poses_note": "上半身のポーズ（up<n>＝胴のこしから上＋そで。ほっぺに手 4・さしだす 5）と下半身のポーズ（dress_l<n>＝スカート・socks_l<n>・shoes_l<n>。片足はね上げ 2・足クロス 3・内また 4・片足を横に 5）。胴の層をこしの切れ目 y=350 で上と下に分ける（design/nb3-layer/split_fp.py の dress の写し jiraiC/split_fp_local.py）"
 }
