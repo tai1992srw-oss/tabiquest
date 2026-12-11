@@ -3442,6 +3442,306 @@ const DOT = [
     item: { id: 'fukuoka-049-omiyage', name: '北九州空港のおみやげ' },
     alt: '展望デッキに分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。三の丸広場から見上げる、白い姫路城の大天守と小天守
+    id: 'hyogo-001', kind: 'dot', no: '028-01', name: '姫路城', pref: '兵庫県', city: '姫路市',
+    lat: 34.839444, lng: 134.693611, radius: 500, categories: ['城・史跡'],
+    scene: 'himeji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '白い壁の天守が残る城。国宝・世界遺産',
+    welcome: 'ようこそ、姫路城へ！',
+    item: { id: 'hyogo-001-omiyage', name: '白い天守の髪かざり' },
+    alt: '三の丸広場の芝生に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。メリケンパークの、赤い神戸ポートタワーと白い海洋博物館
+    id: 'hyogo-002', kind: 'dot', no: '028-02', name: 'メリケンパーク（神戸ポートタワー）', pref: '兵庫県', city: '神戸市中央区',
+    lat: 34.681667, lng: 135.188333, radius: 400, categories: ['街並み・港', '夜景'],
+    scene: 'meriken', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '神戸港の公園。赤いポートタワーと夜景',
+    welcome: 'ようこそ、メリケンパーク（神戸ポートタワー）へ！',
+    item: { id: 'hyogo-002-omiyage', name: 'ポートタワーのスカーフ' },
+    alt: '岸壁の遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。城崎温泉の、柳がならぶ大谿川と石の太鼓橋、木造の宿
+    id: 'hyogo-003', kind: 'dot', no: '028-03', name: '城崎温泉', pref: '兵庫県', city: '豊岡市',
+    lat: 35.626162, lng: 134.809533, radius: 500, categories: ['温泉', '街並み・港'],
+    scene: 'kinosaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '柳並木の川ぞいの温泉街。浴衣で外湯をめぐる',
+    welcome: 'ようこそ、城崎温泉へ！',
+    item: { id: 'hyogo-003-omiyage', name: '外湯めぐりの湯かご' },
+    alt: '大谿川ぞいの石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。山の上にのびる、竹田城跡の石垣
+    id: 'hyogo-005', kind: 'dot', no: '028-05', name: '竹田城跡', pref: '兵庫県', city: '朝来市',
+    lat: 35.3005, lng: 134.829, radius: 300, categories: ['城・史跡', '自然・絶景'],
+    scene: 'takeda', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山の上の石垣の城跡。秋の朝は雲海に浮かんで見えることがある',
+    welcome: 'ようこそ、竹田城跡へ！',
+    item: { id: 'hyogo-005-omiyage', name: '雲海のマフラー' },
+    alt: '本丸の芝に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。北野の、とがった塔に風見鶏がのる赤れんがの館
+    id: 'hyogo-006', kind: 'dot', no: '028-06', name: '北野異人館（風見鶏の館）', pref: '兵庫県', city: '神戸市中央区',
+    lat: 34.70141, lng: 135.18949, radius: 300, categories: ['街並み・港', '城・史跡'],
+    scene: 'kitano', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '坂の町に明治の洋館が並ぶ北野。屋根に風見鶏のある赤れんがの館',
+    welcome: 'ようこそ、北野異人館（風見鶏の館）へ！',
+    item: { id: 'hyogo-006-omiyage', name: '風見鶏の帽子' },
+    alt: '館の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。三宮の街なかの、生田神社の朱色の楼門と生田の森
+    id: 'hyogo-008', kind: 'dot', no: '028-08', name: '生田神社', pref: '兵庫県', city: '神戸市中央区',
+    lat: 34.69477, lng: 135.19069, radius: 300, categories: ['神社・寺'],
+    scene: 'ikuta', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '三宮の街なかの朱色の神社。奥に生田の森',
+    welcome: 'ようこそ、生田神社へ！',
+    item: { id: 'hyogo-008-omiyage', name: 'えびらの髪かざり' },
+    alt: '参道の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。六甲山の上の、石の館と、見下ろす神戸の街と大阪湾
+    id: 'hyogo-009', kind: 'dot', no: '028-09', name: '六甲ガーデンテラス', pref: '兵庫県', city: '神戸市灘区',
+    lat: 34.76361, lng: 135.24611, radius: 300, categories: ['夜景', '自然・絶景'],
+    scene: 'rokko', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '六甲山の上の展望台と店。神戸と大阪湾を見わたす',
+    welcome: 'ようこそ、六甲ガーデンテラスへ！',
+    item: { id: 'hyogo-009-omiyage', name: '夜景のマント' },
+    alt: '展望テラスに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。摩耶山の掬星台から見下ろす、神戸の街と港
+    id: 'hyogo-010', kind: 'dot', no: '028-10', name: '摩耶山（掬星台）', pref: '兵庫県', city: '神戸市灘区',
+    lat: 34.73395, lng: 135.2067, radius: 300, categories: ['夜景', '自然・絶景'],
+    scene: 'maya', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ロープウェーで登る山の上の展望広場。神戸の街の夜景',
+    welcome: 'ようこそ、摩耶山（掬星台）へ！',
+    item: { id: 'hyogo-010-omiyage', name: '星すくいのひしゃく' },
+    alt: '掬星台の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。舞子公園から見る、明石海峡大橋と淡路島
+    id: 'hyogo-012', kind: 'dot', no: '028-12', name: '舞子公園（明石海峡大橋）', pref: '兵庫県', city: '神戸市垂水区',
+    lat: 34.63125, lng: 135.03572, radius: 400, categories: ['自然・絶景', '夜景'],
+    scene: 'maiko', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '明石海峡大橋のたもとの海の公園。夜は橋がライトアップ',
+    welcome: 'ようこそ、舞子公園（明石海峡大橋）へ！',
+    item: { id: 'hyogo-012-omiyage', name: '大橋のヘアバンド' },
+    alt: '海ぞいの遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。明石の魚の棚商店街の、魚の店がならぶ屋根つきの通り
+    id: 'hyogo-013', kind: 'dot', no: '028-13', name: '魚の棚商店街', pref: '兵庫県', city: '明石市',
+    lat: 34.64708, lng: 134.99208, radius: 250, categories: ['食・市場'],
+    scene: 'uonotana', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '明石だこや魚の店と、明石焼の店が並ぶ屋根つきの商店街',
+    welcome: 'ようこそ、魚の棚商店街へ！',
+    item: { id: 'hyogo-013-omiyage', name: '明石焼の板' },
+    alt: '魚の棚のアーケードに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。東経135度の子午線の上に立つ、明石市立天文科学館の時計塔
+    id: 'hyogo-014', kind: 'dot', no: '028-14', name: '明石市立天文科学館', pref: '兵庫県', city: '明石市',
+    lat: 34.64939, lng: 135.00148, radius: 200, categories: ['テーマパーク・施設'],
+    scene: 'tenmonkan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '日本の時刻の基準、東経135度の子午線の上に立つ科学館',
+    welcome: 'ようこそ、明石市立天文科学館へ！',
+    item: { id: 'hyogo-014-omiyage', name: '子午線の時計ペンダント' },
+    alt: '線路の下の歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。伊弉諾神宮の本殿と、夫婦大楠
+    id: 'hyogo-016', kind: 'dot', no: '028-16', name: '伊弉諾神宮', pref: '兵庫県', city: '淡路市',
+    lat: 34.4602, lng: 134.8525, radius: 300, categories: ['神社・寺'],
+    scene: 'izanagi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '国生みの神、伊弉諾尊をまつる淡路島の神社',
+    welcome: 'ようこそ、伊弉諾神宮へ！',
+    item: { id: 'hyogo-016-omiyage', name: '国生みのしずく' },
+    alt: '参道の砂利に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。西宮神社の朱色の表大門と、長い大練塀
+    id: 'hyogo-018', kind: 'dot', no: '028-18', name: '西宮神社', pref: '兵庫県', city: '西宮市',
+    lat: 34.73573, lng: 135.33458, radius: 300, categories: ['神社・寺'],
+    scene: 'nishinomiya', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '全国のえびす神社の総本社。1月の福男選びで知られる',
+    welcome: 'ようこそ、西宮神社へ！',
+    item: { id: 'hyogo-018-omiyage', name: '大きな鯛のぬいぐるみ' },
+    alt: '表大門の前の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。赤穂城跡の大手門と隅櫓、石垣と堀
+    id: 'hyogo-020', kind: 'dot', no: '028-20', name: '赤穂城跡（大石神社）', pref: '兵庫県', city: '赤穂市',
+    lat: 34.74567, lng: 134.38898, radius: 400, categories: ['城・史跡', '神社・寺'],
+    scene: 'ako', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '忠臣蔵の赤穂藩の城の跡。四十七士をまつる大石神社',
+    welcome: 'ようこそ、赤穂城跡（大石神社）へ！',
+    item: { id: 'hyogo-020-omiyage', name: '討ち入りの陣太鼓' },
+    alt: '堀ぞいの石の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。出石の、時計のついた辰鼓楼と城下町
+    id: 'hyogo-022', kind: 'dot', no: '028-22', name: '出石（辰鼓楼）', pref: '兵庫県', city: '豊岡市',
+    lat: 35.46056, lng: 134.87417, radius: 400, categories: ['街並み・港', '食・市場'],
+    scene: 'izushi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '時計台の辰鼓楼が目印の城下町。名物は出石皿そば',
+    welcome: 'ようこそ、出石（辰鼓楼）へ！',
+    item: { id: 'hyogo-022-omiyage', name: '出石皿そば' },
+    alt: '城下町の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。谷の上を高くわたる余部橋梁と、下の村と日本海
+    id: 'hyogo-024', kind: 'dot', no: '028-24', name: '余部橋梁（空の駅）', pref: '兵庫県', city: '香美町',
+    lat: 35.64965, lng: 134.5601, radius: 300, categories: ['自然・絶景', '城・史跡'],
+    scene: 'amarube', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海のそばの谷にかかる鉄道の橋。駅の展望施設「空の駅」',
+    welcome: 'ようこそ、余部橋梁（空の駅）へ！',
+    item: { id: 'hyogo-024-omiyage', name: '鉄橋もようのベルト' },
+    alt: '橋の下の公園に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。篠山城跡の高い石垣と大書院、外堀
+    id: 'hyogo-025', kind: 'dot', no: '028-25', name: '篠山城跡', pref: '兵庫県', city: '丹波篠山市',
+    lat: 35.07325, lng: 135.21772, radius: 400, categories: ['城・史跡', '街並み・港'],
+    scene: 'sasayama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '石垣と堀が残る城跡。再建された大書院と城下町',
+    welcome: 'ようこそ、篠山城跡へ！',
+    item: { id: 'hyogo-025-omiyage', name: '黒枝豆の枝' },
+    alt: '堀ぞいの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。須磨の海の水族館の、海の前のシャチのプール
+    id: 'hyogo-026', kind: 'dot', no: '028-26', name: '須磨の海の水族館', pref: '兵庫県', city: '神戸市須磨区',
+    lat: 34.64417, lng: 135.12861, radius: 300, categories: ['テーマパーク・施設'],
+    scene: 'sumasea', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'シャチのショーが見られる、須磨の海ぞいの水族館',
+    welcome: 'ようこそ、須磨の海の水族館へ！',
+    item: { id: 'hyogo-026-omiyage', name: 'シャチのかぶり物' },
+    alt: 'スタジアムのいちばん上の席に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。生野銀山の、石づくりの坑道の入口
+    id: 'hyogo-028', kind: 'dot', no: '028-28', name: '生野銀山', pref: '兵庫県', city: '朝来市',
+    lat: 35.17168, lng: 134.81965, radius: 300, categories: ['城・史跡', 'テーマパーク・施設'],
+    scene: 'ikuno', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '江戸時代から続いた銀山。坑道の中を歩ける',
+    welcome: 'ようこそ、生野銀山へ！',
+    item: { id: 'hyogo-028-omiyage', name: '坑道のカンテラ' },
+    alt: '坑道の入口の前の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。清荒神清澄寺の本堂と、大きな香炉
+    id: 'hyogo-029', kind: 'dot', no: '028-29', name: '清荒神清澄寺', pref: '兵庫県', city: '宝塚市',
+    lat: 34.82214, lng: 135.35258, radius: 300, categories: ['神社・寺'],
+    scene: 'kiyoshikojin', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「荒神さん」と呼ばれる、かまどの神の寺。参道に店が並ぶ',
+    welcome: 'ようこそ、清荒神清澄寺へ！',
+    item: { id: 'hyogo-029-omiyage', name: 'かまどの火吹き竹' },
+    alt: '境内の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。有馬温泉の天神泉源と、古い温泉街
+    id: 'hyogo-004', kind: 'dot', no: '028-04', name: '有馬温泉', pref: '兵庫県', city: '神戸市北区',
+    lat: 34.798056, lng: 135.2475, radius: 400, categories: ['温泉'],
+    scene: 'arima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '六甲山の北側の古い温泉。茶色の「金泉」',
+    welcome: 'ようこそ、有馬温泉へ！',
+    item: { id: 'hyogo-004-omiyage', name: '炭酸せんべい' },
+    alt: '温泉街の坂道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。南京町の広場のあずまやと、赤いちょうちんがならぶ通り
+    id: 'hyogo-007', kind: 'dot', no: '028-07', name: '南京町', pref: '兵庫県', city: '神戸市中央区',
+    lat: 34.68811, lng: 135.18838, radius: 250, categories: ['食・市場', '街並み・港'],
+    scene: 'nankinmachi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '中華料理と屋台の店が並ぶ神戸の中華街',
+    welcome: 'ようこそ、南京町へ！',
+    item: { id: 'hyogo-007-omiyage', name: '豚まん' },
+    alt: '南京町の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。布引の滝（雄滝）と、滝つぼ
+    id: 'hyogo-011', kind: 'dot', no: '028-11', name: '布引の滝', pref: '兵庫県', city: '神戸市中央区',
+    lat: 34.70774, lng: 135.19457, radius: 300, categories: ['自然・絶景'],
+    scene: 'nunobiki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '新幹線の新神戸駅の裏から歩いて行ける滝',
+    welcome: 'ようこそ、布引の滝へ！',
+    item: { id: 'hyogo-011-omiyage', name: '布引のストール' },
+    alt: '滝の前の岩に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。淡路夢舞台の、山の斜面にならぶ百の花壇「百段苑」
+    id: 'hyogo-015', kind: 'dot', no: '028-15', name: '淡路夢舞台', pref: '兵庫県', city: '淡路市',
+    lat: 34.56148, lng: 135.00878, radius: 400, categories: ['テーマパーク・施設', '自然・絶景'],
+    scene: 'yumebutai', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '安藤忠雄が設計した建物と、斜面に花壇が並ぶ「百段苑」',
+    welcome: 'ようこそ、淡路夢舞台へ！',
+    item: { id: 'hyogo-015-omiyage', name: '百段苑の花ポシェット' },
+    alt: '百段苑の下の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。つたにおおわれた、甲子園の古い野球場
+    id: 'hyogo-017', kind: 'dot', no: '028-17', name: '甲子園の野球場', pref: '兵庫県', city: '西宮市',
+    lat: 34.72139, lng: 135.36167, radius: 300, categories: ['テーマパーク・施設'],
+    scene: 'koshien', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'つたにおおわれた古い野球場。高校野球の大会で知られる',
+    welcome: 'ようこそ、甲子園の野球場へ！',
+    item: { id: 'hyogo-017-omiyage', name: 'つたのキャップ' },
+    alt: '球場の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。書写山圓教寺の、木の柱にささえられた摩尼殿
+    id: 'hyogo-019', kind: 'dot', no: '028-19', name: '書写山圓教寺', pref: '兵庫県', city: '姫路市',
+    lat: 34.88877, lng: 134.65909, radius: 500, categories: ['神社・寺', '自然・絶景'],
+    scene: 'shosha', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ロープウェイで登る山の上の寺。大きな木の舞台の摩尼殿',
+    welcome: 'ようこそ、書写山圓教寺へ！',
+    item: { id: 'hyogo-019-omiyage', name: 'ロープウェイのポシェット' },
+    alt: '森の石の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。龍野の、白かべとしょうゆ蔵がのこる城下町
+    id: 'hyogo-021', kind: 'dot', no: '028-21', name: 'たつの（龍野の城下町）', pref: '兵庫県', city: 'たつの市',
+    lat: 34.8688, lng: 134.54483, radius: 400, categories: ['街並み・港', '城・史跡'],
+    scene: 'tatsuno', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '白壁としょうゆ蔵が残る城下町。童謡「赤とんぼ」の町',
+    welcome: 'ようこそ、たつの（龍野の城下町）へ！',
+    item: { id: 'hyogo-021-omiyage', name: '赤とんぼの羽' },
+    alt: '城下町の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。湯村温泉の、98度の湯がわく荒湯と春来川
+    id: 'hyogo-023', kind: 'dot', no: '028-23', name: '湯村温泉', pref: '兵庫県', city: '新温泉町',
+    lat: 35.55017, lng: 134.48748, radius: 400, categories: ['温泉'],
+    scene: 'yumura', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '98度の湯がわく「荒湯」で、温泉たまごをゆでられる温泉地',
+    welcome: 'ようこそ、湯村温泉へ！',
+    item: { id: 'hyogo-023-omiyage', name: '荒湯の温泉たまご' },
+    alt: '春来川ぞいの石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。灘五郷の、焼き杉板と白かべの古い酒蔵と、杉玉
+    id: 'hyogo-027', kind: 'dot', no: '028-27', name: '灘の酒蔵（灘五郷）', pref: '兵庫県', city: '神戸市東灘区',
+    lat: 34.69404, lng: 135.19104, radius: 500, categories: ['街並み・港', '食・市場'],
+    scene: 'nadagogo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '酒蔵が集まる酒どころ。資料館で酒づくりを見られる',
+    welcome: 'ようこそ、灘の酒蔵（灘五郷）へ！',
+    item: { id: 'hyogo-027-omiyage', name: '酒樽のリュック' },
+    alt: '酒蔵の前の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。尼崎城の白い天守
+    id: 'hyogo-030', kind: 'dot', no: '028-30', name: '尼崎城', pref: '兵庫県', city: '尼崎市',
+    lat: 34.71438, lng: 135.42056, radius: 300, categories: ['城・史跡'],
+    scene: 'amagasaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '2019年に建てなおされた白い天守',
+    welcome: 'ようこそ、尼崎城へ！',
+    item: { id: 'hyogo-030-omiyage', name: 'しゃちほこクッション' },
+    alt: '公園の芝生に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ
