@@ -1,7 +1,7 @@
 {
  "id": "jirai_black_tartan",
  "name": "黒いブラウスと赤チェックの段々フリルスカート（パフそでの黒いブラウスに赤チェックのネクタイと十字のネックレス・ベルトつきの段々フリルスカートにイン・ベルトつきの赤チェックのレッグウォーマー・黒い厚底ローファー）",
- "note": "1-1 の着せ替え服（地雷系・量産型の服 jirai2 の E）。しくみは白いシャツ（wear_shirt_white_slacks_gray）と同じ：素体のうで＋そでの布だけ（sotaiArms）、トップスは胴1つ（outer）。トップスはスカートに入れた形だけ（外に出す版 outer_out は作らない。くりた 12-05 のシャツインの方針で、この服は「イン」）。outer はスカートの帯の上で切ってあり、ネクタイの先だけ帯の上にかかる。レッグウォーマーは socks で、すそがくつの上にかぶさるので zSocks 7.1（くつ 7 の上）。くつ（黒い厚底ローファー）は新しく作った物。作り方：research/style/roster/wear_jirai_e_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "note": "1-1 の着せ替え服（地雷系・量産型の服 jirai2 の E、見本 research/style/roster/jirai2_stand/E/p.png）。2026-12-12 に新しい素体（白Tの形）で作り直した。しくみは白いT と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスは黒いブラウスの胴1つ（outer。えりの白い十字・赤チェックのネクタイ・銀の十字のネックレスも胴の絵の中）。ブラウスはスカートに入れた形だけ（くりた 12-05：この服は「イン」）で、胴はスカートの帯の上で終わり、ネクタイの先だけ帯にかかる。レッグウォーマーは socks で、すそがくつの上にかぶさるので z 7.1（くつ 7 の上）。作り方：design/nb3-layer/jiraiE/（スキル tabiquest-wear-1-1、作業メモ.md）。前の版の作り方：research/style/roster/wear_jirai_e_line/",
  "parts": {
   "socks": {
    "file": "socks",
@@ -42,7 +42,7 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "黒いパフそでとカフスだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+  "note": "黒いパフそでとカフスだけ（肌も手もなし）。上げるは、そでぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の arm_front_<s>_fore（z16）は y304 から下"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
@@ -53,7 +53,7 @@
  },
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
-  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back。服（胴・そで）にかくれる所と、ポーズの絵で胴とうでのすき間の所"
+  "note": "白いT と同じしくみ。角度は down・up・front・back。そでの布の下のうでを消す"
  },
  "hands": {
   "file": "sotai/hand_<角度>_<s>_<手>",
@@ -62,13 +62,44 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（消す所 0）"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（スカート・くつ・4つのポーズの胴の重なり）"
  },
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "レッグウォーマー（socks）を着ているときは、どのポーズでも・トップスがなくても sotai/body からこの絵の不透明な所を消す（白Tのくつ下と同じしくみ。レッグウォーマーの下のすねだけ。足先はのこす＝くつをぬぐと素体の足が見える）"
+ },
+ "oldId": null,
  "label": "黒いブラウスと赤チェックのフリルスカート",
  "genre": "blouse",
  "seasons": [
   "春",
   "秋",
   "冬"
- ]
+ ],
+ "colorMode": null,
+ "upperPoses": [
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "legPoses": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "poses_note": "上半身のポーズ（up<n>＝胴＋そで。ほっぺに手 4・さしだす 5）と下半身のポーズ（<部品>_l<n>。片足はね上げ 2・足クロス 3・内また 4・片足を横に 5）。全身ポーズの絵 fp<n> を作って確かめたあと、design/nb3-layer/split_fp.py の写し（jiraiE/split_fp_local.py）で分けた。はね上げのうで＝両手を上げる、足クロスのうで＝おすまし は、ふだんのうでのポーズ"
 }
