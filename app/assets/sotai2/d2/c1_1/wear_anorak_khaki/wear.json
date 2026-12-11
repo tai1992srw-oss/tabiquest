@@ -1,7 +1,7 @@
 {
  "id": "anorak_khaki",
  "name": "カーキのアノラック（カーキのハーフジップのプルオーバーのアノラック・黒いレギンス・白いスノーブーツ）",
- "note": "1-1 の着せ替え服（アウトドアのコンペ 案 D）。しくみは 黒いライダース（rider_punk）と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスはアノラックの胴1つ（outer。inner なし。ジッパーは上まで・すそは外に出す）。ボトムスはなし（レギンスだけ。アノラックのすそとレギンスで下着はかくれる）。バンザイは廃止なので作らない。作り方：research/style/roster/wear_anorak_line/（作業メモ.md、線つきの流れ）",
+ "note": "1-1 の服（アウトドアのコンペ 案 D、見本 research/style/roster/wear_anorak_line/design.png）。2026-12-11 に新しい素体（白Tの形）に合わせて作り直した（スキル tabiquest-wear-1-1、作業 design/nb3-layer/anorakKhaki/）。トップスはアノラックの胴1つ（outer。inner なし。立ちえり・ハーフジップ・おなかの大きなポケット・すそのコードどめ）。ボトムスはなし（レギンスだけ。アノラックのすそとレギンスで下着はかくれる）",
  "parts": {
   "legs": {
    "file": "legs",
@@ -33,7 +33,7 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "そでの布とそで口の帯だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+  "note": "アノラックのそでの布とそで口のリブだけ（肌も手もなし）。上げるは、そでぜんぶ arm_up_<s>（z10）で arm_up_<s>_fore は空。むねの前は y304 から下が arm_front_<s>_fore（z16）"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
@@ -53,15 +53,40 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（宮崎の冬服 H と同じ）"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（ブーツの所と、4つのポーズの胴がどれも重なる所）"
  },
  "sotai_cut_legs": {
   "file": "sotai_cut_legs",
-  "note": "レギンス（legs）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（宮崎の冬服 H と同じしくみ）"
+  "note": "レギンス（legs）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
  },
  "label": "カーキのアノラック",
  "genre": "sport",
  "seasons": [
   "冬"
- ]
+ ],
+ "upperPoses": [
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "legPoses": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "poses_note": "上半身のポーズ up<n>（胴＋そで。4＝ほっぺに手、5＝さしだす）・up<n>_cut・up<n>_front・up<n>_over、下半身のポーズ <部品>_l<n>（legs・shoes。2〜5）・l<n>_cut。作り方：design/nb3-layer/anorakKhaki/（build_fp2.py → split_fp_b.py）"
 }
