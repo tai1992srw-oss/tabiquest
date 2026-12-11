@@ -926,9 +926,8 @@ body.du-open{overflow:hidden}
 .viewer.story .card.dc .ck{left:calc(50% - 26px);width:78cqw}   /* カードの画面では、右のボタンにかからないよう少し左へ */
 .viewer.story .side button[hidden]{display:none}
 /* 一覧の小さな絵：チェキの絵は切らずに入れる */
-/* デコのあるカードは、チェキがそのままカードになる（白いわく・テープを重ねない。2026-12-11 くりた「二重フレームもったいない」） */
+/* デコのあるカードは、チェキがそのままカードになる（白いわくを重ねない。2026-12-11 くりた「二重フレームもったいない」。とめるテープは、ほかのカードと同じに出す） */
 .pola:has(.pic.dc){background:transparent;box-shadow:none;padding:0}
-.pola:has(.pic.dc) .tape{display:none}
 .pola .pic.dc{background:transparent;aspect-ratio:54/86;overflow:visible}
 .pola .pic.dc img.snap,.tl-card .art.dc img.snap{object-fit:contain;object-position:50% 50%;image-rendering:auto;filter:drop-shadow(0 3px 6px rgba(40,30,90,.28))}
 .pola:has(.pic.dc) .cnt{top:5px;right:5px}
