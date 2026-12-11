@@ -1,15 +1,14 @@
 {
  "id": "onepiece_jirai_check_pink",
- "name": "ピンクと黒のチェックのシャツワンピース（肩の落ちたオーバーサイズ・小さなシャツのえり・むねの黒い大きなリボン・ふくらんだ長そでとチェックのカフス・すそが広がる形・黒いレッグウォーマー〔ピンクの花のボタンと銀のくさり〕・黒い厚ぞこのレースアップブーツ）",
- "note": "1-1 の着せ替え服（地雷系・量産型のコンペ jirai2 案 H）。ワンピースは上下を分けない：えり〜すそまでを1つの部品 outer にした（inner・ボトムスなし）。肩が落ちた服なので、うでの部品はそでに落ちた肩の布ごと。レッグウォーマーは くつ（7）の上にかぶるので z 7.1（地雷の黒いブラウスと赤チェックのスカートと同じ。chara2.js の zSocks）。sotai_cut_socks あり（レッグウォーマーのまわりからのぞく脚を消す）。作り方：research/style/roster/wear_jirai_h_line/（作業メモ.md、スキル tabiquest-wear-line） 2026-12-09：シルエットを直すため agy（Antigravity・Nano Banana）で作り直し：アプリの素体の部品をなぞった素体の絵（design/nb3-layer/sotai_app/）に、先に4ポーズを着せた絵 → ポーズごとに層に分ける → ドット（design/nb3-layer/jiraiH/）。前の物は research/style/roster/wear_jirai_h_line/。",
+ "name": "ピンクと黒のチェックのシャツワンピース（肩の落ちたオーバーサイズ・小さなシャツのえり・むねの黒い大きなリボン・ふくらんだ長そでとチェックのカフス・黒いレッグウォーマー〔ピンクの花のボタンと銀のくさり〕・黒い厚ぞこのレースアップブーツ）",
+ "note": "1-1 の着せ替え服（地雷系・量産型のコンペ jirai2 案 H、見本 research/style/roster/jirai2_stand/H/p.png）。2026-12-12 に新しい素体（白Tの形）で作り直した（くりた「シルエットが悪い」→ 肩からふんわり落ちて、すそだけ少し広がる形）。しくみは白いT と同じ：素体のうで＋そでの布だけ（sotaiArms）。ワンピースは、えり〜すそを1つの部品（outer。リボンをふくむ）。レッグウォーマーは くつ（7）の上にかぶるので z 7.1。作り方：design/nb3-layer/jiraiH2/（スキル tabiquest-wear-1-1、作業メモ.md）。前の版の作り方：research/style/roster/wear_jirai_h_line/",
  "parts": {
   "socks": {
    "file": "socks",
    "z": 7.1,
    "name": "黒いレッグウォーマー（ピンクの花のボタンと銀のくさり）",
    "label": "黒いレッグウォーマー",
-   "genre": "knee",
-   "note": "くつの口の上にかぶるので、くつ（7）より前（z 7.1）。genre は仮に knee（新しい genre を作るかはメインのセッションにまかせる）"
+   "genre": "knee"
   },
   "shoes": {
    "file": "shoes",
@@ -30,13 +29,13 @@
    "extra_z": 9,
    "label": "ピンクと黒のチェックのシャツワンピース",
    "genre": "onepiece",
-   "note": "胴は立ちの胴。up・front・back は torso_extra_<角度> に、そのポーズの胴のうち立ちの胴にない所だけ（z9 で上にのせる。チェックの線がポーズでずれないように）"
+   "note": "胴は立ちの胴。どのポーズも同じ胴を使う（チェックの線がポーズでずれないように。torso_extra_<角度> は空の絵）"
   }
  },
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "ふくらんだチェックの長そで（落ちた肩の布ごと）とチェックのカフスの布だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+  "note": "ふくらんだチェックの長そで（落ちた肩の布ごと）とチェックのカフスの布だけ（肌も手もなし）。上げるは、そでぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の arm_front_<s>_fore（z16）は y304 から下"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
@@ -45,10 +44,10 @@
   "fore": 15,
   "back": 2
  },
- "sotaiArmsZ_note": "down はワンピースと同じ 9.5（すその上に、立ちの素体の手を出す）",
+ "sotaiArmsZ_note": "down は 9.5（すその上に、立ちの素体の手を出す。着せた絵でも手はすその前。前の版と同じ）",
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
-  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+  "note": "白いT と同じしくみ。角度は down・up・front・back。そでの布の下のうでを消す"
  },
  "hands": {
   "file": "sotai/hand_<角度>_<s>_<手>",
@@ -57,11 +56,11 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服を着ているときは、どのポーズでも sotai/body から消す"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（くつ・4つのポーズの胴の重なり）"
  },
  "sotai_cut_socks": {
   "file": "sotai_cut_socks",
-  "note": "くつ下（socks＝レッグウォーマー）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（レッグウォーマーの上のはしより下の脚）"
+  "note": "くつ下（socks＝レッグウォーマー）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
  },
  "label": "ピンクと黒のチェックのシャツワンピース",
  "genre": "onepiece",
@@ -69,5 +68,34 @@
   "春",
   "秋",
   "冬"
- ]
+ ],
+ "colorMode": {
+  "top": "hue"
+ },
+ "upperPoses": [
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "legPoses": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "dress": true,
+ "poses_note": "上半身のポーズ（up<n>＝胴のこしから上＋そで。ほっぺに手 4・さしだす 5）と下半身のポーズ（dress_l<n>＝スカート・socks_l<n>・shoes_l<n>。片足はね上げ 2・足クロス 3・内また 4・片足を横に 5）。ワンピースは、胴の層をこしの切れ目 y=350 で上と下に分ける（design/nb3-layer/split_fp.py の dress の写し jiraiH2/split_fp_local.py）"
 }
