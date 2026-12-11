@@ -76,6 +76,10 @@
   "秋",
   "冬"
  ],
+ "setItems": [
+  "c1_1_onepiece_jirai_shirring_black_AN"
+ ],
+ "setItems_note": "セットをえらぶと着く装飾品（コンペの絵の黒いチョーカー＝この服の首の小物 acc_AN）。黒いバラ（a_H107）は手に持つ品なので入れない",
  "upperPoses": [
   {
    "id": "4",
