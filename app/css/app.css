@@ -1007,8 +1007,8 @@ body.du-open{overflow:hidden}
 .dk-st img,.dk-st canvas{max-width:100%;max-height:100%;display:block}
 .deco .dk-st.tape{width:84px}
 .deco .dk-st:active{transform:scale(.9)}
-.dk-tabs{display:flex;justify-content:center;gap:2px;padding-top:4px}
-.deco .dk-tabs button{position:relative;min-height:42px;padding:0 12px;background:none;font:700 14px var(--sans);color:rgba(255,253,248,.62)}
+.dk-tabs{display:flex;justify-content:center;gap:0;padding-top:4px}
+.deco .dk-tabs button{position:relative;min-height:42px;padding:0 8px;white-space:nowrap;background:none;font:700 14px var(--sans);color:rgba(255,253,248,.62)}
 .deco .dk-tabs button[aria-selected="true"]{color:#FFD66B;font-weight:900}
 .dk-tabs button[aria-selected="true"]::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#FFD66B}
 .dk-text{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;gap:12px;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 12px);background:rgba(20,19,41,.72);touch-action:manipulation}

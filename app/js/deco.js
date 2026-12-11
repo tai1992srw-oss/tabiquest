@@ -10,6 +10,7 @@
 //       データ  { t:'data', d, f, x, y, k, r }   d：date・time・place・weather・temp・all、f：形（たたくと変わる）
 //       推しの顔 { t:'face', face, x, y, k, r }   k：はば
 //       シール  { t:'st', id, x, y, k, r }   k：はば
+//       らくがき { t:'ln', id, c, fl, s, x, y, k, r }   線だけの絵。c：線の色、fl：中をぬる、s：吹き出し・帯の中の字
 //   シールの絵は Codex で描いた物（assets/deco/、design/deco-stickers/）。顔は、そのカードのキャラの表情の絵に白いふちをつけた物
 //   ペンの線・文字・データの文字だけ、コードで描く（くりたの書く物と、記録のデータのため）
 import { LABEL } from './places.js';
@@ -144,8 +145,8 @@ function simplify(p, eps) {
 }
 
 // ---- 文字 ----
-// 字の形：[名前, 太さ, ボタンの字, 線を太らせる量]。思い出系の「ペンで書いた字」を先に（2026-12-11 くりた「基本は手書きとかボールペンとかかな」。細い字は太いペンで書いた感じに、線を少し太らせる）
-const FONTS = { pen: ['Yomogi', 400, 'ペン', .04], hoso: ['"Zen Kurenaido"', 400, '細ペン', .035], enp: ['"Klee One"', 600, 'えんぴつ', 0], fude: ['"Yuji Syuku"', 400, '筆ペン', 0], maru: ['"Zen Maru Gothic"', 900, 'まる'], pop: ['"Hachi Maru Pop"', 400, 'ポップ'], magic: ['"Yusei Magic"', 400, 'マジック'], dot: ['DotGothic16', 400, 'ドット'] };
+// 字の形：[名前, 太さ, ボタンの字, 線を太らせる量, いつも太らせるか]。ペンは いつも一番太く（2026-12-11 くりた「字は一番太く」）。思い出系の「ペンで書いた字」を先に（2026-12-11 くりた「基本は手書きとかボールペンとかかな」。細い字は太いペンで書いた感じに、線を少し太らせる）
+const FONTS = { pen: ['Yomogi', 400, 'ペン', .09, 1], hoso: ['"Zen Kurenaido"', 400, '細ペン', .035], enp: ['"Klee One"', 600, 'えんぴつ', 0], fude: ['"Yuji Syuku"', 400, '筆ペン', 0], maru: ['"Zen Maru Gothic"', 900, 'まる'], pop: ['"Hachi Maru Pop"', 400, 'ポップ'], magic: ['"Yusei Magic"', 400, 'マジック'], dot: ['DotGothic16', 400, 'ドット'] };
 const font = (f, px) => { const F = FONTS[f] || FONTS.maru; return `${F[1]} ${px}px ${F[0]}, "Zen Maru Gothic", sans-serif`; };
 const loadFont = (f, s) => (document.fonts?.load ? document.fonts.load(font(f, 40), s || 'あ').catch(() => {}) : Promise.resolve());
 const MC = mk(4, 4).getContext('2d');
@@ -193,6 +194,26 @@ const FRAME_TEXT = {
   fr_nifuda: { box: [.6, .5, .6, .56], col: '#5A3A1E', f: 'magic' },
 };
 const frameLines = (card, place) => [place?.name || '', fmtDate(card.at)];
+// ---- らくがき（Codex の線だけの絵。design/deco-doodles/・線の太さは「細く」＝out_t2）：線をペンの色にぬりかえる。とじた形は中をぬれる。吹き出し・帯には字が入る ----
+//   らくがき { t:'ln', id, c, fl（中をぬるか）, s（中の字）, x, y, k, r, fx }
+const LN = [['吹き出し', 'fk', ['maru', 'moko', 'toge', 'kaku', 'kangae', 'tate', 'yoko', 'heart', 'wa', 'nijuu', 'ue', 'giza']],
+  ['わく', 'wk', ['ribbon', 'ribbon2', 'nifuda', 'tape', 'tensen', 'fusen', 'hata', 'kagi', 'kasen', 'nami', 'keshiin', 'gekkei']],
+  ['しるし', 'km', ['kira', 'shuuchuu', 'heart', 'hoshi', 'onpu', 'ya_magari', 'ya_loop', 'guru', 'ase', 'hana', 'niko', 'kanmuri', 'heart3', 'clover', 'kaminari']],
+  ['旅', 'tb', ['densha', 'shinkansen', 'bus', 'kuruma', 'hikouki', 'fune', 'kaban', 'camera', 'pin', 'torii', 'shiro', 'fuji', 'onsen', 'chizu', 'omiyage']],
+  ['天気と食べ物', 'tk', ['hare', 'kumo', 'ame', 'kasa', 'yukidaruma', 'yuki', 'niji', 'tsuki', 'sakura', 'momiji', 'soft', 'coffee', 'beer', 'ramen', 'onigiri']]];
+const LN_NOFILL = new Set(['km_guru', 'km_shuuchuu', 'km_ya_magari', 'tb_onsen', 'tk_yuki', 'wk_kagi', 'wk_kasen', 'wk_nami', 'wk_tensen']);   // とじた形がない絵
+// 字が入る所：[まん中x, まん中y, はば, 高さ]（絵の大きさを 1 とした数。しっぽをよける）
+const LN_BOX = { fk_maru: [.52, .44, .66, .5], fk_moko: [.5, .46, .62, .48], fk_toge: [.5, .5, .5, .42], fk_kaku: [.5, .42, .78, .5], fk_kangae: [.56, .38, .62, .42], fk_tate: [.47, .46, .5, .66],
+  fk_yoko: [.48, .45, .7, .5], fk_heart: [.48, .4, .6, .4], fk_wa: [.5, .5, .68, .62], fk_nijuu: [.5, .42, .7, .44], fk_ue: [.5, .6, .7, .5], fk_giza: [.5, .5, .6, .46],
+  wk_ribbon: [.5, .4, .48, .5], wk_ribbon2: [.5, .42, .46, .42], wk_nifuda: [.42, .6, .56, .45], wk_tape: [.5, .5, .76, .6], wk_tensen: [.5, .5, .8, .7], wk_fusen: [.46, .45, .72, .62], wk_keshiin: [.36, .5, .36, .36] };
+const LN_K = id => id.startsWith('fk_') ? .44 : id === 'wk_kasen' || id === 'wk_nami' ? .36 : id.startsWith('wk_') ? .42 : .16;
+// 絵を1色にぬる（線・ぬりの絵は白い絵＋アルファ）
+const TINT = new Map();
+function tint(im, col) {
+  let m = TINT.get(im); if (!m) TINT.set(im, m = new Map());
+  if (!m.has(col)) { const c = mk(im.width, im.height), g = c.getContext('2d'); g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); m.set(col, c); }
+  return m.get(col);
+}
 const IMG = new Map();
 const stImg = id => { if (!IMG.has(id)) IMG.set(id, loadImg(`assets/deco/${id}.png`)); return IMG.get(id); };
 
@@ -226,6 +247,7 @@ async function need(env, it) {
     jobs.push(stImg(it.id).then(i => env.img.set(it.id, i)).catch(() => {}));
     if (FRAME_TEXT[it.id]) jobs.push(loadFont(FRAME_TEXT[it.id].f, frameLines(card, place).join('')));
   } else if (it.t === 'pen') { const id = it.pen === 's' ? it.id || STAMPS[0] : it.pen === 'k' ? 'kirakira' : null; if (id) jobs.push(stImg(id).then(i => env.img.set(id, i)).catch(() => {})); }
+  else if (it.t === 'ln') { for (const k of LN_NOFILL.has(it.id) ? [''] : ['', '_f']) jobs.push(stImg(`ln/ln_${it.id}${k}`).then(i => env.img.set(`ln_${it.id}${k}`, i)).catch(() => {})); if (it.s) jobs.push(loadFont('pen', it.s)); }
   else if (it.t === 'face') jobs.push(faceCanvas(card, it.face).then(c => env.face.set(it.face || '', c)).catch(() => {}));
   else if (it.t === 'text') jobs.push(loadFont(it.f, it.s));
   else if (it.t === 'data') {
@@ -251,7 +273,7 @@ function lay(it, u, env) {
       if (it.bg === 'b') { g.fillStyle = light(it.c) ? '#2B2A4C' : '#FFFDF8'; rrect(g, -W / 2, -H / 2, W, H, fs * .45); g.fill(); }
       if (it.bg === 'o') { g.lineWidth = fs * .26; g.strokeStyle = light(it.c) ? '#2B2A4C' : '#FFFDF8'; lines.forEach((l, i) => g.strokeText(l, 0, y0 + i * lh)); }
       if (it.bg === 'n' || !it.bg) { g.shadowColor = light(it.c) ? 'rgba(20,19,41,.45)' : 'rgba(255,253,248,.5)'; g.shadowBlur = fs * .18; }
-      const fat = it.bg === 'n' || it.bg === 'b' || !it.bg ? 0 : (FONTS[it.f] || [])[3] || 0, put = col => { g.fillStyle = col; lines.forEach((l, i) => g.fillText(l, 0, y0 + i * lh)); if (fat) { g.lineWidth = fs * fat; g.strokeStyle = col; lines.forEach((l, i) => g.strokeText(l, 0, y0 + i * lh)); } };
+      const F0 = FONTS[it.f] || [], fat = !F0[4] && (it.bg === 'n' || it.bg === 'b' || !it.bg) ? 0 : F0[3] || 0, put = col => { g.fillStyle = col; lines.forEach((l, i) => g.fillText(l, 0, y0 + i * lh)); if (fat) { g.lineWidth = fs * fat; g.strokeStyle = col; lines.forEach((l, i) => g.strokeText(l, 0, y0 + i * lh)); } };
       if (it.bg === 's') { g.shadowColor = light(it.c) ? 'rgba(20,19,41,.62)' : 'rgba(255,253,248,.85)'; g.shadowBlur = fs * .24; g.shadowOffsetY = fs * .05; put(it.c); g.shadowOffsetY = 0; g.shadowBlur = fs * .1; }
       if (it.bg === 'g') { g.shadowColor = it.c; g.shadowBlur = fs * .5; put(it.c); put(it.c); g.shadowBlur = fs * .16; put('#FFFDF8'); return; }
       put(it.c);
@@ -273,6 +295,7 @@ function lay(it, u, env) {
         if (f === 'hand') { g.lineWidth = fs * .26; g.strokeStyle = '#FFFDF8'; g.strokeText(l, x, y); }
         if (f === 'film') { g.shadowColor = 'rgba(255,110,30,.9)'; g.shadowBlur = fs * .5; g.fillStyle = col; g.fillText(l, x, y); g.shadowBlur = fs * .15; }
         g.fillStyle = col; g.fillText(l, x, y); g.shadowBlur = 0;
+        if (f === 'hand') { g.lineWidth = fs * FONTS.pen[3]; g.strokeStyle = col; g.strokeText(l, x, y); }
       });
     } };
   }
@@ -280,6 +303,21 @@ function lay(it, u, env) {
     const c = env.face.get(it.face || ''); if (!c) return null;
     const W = it.k * u, H = W * c.height / c.width;
     return { w: it.k, h: H / u, draw(g) { g.imageSmoothingQuality = 'high'; g.drawImage(c, -W / 2, -H / 2, W, H); } };
+  }
+  if (it.t === 'ln') {
+    const im = env.img.get('ln_' + it.id); if (!im) return null;
+    const W = it.k * u, H = W * im.height / im.width, fi = it.fl ? env.img.get(`ln_${it.id}_f`) : null, box = LN_BOX[it.id];
+    return { w: it.k, h: H / u, draw(g) {
+      g.imageSmoothingQuality = 'high';
+      if (fi) g.drawImage(tint(fi, light(it.c) ? '#2B2A4C' : '#FFFDF8'), -W / 2, -H / 2, W, H);
+      g.save(); if (light(it.c) && !fi) { g.shadowColor = 'rgba(20,19,41,.5)'; g.shadowBlur = W * .035; g.shadowOffsetY = W * .008; }   // 白い線は、写真の上で読めるように うすいかげ
+      g.drawImage(tint(im, it.c), -W / 2, -H / 2, W, H); g.restore();
+      if (!box || !it.s) return;
+      const lines = String(it.s).split('\n'), mw = Math.max(1, ...lines.map(l => measure('pen', 100, l))), fs = Math.min(box[2] * W / mw * 100, box[3] * H / (lines.length * 1.22)), lh = fs * 1.22;
+      let cx = (box[0] - .5) * W; const cy = (box[1] - .5) * H; if (it.fx) { g.scale(-1, 1); cx = -cx; }   // 反転しても字は読める向き
+      g.font = font('pen', fs); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.fillStyle = g.strokeStyle = it.c; g.lineWidth = fs * FONTS.pen[3];
+      lines.forEach((l, i) => { const y = cy + (i - (lines.length - 1) / 2) * lh; g.fillText(l, cx, y); g.strokeText(l, cx, y); });
+    } };
   }
   if (it.t === 'st') {
     const im = env.img.get(it.id); if (!im) return null;
@@ -375,18 +413,19 @@ async function fetchTemp(card, place) {
 // ---- デコの画面 ----
 //   上：×（やめる）・もどす・ぜんぶ消す・できた。まん中：チェキ。下：写真・ペン・文字・データ・シール
 //   指：シールは動かす・2本指で大きさと角度・下のごみ箱へ持っていくと消す・たたくと前へ（文字はなおす、データは形が変わる）
-const TABS = [['photo', '写真'], ['pen', 'ペン'], ['text', '文字'], ['data', 'データ'], ['sticker', 'シール']];
+const TABS = [['photo', '写真'], ['pen', 'ペン'], ['text', '文字'], ['data', 'データ'], ['sticker', 'シール'], ['doodle', 'らくがき']];
 // えらんだ飾りのボタン（画面の部品の小さなしるし）
 const sic = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const SELB = [['del', '消す', '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'], ['dup', 'ふやす', '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/>'],
   ['flip', '反転', '<path d="M12 3.5v17"/><path d="M8.5 7.5L4 12l4.5 4.5z"/><path d="M15.5 7.5L20 12l-4.5 4.5z" fill="currentColor"/>'],
+  ['fill', 'ぬり', '<path d="M12 3.5c3.5 4.2 5.5 7 5.5 9.8a5.5 5.5 0 0 1-11 0c0-2.8 2-5.6 5.5-9.8z" fill="currentColor"/>'],
   ['fwd', '前へ', '<rect x="4" y="4" width="11" height="11" rx="2" fill="currentColor"/><path d="M19 10v8a1 1 0 0 1-1 1h-8"/>'], ['back', '後ろへ', '<path d="M15 5H6a1 1 0 0 0-1 1v9"/><rect x="9" y="9" width="11" height="11" rx="2" fill="currentColor"/>']];
 
 export function openDeco({ card, place, onDone = () => {} }) {
   const orig = JSON.stringify(card.deco || null);
   let deco = card.deco ? JSON.parse(orig) : { v: 1, crop: { ...DEF_CROP }, items: [] };
   const hist = [], env = { img: new Map(), face: new Map(), icon: new Map(), card, place };
-  let tab = 'sticker', pen = { c: '#2B2A4C', w: 1, pen: 'n', st: 2, sp: STAMPS[0], ...(() => { try { return JSON.parse(localStorage.getItem('tq.decoPen')) || {}; } catch (e) { return {}; } })() }, txt = { f: 'pen', c: '#FFFDF8', bg: 's' }, photo = null, A = 16 / 9;
+  let tab = 'sticker', pen = { c: '#2B2A4C', w: 1, pen: 'n', st: 2, sp: STAMPS[0], ...(() => { try { return JSON.parse(localStorage.getItem('tq.decoPen')) || {}; } catch (e) { return {}; } })() }, txt = { f: 'pen', c: '#FFFDF8', bg: 's' }, lnc = null, photo = null, A = 16 / 9;
   const root = document.createElement('div'); root.className = 'deco'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'カードをデコる');
   root.innerHTML = `<div class="dk-bg" aria-hidden="true"></div>
     <div class="dk-top"><button class="dk-x" data-a="x" aria-label="やめる">${icon('close', 20)}</button>
@@ -425,7 +464,8 @@ export function openDeco({ card, place, onDone = () => {} }) {
       const W = ckEl.clientWidth, c = Math.abs(Math.cos(sel.r || 0)), sn = Math.abs(Math.sin(sel.r || 0)), hy = (SL.w * sn + SL.h * c) / 2 * W + 14, bw = selBar.offsetWidth, bh = selBar.offsetHeight;
       let top = sel.y * W + hy; if (top + bh > W * RATIO + 6) top = sel.y * W - hy - bh; top = clamp(top, -bh - 4, W * RATIO + 6);
       selBar.style.left = clamp(sel.x * W - bw / 2, -10, W - bw + 10) + 'px'; selBar.style.top = top + 'px';
-      const ix = deco.items.indexOf(sel), np = deco.items.map((it, i) => it.t !== 'pen' ? i : -1).filter(i => i >= 0), canFlip = sel.t === 'face' || (sel.t === 'st' && !FRAME_TEXT[sel.id]);
+      const ix = deco.items.indexOf(sel), np = deco.items.map((it, i) => it.t !== 'pen' ? i : -1).filter(i => i >= 0), canFlip = sel.t === 'face' || sel.t === 'ln' || (sel.t === 'st' && !FRAME_TEXT[sel.id]);
+      selBar.querySelector('[data-s="fill"]').hidden = !(sel.t === 'ln' && !LN_NOFILL.has(sel.id));
       selBar.querySelector('[data-s="flip"]').hidden = !canFlip; selBar.querySelector('[data-s="fwd"]').disabled = ix === np[np.length - 1]; selBar.querySelector('[data-s="back"]').disabled = ix === np[0];
     }
     if (guide.x !== undefined || guide.y !== undefined || guide.r) {   // ガイドの線
@@ -466,6 +506,17 @@ export function openDeco({ card, place, onDone = () => {} }) {
       }));
     }
     else if (tab === 'text') opts.innerHTML = `<div class="dk-row c"><button class="dk-btn big" data-a="text">＋ 文字を入れる</button></div><p class="dk-hint">チェキをたたいても入れられます ・ えらんだ文字をもう1回たたくと、なおせます</p>`;
+    else if (tab === 'doodle') {
+      opts.innerHTML = `<div class="dk-row c dk-jump">${LN.map(([n], i) => `<button class="dk-chip" data-jump="${i}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>
+        <div class="dk-strip" role="group" aria-label="らくがき">${LN.map(([n, p, ids]) => `<span class="dk-gl">${n}</span>` + ids.map(id => `<button class="dk-st ln" data-ln="${p}_${id}" aria-label="${n}"><img src="assets/deco/ln/ln_${p}_${id}.png" alt="" loading="lazy"></button>`).join('')).join('')}</div>
+        <div class="dk-row sws">${sw('lc', PEN_COLORS, lnc)}</div><p class="dk-hint">吹き出しと帯は、えらんでもう1回たたくと字が書けます ・ 色は、えらんだ絵にも つきます</p>`;
+      const strip = opts.querySelector('.dk-strip'), gl = [...strip.querySelectorAll('.dk-gl')], jb = [...opts.querySelectorAll('[data-jump]')];
+      const mark = k => jb.forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
+      let jumping = 0;
+      jb.forEach(b => b.onclick = () => { const k = +b.dataset.jump; mark(k); jumping = Date.now(); strip.scrollLeft = gl[k].offsetLeft - strip.offsetLeft - 14; });
+      strip.addEventListener('scroll', () => { if (Date.now() - jumping < 300) return; const x = strip.scrollLeft + 40; let k = 0; gl.forEach((g, i) => { if (g.offsetLeft - strip.offsetLeft <= x) k = i; });
+        if (strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2) k = gl.length - 1; mark(k); }, { passive: true });
+    }
     else if (tab === 'data') opts.innerHTML = `<div class="dk-row c wrap">${DATA.map(([k, n]) => `<button class="dk-chip big" data-data="${k}">${n}</button>`).join('')}</div><p class="dk-hint">えらんだデータをもう1回たたくと、形が変わります</p>`;
     else {
       const G = ['推し', 'シール', 'テープ', 'わく'];
@@ -497,6 +548,19 @@ export function openDeco({ card, place, onDone = () => {} }) {
   async function add(it) { await need(env, it); push(); deco.items.push(it); sel = it; if (!calm) pop = { it, t: performance.now() }; redraw(); }   // 置いた物はえらんだ状態で、少しはずむ
 
   // 文字を入れる・なおす（ストーリーズのように、画面の上で打つ）
+  // 吹き出し・帯の中の字（字の形はペン。大きさは、形に合わせて自動）
+  function openSay(item) {
+    if (!item) return; const t = document.createElement('div'); t.className = 'dk-text';
+    t.innerHTML = `<div class="dk-tbar"><button data-t="cancel">やめる</button><span class="dk-fonts"></span><button data-t="ok" class="dk-ok">OK</button></div>
+      <div class="dk-tin"><textarea rows="2" maxlength="40" aria-label="中に書く字" placeholder="中に書く字"></textarea></div>`;
+    root.append(t);
+    const ta = t.querySelector('textarea'); ta.value = item.s || ''; ta.style.fontFamily = FONTS.pen[0]; ta.style.color = '#FFFDF8'; setTimeout(() => ta.focus(), 50);
+    t.addEventListener('click', async e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.t === 'cancel') t.remove();
+      else if (b.dataset.t === 'ok') { const s = ta.value.replace(/\s+$/, ''); t.remove(); if (deco.items.indexOf(item) < 0 || s === (item.s || '')) return; push(); if (s) item.s = s; else delete item.s; await need(env, item); redraw(); }
+    });
+  }
   function openText(item, at) {
     const t = document.createElement('div'); t.className = 'dk-text';
     let st = item ? { f: item.f, c: item.c, bg: item.bg } : { ...txt };
@@ -612,6 +676,7 @@ export function openDeco({ card, place, onDone = () => {} }) {
       if (d.i >= 0) { const it = deco.items[d.i];
         if (sel !== it) sel = it;
         else if (it.t === 'text') openText(it);
+        else if (it.t === 'ln' && LN_BOX[it.id]) openSay(it);
         else if (it.t === 'data') { push(); it.f = DSTYLE[(DSTYLE.indexOf(it.f) + 1) % DSTYLE.length]; }
       } else if (sel) sel = null;   // 何もない所をたたくと、えらぶのをやめる
       else if (tab === 'text') openText(null, { x: clamp(d.x, .1, .9), y: clamp(d.y, .1, RATIO - .1) });
@@ -650,6 +715,7 @@ export function openDeco({ card, place, onDone = () => {} }) {
       if (d.s === 'del') { push(); L.splice(i, 1); sel = null; }
       else if (d.s === 'dup') { push(); const c = JSON.parse(JSON.stringify(sel)); c.x = clamp(c.x + .07, .05, .95); c.y = clamp(c.y + .07, .05, RATIO - .05); L.push(c); sel = c; if (!calm) pop = { it: c, t: performance.now() }; }
       else if (d.s === 'flip') { push(); if (sel.fx) delete sel.fx; else sel.fx = 1; }
+      else if (d.s === 'fill') { push(); sel.fl = sel.fl ? 0 : 1; }
       else { const up = d.s === 'fwd'; let j = i + (up ? 1 : -1); while (L[j] && L[j].t === 'pen') j += up ? 1 : -1; if (!L[j]) return; push(); L.splice(i, 1); L.splice(j, 0, sel); }
       redraw(); return;
     }
@@ -672,6 +738,9 @@ export function openDeco({ card, place, onDone = () => {} }) {
       }
       const p = spot('text'); add({ t: 'data', d: d.data, f: 'label', x: p.x, y: p.y, k: .055, r: 0 });
     }
+    else if (d.ln) { const p = spot(), bub = !!LN_BOX[d.ln];   // 吹き出し・帯：はじめは こい線＋中は白。ほかは白い線（写真の上）。色をえらんでいたら その色
+      await add({ t: 'ln', id: d.ln, c: lnc || (bub ? '#2B2A4C' : '#FFFDF8'), fl: bub && !LN_NOFILL.has(d.ln) ? 1 : 0, x: p.x, y: p.y, k: LN_K(d.ln), r: 0 }); if (d.ln.startsWith('fk_')) openSay(sel); }
+    else if (d.lc) { lnc = d.lc; if (sel?.t === 'ln') { push(); sel.c = lnc; } fillOpts(); redraw(); }
     else if (d.st) { const p = spot(); add({ t: 'st', id: d.st, x: p.x, y: p.y, k: DEF_K(d.st), r: d.st.startsWith('tape_') ? -.12 : 0 }); }
     else if (d.face !== undefined) { const p = spot(); add({ t: 'face', face: d.face, x: p.x, y: p.y, k: .26, r: 0 }); }
   });
