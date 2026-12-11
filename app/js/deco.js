@@ -6,7 +6,7 @@
 //     crop：窓の中の写真の大きさ（s：1＝カードのはば が 窓のはば）と、窓のまん中に来るカードの場所（x・y：0〜1）
 //     items：下から順。位置と大きさは、チェキのはばを 1 とした数（たては 0〜86/54）。r は回転（ラジアン）
 //       ペン    { t:'pen', pen:'n'|'o'|'m'|'e', c, w, p:[x,y,...]（1000倍の整数）}   ペンはいつもシールの下。けしゴムはペンだけ消す
-//       文字    { t:'text', s, f, c, bg:'n'|'o'|'b', x, y, k, r }   k：文字の大きさ
+//       文字    { t:'text', s, f, c, bg:'s'|'o'|'g'|'b'|'n', x, y, k, r }   k：文字の大きさ。bg：かげ・ふちどり・ネオン・帯・なし
 //       データ  { t:'data', d, f, x, y, k, r }   d：date・time・place・weather・temp・all、f：形（たたくと変わる）
 //       推しの顔 { t:'face', face, x, y, k, r }   k：はば
 //       シール  { t:'st', id, x, y, k, r }   k：はば
@@ -144,17 +144,18 @@ function simplify(p, eps) {
 }
 
 // ---- 文字 ----
-const FONTS = { maru: ['"Zen Maru Gothic"', 900, 'まる'], pop: ['"Hachi Maru Pop"', 400, 'ポップ'], magic: ['"Yusei Magic"', 400, 'マジック'], dot: ['DotGothic16', 400, 'ドット'] };
+// 字の形：[名前, 太さ, ボタンの字, 線を太らせる量]。思い出系の「ペンで書いた字」を先に（2026-12-11 くりた「基本は手書きとかボールペンとかかな」。細い字は太いペンで書いた感じに、線を少し太らせる）
+const FONTS = { pen: ['Yomogi', 400, 'ペン', .04], hoso: ['"Zen Kurenaido"', 400, '細ペン', .035], enp: ['"Klee One"', 600, 'えんぴつ', 0], fude: ['"Yuji Syuku"', 400, '筆ペン', 0], maru: ['"Zen Maru Gothic"', 900, 'まる'], pop: ['"Hachi Maru Pop"', 400, 'ポップ'], magic: ['"Yusei Magic"', 400, 'マジック'], dot: ['DotGothic16', 400, 'ドット'] };
 const font = (f, px) => { const F = FONTS[f] || FONTS.maru; return `${F[1]} ${px}px ${F[0]}, "Zen Maru Gothic", sans-serif`; };
 const loadFont = (f, s) => (document.fonts?.load ? document.fonts.load(font(f, 40), s || 'あ').catch(() => {}) : Promise.resolve());
 const MC = mk(4, 4).getContext('2d');
 const measure = (f, px, s) => { MC.font = font(f, px); return MC.measureText(s).width; };
-const TEXT_BG = [['n', 'なし'], ['o', 'ふちどり'], ['b', '帯']];
+const TEXT_BG = [['s', 'かげ'], ['o', 'ふちどり'], ['g', 'ネオン'], ['b', '帯'], ['n', 'なし']];   // かげ：白ペンで写真に書いた感じ。ネオン：夜の写真に
 
 // ---- 旅のデータ ----
 const DATA = [['date', '日付'], ['time', '時刻'], ['place', '場所'], ['weather', '天気'], ['temp', '気温'], ['all', 'ぜんぶ']];
 const DSTYLE = ['label', 'badge', 'film', 'hand'];   // ラベル・まるいバッジ・フィルムの日付・手書き風
-const DFONT = { label: 'maru', badge: 'maru', film: 'dot', hand: 'magic' };
+const DFONT = { label: 'maru', badge: 'maru', film: 'dot', hand: 'pen' };
 const pad2 = n => String(n).padStart(2, '0');
 function dataLines(it, card, place) {
   const d = new Date(card.at), film = it.f === 'film';
@@ -250,7 +251,10 @@ function lay(it, u, env) {
       if (it.bg === 'b') { g.fillStyle = light(it.c) ? '#2B2A4C' : '#FFFDF8'; rrect(g, -W / 2, -H / 2, W, H, fs * .45); g.fill(); }
       if (it.bg === 'o') { g.lineWidth = fs * .26; g.strokeStyle = light(it.c) ? '#2B2A4C' : '#FFFDF8'; lines.forEach((l, i) => g.strokeText(l, 0, y0 + i * lh)); }
       if (it.bg === 'n' || !it.bg) { g.shadowColor = light(it.c) ? 'rgba(20,19,41,.45)' : 'rgba(255,253,248,.5)'; g.shadowBlur = fs * .18; }
-      g.fillStyle = it.c; lines.forEach((l, i) => g.fillText(l, 0, y0 + i * lh));
+      const fat = it.bg === 'n' || it.bg === 'b' || !it.bg ? 0 : (FONTS[it.f] || [])[3] || 0, put = col => { g.fillStyle = col; lines.forEach((l, i) => g.fillText(l, 0, y0 + i * lh)); if (fat) { g.lineWidth = fs * fat; g.strokeStyle = col; lines.forEach((l, i) => g.strokeText(l, 0, y0 + i * lh)); } };
+      if (it.bg === 's') { g.shadowColor = light(it.c) ? 'rgba(20,19,41,.62)' : 'rgba(255,253,248,.85)'; g.shadowBlur = fs * .24; g.shadowOffsetY = fs * .05; put(it.c); g.shadowOffsetY = 0; g.shadowBlur = fs * .1; }
+      if (it.bg === 'g') { g.shadowColor = it.c; g.shadowBlur = fs * .5; put(it.c); put(it.c); g.shadowBlur = fs * .16; put('#FFFDF8'); return; }
+      put(it.c);
     } };
   }
   if (it.t === 'data') {
@@ -382,7 +386,7 @@ export function openDeco({ card, place, onDone = () => {} }) {
   const orig = JSON.stringify(card.deco || null);
   let deco = card.deco ? JSON.parse(orig) : { v: 1, crop: { ...DEF_CROP }, items: [] };
   const hist = [], env = { img: new Map(), face: new Map(), icon: new Map(), card, place };
-  let tab = 'sticker', pen = { c: '#2B2A4C', w: 1, pen: 'n', st: 2, sp: STAMPS[0], ...(() => { try { return JSON.parse(localStorage.getItem('tq.decoPen')) || {}; } catch (e) { return {}; } })() }, txt = { f: 'maru', c: '#FFFDF8', bg: 'o' }, photo = null, A = 16 / 9;
+  let tab = 'sticker', pen = { c: '#2B2A4C', w: 1, pen: 'n', st: 2, sp: STAMPS[0], ...(() => { try { return JSON.parse(localStorage.getItem('tq.decoPen')) || {}; } catch (e) { return {}; } })() }, txt = { f: 'pen', c: '#FFFDF8', bg: 's' }, photo = null, A = 16 / 9;
   const root = document.createElement('div'); root.className = 'deco'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'カードをデコる');
   root.innerHTML = `<div class="dk-bg" aria-hidden="true"></div>
     <div class="dk-top"><button class="dk-x" data-a="x" aria-label="やめる">${icon('close', 20)}</button>
@@ -486,6 +490,7 @@ export function openDeco({ card, place, onDone = () => {} }) {
   // 新しい飾りの場所：シールは写真の窓の中を順に（重ならないように）、文字とデータはチェキの下の白い所から
   const SPOTS = [[.5, .5], [.27, .25], [.73, .25], [.27, .75], [.73, .75], [.5, .17], [.5, .85], [.22, .5], [.78, .5]];   // 窓の中の場所（0〜1）
   const spot = kind => { const n = deco.items.filter(i => i.t !== 'pen').length;
+    if (kind === 'photo') return { x: .5, y: WY + WH * [.14, .3, .46][n % 3] };   // 文字：写真の上のほう（空）に出す。キャラは下にいるので
     if (kind === 'text') { const y0 = (WY + WH + RATIO) / 2, k = n % 4; return { x: [.5, .5, .3, .7][k], y: [y0, WY + WH * .82, y0, y0][k] }; }
     const [x, y] = SPOTS[n % SPOTS.length]; return { x: WX + x * WW, y: WY + y * WH }; };
   const need2 = () => Promise.all(deco.items.map(it => need(env, it))).catch(() => {});   // もどす・やりなおすで出てきた飾りの絵を読む
@@ -503,7 +508,7 @@ export function openDeco({ card, place, onDone = () => {} }) {
     const look = () => {
       const F = FONTS[st.f]; ta.style.fontFamily = F[0]; ta.style.fontWeight = F[1]; ta.style.color = st.c;
       const o = light(st.c) ? '#2B2A4C' : '#FFFDF8';
-      ta.style.background = st.bg === 'b' ? o : 'transparent'; ta.style.textShadow = st.bg === 'o' ? [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].map(([x, y]) => `${x * 2.5}px ${y * 2.5}px 0 ${o}`).join(',') : 'none';
+      ta.style.background = st.bg === 'b' ? o : 'transparent'; ta.style.textShadow = st.bg === 'o' ? [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].map(([x, y]) => `${x * 2.5}px ${y * 2.5}px 0 ${o}`).join(',') : st.bg === 's' ? `0 2px 7px ${light(st.c) ? 'rgba(20,19,41,.75)' : 'rgba(255,253,248,.9)'}` : st.bg === 'g' ? `0 0 6px ${st.c},0 0 14px ${st.c}` : 'none';
       t.querySelectorAll('[data-tf]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tf === st.f)));
       t.querySelectorAll('[data-tb]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tb === st.bg)));
       t.querySelectorAll('[data-tc]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tc === st.c)));
@@ -518,7 +523,7 @@ export function openDeco({ card, place, onDone = () => {} }) {
       else if (d.t === 'ok') {
         const s = ta.value.replace(/\s+$/, ''); txt = { ...st }; t.remove();
         if (item) { const i = deco.items.indexOf(item); if (i < 0) return; push(); if (!s) deco.items.splice(i, 1); else { Object.assign(item, st, { s }); await need(env, item); } redraw(); }
-        else if (s) { const p = at || spot('text'); add({ t: 'text', s, ...st, x: p.x, y: p.y, k: .075, r: 0 }); }
+        else if (s) { const p = at || spot('photo'); add({ t: 'text', s, ...st, x: p.x, y: p.y, k: Math.min(.11, .8 / Math.max(1, ...s.split(String.fromCharCode(10)).map(l => l.length))), r: at ? 0 : -.07 }); /* 写真の上に大きく・少し右上がりで出す（2026-12-11 くりた「写真の上にもでっかく書きたい」。前は下の白い所に .075） */ }
       }
     });
   }
