@@ -577,6 +577,15 @@
    "file": "hand_up_R",
    "zFront": 17,
    "compe": "jirai2/E"
+  },
+  {
+   "id": "a_H201",
+   "no": "H2-01",
+   "name": "黒いバラ",
+   "slot": "H2",
+   "file": "hand_front_RL",
+   "z": 16.1,
+   "compe": "jirai2/G"
   }
  ]
 }
