@@ -1,7 +1,7 @@
 {
  "id": "yukata_navy_haori",
  "name": "紺の浴衣とこげ茶の羽織（紺地に白い四つ花の浴衣・くるぶし丈・えりは右前・えんじの細い帯・前を開けたこげ茶の旅館の羽織・白い足袋・茶色のスリッパ）",
- "note": "1-1 の着せ替え服（旅館の館内着コンペ 案 A）。しくみは 1-1 の制服・キャメルのコートと同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスは 浴衣（くるぶしまで）＋帯＋羽織の身ごろ の1つの部品（outer。inner・ボトムスなし）。そでは羽織のたもとつき。作り方：research/style/roster/wear_yukata_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "note": "1-1 の着せ替え服（旅館の館内着コンペ 案 A、見本 research/style/roster/ryokan1/A/p.png）。2026-12-13 に新しい素体（白Tの形）で作り直した。しくみは白いT と同じ：素体のうで＋そでの布だけ（sotaiArms）。トップスは 浴衣（くるぶしまで）＋帯＋羽織の身ごろ の1つの部品（outer。ボトムスなし）。そでは羽織のたもとつき。作り方：design/nb3-layer/yukataNavy/（スキル tabiquest-wear-1-1、作業メモ.md）。前の版の作り方：research/style/roster/wear_yukata_line/",
  "parts": {
   "socks": {
    "file": "socks",
@@ -20,7 +20,7 @@
   "outer": {
    "file": "outer",
    "z": 9,
-   "name": "紺の浴衣とこげ茶の羽織（胴。浴衣はくるぶし丈・えりは右前・えんじの細い帯・羽織は前を開ける。トップスは1つの部品）",
+   "name": "紺の浴衣とこげ茶の羽織（胴。えり〜くるぶしのすそまで1つの部品。浴衣・えんじの細い帯・前を開けた羽織の身ごろをふくむ。えりは右前）",
    "extra": {
     "up": "torso_extra_up",
     "front": "torso_extra_front",
@@ -34,7 +34,7 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "羽織のそで（たもとつき）の布だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+  "note": "羽織のそで（たもとつき）の布だけ（肌も手もなし）。上げるは、そでぜんぶ arm_up_<s>（z10）で、arm_up_<s>_fore は空。むねの前の arm_front_<s>_fore（z16）は y304 から下"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
@@ -43,10 +43,10 @@
   "fore": 15,
   "back": 2
  },
- "sotaiArmsZ_note": "down だけ制服（7.9）とちがう：キャメルのコート・白いダッフルと同じく 9.5（羽織の前身ごろの上に、立ちの素体の手を出す）",
+ "sotaiArmsZ_note": "down は 9.5（羽織の身ごろの上に、立ちの素体の手を出す。前の版と同じ）",
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
-  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+  "note": "白いT と同じしくみ。角度は down・up・front・back。そでの布の下のうでを消す"
  },
  "hands": {
   "file": "sotai/hand_<角度>_<s>_<手>",
@@ -55,15 +55,41 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（いまは消す所 1点）"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（くつ・4つのポーズの胴の重なり）"
  },
  "sotai_cut_socks": {
   "file": "sotai_cut_socks",
-  "note": "足袋（socks）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（足袋の横からはみ出す素体の足）"
+  "note": "くつ下（socks）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
  },
  "label": "紺の浴衣とこげ茶の羽織",
  "genre": "wafuku",
  "seasons": [
   "冬"
- ]
+ ],
+ "upperPoses": [
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "legPoses": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "dress": true,
+ "poses_note": "上半身のポーズ（up<n>＝胴のこしから上＋そで。ほっぺに手 4・さしだす 5）と下半身のポーズ（dress_l<n>＝こしから下の浴衣と羽織のすそ・socks_l<n>・shoes_l<n>。片足はね上げ 2・足クロス 3・内また 4・片足を横に 5）。胴の層をこしの切れ目 y=350 で上と下に分ける（design/nb3-layer/split_fp.py の dress の写し yukataNavy/split_fp_local.py）"
 }
