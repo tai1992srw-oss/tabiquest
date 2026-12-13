@@ -1,0 +1,4 @@
+// 古宇利大橋（古宇利島）（2026-12-13、沖縄）：エメラルドの海をまっすぐわたる古宇利大橋と古宇利島。絵は Codex（昼・夜の2枚。夜は昼の絵と同じ位置。雪はふらないので雪の絵はなし。実物の写真を形の見本にした）
+// 動き・季節：橋の上を、車が真横に走っていく。なぎさに波が寄せ、エメラルドの海がゆらいできらめく。海鳥・雲。夜は橋の灯りがならび、星がまたたく
+import { buildDot } from './dotscene.js';
+export const build = () => buildDot({ base: 'assets/kouri/', ground: { base: 1.02, top: 0.82, hz: 0.55, s: 2, x: 0.24 }, gulls: [40, 70], sway: true, swayAll: true, clouds: true, stars: true, movers: [{ sprites: ['rentacar'], from: [56, 191], to: [240, 191], s: [1, 1], dur: 260, gap: 900, t0: 60, clip: true }, { sprites: ['rentacar'], from: [240, 191], to: [56, 191], s: [1, 1], dur: 260, gap: 900, t0: 510, clip: true }, { sprites: ['rentacar'], from: [56, 191], to: [240, 191], s: [1, 1], dur: 300, gap: 1260, t0: 330, clip: true }, { sprites: ['rentacar'], from: [240, 191], to: [56, 191], s: [1, 1], dur: 300, gap: 1260, t0: 960, clip: true }] });

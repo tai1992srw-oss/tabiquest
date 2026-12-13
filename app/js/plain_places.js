@@ -20050,7 +20050,7 @@ export const PLAIN_PLACES = [
 {
  "id": "okinawa-012",
  "no": "047-12",
- "name": "おきなわワールド（玉泉洞）",
+ "name": "玉泉洞と琉球の村",
  "pref": "沖縄県",
  "city": "南城市",
  "lat": 26.13944,
@@ -20305,7 +20305,7 @@ export const PLAIN_PLACES = [
 {
  "id": "okinawa-030",
  "no": "047-30",
- "name": "瀬長島ウミカジテラス",
+ "name": "瀬長島の白いテラス",
  "pref": "沖縄県",
  "city": "豊見城市",
  "lat": 26.175,

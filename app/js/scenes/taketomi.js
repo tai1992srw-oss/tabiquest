@@ -1,0 +1,4 @@
+// 竹富島（集落）（2026-12-13、沖縄）：赤がわらの家とサンゴの石がき、白い砂の道の竹富島の集落。絵は Codex（昼・夜の2枚。夜は昼の絵と同じ位置。雪はふらないので雪の絵はなし。実物の写真を形の見本にした）
+// 動き・季節：水牛車が白い砂の道を、ゆっくり真横に歩いていく。ブーゲンビリアと木がゆれる。白い大きなチョウが飛ぶ。木もれ日・鳩・雲。晴れた夜は満天の星
+import { buildDot } from './dotscene.js';
+export const build = () => buildDot({ base: 'assets/taketomi/', ground: { base: 1.02, top: 0.82, hz: 0.55, s: 2, x: 0.24 }, gulls: [52, 84], sway: true, swayAll: true, clouds: true, stars: true, movers: [{ sprites: ['suigyu'], from: [-60, 306], to: [290, 306], s: [1, 1], dur: 1300, gap: 3600, t0: 100, day: true, fr: 8 }, { sprites: ['suigyu'], from: [290, 306], to: [-60, 306], s: [1, 1], dur: 1300, gap: 3600, t0: 1900, day: true, fr: 8 }, { sprites: ['ogomadara'], from: [-20, 150], to: [248, 150], s: [1, 1], dur: 900, gap: 2800, t0: 500, day: true, fr: 5 }, { sprites: ['ogomadara'], from: [248, 150], to: [-20, 150], s: [1, 1], dur: 900, gap: 2800, t0: 1900, day: true, fr: 5 }] });

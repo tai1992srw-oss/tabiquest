@@ -4542,6 +4542,306 @@ const DOT = [
     item: { id: 'hokkaido-050-omiyage', name: '花の浮島のブーケ' },
     alt: '丘の道に分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜の2枚）。よみがえった朱色の首里城の正殿と、向かい合う石の龍の柱
+    id: 'okinawa-001', kind: 'dot', no: '047-01', name: '首里城', pref: '沖縄県', city: '那覇市',
+    lat: 26.217031, lng: 127.719475, radius: 400, categories: ['城・史跡'],
+    scene: 'shurijo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '2026年の秋によみがえった、朱色の正殿',
+    welcome: 'ようこそ、首里城へ！',
+    item: { id: 'okinawa-001-omiyage', name: '琉球の花笠' },
+    alt: '正殿の前の御庭に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。沖縄美ら海水族館の「黒潮の海」の大水そう（屋内）
+    id: 'okinawa-002', kind: 'dot', no: '047-02', name: '沖縄美ら海水族館', pref: '沖縄県', city: '本部町',
+    lat: 26.694389, lng: 127.877944, radius: 400, categories: ['テーマパーク・施設'],
+    scene: 'churaumi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ジンベエザメの泳ぐ大きな水槽',
+    welcome: 'ようこそ、沖縄美ら海水族館へ！',
+    item: { id: 'okinawa-002-omiyage', name: 'ジンベエザメのぬいぐるみ' },
+    alt: '大水そうの前に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。象の鼻の形をした、万座毛のがけと青い海
+    id: 'okinawa-003', kind: 'dot', no: '047-03', name: '万座毛', pref: '沖縄県', city: '恩納村',
+    lat: 26.505, lng: 127.850278, radius: 300, categories: ['自然・絶景'],
+    scene: 'manzamo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ゾウの鼻の形の岩と、崖の上の芝生。夕日の名所',
+    welcome: 'ようこそ、万座毛へ！',
+    item: { id: 'okinawa-003-omiyage', name: 'ゾウ岩のポシェット' },
+    alt: '岬の遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。新しくなった第一牧志公設市場と、店先の南の魚や果物
+    id: 'okinawa-004', kind: 'dot', no: '047-04', name: '第一牧志公設市場', pref: '沖縄県', city: '那覇市',
+    lat: 26.214528, lng: 127.688278, radius: 200, categories: ['食・市場', '街並み・港'],
+    scene: 'makishi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '国際通りのそばの「那覇の台所」。色あざやかな魚',
+    welcome: 'ようこそ、第一牧志公設市場へ！',
+    item: { id: 'okinawa-004-omiyage', name: '青い魚のぬいぐるみ' },
+    alt: '市場の前の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。白い砂浜とエメラルドの海、小さな島がならぶ川平湾
+    id: 'okinawa-005', kind: 'dot', no: '047-05', name: '川平湾', pref: '沖縄県', city: '石垣市',
+    lat: 24.461329, lng: 124.143035, radius: 400, categories: ['自然・絶景'],
+    scene: 'kabira', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '石垣島の、色の変わる青い入り江',
+    welcome: 'ようこそ、川平湾へ！',
+    item: { id: 'okinawa-005-omiyage', name: '青のグラデーションサングラス' },
+    alt: '公園の展望の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。焼きものの店とシーサーがならぶ、壺屋やちむん通り
+    id: 'okinawa-006', kind: 'dot', no: '047-06', name: '壺屋やちむん通り', pref: '沖縄県', city: '那覇市',
+    lat: 26.21291, lng: 127.69181, radius: 300, categories: ['街並み・港'],
+    scene: 'yachimun', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '石畳の道に、焼き物「やちむん」の店と窯元が並ぶ',
+    welcome: 'ようこそ、壺屋やちむん通りへ！',
+    item: { id: 'okinawa-006-omiyage', name: 'やちむんのマカイ' },
+    alt: '石だたみの通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。がけの上にたつ波上宮と、なぎさの白い砂浜
+    id: 'okinawa-007', kind: 'dot', no: '047-07', name: '波上宮', pref: '沖縄県', city: '那覇市',
+    lat: 26.22064, lng: 127.67135, radius: 300, categories: ['神社・寺', '自然・絶景'],
+    scene: 'naminoue', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海に面した崖の上の神社。琉球八社の一つ',
+    welcome: 'ようこそ、波上宮へ！',
+    item: { id: 'okinawa-007-omiyage', name: 'ハイビスカスの髪かざり' },
+    alt: 'がけの下の砂浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。石のアーチ橋と六角堂が池にうつる、琉球の庭・識名園
+    id: 'okinawa-008', kind: 'dot', no: '047-08', name: '識名園', pref: '沖縄県', city: '那覇市',
+    lat: 26.20417, lng: 127.71528, radius: 400, categories: ['城・史跡', '自然・絶景'],
+    scene: 'shikinaen', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '琉球王家の別邸の庭園。池と石橋。世界遺産',
+    welcome: 'ようこそ、識名園へ！',
+    item: { id: 'okinawa-008-omiyage', name: '六角堂のちょうちん' },
+    alt: '池のほとりの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。琉球石灰岩の石がきにはさまれた、首里金城町の石だたみ道
+    id: 'okinawa-009', kind: 'dot', no: '047-09', name: '首里金城町石畳道', pref: '沖縄県', city: '那覇市',
+    lat: 26.21454, lng: 127.71436, radius: 300, categories: ['街並み・港', '城・史跡'],
+    scene: 'kinjo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '琉球石灰岩の石畳の坂道。赤瓦の家と石垣',
+    welcome: 'ようこそ、首里金城町石畳道へ！',
+    item: { id: 'okinawa-009-omiyage', name: '赤瓦の家のショルダー' },
+    alt: '石だたみの坂に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。南の魚がならぶ、泊いゆまちの市場の中
+    id: 'okinawa-010', kind: 'dot', no: '047-10', name: '泊いゆまち', pref: '沖縄県', city: '那覇市',
+    lat: 26.23007, lng: 127.68025, radius: 200, categories: ['食・市場'],
+    scene: 'iyumachi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '泊漁港の魚市場。マグロや色あざやかな魚',
+    welcome: 'ようこそ、泊いゆまちへ！',
+    item: { id: 'okinawa-010-omiyage', name: 'イラブチャーのポーチ' },
+    alt: '市場の中の通路に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。2つの大きな岩が寄りかかる、斎場御嶽の三庫理
+    id: 'okinawa-011', kind: 'dot', no: '047-11', name: '斎場御嶽', pref: '沖縄県', city: '南城市',
+    lat: 26.17333, lng: 127.82667, radius: 300, categories: ['神社・寺', '城・史跡'],
+    scene: 'sefa', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '琉球王国の最高の聖地。三角形の岩のすき間の奥の拝所',
+    welcome: 'ようこそ、斎場御嶽へ！',
+    item: { id: 'okinawa-011-omiyage', name: '三角岩の光のペンダント' },
+    alt: '森の参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。天井いちめんに鍾乳石がさがる玉泉洞と、青い地底の川
+    id: 'okinawa-012', kind: 'dot', no: '047-12', name: '玉泉洞と琉球の村', pref: '沖縄県', city: '南城市',
+    lat: 26.13944, lng: 127.75043, radius: 500, categories: ['テーマパーク・施設'],
+    scene: 'gyokusendo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '鍾乳洞の玉泉洞と、琉球の古い町並みのテーマパーク',
+    welcome: 'ようこそ、玉泉洞と琉球の村へ！',
+    item: { id: 'okinawa-012-omiyage', name: 'エイサーのパーランクー' },
+    alt: '洞くつの中の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。木立の中の、白いゆりの彫りもののある石の塔
+    id: 'okinawa-013', kind: 'dot', no: '047-13', name: 'ひめゆりの塔', pref: '沖縄県', city: '糸満市',
+    lat: 26.09635, lng: 127.69034, radius: 200, categories: ['城・史跡'],
+    scene: 'himeyuri', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '沖縄戦で亡くなった学徒隊の慰霊碑と資料館',
+    welcome: 'ようこそ、ひめゆりの塔へ！',
+    item: { id: 'okinawa-013-omiyage', name: '白いゆりの花束' },
+    alt: '塔の前の参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。黒い石の礎と平和の火、そのむこうに広がる海
+    id: 'okinawa-014', kind: 'dot', no: '047-14', name: '平和祈念公園（平和の礎）', pref: '沖縄県', city: '糸満市',
+    lat: 26.09278, lng: 127.69333, radius: 600, categories: ['城・史跡', '自然・絶景'],
+    scene: 'heiwakinen', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '沖縄戦の終わった摩文仁の丘の、海を見下ろす公園',
+    welcome: 'ようこそ、平和祈念公園（平和の礎）へ！',
+    item: { id: 'okinawa-014-omiyage', name: '海色のリボン' },
+    alt: '海へつづく道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。色とりどりの建物がならぶ、海ぞいの美浜アメリカンビレッジ
+    id: 'okinawa-015', kind: 'dot', no: '047-15', name: '美浜アメリカンビレッジ', pref: '沖縄県', city: '北谷町',
+    lat: 26.31618, lng: 127.75667, radius: 400, categories: ['街並み・港', '夜景'],
+    scene: 'mihama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'アメリカの町のような店が並ぶ海ぞいの町。夕日のサンセットビーチ',
+    welcome: 'ようこそ、美浜アメリカンビレッジへ！',
+    item: { id: 'okinawa-015-omiyage', name: '観覧車ワッペンのキャップ' },
+    alt: '海ぞいの板の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。曲線の石がきとアーチの門、海をのぞむ中城城跡
+    id: 'okinawa-016', kind: 'dot', no: '047-16', name: '中城城跡', pref: '沖縄県', city: '中城村',
+    lat: 26.28389, lng: 127.80139, radius: 500, categories: ['城・史跡'],
+    scene: 'nakagusuku', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '曲線の石垣の美しいグスク。世界遺産',
+    welcome: 'ようこそ、中城城跡へ！',
+    item: { id: 'okinawa-016-omiyage', name: '曲線石垣の帯' },
+    alt: '城あとの芝生に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。丘の上に石がきが段々にかさなる勝連城跡と、海にうかぶ島
+    id: 'okinawa-017', kind: 'dot', no: '047-17', name: '勝連城跡', pref: '沖縄県', city: 'うるま市',
+    lat: 26.32981, lng: 127.87888, radius: 400, categories: ['城・史跡'],
+    scene: 'katsuren', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海を見下ろす丘の上のグスク。世界遺産',
+    welcome: 'ようこそ、勝連城跡へ！',
+    item: { id: 'okinawa-017-omiyage', name: '段々グスクのペンダント' },
+    alt: '城あとへ上る道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。アーチの石門と、波のようにうねる座喜味城跡の石がき
+    id: 'okinawa-018', kind: 'dot', no: '047-18', name: '座喜味城跡', pref: '沖縄県', city: '読谷村',
+    lat: 26.40833, lng: 127.74194, radius: 300, categories: ['城・史跡'],
+    scene: 'zakimi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '護佐丸が築いたグスク。アーチの石門。世界遺産',
+    welcome: 'ようこそ、座喜味城跡へ！',
+    item: { id: 'okinawa-018-omiyage', name: 'アーチ石門のカチューシャ' },
+    alt: '城あとの芝生に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。丘の上をうねる今帰仁城跡の長い石がきと、東シナ海
+    id: 'okinawa-019', kind: 'dot', no: '047-19', name: '今帰仁城跡', pref: '沖縄県', city: '今帰仁村',
+    lat: 26.69083, lng: 127.93028, radius: 500, categories: ['城・史跡'],
+    scene: 'nakijin', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '長い石垣の続くグスク。冬に寒緋桜が咲く。世界遺産',
+    welcome: 'ようこそ、今帰仁城跡へ！',
+    item: { id: 'okinawa-019-omiyage', name: '寒緋桜の枝' },
+    alt: '城あとの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。海の上をまっすぐのびる海中道路と、船の形の海の駅
+    id: 'okinawa-020', kind: 'dot', no: '047-20', name: '海中道路（海の駅あやはし館）', pref: '沖縄県', city: 'うるま市',
+    lat: 26.3319, lng: 127.9326, radius: 400, categories: ['自然・絶景'],
+    scene: 'kaichudoro', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海の上を島へのびる約5kmの道。とちゅうに海の駅',
+    welcome: 'ようこそ、海中道路（海の駅あやはし館）へ！',
+    item: { id: 'okinawa-020-omiyage', name: '海の道のたこ' },
+    alt: '道のわきの砂浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。切り立った黒いがけにたつ、残波岬の白い灯台
+    id: 'okinawa-021', kind: 'dot', no: '047-21', name: '残波岬', pref: '沖縄県', city: '読谷村',
+    lat: 26.43972, lng: 127.71417, radius: 400, categories: ['自然・絶景'],
+    scene: 'zanpa', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '高い断崖と白い灯台の岬',
+    welcome: 'ようこそ、残波岬へ！',
+    item: { id: 'okinawa-021-omiyage', name: '大シーサーのかぶりもの' },
+    alt: '岬の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。がけの下に青の洞窟が光る、真栄田岬とサンゴの海
+    id: 'okinawa-022', kind: 'dot', no: '047-22', name: '真栄田岬', pref: '沖縄県', city: '恩納村',
+    lat: 26.44544, lng: 127.77139, radius: 300, categories: ['自然・絶景'],
+    scene: 'maeda', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '「青の洞窟」へのダイビングの入り口になる岬',
+    welcome: 'ようこそ、真栄田岬へ！',
+    item: { id: 'okinawa-022-omiyage', name: '青の洞窟のシュノーケル' },
+    alt: '岬の展望の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。エメラルドの海をまっすぐわたる古宇利大橋と古宇利島
+    id: 'okinawa-023', kind: 'dot', no: '047-23', name: '古宇利大橋（古宇利島）', pref: '沖縄県', city: '今帰仁村',
+    lat: 26.70425, lng: 128.01809, radius: 400, categories: ['自然・絶景'],
+    scene: 'kouri', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'エメラルド色の海をわたる約2kmの橋と、古宇利島',
+    welcome: 'ようこそ、古宇利大橋（古宇利島）へ！',
+    item: { id: 'okinawa-023-omiyage', name: 'ハート岩のヘアピン' },
+    alt: '橋の見える砂浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。海までつづく備瀬のフクギ並木と、白い砂の道
+    id: 'okinawa-024', kind: 'dot', no: '047-24', name: '備瀬のフクギ並木', pref: '沖縄県', city: '本部町',
+    lat: 26.70169, lng: 127.88445, radius: 400, categories: ['街並み・港', '自然・絶景'],
+    scene: 'bise', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'フクギの木の並木道が続く、海ぞいの集落',
+    welcome: 'ようこそ、備瀬のフクギ並木へ！',
+    item: { id: 'okinawa-024-omiyage', name: 'フクギの葉のヘアバンド' },
+    alt: 'フクギの並木道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。沖縄本島のいちばん北、太平洋と東シナ海が出会う辺戸岬
+    id: 'okinawa-025', kind: 'dot', no: '047-25', name: '辺戸岬', pref: '沖縄県', city: '国頭村',
+    lat: 26.87278, lng: 128.26389, radius: 400, categories: ['自然・絶景'],
+    scene: 'hedo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '沖縄本島のいちばん北の岬。晴れると与論島が見える',
+    welcome: 'ようこそ、辺戸岬へ！',
+    item: { id: 'okinawa-025-omiyage', name: 'ヤンバルクイナのリュック' },
+    alt: '岬の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。まっ白な砂浜がどこまでもつづく、宮古島の与那覇前浜
+    id: 'okinawa-026', kind: 'dot', no: '047-26', name: '与那覇前浜', pref: '沖縄県', city: '宮古島市',
+    lat: 24.73611, lng: 125.26111, radius: 400, categories: ['自然・絶景'],
+    scene: 'maehama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '白い砂浜が長く続く宮古島の浜',
+    welcome: 'ようこそ、与那覇前浜へ！',
+    item: { id: 'okinawa-026-omiyage', name: '白い浜のパラソル' },
+    alt: '砂浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。海に細長くのびる東平安名崎と、白い灯台
+    id: 'okinawa-027', kind: 'dot', no: '047-27', name: '東平安名崎', pref: '沖縄県', city: '宮古島市',
+    lat: 24.71889, lng: 125.46889, radius: 400, categories: ['自然・絶景'],
+    scene: 'higashihenna', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '太平洋へ細長くのびる岬と灯台',
+    welcome: 'ようこそ、東平安名崎へ！',
+    item: { id: 'okinawa-027-omiyage', name: '宮古上布のスカーフ' },
+    alt: '岬の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。青い海の上をゆるやかにのびる、伊良部大橋
+    id: 'okinawa-028', kind: 'dot', no: '047-28', name: '伊良部大橋', pref: '沖縄県', city: '宮古島市',
+    lat: 24.83527, lng: 125.18604, radius: 400, categories: ['自然・絶景'],
+    scene: 'irabu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '宮古島と伊良部島をむすぶ、約3.5kmの海の上の橋',
+    welcome: 'ようこそ、伊良部大橋へ！',
+    item: { id: 'okinawa-028-omiyage', name: '宮古のマンゴー' },
+    alt: '海べの砂浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。赤がわらの家とサンゴの石がき、白い砂の道の竹富島の集落
+    id: 'okinawa-029', kind: 'dot', no: '047-29', name: '竹富島（集落）', pref: '沖縄県', city: '竹富町',
+    lat: 24.32472, lng: 124.08778, radius: 700, categories: ['街並み・港'],
+    scene: 'taketomi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '赤瓦の家と白い砂の道の集落。水牛車',
+    welcome: 'ようこそ、竹富島（集落）へ！',
+    item: { id: 'okinawa-029-omiyage', name: '水牛車の三線' },
+    alt: '白い砂の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜の2枚）。海をのぞむ丘に、白い店が段々にかさなる瀬長島
+    id: 'okinawa-030', kind: 'dot', no: '047-30', name: '瀬長島の白いテラス', pref: '沖縄県', city: '豊見城市',
+    lat: 26.175, lng: 127.6425, radius: 300, categories: ['食・市場', '街並み・港'],
+    scene: 'umikaji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '那覇空港のそばの島の斜面に、白い店が並ぶ',
+    welcome: 'ようこそ、瀬長島の白いテラスへ！',
+    item: { id: 'okinawa-030-omiyage', name: '飛行機のサングラス' },
+    alt: '海ぞいの白い道に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ

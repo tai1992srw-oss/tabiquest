@@ -1,0 +1,4 @@
+// 海中道路（海の駅あやはし館）（2026-12-13、沖縄）：海の上をまっすぐのびる海中道路と、船の形の海の駅。絵は Codex（昼・夜の2枚。夜は昼の絵と同じ位置。雪はふらないので雪の絵はなし。実物の写真を形の見本にした）
+// 動き・季節：海の上の道を、車が真横に走っていく。なぎさに波が寄せ、青い海がゆらいできらめく。海鳥・雲。夕暮れから街灯がならんで灯り、海に映る
+import { buildDot } from './dotscene.js';
+export const build = () => buildDot({ base: 'assets/kaichudoro/', ground: { base: 1.02, top: 0.82, hz: 0.55, s: 2, x: 0.24 }, gulls: [40, 70], sway: true, swayAll: true, clouds: true, movers: [{ sprites: ['rentacar'], from: [-10, 238], to: [240, 238], s: [1, 1], dur: 260, gap: 900, t0: 60 }, { sprites: ['rentacar'], from: [240, 238], to: [-10, 238], s: [1, 1], dur: 260, gap: 900, t0: 510 }, { sprites: ['rentacar'], from: [-10, 238], to: [240, 238], s: [1, 1], dur: 300, gap: 1260, t0: 330 }, { sprites: ['rentacar'], from: [240, 238], to: [-10, 238], s: [1, 1], dur: 300, gap: 1260, t0: 960 }] });

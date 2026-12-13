@@ -1,0 +1,4 @@
+// 玉泉洞と琉球の村（2026-12-13、沖縄）：天井いちめんに鍾乳石がさがる玉泉洞と、青い地底の川。絵は Codex（昼・夜の2枚。夜は昼の絵と同じ位置。雪はふらないので雪の絵はなし。実物の写真を形の見本にした）
+// 動き・季節：鍾乳石の先から、しずくが落ちる。青い地底の川がゆらいできらめく。岩を照らす灯りがゆらぐ（洞くつの中なので空と天気は変わらない）
+import { buildDot } from './dotscene.js';
+export const build = () => buildDot({ base: 'assets/gyokusendo/', ground: { base: 1.02, top: 0.82, hz: 0.55, s: 2, x: 0.24 }, indoor: true, movers: [{ sprites: ['shizuku'], from: [70, 60], to: [70, 190], s: [1, 1], dur: 14, gap: 90, t0: 0, clip: true }, { sprites: ['shizuku'], from: [128, 105], to: [128, 205], s: [1, 1], dur: 11, gap: 130, t0: 40, clip: true }, { sprites: ['shizuku'], from: [150, 80], to: [150, 232], s: [1, 1], dur: 15, gap: 170, t0: 90, clip: true }, { sprites: ['shizuku'], from: [36, 80], to: [36, 200], s: [1, 1], dur: 13, gap: 210, t0: 150, clip: true }, { sprites: ['shizuku'], from: [100, 85], to: [100, 175], s: [1, 1], dur: 10, gap: 150, t0: 20, clip: true }] });
