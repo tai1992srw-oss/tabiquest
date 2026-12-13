@@ -4292,6 +4292,256 @@ const DOT = [
     item: { id: 'hokkaido-025-omiyage', name: '湖の花火うちわ' },
     alt: '湖畔の遊歩道に分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。赤茶色の岩はだがむき出しの、昭和新山
+    id: 'hokkaido-026', kind: 'dot', no: '001-26', name: '昭和新山', pref: '北海道', city: '壮瞥町',
+    lat: 42.5425, lng: 140.86444, radius: 400, categories: ['自然・絶景'],
+    scene: 'showashinzan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '1940年代に畑がもり上がってできた赤い火山。有珠山ロープウェイの駅がある',
+    welcome: 'ようこそ、昭和新山へ！',
+    item: { id: 'hokkaido-026-omiyage', name: '赤い火山の帽子' },
+    alt: 'ふもとの広場の草地に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。支笏湖の赤い鉄の橋（山線鉄橋）と、風不死岳・樽前山
+    id: 'hokkaido-027', kind: 'dot', no: '001-27', name: '支笏湖（支笏湖温泉）', pref: '北海道', city: '千歳市',
+    lat: 42.75, lng: 141.33333, radius: 500, categories: ['自然・絶景', '温泉'],
+    scene: 'shikotsuko', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山に囲まれた深く澄んだカルデラ湖。湖畔に赤い山線鉄橋',
+    welcome: 'ようこそ、支笏湖（支笏湖温泉）へ！',
+    item: { id: 'hokkaido-027-omiyage', name: '氷濤のかんむり' },
+    alt: '湖畔の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。高いがけの先に白い灯台が立つ、室蘭の地球岬
+    id: 'hokkaido-028', kind: 'dot', no: '001-28', name: '地球岬', pref: '北海道', city: '室蘭市',
+    lat: 42.30167, lng: 141.00194, radius: 300, categories: ['自然・絶景'],
+    scene: 'chikyumisaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '高い崖と白い灯台、太平洋が丸く見える室蘭の岬',
+    welcome: 'ようこそ、地球岬へ！',
+    item: { id: 'hokkaido-028-omiyage', name: '地球のビーチボール' },
+    alt: '展望台に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。ウポポイの、かやぶきのチセ（アイヌの家）とポロト湖
+    id: 'hokkaido-029', kind: 'dot', no: '001-29', name: 'ウポポイ（民族共生象徴空間）', pref: '北海道', city: '白老町',
+    lat: 42.56028, lng: 141.36553, radius: 500, categories: ['テーマパーク・施設', '城・史跡'],
+    scene: 'upopoy', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'アイヌ文化の博物館と、伝統のおどりや家を見られる施設',
+    welcome: 'ようこそ、ウポポイ（民族共生象徴空間）へ！',
+    item: { id: 'hokkaido-029-omiyage', name: 'アイヌ文様のポーチ' },
+    alt: '湖のほとりの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。海へ長くのびる岩の列と、白い灯台の襟裳岬
+    id: 'hokkaido-030', kind: 'dot', no: '001-30', name: '襟裳岬', pref: '北海道', city: 'えりも町',
+    lat: 41.92461, lng: 143.24909, radius: 400, categories: ['自然・絶景'],
+    scene: 'erimomisaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '日高山脈が海へ落ちる岬。岩礁が沖へ続き、アザラシがいる',
+    welcome: 'ようこそ、襟裳岬へ！',
+    item: { id: 'hokkaido-030-omiyage', name: 'アザラシのぬいぐるみ' },
+    alt: '岬の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。旭山動物園のぺんぎん館と、ペンギンのプール
+    id: 'hokkaido-031', kind: 'dot', no: '001-31', name: '旭山動物園', pref: '北海道', city: '旭川市',
+    lat: 43.76805, lng: 142.47978, radius: 400, categories: ['テーマパーク・施設'],
+    scene: 'asahiyamazoo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '動物の動きを見せる展示で知られる動物園。ペンギンの散歩',
+    welcome: 'ようこそ、旭山動物園へ！',
+    item: { id: 'hokkaido-031-omiyage', name: 'ペンギンのリュック' },
+    alt: '園内の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。柱のような岩のがけを落ちる、層雲峡の銀河の滝と流星の滝
+    id: 'hokkaido-032', kind: 'dot', no: '001-32', name: '層雲峡', pref: '北海道', city: '上川町',
+    lat: 43.7284, lng: 142.95, radius: 600, categories: ['自然・絶景', '温泉'],
+    scene: 'sounkyo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '大雪山の柱のような崖が続く峡谷と温泉街。銀河・流星の滝',
+    welcome: 'ようこそ、層雲峡へ！',
+    item: { id: 'hokkaido-032-omiyage', name: '氷瀑の氷のつえ' },
+    alt: '滝を見る広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。北海道でいちばん高い旭岳と、山をうつす姿見の池
+    id: 'hokkaido-033', kind: 'dot', no: '001-33', name: '旭岳（ロープウェイ姿見駅）', pref: '北海道', city: '東川町',
+    lat: 43.66389, lng: 142.85472, radius: 400, categories: ['自然・絶景'],
+    scene: 'asahidake', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '北海道でいちばん高い山。ロープウェイで上がると噴気と池の散策路',
+    welcome: 'ようこそ、旭岳（ロープウェイ姿見駅）へ！',
+    item: { id: 'hokkaido-033-omiyage', name: 'ナキウサギの耳あて' },
+    alt: '姿見の池のほとりの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。中富良野の丘のラベンダー畑と、十勝岳の山なみ
+    id: 'hokkaido-034', kind: 'dot', no: '001-34', name: 'ファーム富田', pref: '北海道', city: '中富良野町',
+    lat: 43.41889, lng: 142.42658, radius: 400, categories: ['自然・絶景'],
+    scene: 'lavenderfarm', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ラベンダー畑で知られる花の農園',
+    welcome: 'ようこそ、ファーム富田へ！',
+    item: { id: 'hokkaido-034-omiyage', name: 'ラベンダーの花たば' },
+    alt: '花畑のはしの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。美瑛の丘に花の帯がつづく、四季彩の丘
+    id: 'hokkaido-035', kind: 'dot', no: '001-35', name: '四季彩の丘', pref: '北海道', city: '美瑛町',
+    lat: 43.52914, lng: 142.46436, radius: 500, categories: ['自然・絶景'],
+    scene: 'shikisai', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '美瑛の丘に色ちがいの花が帯のように植えられた花畑',
+    welcome: 'ようこそ、四季彩の丘へ！',
+    item: { id: 'hokkaido-035-omiyage', name: '花の帯のスカーフ' },
+    alt: '丘の上の草の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。茶色いモール温泉の足湯と、十勝川にかかる白い橋、日高山脈
+    id: 'hokkaido-036', kind: 'dot', no: '001-36', name: '十勝川温泉', pref: '北海道', city: '音更町',
+    lat: 42.93417, lng: 143.29611, radius: 600, categories: ['温泉'],
+    scene: 'tokachigawa', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '植物由来の茶色いモール温泉で知られる十勝の温泉地',
+    welcome: 'ようこそ、十勝川温泉へ！',
+    item: { id: 'hokkaido-036-omiyage', name: 'ハクチョウの羽かざり' },
+    alt: '足湯のそばの石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。ピンクのきっぷがかべいちめんにはられた幸福駅と、オレンジ色の古い列車
+    id: 'hokkaido-037', kind: 'dot', no: '001-37', name: '幸福駅', pref: '北海道', city: '帯広市',
+    lat: 42.74528, lng: 143.16167, radius: 200, categories: ['城・史跡'],
+    scene: 'kofukueki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '廃線の駅舎が残る「幸福」の名の駅。きっぷが記念品',
+    welcome: 'ようこそ、幸福駅へ！',
+    item: { id: 'hokkaido-037-omiyage', name: '幸福きっぷのペンダント' },
+    alt: '駅舎の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。帯広の、小さな屋台がならぶ北の屋台
+    id: 'hokkaido-038', kind: 'dot', no: '001-38', name: '北の屋台', pref: '北海道', city: '帯広市',
+    lat: 42.92103, lng: 143.20343, radius: 200, categories: ['食・市場', '街並み・港'],
+    scene: 'kitanoyatai', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '小さな屋台の店が並ぶ帯広の街なかの屋台村',
+    welcome: 'ようこそ、北の屋台へ！',
+    item: { id: 'hokkaido-038-omiyage', name: '豚丼のどんぶり' },
+    alt: '屋台村の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大きな木のフクロウの門がむかえる、阿寒湖アイヌコタン
+    id: 'hokkaido-039', kind: 'dot', no: '001-39', name: '阿寒湖温泉（アイヌコタン）', pref: '北海道', city: '釧路市',
+    lat: 43.43292, lng: 144.09256, radius: 600, categories: ['温泉', '街並み・港'],
+    scene: 'akankotan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'マリモの阿寒湖のそばの温泉街。アイヌの工芸の店が並ぶコタン',
+    welcome: 'ようこそ、阿寒湖温泉（アイヌコタン）へ！',
+    item: { id: 'hokkaido-039-omiyage', name: 'マリモの毛糸玉' },
+    alt: 'ゆるい坂の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。深い青の摩周湖と、まんなかの小さなカムイッシュ島、摩周岳
+    id: 'hokkaido-040', kind: 'dot', no: '001-40', name: '摩周湖（第一展望台）', pref: '北海道', city: '弟子屈町',
+    lat: 43.58333, lng: 144.51667, radius: 300, categories: ['自然・絶景'],
+    scene: 'mashuko', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '高い崖に囲まれた青い湖。霧が出やすい',
+    welcome: 'ようこそ、摩周湖（第一展望台）へ！',
+    item: { id: 'hokkaido-040-omiyage', name: '霧のベール' },
+    alt: '第一展望台に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。美幌峠から見下ろす、屈斜路湖と中島
+    id: 'hokkaido-041', kind: 'dot', no: '001-41', name: '美幌峠', pref: '北海道', city: '美幌町',
+    lat: 43.64828, lng: 144.24796, radius: 300, categories: ['自然・絶景'],
+    scene: 'bihorotoge', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '屈斜路湖と中島を見下ろす峠の展望台',
+    welcome: 'ようこそ、美幌峠へ！',
+    item: { id: 'hokkaido-041-omiyage', name: 'あげいもの串' },
+    alt: '峠の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。どこまでもつづく釧路湿原と、まがりくねる川
+    id: 'hokkaido-042', kind: 'dot', no: '001-42', name: '釧路湿原（釧路市湿原展望台）', pref: '北海道', city: '釧路市',
+    lat: 43.07175, lng: 144.38856, radius: 400, categories: ['自然・絶景'],
+    scene: 'kushiroshitsugen', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '日本でいちばん広い湿原を見わたす展望台と遊歩道',
+    welcome: 'ようこそ、釧路湿原（釧路市湿原展望台）へ！',
+    item: { id: 'hokkaido-042-omiyage', name: 'タンチョウのマフラー' },
+    alt: '展望台のテラスに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。魚やいくらがならぶ、釧路の和商市場と勝手丼
+    id: 'hokkaido-043', kind: 'dot', no: '001-43', name: '和商市場', pref: '北海道', city: '釧路市',
+    lat: 42.98917, lng: 144.38, radius: 200, categories: ['食・市場'],
+    scene: 'washoichiba', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '釧路駅のそばの市場。ご飯に好きな海鮮をのせる「勝手丼」',
+    welcome: 'ようこそ、和商市場へ！',
+    item: { id: 'hokkaido-043-omiyage', name: 'いくらの首かざり' },
+    alt: '市場の中の通路に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。知床連山をうつす知床五湖の一湖と、高架木道
+    id: 'hokkaido-044', kind: 'dot', no: '001-44', name: '知床五湖', pref: '北海道', city: '斜里町',
+    lat: 44.12556, lng: 145.08111, radius: 600, categories: ['自然・絶景'],
+    scene: 'shiretokogoko', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '知床連山を映す5つの湖と、高架木道',
+    welcome: 'ようこそ、知床五湖へ！',
+    item: { id: 'hokkaido-044-omiyage', name: '五湖のリュック' },
+    alt: '高架木道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。2すじにわかれて落ちる、知床のオシンコシンの滝
+    id: 'hokkaido-045', kind: 'dot', no: '001-45', name: 'オシンコシンの滝', pref: '北海道', city: '斜里町',
+    lat: 44.03819, lng: 144.93536, radius: 200, categories: ['自然・絶景'],
+    scene: 'oshinkoshin', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ウトロへの道ぞいの、2つに分かれて落ちる滝',
+    welcome: 'ようこそ、オシンコシンの滝へ！',
+    item: { id: 'hokkaido-045-omiyage', name: '二筋の滝のリボン' },
+    alt: '滝の前の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。赤れんがの塀と丸い塔の、博物館網走監獄の正門
+    id: 'hokkaido-046', kind: 'dot', no: '001-46', name: '博物館網走監獄', pref: '北海道', city: '網走市',
+    lat: 43.99569, lng: 144.22928, radius: 400, categories: ['テーマパーク・施設', '城・史跡'],
+    scene: 'abashirikangoku', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '明治からの網走刑務所の建物を移して見せる博物館',
+    welcome: 'ようこそ、博物館網走監獄へ！',
+    item: { id: 'hokkaido-046-omiyage', name: '監獄の大きな鍵' },
+    alt: '正門の前の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。本土でいちばん東の、納沙布岬の白い灯台
+    id: 'hokkaido-047', kind: 'dot', no: '001-47', name: '納沙布岬', pref: '北海道', city: '根室市',
+    lat: 43.38529, lng: 145.81682, radius: 300, categories: ['自然・絶景'],
+    scene: 'nosappu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '北海道本島の東のはしの岬。灯台と北方領土を望む施設',
+    welcome: 'ようこそ、納沙布岬へ！',
+    item: { id: 'hokkaido-047-omiyage', name: 'いちばんの朝日の旗' },
+    alt: '岬の草の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。日本のいちばん北の、宗谷岬の三角の碑
+    id: 'hokkaido-048', kind: 'dot', no: '001-48', name: '宗谷岬', pref: '北海道', city: '稚内市',
+    lat: 45.52277, lng: 141.93665, radius: 300, categories: ['自然・絶景', '城・史跡'],
+    scene: 'soyamisaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '日本の北のはしの碑がある岬。晴れた日はサハリンが見える',
+    welcome: 'ようこそ、宗谷岬へ！',
+    item: { id: 'hokkaido-048-omiyage', name: '北極星のステッキ' },
+    alt: '海の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。海からそびえる利尻山と、鴛泊の港・ペシ岬
+    id: 'hokkaido-049', kind: 'dot', no: '001-49', name: '利尻島（鴛泊港）', pref: '北海道', city: '利尻富士町',
+    lat: 45.19194, lng: 141.2225, radius: 800, categories: ['自然・絶景'],
+    scene: 'rishiri', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '島の真ん中に利尻山がそびえる島。港の上にペシ岬',
+    welcome: 'ようこそ、利尻島（鴛泊港）へ！',
+    item: { id: 'hokkaido-049-omiyage', name: '利尻昆布のマフラー' },
+    alt: '港の岸壁に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。花の島・礼文島の丘と、海のむこうの利尻山
+    id: 'hokkaido-050', kind: 'dot', no: '001-50', name: '礼文島（香深港）', pref: '北海道', city: '礼文町',
+    lat: 45.36861, lng: 141.01528, radius: 800, categories: ['自然・絶景'],
+    scene: 'rebun', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '高山植物が海の近くで咲く「花の浮島」',
+    welcome: 'ようこそ、礼文島（香深港）へ！',
+    item: { id: 'hokkaido-050-omiyage', name: '花の浮島のブーケ' },
+    alt: '丘の道に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ
