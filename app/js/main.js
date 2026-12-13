@@ -16,7 +16,7 @@ import { renderHome } from './home.js';
 import { PERSONAS, charaPersona, setCharaPersona, loadSerifu, pick } from './serifu.js';
 import * as photo from './scenes/photo.js';
 
-export const VERSION = '0.10.632';
+export const VERSION = '0.10.633';
 // 記録（カード・撮影・お店・ポイント）を端末に保存できなかったときの知らせ（2026-12-14 くりた「保存のあやうい所」。前は、だまって失敗していた）
 const SAVE_FAIL = '保存できませんでした。スマホの中の置き場所が いっぱいのようです。設定の「ファイルに書き出す」で、記録を残してください';
 onSaveFail(() => toast(SAVE_FAIL, 6000));
