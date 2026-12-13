@@ -4689,7 +4689,7 @@ const DOT = [
     scene: 'mihama', times: ['day', 'morning', 'evening', 'night'],
     blurb: 'アメリカの町のような店が並ぶ海ぞいの町。夕日のサンセットビーチ',
     welcome: 'ようこそ、美浜アメリカンビレッジへ！',
-    item: { id: 'okinawa-015-omiyage', name: '観覧車ワッペンのキャップ' },
+    item: { id: 'okinawa-015-omiyage', name: '電球ガーランドの首かざり' },
     alt: '海ぞいの板の道に分身キャラが立つ、動くドット絵カード',
   },
   {
