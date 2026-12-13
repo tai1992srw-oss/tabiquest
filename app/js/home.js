@@ -6,7 +6,7 @@
 //   ぼかし具合は「ぼかし」ボタンで変えて、この端末に覚えておく（くりたが画面でいじって決めるため）
 //   前のボクセルのマイルーム（模様がえ・写真・家具・ショップ）はやめた。アプリの外 archive/home-room-voxel/ に保管
 import { PLACES, LABEL, seasonOf } from './places.js';
-import { book, mode, settings, saveBook, saveSettings, defaultLook } from './store.js';
+import { book, mode, settings, saveBook, saveSettings, defaultLook, cardById } from './store.js';
 import { openDress } from './dress.js';
 import { engine, clearSnaps, reduceMotion } from './card.js';
 import { loadParts, homeLook, frameCanvas, FACES, facesOf, drawLook, bigPoses, bigArmAngles, bigHands, armsOfPose, handsOfPose, poseStr, bigLegs, poseLeg, poseUpper, poseWithLeg } from './chara2.js';
@@ -14,6 +14,7 @@ import { current, distance } from './geo.js';
 import { conditionsAt, renderTime, timeOfDay } from './conditions.js';
 import { esc, toast, icon } from './ui.js';
 import { loadSerifu, pick, fill } from './serifu.js';
+import { pickToday, markShown, markSeen, decline, accepted, words, placeOf } from './memory.js';
 
 const DOTS = PLACES.filter(p => p.kind === 'dot');
 const dayNo = d => Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
@@ -124,8 +125,56 @@ export function renderHome(view, { header } = {}) {
     L.push(...pick(S.extra, when));   // その性格らしい一言
     return L.filter(Boolean);
   };
-  let li = 0; const talk = () => { if (!S) return; const L = lines(); say.textContent = (li === 0 ? S.greet[timeReal] : '') + L[li % L.length]; li++; };
-  loadSerifu().then(d => { S = d; talk(); }).catch(() => { say.hidden = true; });
+  let li = 0; const talk = () => { if (!S) return; endInvite(); const L = lines(); say.textContent = (li === 0 ? S.greet[timeReal] : '') + L[li % L.length]; li++; };
+
+  // 推しが、前の旅の写真を1枚持ってくる（memory.js。2026-12-13 くりた「a にする」＝ふきだしの中に、字と小さな写真）
+  //   その日はじめてホームを開いたときに1回だけ、ふだんのセリフのかわりに出す。ふきだしを押すと、下から写真が出る。推しを押すと、ふだんのセリフにもどる
+  //   おさそい（deco）の小さな写真は、まだ何も描いていないチェキ。思い出（memory）は、カードそのまま（デコずみならチェキ）
+  let inv = null;
+  const endInvite = () => { if (!inv) return; inv = null; say.classList.remove('inv'); say.removeAttribute('role'); say.removeAttribute('tabindex'); };
+  const BLANK = { v: 1, crop: { s: 1, x: 0, y: 0 }, items: [] };
+  const CHEV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+  const pk = (() => { try { return pickToday(now); } catch (e) { return null; } })();
+  const mini = pk ? import('./deco.js').then(D => (pk.kind === 'deco' ? D.decoArt(pk.place, { ...pk.card, deco: BLANK }, 240) : D.cardArt(pk.place, pk.card))).catch(() => null) : Promise.resolve(null);
+  const showInvite = u => {
+    inv = pk; say.classList.add('inv'); say.setAttribute('role', 'button'); say.tabIndex = 0;
+    say.innerHTML = `${esc(words(pk.kind, pk.card, now).say)}<span class="ir"><img class="mini${pk.kind === 'deco' || pk.card.deco ? '' : ' card'}" src="${u}" alt=""><span class="more">見てみる${CHEV}</span></span>`;
+    markShown(pk.kind, pk.card, now);   // 写真が出たので、きょうの1回として残す
+  };
+  say.addEventListener('keydown', e => { if (inv && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openMem(); } });
+  // 保存できたか：端末の記録を読み直して、そのカードのデコが いまの物と同じかを見る（保存に失敗したときは、できあがりを祝わない）
+  const kept = c => { try { const d = JSON.parse(localStorage.getItem(`tabiquest:${mode()}:v1`)).cards.find(x => x.id === c.id)?.deco; return !!d && JSON.stringify(d) === JSON.stringify(c.deco); } catch (e) { return false; } };
+  const decoFrom = (card, place) => import('./deco.js').then(D => D.openDeco({ card, place, onDone: () => { const c = cardById(card.id); if (alive && c?.deco && kept(c)) { showDone(c, place); setTimeout(() => document.getElementById('toast')?.classList.remove('on'), 0); } } })).catch(() => toast('デコをひらけませんでした'));   // できあがりの画面が出るので、「デコを残しました」の知らせは重ねない（推しのひとことにかぶる）
+  // 下から出る画面：写真を大きく1枚・名所の名前・日付。おさそいは「デコする・別の1枚・きょうはやめる」、思い出は「デコする（まだの時）・とじる」
+  function openMem() {
+    if (!inv) return; const { kind } = inv; let card = inv.card, rest = inv.more.slice(), shut = null;
+    const show = () => {
+      const place = placeOf(card), W = words(kind, card, now), d = new Date(card.at), bx = document.createElement('div'); bx.className = 'om';
+      bx.innerHTML = `<img class="pic${card.deco ? ' ck' : ''}" alt="${esc(place.name)}の写真"><div class="cap"><b>${esc(place.name)}</b><span>${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}</span></div>`
+        + (kind === 'deco' ? `<button class="cta" data-m="deco">デコする</button><div class="two${rest.length ? '' : ' one'}">${rest.length ? '<button data-m="next">別の1枚</button>' : ''}<button data-m="no">きょうはやめる</button></div>`
+          : `<div class="two${card.deco ? ' one' : ''}">${card.deco ? '' : '<button data-m="deco">デコする</button>'}<button class="primary" data-m="shut">とじる</button></div>`);
+      import('./deco.js').then(D => D.cardArt(place, card)).then(u => { bx.querySelector('.pic').src = u; }).catch(() => {});
+      bx.onclick = e => { const m = e.target.closest('button[data-m]')?.dataset.m; if (!m) return;
+        if (m === 'next') { card = rest.shift(); inv.card = card; inv.more = rest.slice(); markSeen(card, now); show(); return; }   // とじて開き直しても、進んだ所から
+        shut?.();
+        if (m === 'deco') { if (kind === 'deco') accepted(); talk(); decoFrom(card, place); }
+        else if (m === 'no') { decline(); talk(); } };
+      shut = sheet(W.title, bx);
+    };
+    show();
+  }
+  // デコのあと：できたチェキを大きく、推しのひとこと（ポイントは配らない。ごほうびは、できた1枚）
+  function showDone(card, place) {
+    const bx = document.createElement('div'); bx.className = 'om';
+    bx.innerHTML = `<img class="pic ck" alt="できたチェキ"><div class="hito"><canvas width="96" height="96" aria-hidden="true"></canvas><p>${esc(words('deco', card, now).done)}</p></div>
+      <div class="two"><button data-m="again">もう一度デコする</button><button class="primary" data-m="shut">ホームにもどる</button></div>`;
+    import('./deco.js').then(D => D.decoArt(place, card, 720)).then(u => { bx.querySelector('.pic').src = u; }).catch(() => {});
+    loadParts().then(P => drawLook(bx.querySelector('canvas'), P, { ...homePoseLook(P), face: 'grin' }, 'face')).catch(() => {});
+    face = 'grin'; joyUntil = performance.now() + 2600;   // 後ろの推しも、にっこり
+    const shut = sheet('チェキができたよ', bx);
+    bx.onclick = e => { const m = e.target.closest('button[data-m]')?.dataset.m; if (!m) return; shut(); if (m === 'again') decoFrom(card, place); };
+  }
+  loadSerifu().then(async d => { S = d; const u = await mini; if (!alive) return; if (u && li === 0) showInvite(u); else talk(); }).catch(() => { say.hidden = true; });
 
   // キャラ：2倍（1ドット＝2マス）。入らない画面だけ小さく。足もとをナビの上にそろえる
   // 表情：押すとよろこぶ（にっこり・ウインク）、話すと笑顔、ときどき別の表情、数秒に1回まばたき（動きを減らす設定のときは、まばたきだけしない）
@@ -189,6 +238,7 @@ export function renderHome(view, { header } = {}) {
   });
 
   view.onclick = e => {
+    if (inv && e.target.closest('.hh-say')) { openMem(); return; }   // おさそいのふきだしを押す → 写真を見る
     if (root.contains(e.target) && !e.target.closest('button, a, .hp, .hm-pick, .bubble')) gazeAt(e.clientX, e.clientY);   // 景色をタップ → そっちを見る
     const t = e.target.closest('button[data-a]'); if (!t) return;
     const a = t.dataset.a;
