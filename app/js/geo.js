@@ -10,6 +10,10 @@ export function distance(a, b) {
 }
 
 export const here = { pos: null, at: null, error: null, busy: false };
+// 現在地は、取ってから5分をすぎたら古いあつかい（到着の前に、もう一度確かめてもらう。2026-12-14 くりた「保存のあやうい所」2a）
+//   前に確かめた場所のまま移動して、別の名所に到着できてしまわないように。デバッグ版は、いままでどおり（古いあつかいにしない）
+export const STALE_MS = 5 * 60 * 1000;
+export const isStale = (now = Date.now()) => mode() !== 'debug' && !!(here.pos && here.at && now - here.at > STALE_MS);
 
 export function locate() {
   return new Promise(res => {
@@ -37,7 +41,8 @@ export function statusOf(place) {
   if (mode() === 'debug' && settings.loc === 'none') { const p = here.pos; return { known: true, d: p ? distance(p, place) : 0, inside: true, fake: true }; }
   const pos = current(); if (!pos) return { known: false };
   const d = distance(pos, place);
-  return { known: true, d, inside: d <= place.radius + Math.min(pos.acc || 0, 100), fake: !!pos.fake };
+  const stale = !pos.fake && isStale();   // stale：現在地が古い。きょりは出すが、到着はできない
+  return { known: true, d, inside: !stale && d <= place.radius + Math.min(pos.acc || 0, 100), stale, fake: !!pos.fake };
 }
 
 export const fmtDist = d => (d < 1000 ? `${Math.round(d / 10) * 10}m` : `${(d / 1000).toFixed(d < 10000 ? 1 : 0)}km`);

@@ -4,7 +4,7 @@ import { PLACES, placeById, LABEL, TIMES, WEATHERS, PLAIN_BG } from './places.js
 //   体は1つで、腕を差し替える（2026-11-26）。番号は前の13ポーズのまま。なくなったポーズ（ジャンプ・撮る・ながめる・歩く・ハート・地図・自撮り）のカードは、立ちで出る
 const POSES = [[0, '立ち'], [1, 'ばんざい'], [2, 'ピース'], [3, '指さし'], [4, '手をふる'], [7, '持つ']];
 import { loadPartsFull as loadChara2, FACES, facesOf, fixLook as fixLook2, drawLook, bigPoses, bigArmAngles, armsOfPose, handsOfPose, poseStr, bigHands, UNIQUE_POSE, bigLegs, poseLeg, poseUpper, poseWithLeg } from './chara2.js';
-import { book, cardsOf, cardById, setPhoto, defaultLook, shown, setFav, settings } from './store.js';
+import { book, cardsOf, cardById, setPhoto, defaultLook, shown, setFav, settings, savedOk } from './store.js';
 import { openDress } from './dress.js';
 import { engine, snapshot, clearSnaps, RS, reduceMotion } from './card.js';
 // 撮影でえらぶもの（下の列に出す。着替えは、お着替えの画面をひらく）。顔の向き（photo.turn）は、2026-11-27 くりた「うまくいってないのでナシに」でえらべなくした（前のカードも正面で出る）
@@ -338,14 +338,14 @@ export function openViewer({ cardId, preview, onClose, posing = false }) {
     else if (a === 'quit') quit();
     else if (a === 'fav') {   // お気に入り：この名所で1枚だけ。図鑑・名所のページ・一覧で、いちばん上に出るカードになる
       const on = !card.fav; setFav(card.id, on); b.setAttribute('aria-pressed', String(on));
-      toast(on ? 'お気に入りにしました。この名所のいちばん上に出ます' : 'お気に入りをはずしました');
+      if (savedOk()) toast(on ? 'お気に入りにしました。この名所のいちばん上に出ます' : 'お気に入りをはずしました');
     }
     else if (a === 'save') askSave();
     else if (a === 'deco') decoNow();
     else if (a === 'dress') {   // この撮影だけのお着替え。カードの画面からひらいたときは、決定でこのカードに残す。撮影の中からひらいたときは、「残す」を押すまで残さない（試し見は残さない）
       const inCam = root.classList.contains('posing'), before = look(), apply = L => { cur = L; sync(); paint(); };
       openDress({ look: before, home: defaultLook(), title: 'お着替え', note: preview ? '試し見なので、残りません' : inCam ? '「残す」を押すと、このカードに残ります' : 'この撮影だけ。ホームのお着替えは変わりません',
-        onChange: apply, onSave: L => { apply(L); if (!preview && !inCam) { const k = look(); setPhoto(card.id, card.photo ?? null, k); card.look = k; clearSnaps(); if (card.deco) mount(false); toast('このカードのお着替えを残しました'); } } });   // チェキの推しの顔のシールも、新しい服で描きなおす
+        onChange: apply, onSave: L => { apply(L); if (!preview && !inCam) { const k = look(), ok = setPhoto(card.id, card.photo ?? null, k); card.look = k; clearSnaps(); if (card.deco) mount(false); if (ok) toast('このカードのお着替えを残しました'); } } });   // チェキの推しの顔のシールも、新しい服で描きなおす
     }
     else if (b.dataset.mode) { mode = b.dataset.mode; fillStrip(); }
     else if (b.dataset.light) { ph.light = b.dataset.light; sync(); }
@@ -372,7 +372,7 @@ export function openViewer({ cardId, preview, onClose, posing = false }) {
     else if (a === 'center') { ph.x = 0; ph.y = 0; ph.s = 1; ph.r = 0; sync(); }
     else if (a === 'keep') {   // まん中の丸いボタン：この配置（とお着替え）をカードに残して、撮影をおわる
       if (preview) toast('試し見なので、カードには残りません');
-      else { const k = look(); setPhoto(card.id, { ...ph }, k); card.photo = { ...ph }; card.look = k; clearSnaps(); toast('この配置をカードに残しました'); }
+      else { const k = look(), ok = setPhoto(card.id, { ...ph }, k); card.photo = { ...ph }; card.look = k; clearSnaps(); if (ok) toast('この配置をカードに残しました'); }   // 保存できなかったときは、store.js の「保存できませんでした」の知らせが出る
       const f = root.querySelector('.cflash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); setPosing(false);
       if (!preview && !card.deco) setTimeout(askDeco, 450);   // 撮ったあと、そのままデコるか聞く（K-34。「あとで」なら、カードの画面の「デコ」からいつでも。もうデコのあるカードは聞かない）
     }

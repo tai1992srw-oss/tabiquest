@@ -1,8 +1,8 @@
 // 画面の切り替えと、一覧・設定の画面
 import { PLACES, placeById, CATEGORIES, PLAIN_BG } from './places.js';
-import { settings, saveSettings, book, mode, arrive, cardsOf, visited, exportBook, importBook, persist, DEBUG } from './store.js';
+import { settings, saveSettings, book, mode, arrive, cardsOf, visited, exportBook, importBook, persist, onSaveFail, DEBUG } from './store.js';
 import { engine, snapshot, clearSnaps } from './card.js';
-import { locate, here, statusOf, fmtDist, current } from './geo.js';
+import { locate, here, statusOf, fmtDist, current, isStale, STALE_MS } from './geo.js';
 import { conditionsAt, renderTime, timeOfDay } from './conditions.js';
 import { esc, img, toast, fmtDate, prefCity, icon } from './ui.js';
 import { playArrival } from './arrival.js';
@@ -16,7 +16,10 @@ import { renderHome } from './home.js';
 import { PERSONAS, charaPersona, setCharaPersona, loadSerifu, pick } from './serifu.js';
 import * as photo from './scenes/photo.js';
 
-export const VERSION = '0.10.628';
+export const VERSION = '0.10.629';
+// 記録（カード・撮影・お店・ポイント）を端末に保存できなかったときの知らせ（2026-12-14 くりた「保存のあやうい所」。前は、だまって失敗していた）
+const SAVE_FAIL = '保存できませんでした。スマホの中の置き場所が いっぱいのようです。設定の「ファイルに書き出す」で、記録を残してください';
+onSaveFail(() => toast(SAVE_FAIL, 6000));
 // 名所の絵は、出すときに読む（2026-12-02 アンドロイド版：はじめに98この scenes をぜんぶ読んで、起動が遅かった）
 engine.register('minatomirai', () => import('./scenes/minatomirai.js').then(m => m.build()));
 engine.register('chukagai', () => import('./scenes/chukagai.js').then(m => m.build()));
@@ -592,10 +595,11 @@ function placeArt(p, el, cs = cardsOf(p.id), noChara = false) {
   else snapshot(p.scene, off({ time: renderTime(p, timeOfDay(new Date())), weather: 'clear' })).then(u => el.prepend(img(u, '')));
 }
 function renderList() {
-  const pos = current(), fake = pos?.fake;
+  const pos = current(), fake = pos?.fake, stale = !fake && isStale();   // stale：現在地を確かめてから5分をすぎた（到着の前に、もう一度確かめてもらう）
   const nowText = fake ? `デバッグ：${esc(placeById(settings.loc)?.name || 'どこでもない場所')}にいることにしています`
     : here.busy ? '現在地を確かめています…'
     : here.error ? `<span class="warn">${esc(here.error)}</span>`
+    : stale ? `<span class="warn">${here.at.getHours()}:${String(here.at.getMinutes()).padStart(2, '0')} に確かめた現在地です。時間がたったので、もう一度、現在地を確かめてください</span>`
     : pos ? `${here.at.getHours()}:${String(here.at.getMinutes()).padStart(2, '0')} の現在地から近い順${pos.acc > 200 ? `<br><span class="warn">誤差が約${Math.round(pos.acc)}mと大きいので、空の見える場所でもう一度確かめてください</span>` : ''}`
     : '';
   const cats = CATEGORIES.filter(c => PLACES.some(p => p.categories.includes(c)));
@@ -607,10 +611,11 @@ function renderList() {
   // いちばん近い名所（現在地がわかるとき）
   const near = pos ? PLACES.reduce((a, p) => (!a || statusOf(p).d < statusOf(a).d ? p : a), null) : null, nst = near && statusOf(near);
   const say = !pos ? (here.busy ? '現在地を確かめているよ…' : '現在地を確かめると、近くの名所を案内するよ')
+    : stale ? 'もう一度、現在地を確かめてね'
     : nst.inside ? '着いたよ！ここで撮ろう' : `${esc(near.name)}まで あと ${fmtDist(nst.d)}`;
   const cta = near && nst.inside ? `<button class="cta" data-arrive="${near.id}">${icon('camera', 20)}到着して カードを撮る</button>`
     : fake ? `<a class="cta sub" href="#/place/${near.id}">名所のページを見る</a>`
-    : `<button class="cta${pos ? ' sub' : ''}" id="locate" ${here.busy ? 'disabled' : ''}>${icon('locate', 20)}${pos ? 'もう一度 現在地を確かめる' : '現在地を確かめる'}</button>`;
+    : `<button class="cta${pos && !stale ? ' sub' : ''}" id="locate" ${here.busy ? 'disabled' : ''}>${icon('locate', 20)}${pos ? 'もう一度 現在地を確かめる' : '現在地を確かめる'}</button>`;
   view.innerHTML = `<div class="listwrap">
     <section class="lhero${near ? '' : ' empty'}">
       <div class="lh-art"></div><img class="lh-chara" src="ui/chara_wave.png" alt="">
@@ -658,13 +663,18 @@ function renderList() {
     grid.append(el);
     placeArt(p, el.querySelector('.art'), cs);
   }
+  // 「到着できます」を出したまま5分をすぎたら、出しなおす（古い現在地のまま、到着のボタンが残らないように）
+  if (pos && !fake && !stale && !DEBUG && wrap.querySelector('[data-arrive]')) setTimeout(() => { if (wrap.isConnected && isStale()) renderList(); }, Math.max(0, STALE_MS - (Date.now() - here.at)) + 500);
   wrap.onclick = async e => {
     const btn = e.target.closest('[data-arrive]'); if (!btn) return;
-    const p = placeById(btn.dataset.arrive); if (!DEBUG && !statusOf(p).inside) return;   // デバッグ版は、どこにいても到着できる
+    const p = placeById(btn.dataset.arrive);
+    if (!DEBUG && isStale()) { toast('現在地を確かめてから時間がたちました。もう一度、現在地を確かめてください', 4500); renderList(); return; }   // 5分をすぎた現在地では到着できない
+    if (!DEBUG && !statusOf(p).inside) return;   // デバッグ版は、どこにいても到着できる
     btn.disabled = true; if (btn.classList.contains('cta')) btn.textContent = '天気を確かめています…';
     const v = await conditionsAt(p, current()), r = arrive(p, v); header();
     const act = await playArrival(p, r.card, r, {});
     checkGoals(); header();
+    if (!r.saved) toast(SAVE_FAIL, 6000);   // カードを端末に保存できなかった（演出の間に知らせが消えるので、もう一度）
     // 「撮影する」：そのカードを、撮影の操作を開いた状態で出す。「あとで撮影する」：名所の一覧に戻る（図鑑からいつでも撮影できる）
     if (act === 'photo') { try { sessionStorage.setItem('tabiquest:posing', r.card.id); } catch (e) {} location.hash = `#/card/${r.card.id}`; } else { renderList(); header(); }
   };
@@ -694,7 +704,7 @@ async function renderSettings() {
     <h3 class="gh">記録の保存</h3>
     <div class="srows">${row('button', 'data-a="export"', 'down', 'ファイルに書き出す')}${row('button', 'data-a="import"', 'up', 'ファイルから読み込む')}</div>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
-    <p class="note pad">記録はこの端末の中だけにあります。機種変更やブラウザのデータ消去にそなえて、ときどきファイルに書き出してください。${m === 'debug' ? '<br><b>いまはデバッグ用の記録が対象です。</b>' : ''}</p>
+    <p class="note pad">記録はこの端末の中だけにあります。機種変更やブラウザのデータ消去にそなえて、ときどきファイルに書き出してください。<br>書き出すファイルに、実写とお店の写真は入りません。大切な写真は、スマホにも保存してください。${m === 'debug' ? '<br><b>いまはデバッグ用の記録が対象です。</b>' : ''}</p>
     <p class="note pad" id="persist">消さないでの設定：確かめています…</p>
     <h3 class="gh">このアプリについて</h3>
     <div class="srows">

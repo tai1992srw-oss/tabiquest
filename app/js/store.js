@@ -9,7 +9,8 @@ const POINTS = { first: 300, revisit: 10 };
 export const VERSION_DATA = 2;
 
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
-const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+// 保存できたら true。いっぱいで入らないなど、保存できなかったら false（2026-12-14 くりた「保存のあやうい所」。前は失敗をだまって捨てていた）
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 const empty = () => ({ v: VERSION_DATA, cards: [], items: {}, points: 0, seq: {}, goals: {}, shops: [] });
 
 // v1（名所ごとに visits と variants を持つ形）から v2 へ移す
@@ -44,7 +45,12 @@ write(KEY.real, books.real); write(KEY.debug, books.debug);
 export const mode = () => (DEBUG ? 'debug' : 'real');
 export const hasItem = (id, m = mode()) => !!books[m].items[id];   // 持ち物にあるか（到着ボーナスの品など）
 export const book = (m = mode()) => books[m];
-const save = m => write(KEY[m], books[m]);
+// 記録（カード・お店・ポイント）の保存。できなかったら、画面で知らせる（main.js が onSaveFail で知らせの出し方を入れる）。quiet：呼んだ側が自分で知らせるとき
+//   savedOk()：いちばん最後の保存ができたか（「残しました」の知らせを出す前に見る）
+let failCb = null, lastOk = true;
+export const onSaveFail = f => { failCb = f; };
+export const savedOk = () => lastOk;
+const save = (m, quiet) => { lastOk = write(KEY[m], books[m]); if (!lastOk && !quiet) failCb?.(); return lastOk; };
 // ほかのファイルで記録を書きかえたあとに呼ぶ（ログインボーナスなど）
 export const saveBook = (m = mode()) => save(m);
 
@@ -73,26 +79,29 @@ export function arrive(place, v, m = mode()) {
   const card = { id: `${place.id}-${n}`, placeId: place.id, n, at, time: v.time, timeReal: v.timeReal ?? v.time, weather: v.weather, weatherSrc: v.weatherSrc || null, season: v.season,
     lat: v.lat ?? null, lng: v.lng ?? null, pose: null, friends: [], look: defaultLook() };
   if (v.temp != null) card.temp = Math.round(v.temp * 10) / 10;   // 気温（℃）。わからないときは入れない
-  b.cards.push(card); b.points += points; save(m);
-  return { first, count: before.length + 1, points, item, card };
+  b.cards.push(card); b.points += points; const saved = save(m);   // saved：端末に保存できたか（できなかったら、到着の演出のあとにもう一度知らせる）
+  return { first, count: before.length + 1, points, item, card, saved };
 }
 
 // 撮影で決めたキャラの置き場所・明るさ・ポーズを、カードに残す（{ x, y, light, pose }。null で元に戻す）
 //   look を渡すと、その撮影のお着替え（このカードだけの見た目）も残す
 export function setPhoto(cardId, photo, look, m = mode()) {
   const c = books[m].cards.find(x => x.id === cardId); if (!c) return false;
-  c.photo = photo; if (look) c.look = look; save(m); return true;
+  c.photo = photo; if (look) c.look = look; return save(m);   // 保存できなかったら false（知らせは save が出す）
 }
 
 // デコ（K-34、2026-12-10）：カードをチェキにして飾ったもの。元のカードはそのままで、デコだけ別に残す。null や空ならデコを消す（ふつうのカードにもどる）
 export function setDeco(cardId, deco, m = mode()) {
   const c = books[m].cards.find(x => x.id === cardId); if (!c) return false;
-  if (deco) c.deco = deco; else delete c.deco; save(m); return true;
+  const had = 'deco' in c, old = c.deco;
+  if (deco) c.deco = deco; else delete c.deco;
+  if (save(m, true)) return true;
+  if (had) c.deco = old; else delete c.deco; return false;   // 保存できなかった：前のデコにもどす（画面と、端末に残っている物をそろえる）。知らせはデコの画面が出す
 }
 // 前のカードの気温を、あとから調べて入れる（デコの「気温」のシール）
 export function setTemp(cardId, temp, m = mode()) {
   const c = books[m].cards.find(x => x.id === cardId); if (!c || temp == null) return false;
-  c.temp = Math.round(temp * 10) / 10; save(m); return true;
+  c.temp = Math.round(temp * 10) / 10; save(m, true); return true;   // 気温は小さな おまけ。保存できなくても知らせない
 }
 
 // ---- お店の記録（2026-12-07。居酒屋などの、名所ではないお店。まずはかんたんな形：名前・種類・メモ・日時・位置・空） ----
@@ -124,7 +133,9 @@ export function importBook(text, m = mode()) {
   const j = JSON.parse(text);
   if (!j || j.app !== 'tabiquest' || !j.book) throw new Error('タビクエの記録のファイルではありません');
   const b = migrate(j.book); if (!Array.isArray(b.cards)) throw new Error('記録の中身が読めません');
-  books[m] = b; save(m); return { kind: j.kind, cards: b.cards.length };
+  const old = books[m]; books[m] = b;
+  if (!save(m, true)) { books[m] = old; throw new Error('この端末に保存できませんでした（空きが足りないようです）'); }
+  return { kind: j.kind, cards: b.cards.length };
 }
 
 // ---- デバッグ用：いつもデバッグの記録だけを書き換える ----

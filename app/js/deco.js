@@ -693,15 +693,34 @@ export function openDeco({ card, place, onDone = () => {} }) {
   }, { passive: false });
 
   const changed = () => JSON.stringify(deco) !== (orig === 'null' ? JSON.stringify({ v: 1, crop: { ...DEF_CROP }, items: [] }) : orig);
-  const close = () => { ro.disconnect(); document.removeEventListener('keydown', onKey); root.remove(); };
+  const close = () => { ro.disconnect(); document.removeEventListener('keydown', onKey); root.remove(); document.querySelector('.savepick')?.remove(); };
   function done() {
     const empty = !deco.items.length && plainCrop(deco.crop);
     if (!changed()) { close(); return; }
-    setDeco(card.id, empty ? null : deco); close(); onDone();
+    if (!setDeco(card.id, empty ? null : deco)) { saveFailed(empty); return; }   // 保存できなかった：画面は閉じない（デコを消さない）
+    close(); onDone();
     toast(empty ? 'デコを消しました（元のカードにもどりました）' : 'デコを残しました。いつでもなおせます');
+  }
+  // 保存できなかったときの知らせ（2026-12-14 くりた「保存のあやうい所」）。デコの画面はそのまま。「チェキで保存」で、いまの絵をスマホに残せる
+  function saveFailed(empty) {
+    const s = document.createElement('div'); s.className = 'savepick'; s.setAttribute('role', 'alertdialog'); s.setAttribute('aria-label', '保存できませんでした');
+    s.innerHTML = `<div class="sp-box"><b>保存できませんでした</b><p class="sp-note">スマホの中の、このアプリの置き場所が いっぱいのようです。${empty ? '' : 'デコは、まだ消えていません。<br>「チェキで保存」で、いまの絵をスマホに残せます。'}</p>
+      ${empty || !photo ? '' : '<button data-s="cheki">チェキで保存<small>いまのデコを、絵にしてスマホに残す</small></button>'}<button data-s="" class="sp-x">デコの画面にもどる</button></div>`;
+    s.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.s !== 'cheki') { s.remove(); return; }
+      b.disabled = true;
+      try {
+        const c = await chekiImage(place, { ...card, deco }, photo), blob = await new Promise(r => c.toBlob(r, 'image/png')), name = `tabiquest-${place.id}-${fmtDate(card.at, '')}-c.png`;
+        const file = new File([blob], name, { type: 'image/png' });
+        if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], title: place.name }); return; } catch (err) { if (err.name === 'AbortError') return; } }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      } catch (err) { alert('絵を作れませんでした。画面を撮って（スクリーンショット）残してください'); } finally { b.disabled = false; }
+    });
+    document.body.append(s);
   }
   const quit = () => { if (changed() && !confirm('デコをやめて、とじますか？（なおした所は残りません）')) return; close(); };
   const onKey = e => {
+    if (document.querySelector('.savepick')) { if (e.key === 'Escape') document.querySelector('.savepick').remove(); return; }
     if (root.querySelector('.dk-text')) { if (e.key === 'Escape') root.querySelector('.dk-text').remove(); return; }
     if (e.key === 'Escape') quit(); else if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) redoB.click(); else if ((e.ctrlKey || e.metaKey) && e.key === 'z') undoB.click();
     else if ((e.key === 'Delete' || e.key === 'Backspace') && sel) selBar.querySelector('[data-s="del"]').click();

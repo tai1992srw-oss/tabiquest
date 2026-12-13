@@ -4,7 +4,7 @@
 //   カードとカードの間に続けて撮った実写は、1本の帯に横にならべる。名所の中で撮った1枚だけ、写真の角に名所の名前の荷札がつく。
 //   名所に行かず実写だけ撮った日も、日として並べる。見出しの「旅をした日 ○日」には数えない（到着のあった日だけ）
 import { placeById, LABEL, PLACES } from './places.js';
-import { book, shopsOf, addShop, updateShop, removeShop, SHOP_KINDS } from './store.js';
+import { book, shopsOf, addShop, updateShop, removeShop, savedOk, SHOP_KINDS } from './store.js';
 import { locate, current } from './geo.js';
 import { skyAt, timeAt } from './conditions.js';
 import { cardArt } from './deco.js';
@@ -349,7 +349,7 @@ export function openShopForm(h, { onDone } = {}) {
     if (a === 'close') shut();
     else if (a === 'del' && confirm(`「${h.name}」の記録を消しますか？${h.photos?.length ? '\n（この記録の写真も消えます。スマホに保存した写真は消えません）' : ''}`)) {
       removeShop(h.id); deleteShopPhotos(h.photos).catch(err => console.warn('[shop] 写真を消せませんでした', err));
-      toast('お店の記録を消しました'); shut(); onDone?.();
+      if (savedOk()) toast('お店の記録を消しました'); shut(); onDone?.();   // 保存できなかったときは、store.js の知らせが出ている（上書きしない）
     }
     else if (a === 'unlink') { link.url = ''; link.addr = ''; showGot(); say(''); }
     else if (a === 'paste') {   // コピーした文を読む。読めないとき（許可がない・アプリの中など。返事がないこともあるので2秒で見切る）は、欄を長押しして貼ってもらう
@@ -368,7 +368,7 @@ export function openShopForm(h, { onDone } = {}) {
     const pri = f.querySelector('.pri');
     // 写真をためる（IndexedDB）。ためられなかった写真があれば、記録は残して知らせる
     const keep = async id => { pri.textContent = '写真をしまっています…'; const r = await ph.commit(id); updateShop(id, { photos: r.ids }); if (r.bad) toast(`写真が ${r.bad} まい、しまえませんでした`, 3200); };
-    if (edit) { busy = true; updateShop(h.id, v); await keep(h.id); toast('なおしました'); shut(); onDone?.(); return; }
+    if (edit) { busy = true; updateShop(h.id, v); await keep(h.id); if (savedOk()) toast('なおしました'); shut(); onDone?.(); return; }
     busy = true; pri.textContent = '場所をたしかめています…';
     if (E('pos').checked) {
       let pos = current(); if (!pos?.fake) { const r = await locate(); pos = r.error ? null : r.pos; }
@@ -378,7 +378,7 @@ export function openShopForm(h, { onDone } = {}) {
       if (!pos) toast('場所がわからなかったので、名前と日時だけ残します', 3200);
     } else v.timeReal = timeAt(new Date(at), null);
     const s = addShop(v); await keep(s.id);   // ちぢめているとちゅうの写真も、待ってからためる
-    toast(`${name}にチェックインしました`); shut(); onDone?.();
+    if (savedOk()) toast(`${name}にチェックインしました`); shut(); onDone?.();   // 保存できなかったときは「保存できませんでした」の知らせのまま
   };
   setTimeout(() => (edit ? null : E('name').focus()), 50);
 }
