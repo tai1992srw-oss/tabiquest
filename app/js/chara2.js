@@ -611,8 +611,16 @@ function d2FaceZ(D, G, L, im, put, HG) {
   const [b0, b1] = G.blink, zz = v => v === 'under' ? D2Z.hairFront - .05 : D2Z.face;
   put(zz(zb), band(0, b0)); put(zz(ze), band(b0, b1)); put(D2Z.face, band(b1, im.height));
 }
-function d2Brow(D, G, im, hex) {
+//   層の版の顔（2026-12-14。まゆが茶色の線で、#211012 ではない）：まゆの形の絵（brow_<表情>.png＝mask）のある所だけを塗る。線の主な色より暗い点がえらんだ色、明るい点（線のふちのぼかし）は元の色に近いまま
+function d2Brow(D, G, im, hex, mask) {
   if (!im || !/^#[0-9a-f]{6}$/i.test(hex || '') || !G.blink) return im;
+  if (mask) { const k = `browm|${hex}|${d2Key(im)}|${d2Key(mask)}`; if (D[k]) return D[k];
+    const W = im.width, H = im.height, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
+    const d = x.getImageData(0, 0, W, H), q = d.data, m = d2px(mask), to = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), lum = i => q[i] * .299 + q[i + 1] * .587 + q[i + 2] * .114;
+    const ls = []; for (let i = 0; i < q.length; i += 4) if (m[i + 3] && q[i + 3]) ls.push(lum(i)); ls.sort((p, r) => p - r); const lo = ls[ls.length >> 1] ?? 0, hi = ls[ls.length - 1] ?? 0;   // まん中の明るさ（線の主な色）より暗い点は、えらんだ色そのまま
+   
+    for (let i = 0; i < q.length; i += 4) if (m[i + 3] && q[i + 3]) { const t = hi > lo ? Math.max(0, (lum(i) - lo) / (hi - lo)) : 0; for (let j = 0; j < 3; j++) q[i + j] = Math.round(to[j] * (1 - t) + q[i + j] * t); }
+    x.putImageData(d, 0, 0); return D[k] = c; }
   const k = `brow|${hex}|${G.dir}|${im._k || (im._k = Math.random())}`; if (D[k]) return D[k];
   const W = im.width, H = im.height, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
   const d = x.getImageData(0, 0, W, H), q = d.data, line = i => q[i + 3] && q[i] === 0x21 && q[i + 1] === 0x10 && q[i + 2] === 0x12, seen = new Uint8Array(W * H), to = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
@@ -812,7 +820,7 @@ function composeD2(P, L) {
     L = { ...L, pose15: up || undefined, _leg: lg }; }
   const G = d2Of(P, L.big), D = d2SkinD(P, G, L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT), dir = G.dir, ux = String(L.face || '').startsWith('u:') ? L.face.slice(2) : '', ex = EXPR15[L.face] || {};
   let e = ux || (L.face === 'smile' ? 'egao' : '') || ex.e || ex.m || 'normal'; if (!D[`${dir}/face_${e}`]) e = 'normal';
-  const fk = d2FaceKey(D, G, L), faceImg = d2FaceAdj(D, d2Brow(D, G, d2BrowKind(D, G, L, e, d2EyeCol(D, G, L, L.blink ? d2Blink(D, G, e, fk) : D[fk(e)])), L.colors?.brow), faceAdj(L));   // 眉の種類（look.brows）   // 顔のパーツの位置（look.fp15）   // 目の種類（look.eyes）があれば、その顔の絵（ない表情はいまの絵）   // まばたき：目の帯だけ「目を閉じる」に（口・まゆはいまの顔のまま。2026-11-30 くりた OK）
+  const fk = d2FaceKey(D, G, L), faceImg = d2FaceAdj(D, d2Brow(D, G, d2BrowKind(D, G, L, e, d2EyeCol(D, G, L, L.blink ? d2Blink(D, G, e, fk) : D[fk(e)])), L.colors?.brow, D[fk(e).replace(/face_(\w+)$/, 'brow_$1')]), faceAdj(L));   // 眉の種類（look.brows）   // 顔のパーツの位置（look.fp15）   // 目の種類（look.eyes）があれば、その顔の絵（ない表情はいまの絵）   // まばたき：目の帯だけ「目を閉じる」に（口・まゆはいまの顔のまま。2026-11-30 くりた OK）
   const ag = [...(ARMS15(L.pose15) || ['down', 'down'])], hs = handsOfPose(L.pose15), side = {}, ok = ['down', 'up', 'front', 'back', 'banzai'];
   const FPD = d2FullPose(P, L); if (FPD) for (let i = 0; i < 2; i++) ag[i] = FPD.fp.arms?.[i] || 'down';   // 全身ポーズ：髪（あごより下の前髪）・小物は、このうでの角度のあつかい
   const UPD = !FPD && (() => { const m = String(L.pose15 || '').match(FP_RE), O = m && d2UpperOutfit(P, L), up = O?.upperPoses.find(q => String(q.id) === m[1]); return up ? { O, up } : null; })(), LEG = !FPD && L._leg && d2LegIds(P, L).includes(L._leg) ? L._leg : '', FPU = FPD || UPD; if (UPD) for (let i = 0; i < 2; i++) ag[i] = UPD.up.arms?.[i] || 'front';   // UPD：上半身のポーズ（胴＋そでが1まい）。LEG：下半身のポーズの番号
@@ -1114,13 +1122,14 @@ async function loadBig() {
       if (G.manifest) {   // 1-1 など：manifest.json（表情・ほお・手のずらし・服の z）
         const M = await fj(`assets/sotai2/d2/${G.dir}/manifest.json`); if (!M) continue;
         const W = M.wear?.parts || {}, ho = M.wear?.hands?.handOffset || {};
-        Object.assign(G, { eyes: Array.isArray(M.eyes) ? M.eyes : null, brows: Array.isArray(M.brows) ? M.brows : null, irisHue: Array.isArray(M.irisHue) ? M.irisHue : null, banzai: !!(M.wear?.banzai || W.inner?.banzai), zBzArm: M.wear?.banzai ? M.wear.banzai.arms?.z ?? D2Z.fore : M.wear?.arms?.z ?? D2Z.fore, bottomFile: W.pants ? 'pants' : 'skirt', bzInner: typeof W.inner?.banzai === 'string' ? W.inner.banzai : M.wear?.banzai?.inner?.file || (M.wear?.bareArms ? 'inner' : 'inner_banzai'), bareArms: !!M.wear?.bareArms, sotaiArms: !!M.wear?.sotaiArms, sotaiArmsZ: M.wear?.sotaiArmsZ || null, armCut: M.wear?.sotaiArmCut?.file || null, skinDefault: M.skin?.default, sotaiDir: M.wear?.sotaiDir, bareArmsZ: M.wear?.bareArmsZ, zBottom: (W.pants || W.skirt)?.z, bottomBack: (W.pants || W.skirt)?.back, bust: W.inner_bust, faces: M.faces, faceNames: M.faceNames, unique: M.unique, name: M.name, uniqueName: M.uniquePose?.name, shyFor: M.cheek?.shyFor, af: () => true, split: !!(W.inner || W.outer), noInner: !W.inner && !!W.outer, hasOuter: !!W.outer, zAB: W.acc_AB?.z, abStandOnly: !!W.acc_AB?.standOnly, abName: W.acc_AB?.name, acc: M.acc || [], headOffset: M.headOffset, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, tuckDefault: !!W.inner?.tuckDefault,
+        Object.assign(G, { eyes: Array.isArray(M.eyes) ? M.eyes : null, brows: Array.isArray(M.brows) ? M.brows : null, irisHue: Array.isArray(M.irisHue) ? M.irisHue : null, browMask: !!M.browMask, banzai: !!(M.wear?.banzai || W.inner?.banzai), zBzArm: M.wear?.banzai ? M.wear.banzai.arms?.z ?? D2Z.fore : M.wear?.arms?.z ?? D2Z.fore, bottomFile: W.pants ? 'pants' : 'skirt', bzInner: typeof W.inner?.banzai === 'string' ? W.inner.banzai : M.wear?.banzai?.inner?.file || (M.wear?.bareArms ? 'inner' : 'inner_banzai'), bareArms: !!M.wear?.bareArms, sotaiArms: !!M.wear?.sotaiArms, sotaiArmsZ: M.wear?.sotaiArmsZ || null, armCut: M.wear?.sotaiArmCut?.file || null, skinDefault: M.skin?.default, sotaiDir: M.wear?.sotaiDir, bareArmsZ: M.wear?.bareArmsZ, zBottom: (W.pants || W.skirt)?.z, bottomBack: (W.pants || W.skirt)?.back, bust: W.inner_bust, faces: M.faces, faceNames: M.faceNames, unique: M.unique, name: M.name, uniqueName: M.uniquePose?.name, shyFor: M.cheek?.shyFor, af: () => true, split: !!(W.inner || W.outer), noInner: !W.inner && !!W.outer, hasOuter: !!W.outer, zAB: W.acc_AB?.z, abStandOnly: !!W.acc_AB?.standOnly, abName: W.acc_AB?.name, acc: M.acc || [], headOffset: M.headOffset, zInner: W.inner?.z ?? D2Z.inner, zTuck: W.inner?.zTuck, tuckDefault: !!W.inner?.tuckDefault,
           zOuter: W.outer?.z ?? D2Z.outer, zExtra: W.outer?.extra_z ?? W.inner?.extra_z, zAN: W.acc_AN?.z, zShoes: W.legwear?.z ?? W.shoes?.z, zSocks: W.socks?.z, shoesFile: W.legwear ? 'legwear' : 'shoes', hoff: Object.fromEntries(Object.entries(ho).map(([k, v]) => [k, [v.dy, v.dx]])), wearName: M.wear?.name, wearLabel: M.wear?.label, genre: M.wear?.genre, colorMode: M.wear?.colorMode || null, colorBase: M.wear?.colorBase || null, partLabels: d2PartInfo(W, 'label'), partGenres: d2PartInfo(W, 'genre'),
           partNames: { top: [W.outer?.name, W.inner?.name].filter(Boolean).join('・'), bottom: (W.skirt || W.pants)?.name, socks: W.socks?.name, shoes: (W.legwear || W.shoes)?.name } });
       }
       const d = G.dir, add = n => names.add(`${d}/${n}`);
-      for (const E of G.eyes || []) if (E.dir) for (const f of E.faces || []) add(`${E.dir}/face_${f}`);   // 目の種類（たれ目など）の顔の絵
+      for (const E of G.eyes || []) if (E.dir) for (const f of E.faces || []) { add(`${E.dir}/face_${f}`); if (E.browMask) add(`${E.dir}/brow_${f}`); }   // 目の種類（たれ目など）の顔の絵
       for (const E of G.brows || []) if (E.dir) for (const f of E.faces || []) add(`${E.dir}/brow_${f}`);   // 眉の種類の眉の絵
+      if (G.browMask) for (const f of G.faces || []) add(`brow_${f}`);   // まゆの形（まゆの色を塗る所。2026-12-14 層の版の顔）
       if (G.sotaiDir) for (const n of [...names].filter(n => n.startsWith('sotai/'))) names.add(G.sotaiDir + n.slice(5));   // その子の素体の写し（3-2）
       ['sotai_cut', 'cheek_normal', 'cheek_shy', 'pose_unique', 'hair_back', 'head_nokubi', 'hair_front', 'acc_AF', G.bottomFile || 'skirt', ...G.faces.map(e => 'face_' + e)].forEach(add);
       if (G.split) [...(G.noInner ? [] : ['inner']), ...(G.hasOuter ? ['outer'] : []), ...(G.zAN != null ? ['acc_AN'] : [])].forEach(add); else add('torso');   // アウターのない服（1-3）は、インナーだけ

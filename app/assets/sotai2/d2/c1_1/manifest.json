@@ -198,6 +198,35 @@
    "name": "ふつう"
   },
   {
+   "id": "nemu",
+   "name": "ねむたげ",
+   "dir": "eyes/nemu",
+   "faces": [
+    "normal",
+    "egao",
+    "smile",
+    "close",
+    "wink",
+    "surprise",
+    "trouble",
+    "shy",
+    "angry",
+    "jito",
+    "oishii",
+    "kirakira",
+    "kanpai",
+    "uttori",
+    "nishishi",
+    "hokkori",
+    "samui",
+    "doya",
+    "ganbaru"
+   ],
+   "browMask": true
+  }
+ ],
+ "eyesHidden": [
+  {
    "id": "tare",
    "name": "たれ目",
    "dir": "eyes/tare",
@@ -254,7 +283,9 @@
   {
    "id": "",
    "name": "ふつう"
-  },
+  }
+ ],
+ "browsHidden": [
   {
    "id": "tsuri",
    "name": "つり眉",
@@ -338,5 +369,7 @@
   100,
   200
  ],
- "irisNote": "目の色をかえる所（2026-12-04）：まばたきの帯の中で、色あい 100〜200 度のあざやかな点（黒目の緑 #13504b・#54cca8・#a2ebb3）"
+ "irisNote": "目の色をかえる所（2026-12-04）：まばたきの帯の中で、色あい 100〜200 度のあざやかな点（黒目の緑 #13504b・#54cca8・#a2ebb3）",
+ "browMask": true,
+ "faceNote": "2026-12-14：表情19こを agy の層の版に入れかえ（まゆは茶色の線。まゆの色は brow_<表情>.png の形で塗る＝browMask）。前の絵がらの たれ目・お姉さん・つり眉・水平眉・太眉 は eyesHidden・browsHidden に移してかくした（絵は eyes/・brows/ にのこしてある）"
 }
