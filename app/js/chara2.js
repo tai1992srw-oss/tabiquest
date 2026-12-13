@@ -721,7 +721,8 @@ function d2Blink(D, G, e, fk = x => `${G.dir}/face_${x}`) {   // いまの顔の
   return (D[k] = c); }
 // デバッグ2版の髪の色（2026-11-30 くりた OK：案_髪の色を変える_2.png）：髪の部品だけ、線（こい色）はそのまま、ほかは明るさで、プリセットの5色＋ハイライトを白へ7割寄せた色の帯に置きかえる
 const HAIR_EXTRA = { '水色': ['#2A4A63', '#3A6283', '#6FA8D6', '#9CCBF0', '#CBE7FF'], 'ミント': ['#22504A', '#2F6B62', '#5FB3A4', '#8ED8C9', '#C4F5EA'], 'ラベンダー': ['#4A3F66', '#5F5283', '#9C8CCB', '#C2B4EC', '#E6DDFF'], 'ミルクティー': ['#5A4234', '#735644', '#B8977E', '#D8BBA2', '#F2DFCC'],
-  'オレンジ': ['#5E2A12', '#7A3818', '#D06A2E', '#F29550', '#FFC48F'], 'ワイン': ['#3A0F1C', '#4E1526', '#82283F', '#A8435C', '#D98096'], 'ネイビー': ['#121A33', '#1A2546', '#2E3F73', '#465C9C', '#7F93CC'], 'グレージュ': ['#47413C', '#5C5550', '#958C84', '#BDB4AB', '#E2DAD2'] };
+  'オレンジ': ['#5E2A12', '#7A3818', '#D06A2E', '#F29550', '#FFC48F'], 'ワイン': ['#3A0F1C', '#4E1526', '#82283F', '#A8435C', '#D98096'], 'ネイビー': ['#121A33', '#1A2546', '#2E3F73', '#465C9C', '#7F93CC'], 'グレージュ': ['#47413C', '#5C5550', '#958C84', '#BDB4AB', '#E2DAD2'],
+  'プラチナベージュ': ['#9A8E82', '#C6BAAE', '#EADED2', '#F6EADE', '#FFF8F0'] };   // 白っぽいベージュ（2026-12-14 くりた「髪の色も足して」。見本の絵から測った色。ボード iro_board_1214/2）
 // まゆ・まつげを「髪に合わせる」（look.colors.brow・lash ＝ 'hair'。2026-12-14 くりた：ボード iro_board_1214 の「まゆ：かげの色・まつげ：もう1段こい色」）
 //   髪の色をえらんでいるとき：その色のかげ（まゆ＝shadow1、まつげ＝shadow2）。えらんでいないとき：その子の前髪の絵から、線をのぞいた点を明るさの順にならべて、暗い方から 22% の所の色（まゆ）、それを 0.72倍にこくした色（まつげ）
 function d2HairTone(P, D, G, L, t) {
@@ -1231,7 +1232,7 @@ async function loadBig() {
   J.items = J.items || []; for (const it of J.items) for (const k of ['front', 'back']) if (it[k]) files.add(it[k]);   // 小物・装飾品
   for (const [k, v] of Object.entries(HAIR_EXTRA)) if (!J.hairPresets[k]) J.hairPresets[k] = { line: '#211012', shadow2: v[0], shadow1: v[1], base: v[2], light: v[3], highlight: v[4] };   // 足した髪の色（2026-11-30 くりた「色数もっと増やしたい」）
   J.hairRaw = JSON.parse(JSON.stringify(J.hairPresets));   // あざやかにする前の色（デバッグ2版の髪は、こちらで染める）
-  const noVivid = new Set([...Object.values(J.chars).filter(C => C.hairNoVivid && C.hairPreset).map(C => C.hairPreset)]);   // デザインの色のままにする髪（chars.<c>.hairNoVivid。32番の白い髪 2026-11-28 くりた「コンペ時の白髪が理想」）
+  const noVivid = new Set(['プラチナベージュ', ...Object.values(J.chars).filter(C => C.hairNoVivid && C.hairPreset).map(C => C.hairPreset)]);   // デザインの色のままにする髪（chars.<c>.hairNoVivid。32番の白い髪 2026-11-28 くりた「コンペ時の白髪が理想」）
   for (const k of Object.keys(J.hairPresets || {})) if (!noVivid.has(k)) J.hairPresets[k] = vividHair(J.hairPresets[k]);   // 髪の色を案A（あざやか）に
   J.hairPresets._base = vividHair(J.colors.hair);   // プリセットのない子（キャラ0）の元の色も、案A に
   if (J.arms?.body) files.add(J.arms.body);   // うでのポーズ：うでのない体
