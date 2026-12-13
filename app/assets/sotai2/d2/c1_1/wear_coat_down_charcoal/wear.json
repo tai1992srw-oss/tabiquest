@@ -2,8 +2,8 @@
  "id": "coat_down_charcoal",
  "name": "宮崎の冬服（チャコールグレーのダウンコート・白いマフラー・白い厚手のタイツ・黒いショートブーツ）",
  "parts": {
-  "legs": {
-   "file": "legs",
+  "socks": {
+   "file": "socks",
    "z": 5,
    "name": "白い厚手のタイツ",
    "label": "白い厚手タイツ",
@@ -38,19 +38,18 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "そでの布とそで口のリブだけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+  "note": "ダウンのそでの布と、そで口のリブだけ（肌も手もなし）。上げるは、そでぜんぶ arm_up_<s>（z10）で arm_up_<s>_fore は空。むねの前は y304 から下が arm_front_<s>_fore（z16）"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
-  "down": 7.9,
+  "down": 9.5,
   "upper": 7.9,
   "fore": 15,
-  "banzai": 15,
   "back": 2
  },
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
-  "note": "1-1 の制服と同じしくみ"
+  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
  },
  "hands": {
   "file": "sotai/hand_<角度>_<s>_<手>",
@@ -59,32 +58,45 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（タイツの外に1〜2マス出る素体の脚・ブーツの横の足。立ちだけだと、ほかのポーズで脚のふちに肌のすじが出る）"
- },
- "banzai": {
-  "note": "立ちの胴（outer と同じ絵の outer_banzai）＋広げたうで",
-  "outer": {
-   "file": "outer_banzai",
-   "z": 9
-  },
-  "arms": {
-   "file": "arm_banzai_<R|L>",
-   "z": 16
-  },
-  "sotai_cut": {
-   "file": "sotai_cut"
-  }
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（くつの所と、4つのポーズの胴がどれも重なる所）"
  },
  "noBottom": true,
  "noteBottom": "スカート・パンツなし。コートがひざ下まであり、タイツがこしまで（ショーツの上のはし約3マスはタイツより上だが、コートでかくれる）",
- "sotai_cut_legs": {
-  "file": "sotai_cut_legs",
-  "note": "タイツ（legs）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（タイツの外に出る素体の足の外がわ・もものふち。トップスなしでも）"
- },
  "oldId": "miyazakiH",
  "label": "チャコールのダウン",
  "genre": "coat",
  "seasons": [
   "冬"
- ]
+ ],
+ "note": "1-1 の着せ替え服（宮崎の冬服コンペ 案 H、見本 research/style/roster/miyazaki1/H/p.png）。2026-12-11 に新しい素体（白Tの形）に合わせて作り直した（スキル tabiquest-wear-1-1、作業 design/nb3-layer/downCh/）。トップスはコートの胴1つ（outer。ジッパーを上まで全部しめるので inner なし）。白いマフラーは首の小物（acc_AN。前の巻きだけ。立ちの絵に足して層に分けた）。タイツは白Tのくつ下と同じしくみの socks（前の版の legs から変えた：全身ポーズは legs を着ていると出ないため）",
+ "sotaiArmsZ_note": "down だけ白Tとちがう：コートのすそが広がっていて、立ちの素体の手が z9 のコートにかくれるため、コートの上・服のうで（z10）の下に出す。そで口より上の素体のうでは sotai_arm_cut_down でぜんぶ消す",
+ "sotai_cut_socks": {
+  "file": "sotai_cut_socks",
+  "note": "タイツ（socks）を着ているときは、どのポーズでも・トップスがなくても sotai/body からこの絵の不透明な所を消す（白Tのくつ下と同じしくみ）"
+ },
+ "upperPoses": [
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "legPoses": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "poses_note": "上半身のポーズ（up<n>＝胴＋そで。ほっぺに手 4・さしだす 5）と下半身のポーズ（<部品>_l<n>。片足はね上げ 2・足クロス 3・内また 4・片足を横に 5）。全身ポーズの絵（fp<n>）を作って確かめてから分けた（design/nb3-layer/downCh/split_fp_dc.py・make_export.py）。ほっぺに手・さしだすの胴は、フード・えり・すそをそろえるため立ち（1番）の胴を使った。はね上げのうで＝両手を上げる、足クロスのうで＝おすまし は、ふだんのうでのポーズ"
 }
