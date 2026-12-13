@@ -1,7 +1,7 @@
 {
  "id": "miko_e_red",
  "name": "巫女の装束（白い上衣・えりは右前・こい赤の長い袴と前のリボン結び・白くすけた千早〔胸に赤い小花・たもとのふちに赤い線〕・白い足袋・赤い鼻緒のぞうり）",
- "note": "1-1 の着せ替え服（コスプレのコンペ cosplay2/E）。しくみは 白い浴衣とえんじの羽織（wear_yukata_white_haori）と同じ：素体のうで＋そでの布だけ（sotaiArms）。上衣・袴・千早の身ごろを1つの部品（outer。inner・ボトムスなし）。そでは千早のたもとつき。金の花のかんざしは別の部品（あとで）。作り方：research/style/roster/wear_miko_e_line/（作業メモ.md、スキル tabiquest-wear-line）",
+ "note": "1-1 の着せ替え服（コスプレのコンペ cosplay2/E、見本 research/style/roster/wear_miko_e_line/design.png）。2026-12-13 に新しい素体（白Tの形）で作り直した。しくみは白いT と同じ：素体のうで＋そでの布だけ（sotaiArms）。上衣と袴を1つの部品（outer。こしの切れ目で上と下に分けるワンピースの形 dress）。白くすけた千早は、前身ごろ・たもとごと、そでの部品（arm_<角度>_<R|L>。すけた色をそのままぬった不透明の絵）。金の花のかんざしは別の部品（まだない）。作り方：design/nb3-layer/mikoE/（スキル tabiquest-wear-1-1、作業メモ.md）。前の版の作り方：research/style/roster/wear_miko_e_line/",
  "parts": {
   "socks": {
    "file": "socks",
@@ -20,7 +20,7 @@
   "outer": {
    "file": "outer",
    "z": 9,
-   "name": "巫女の装束（胴。白い上衣・えりは右前・こい赤の長い袴と前のリボン結び・白くすけた千早。トップスは1つの部品）",
+   "name": "巫女の装束（胴。白い上衣・えりは右前・こい赤の長い袴と前のリボン結び。えり〜袴のすそまで1つの部品。千早はそでの部品）",
    "extra": {
     "up": "torso_extra_up",
     "front": "torso_extra_front",
@@ -34,7 +34,7 @@
  "arms": {
   "file": "arm_<角度>_<R|L>",
   "z": 10,
-  "note": "千早のそで（たもとつき）の布だけ（肌も手もなし）。up・front は arm_<角度>_<s>_fore（z 16。1-1 の制服と同じく up は y337 より上・front は y304 から下）"
+  "note": "千早（前身ごろ・たもとつきのそで）の布だけ（肌も手もなし）。上げるは arm_up_<s>（z10）と、ひじにかぶさるたもとの前の布 arm_up_<s>_fore（z16。前うでより前）。むねの前の arm_front_<s>_fore（z16）は y304 から下"
  },
  "sotaiArms": true,
  "sotaiArmsZ": {
@@ -43,10 +43,10 @@
   "fore": 15,
   "back": 2
  },
- "sotaiArmsZ_note": "down だけ制服（7.9）とちがう：浴衣と同じく 9.5（千早の前身ごろの上に、立ちの素体の手を出す）",
+ "sotaiArmsZ_note": "down は 9.5（袴の上・千早のそでの下に、立ちの素体の手を出す。前の版と同じ）",
  "sotaiArmCut": {
   "file": "sotai_arm_cut_<角度>",
-  "note": "1-1 の制服と同じしくみ。角度は down・up・front・back"
+  "note": "白いT と同じしくみ。角度は down・up・front・back。そでの布の下のうでを消す"
  },
  "hands": {
   "file": "sotai/hand_<角度>_<s>_<手>",
@@ -55,11 +55,11 @@
  "sotai_cut": {
   "file": "sotai_cut",
   "allPoses": true,
-  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（いまは消す所 0点）"
+  "note": "この服を着ているときは、どのポーズでも sotai/body から消す（ぞうり・胴）"
  },
  "sotai_cut_socks": {
   "file": "sotai_cut_socks",
-  "note": "足袋（socks）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す（足袋・ぞうりの横からはみ出す素体の足）"
+  "note": "足袋（socks）を着ているときは、どのポーズでも sotai/body からこの絵の不透明な所を消す"
  },
  "label": "巫女の装束（赤い袴）",
  "genre": "wafuku",
@@ -68,5 +68,39 @@
   "夏",
   "秋",
   "冬"
- ]
+ ],
+ "colorMode": {
+  "top": "hue"
+ },
+ "colorMode_note": "色替えは、色のついた所をぜんぶ同じだけ回す（hue）。袴のかげの暗い赤・千早にすけた赤・小花・たもとの線がいっしょに変わる（dom だと袴に赤い点が残る）",
+ "setItems": [
+  "a_AF14"
+ ],
+ "setItems_note": "セットの装飾品（2026-12-12 くりた「着せ替えで装飾品ふくめたセットにして」）：お着替えでこのセットをえらぶと、金の花のかんざし（a_AF14。コンペの絵 cosplay2/E の物で、もうアプリにある）も着ける。手に持つ品はこの服にはない",
+ "upperPoses": [
+  {
+   "id": "4",
+   "name": "ほっぺに手",
+   "arms": [
+    "front",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "さしだす",
+   "arms": [
+    "front",
+    "front"
+   ]
+  }
+ ],
+ "legPoses": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "dress": true,
+ "poses_note": "上半身のポーズ（up<n>＝胴のこしから上＋千早。ほっぺに手 4・さしだす 5）と下半身のポーズ（dress_l<n>＝袴・socks_l<n>・shoes_l<n>。片足はね上げ 2・足クロス 3・内また 4・片足を横に 5）。胴の層をこしの切れ目 y=350 で上と下に分ける（design/nb3-layer/split_fp.py の dress の写し mikoE/split_fp_local.py）"
 }
