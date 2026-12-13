@@ -4839,7 +4839,7 @@ export const PLAIN_PLACES = [
 {
  "id": "hokkaido-015",
  "no": "001-15",
- "name": "小樽オルゴール堂（堺町通り）",
+ "name": "小樽のオルゴールの店（堺町通り）",
  "pref": "北海道",
  "city": "小樽市",
  "lat": 43.1906,
@@ -4897,7 +4897,7 @@ export const PLAIN_PLACES = [
 {
  "id": "hokkaido-019",
  "no": "001-19",
- "name": "金森赤レンガ倉庫",
+ "name": "函館港の赤レンガ倉庫",
  "pref": "北海道",
  "city": "函館市",
  "lat": 41.76614,
@@ -5113,7 +5113,7 @@ export const PLAIN_PLACES = [
 {
  "id": "hokkaido-034",
  "no": "001-34",
- "name": "ファーム富田",
+ "name": "中富良野のラベンダー農園",
  "pref": "北海道",
  "city": "中富良野町",
  "lat": 43.41889,
@@ -5127,7 +5127,7 @@ export const PLAIN_PLACES = [
 {
  "id": "hokkaido-035",
  "no": "001-35",
- "name": "四季彩の丘",
+ "name": "美瑛の丘の花畑",
  "pref": "北海道",
  "city": "美瑛町",
  "lat": 43.52914,

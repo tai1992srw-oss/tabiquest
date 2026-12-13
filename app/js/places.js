@@ -4183,12 +4183,12 @@ const DOT = [
     alt: '川ぞいの道に分身キャラが立つ、動くドット絵カード',
   },
   {
-    // 絵は Codex（昼・夜・雪の3枚）。小樽の古いれんがのオルゴール堂と、蒸気時計
-    id: 'hokkaido-015', kind: 'dot', no: '001-15', name: '小樽オルゴール堂（堺町通り）', pref: '北海道', city: '小樽市',
+    // 絵は Codex（昼・夜・雪の3枚）。小樽の古いれんがのオルゴールの店と、蒸気時計
+    id: 'hokkaido-015', kind: 'dot', no: '001-15', name: '小樽のオルゴールの店（堺町通り）', pref: '北海道', city: '小樽市',
     lat: 43.1906, lng: 141.00777, radius: 250, categories: ['街並み・港', 'テーマパーク・施設'],
     scene: 'orgeldo', times: ['day', 'morning', 'evening', 'night'],
     blurb: '石造りの建物のオルゴール店。前に蒸気時計。堺町通りの端',
-    welcome: 'ようこそ、小樽オルゴール堂（堺町通り）へ！',
+    welcome: 'ようこそ、小樽のオルゴールの店（堺町通り）へ！',
     item: { id: 'hokkaido-015-omiyage', name: 'オルゴールの小箱' },
     alt: '建物の前の広場に分身キャラが立つ、動くドット絵カード',
   },
@@ -4224,11 +4224,11 @@ const DOT = [
   },
   {
     // 絵は Codex（昼・夜・雪の3枚）。函館の港にならぶ赤レンガ倉庫と、うしろの函館山
-    id: 'hokkaido-019', kind: 'dot', no: '001-19', name: '金森赤レンガ倉庫', pref: '北海道', city: '函館市',
+    id: 'hokkaido-019', kind: 'dot', no: '001-19', name: '函館港の赤レンガ倉庫', pref: '北海道', city: '函館市',
     lat: 41.76614, lng: 140.71757, radius: 300, categories: ['街並み・港', '夜景'],
     scene: 'kanemori', times: ['day', 'morning', 'evening', 'night'],
     blurb: '函館港にそった赤れんがの倉庫群。中は店とレストラン',
-    welcome: 'ようこそ、金森赤レンガ倉庫へ！',
+    welcome: 'ようこそ、函館港の赤レンガ倉庫へ！',
     item: { id: 'hokkaido-019-omiyage', name: 'れんが倉庫のかばん' },
     alt: '岸壁の石だたみに分身キャラが立つ、動くドット絵カード',
   },
@@ -4374,21 +4374,21 @@ const DOT = [
   },
   {
     // 絵は Codex（昼・夜・雪の3枚）。中富良野の丘のラベンダー畑と、十勝岳の山なみ
-    id: 'hokkaido-034', kind: 'dot', no: '001-34', name: 'ファーム富田', pref: '北海道', city: '中富良野町',
+    id: 'hokkaido-034', kind: 'dot', no: '001-34', name: '中富良野のラベンダー農園', pref: '北海道', city: '中富良野町',
     lat: 43.41889, lng: 142.42658, radius: 400, categories: ['自然・絶景'],
     scene: 'lavenderfarm', times: ['day', 'morning', 'evening', 'night'],
     blurb: 'ラベンダー畑で知られる花の農園',
-    welcome: 'ようこそ、ファーム富田へ！',
+    welcome: 'ようこそ、中富良野のラベンダー農園へ！',
     item: { id: 'hokkaido-034-omiyage', name: 'ラベンダーの花たば' },
     alt: '花畑のはしの道に分身キャラが立つ、動くドット絵カード',
   },
   {
-    // 絵は Codex（昼・夜・雪の3枚）。美瑛の丘に花の帯がつづく、四季彩の丘
-    id: 'hokkaido-035', kind: 'dot', no: '001-35', name: '四季彩の丘', pref: '北海道', city: '美瑛町',
+    // 絵は Codex（昼・夜・雪の3枚）。美瑛の丘に花の帯がつづく、広い花畑
+    id: 'hokkaido-035', kind: 'dot', no: '001-35', name: '美瑛の丘の花畑', pref: '北海道', city: '美瑛町',
     lat: 43.52914, lng: 142.46436, radius: 500, categories: ['自然・絶景'],
     scene: 'shikisai', times: ['day', 'morning', 'evening', 'night'],
     blurb: '美瑛の丘に色ちがいの花が帯のように植えられた花畑',
-    welcome: 'ようこそ、四季彩の丘へ！',
+    welcome: 'ようこそ、美瑛の丘の花畑へ！',
     item: { id: 'hokkaido-035-omiyage', name: '花の帯のスカーフ' },
     alt: '丘の上の草の道に分身キャラが立つ、動くドット絵カード',
   },
