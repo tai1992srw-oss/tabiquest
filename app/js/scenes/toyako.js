@@ -1,0 +1,4 @@
+// 洞爺湖温泉（2026-12-13、北海道）：洞爺湖にうかぶ中島と、遠くの羊蹄山。絵は Codex（昼・夜・雪の3枚。夜と雪は昼の絵と同じ位置。実物の写真を形の見本にした）
+// 動き・季節：お城の形の遊覧船が湖を真横に進む。湖の水面のゆらぎときらめき・木のゆれ・カモメ・雲。冬は雪景色
+import { buildDot } from './dotscene.js';
+export const build = () => buildDot({ base: 'assets/toyako/', ground: { base: 1.02, top: 0.82, hz: 0.55, s: 2, x: 0.24 }, gulls: [40, 70], sway: true, clouds: true, leaves: true, movers: [{ sprites: ['shirobune'], from: [-50, 226], to: [280, 226], s: [1, 1], dur: 1700, gap: 4800, t0: 200, day: true, clip: 'water' }, { sprites: ['shirobune'], from: [280, 226], to: [-50, 226], s: [1, 1], dur: 1700, gap: 4800, t0: 2600, day: true, clip: 'water' }], steam: [[17, 283], [22, 282], [27, 284], [32, 283], [37, 284], [42, 283], [47, 284], [17, 283], [22, 282], [27, 284], [32, 283], [37, 284], [42, 283], [47, 284]] });

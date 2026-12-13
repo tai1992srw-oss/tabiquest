@@ -16,7 +16,7 @@ import { renderHome } from './home.js';
 import { PERSONAS, charaPersona, setCharaPersona, loadSerifu, pick } from './serifu.js';
 import * as photo from './scenes/photo.js';
 
-export const VERSION = '0.10.620';
+export const VERSION = '0.10.621';
 // 名所の絵は、出すときに読む（2026-12-02 アンドロイド版：はじめに98この scenes をぜんぶ読んで、起動が遅かった）
 engine.register('minatomirai', () => import('./scenes/minatomirai.js').then(m => m.build()));
 engine.register('chukagai', () => import('./scenes/chukagai.js').then(m => m.build()));
@@ -420,6 +420,31 @@ engine.register('katsuragi', () => import('./scenes/katsuragi.js').then(m => m.b
 engine.register('taimadera', () => import('./scenes/taimadera.js').then(m => m.build()));
 engine.register('koriyama', () => import('./scenes/koriyama.js').then(m => m.build()));
 engine.register('odaigahara', () => import('./scenes/odaigahara.js').then(m => m.build()));
+engine.register('tokeidai', () => import('./scenes/tokeidai.js').then(m => m.build()));
+engine.register('hakodateyama', () => import('./scenes/hakodateyama.js').then(m => m.build()));
+engine.register('otaruunga', () => import('./scenes/otaruunga.js').then(m => m.build()));
+engine.register('jigokudani', () => import('./scenes/jigokudani.js').then(m => m.build()));
+engine.register('aoiike', () => import('./scenes/aoiike.js').then(m => m.build()));
+engine.register('odorikoen', () => import('./scenes/odorikoen.js').then(m => m.build()));
+engine.register('akarengadocho', () => import('./scenes/akarengadocho.js').then(m => m.build()));
+engine.register('nijoichiba', () => import('./scenes/nijoichiba.js').then(m => m.build()));
+engine.register('jogaiichiba', () => import('./scenes/jogaiichiba.js').then(m => m.build()));
+engine.register('susukino', () => import('./scenes/susukino.js').then(m => m.build()));
+engine.register('moiwayama', () => import('./scenes/moiwayama.js').then(m => m.build()));
+engine.register('hokkaidojingu', () => import('./scenes/hokkaidojingu.js').then(m => m.build()));
+engine.register('moerenuma', () => import('./scenes/moerenuma.js').then(m => m.build()));
+engine.register('jozankei', () => import('./scenes/jozankei.js').then(m => m.build()));
+engine.register('orgeldo', () => import('./scenes/orgeldo.js').then(m => m.build()));
+engine.register('yoichi', () => import('./scenes/yoichi.js').then(m => m.build()));
+engine.register('kamuimisaki', () => import('./scenes/kamuimisaki.js').then(m => m.build()));
+engine.register('hakodateasaichi', () => import('./scenes/hakodateasaichi.js').then(m => m.build()));
+engine.register('kanemori', () => import('./scenes/kanemori.js').then(m => m.build()));
+engine.register('goryokaku', () => import('./scenes/goryokaku.js').then(m => m.build()));
+engine.register('hachimanzaka', () => import('./scenes/hachimanzaka.js').then(m => m.build()));
+engine.register('yunokawa', () => import('./scenes/yunokawa.js').then(m => m.build()));
+engine.register('onumakoen', () => import('./scenes/onumakoen.js').then(m => m.build()));
+engine.register('matsumaejo', () => import('./scenes/matsumaejo.js').then(m => m.build()));
+engine.register('toyako', () => import('./scenes/toyako.js').then(m => m.build()));
 engine.register('kamakura', () => import('./scenes/kamakura.js').then(m => m.build()));
 for (const p of PLACES) if (p.kind === 'photo') engine.register(p.scene, () => photo.build(p));
 // 絵のない名所は、写真の名所のしくみに空の絵を渡して使う

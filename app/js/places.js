@@ -4042,6 +4042,256 @@ const DOT = [
     item: { id: 'nara-030-omiyage', name: '雨つぶのレインハット' },
     alt: '尾根の岩の道に分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。木にかこまれた、白い板かべと赤い屋根の札幌市時計台
+    id: 'hokkaido-001', kind: 'dot', no: '001-01', name: '札幌市時計台', pref: '北海道', city: '札幌市中央区',
+    lat: 43.062602, lng: 141.353681, radius: 200, categories: ['城・史跡', '街並み・港'],
+    scene: 'tokeidai', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '札幌農学校の演武場として1878年に建った、白い壁と赤い屋根の時計台',
+    welcome: 'ようこそ、札幌市時計台へ！',
+    item: { id: 'hokkaido-001-omiyage', name: '時計台の髪どめ' },
+    alt: '時計台の前の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。函館山の山頂から見下ろす、両側を海にはさまれた函館の街
+    id: 'hokkaido-002', kind: 'dot', no: '001-02', name: '函館山（山頂展望台）', pref: '北海道', city: '函館市',
+    lat: 41.758889, lng: 140.704444, radius: 300, categories: ['夜景', '自然・絶景'],
+    scene: 'hakodateyama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '函館の街と両側の海を見下ろす山。夜景で知られる。ロープウェイで登れる',
+    welcome: 'ようこそ、函館山（山頂展望台）へ！',
+    item: { id: 'hokkaido-002-omiyage', name: '夜景のランタン' },
+    alt: '山頂の展望台に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。石づくりの倉庫がならぶ小樽運河と、ガス灯の遊歩道
+    id: 'hokkaido-003', kind: 'dot', no: '001-03', name: '小樽運河', pref: '北海道', city: '小樽市',
+    lat: 43.199722, lng: 141.001667, radius: 300, categories: ['街並み・港', '夜景'],
+    scene: 'otaruunga', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '石造りの倉庫が並ぶ運河。夕方からガス灯がともる',
+    welcome: 'ようこそ、小樽運河へ！',
+    item: { id: 'hokkaido-003-omiyage', name: '浮き玉のポシェット' },
+    alt: '運河ぞいの石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。黄色や白の岩はだがむき出しの、登別温泉の地獄谷
+    id: 'hokkaido-004', kind: 'dot', no: '001-04', name: '登別温泉（地獄谷）', pref: '北海道', city: '登別市',
+    lat: 42.495056, lng: 141.144056, radius: 400, categories: ['温泉', '自然・絶景'],
+    scene: 'jigokudani', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '湯けむりの上がる地獄谷で知られる温泉地',
+    welcome: 'ようこそ、登別温泉（地獄谷）へ！',
+    item: { id: 'hokkaido-004-omiyage', name: 'ひぐまの耳つき帽' },
+    alt: '展望のデッキに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。青い水の中に枯れた木が立つ、美瑛の青い池
+    id: 'hokkaido-005', kind: 'dot', no: '001-05', name: '青い池（白金青い池）', pref: '北海道', city: '美瑛町',
+    lat: 43.493583, lng: 142.614028, radius: 250, categories: ['自然・絶景'],
+    scene: 'aoiike', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '立ち枯れの木が並ぶ青い池',
+    welcome: 'ようこそ、青い池（白金青い池）へ！',
+    item: { id: 'hokkaido-005-omiyage', name: '青い池のかさ' },
+    alt: '池のほとりの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大通公園の噴水と花だん、さっぽろテレビ塔
+    id: 'hokkaido-006', kind: 'dot', no: '001-06', name: '大通公園', pref: '北海道', city: '札幌市中央区',
+    lat: 43.05972, lng: 141.34639, radius: 500, categories: ['街並み・港', '自然・絶景'],
+    scene: 'odorikoen', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '札幌の街の真ん中を東西に約1.5km続く公園。端にさっぽろテレビ塔',
+    welcome: 'ようこそ、大通公園へ！',
+    item: { id: 'hokkaido-006-omiyage', name: 'ライラックの花の枝' },
+    alt: '公園のまんなかの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。赤れんがの北海道庁旧本庁舎と、前庭の池
+    id: 'hokkaido-007', kind: 'dot', no: '001-07', name: '北海道庁旧本庁舎（赤れんが庁舎）', pref: '北海道', city: '札幌市中央区',
+    lat: 43.06394, lng: 141.348, radius: 200, categories: ['城・史跡'],
+    scene: 'akarengadocho', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '1888年にできた赤れんがの洋風の庁舎。前庭に池と木々',
+    welcome: 'ようこそ、北海道庁旧本庁舎（赤れんが庁舎）へ！',
+    item: { id: 'hokkaido-007-omiyage', name: '赤れんがのブローチ' },
+    alt: '前庭のれんがの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。かにやいくら、うにがならぶ札幌の二条市場
+    id: 'hokkaido-008', kind: 'dot', no: '001-08', name: '二条市場', pref: '北海道', city: '札幌市中央区',
+    lat: 43.05831, lng: 141.35847, radius: 200, categories: ['食・市場'],
+    scene: 'nijoichiba', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'カニやウニなどの店と食堂が並ぶ札幌の街なかの市場',
+    welcome: 'ようこそ、二条市場へ！',
+    item: { id: 'hokkaido-008-omiyage', name: '毛ガニの帽子' },
+    alt: '市場の前の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。かにや貝の店がずらりとならぶ、札幌の場外市場
+    id: 'hokkaido-009', kind: 'dot', no: '001-09', name: '札幌場外市場', pref: '北海道', city: '札幌市中央区',
+    lat: 43.07317, lng: 141.32094, radius: 250, categories: ['食・市場'],
+    scene: 'jogaiichiba', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '中央卸売市場のとなりに海産物の店と食堂が集まる市場',
+    welcome: 'ようこそ、札幌場外市場へ！',
+    item: { id: 'hokkaido-009-omiyage', name: 'メロンのポシェット' },
+    alt: '市場の前の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。色とりどりのネオンの看板がかさなる、すすきの交差点
+    id: 'hokkaido-010', kind: 'dot', no: '001-10', name: 'すすきの（すすきの交差点）', pref: '北海道', city: '札幌市中央区',
+    lat: 43.0549, lng: 141.35338, radius: 300, categories: ['夜景', '食・市場'],
+    scene: 'susukino', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ネオンの看板が並ぶ北日本有数の繁華街。ラーメン横丁がある',
+    welcome: 'ようこそ、すすきの（すすきの交差点）へ！',
+    item: { id: 'hokkaido-010-omiyage', name: 'ネオンのサングラス' },
+    alt: '交差点の歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。藻岩山の山頂の「幸せの鐘」と、見下ろす札幌の街
+    id: 'hokkaido-011', kind: 'dot', no: '001-11', name: '藻岩山（山頂展望台）', pref: '北海道', city: '札幌市南区',
+    lat: 43.01903, lng: 141.33041, radius: 300, categories: ['夜景', '自然・絶景'],
+    scene: 'moiwayama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '札幌の街を見下ろす山。ロープウェイとミニケーブルカーで山頂へ',
+    welcome: 'ようこそ、藻岩山（山頂展望台）へ！',
+    item: { id: 'hokkaido-011-omiyage', name: 'ゴンドラの手さげ' },
+    alt: '山頂の展望台に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。円山の森にかこまれた、木のつくりの北海道神宮
+    id: 'hokkaido-012', kind: 'dot', no: '001-12', name: '北海道神宮', pref: '北海道', city: '札幌市中央区',
+    lat: 43.05423, lng: 141.3077, radius: 300, categories: ['神社・寺'],
+    scene: 'hokkaidojingu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '円山公園のとなりの森の中の神社。北海道の総鎮守',
+    welcome: 'ようこそ、北海道神宮へ！',
+    item: { id: 'hokkaido-012-omiyage', name: '桜と梅のかんざし' },
+    alt: '参道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。モエレ沼公園のガラスのピラミッドと、円すい形のモエレ山
+    id: 'hokkaido-013', kind: 'dot', no: '001-13', name: 'モエレ沼公園', pref: '北海道', city: '札幌市東区',
+    lat: 43.12447, lng: 141.42991, radius: 600, categories: ['テーマパーク・施設', '自然・絶景'],
+    scene: 'moerenuma', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'イサム・ノグチが設計した公園。ガラスのピラミッドと山',
+    welcome: 'ようこそ、モエレ沼公園へ！',
+    item: { id: 'hokkaido-013-omiyage', name: 'ピラミッドのリュック' },
+    alt: '広い芝生に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。定山渓温泉の、豊平川にかかる赤いつり橋（二見吊橋）
+    id: 'hokkaido-014', kind: 'dot', no: '001-14', name: '定山渓温泉', pref: '北海道', city: '札幌市南区',
+    lat: 42.96528, lng: 141.1625, radius: 600, categories: ['温泉'],
+    scene: 'jozankei', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '豊平川の渓谷にそった札幌の奥座敷の温泉街',
+    welcome: 'ようこそ、定山渓温泉へ！',
+    item: { id: 'hokkaido-014-omiyage', name: 'かっぱのお面' },
+    alt: '川ぞいの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。小樽の古いれんがのオルゴール堂と、蒸気時計
+    id: 'hokkaido-015', kind: 'dot', no: '001-15', name: '小樽オルゴール堂（堺町通り）', pref: '北海道', city: '小樽市',
+    lat: 43.1906, lng: 141.00777, radius: 250, categories: ['街並み・港', 'テーマパーク・施設'],
+    scene: 'orgeldo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '石造りの建物のオルゴール店。前に蒸気時計。堺町通りの端',
+    welcome: 'ようこそ、小樽オルゴール堂（堺町通り）へ！',
+    item: { id: 'hokkaido-015-omiyage', name: 'オルゴールの小箱' },
+    alt: '建物の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。余市の、石づくりのウイスキー蒸溜所の正門と赤い屋根
+    id: 'hokkaido-016', kind: 'dot', no: '001-16', name: '余市のウイスキー蒸溜所', pref: '北海道', city: '余市町',
+    lat: 43.1875, lng: 140.79167, radius: 300, categories: ['テーマパーク・施設', '城・史跡'],
+    scene: 'yoichi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '赤い屋根の石の建物がならぶ、古いウイスキーの蒸溜所',
+    welcome: 'ようこそ、余市のウイスキー蒸溜所へ！',
+    item: { id: 'hokkaido-016-omiyage', name: 'ポットスチルの水筒' },
+    alt: '正門の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。海に長くつき出た積丹の神威岬と、神威岩
+    id: 'hokkaido-017', kind: 'dot', no: '001-17', name: '神威岬', pref: '北海道', city: '積丹町',
+    lat: 43.33329, lng: 140.34721, radius: 500, categories: ['自然・絶景'],
+    scene: 'kamuimisaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '積丹半島の先の岬。尾根の遊歩道の先に神威岩と青い海',
+    welcome: 'ようこそ、神威岬へ！',
+    item: { id: 'hokkaido-017-omiyage', name: '積丹ブルーのうきわ' },
+    alt: '尾根の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。かにやいか、うにの店がならぶ函館朝市
+    id: 'hokkaido-018', kind: 'dot', no: '001-18', name: '函館朝市', pref: '北海道', city: '函館市',
+    lat: 41.77255, lng: 140.72538, radius: 300, categories: ['食・市場'],
+    scene: 'hakodateasaichi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '函館駅のそばの朝市。海鮮の店と朝ごはんの丼の店が並ぶ',
+    welcome: 'ようこそ、函館朝市へ！',
+    item: { id: 'hokkaido-018-omiyage', name: 'いかの帽子' },
+    alt: '市場の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。函館の港にならぶ赤レンガ倉庫と、うしろの函館山
+    id: 'hokkaido-019', kind: 'dot', no: '001-19', name: '金森赤レンガ倉庫', pref: '北海道', city: '函館市',
+    lat: 41.76614, lng: 140.71757, radius: 300, categories: ['街並み・港', '夜景'],
+    scene: 'kanemori', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '函館港にそった赤れんがの倉庫群。中は店とレストラン',
+    welcome: 'ようこそ、金森赤レンガ倉庫へ！',
+    item: { id: 'hokkaido-019-omiyage', name: 'れんが倉庫のかばん' },
+    alt: '岸壁の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。タワーの上から見下ろす、星の形の五稜郭
+    id: 'hokkaido-020', kind: 'dot', no: '001-20', name: '五稜郭（五稜郭タワー）', pref: '北海道', city: '函館市',
+    lat: 41.79694, lng: 140.75694, radius: 500, categories: ['城・史跡', '自然・絶景'],
+    scene: 'goryokaku', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '星の形の西洋式の城あと。となりのタワーから形が見える',
+    welcome: 'ようこそ、五稜郭（五稜郭タワー）へ！',
+    item: { id: 'hokkaido-020-omiyage', name: '星形のブローチ' },
+    alt: 'タワーの展望室に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。函館の港までまっすぐ下る八幡坂
+    id: 'hokkaido-021', kind: 'dot', no: '001-21', name: '八幡坂', pref: '北海道', city: '函館市',
+    lat: 41.76472, lng: 140.71274, radius: 250, categories: ['街並み・港'],
+    scene: 'hachimanzaka', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '函館港へまっすぐ下る石畳の坂。元町の教会群のそば',
+    welcome: 'ようこそ、八幡坂へ！',
+    item: { id: 'hokkaido-021-omiyage', name: '港のセーラーえり' },
+    alt: '坂の上の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。湯の川温泉の、電停のそばの足湯
+    id: 'hokkaido-022', kind: 'dot', no: '001-22', name: '湯の川温泉', pref: '北海道', city: '函館市',
+    lat: 41.78004, lng: 140.78517, radius: 600, categories: ['温泉'],
+    scene: 'yunokawa', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '函館空港に近い海ぞいの温泉街。熱帯植物園のサルの温泉',
+    welcome: 'ようこそ、湯の川温泉へ！',
+    item: { id: 'hokkaido-022-omiyage', name: '湯ざるのぬいぐるみ' },
+    alt: '足湯の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大沼の湖にうかぶ小さな島と、駒ヶ岳
+    id: 'hokkaido-023', kind: 'dot', no: '001-23', name: '大沼公園', pref: '北海道', city: '七飯町',
+    lat: 41.98085, lng: 140.67008, radius: 500, categories: ['自然・絶景'],
+    scene: 'onumakoen', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '駒ヶ岳を背に小島の浮かぶ大沼。橋でつながる島めぐりの道',
+    welcome: 'ようこそ、大沼公園へ！',
+    item: { id: 'hokkaido-023-omiyage', name: '駒ヶ岳のカチューシャ' },
+    alt: '湖のほとりの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。白いかべに銅の屋根の松前城と、石垣
+    id: 'hokkaido-024', kind: 'dot', no: '001-24', name: '松前城', pref: '北海道', city: '松前町',
+    lat: 41.42983, lng: 140.10839, radius: 400, categories: ['城・史跡'],
+    scene: 'matsumaejo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '日本の北のはしの城下町の城。復元の天守と桜の公園',
+    welcome: 'ようこそ、松前城へ！',
+    item: { id: 'hokkaido-024-omiyage', name: '松前の天守の髪どめ' },
+    alt: '城の公園の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。洞爺湖にうかぶ中島と、遠くの羊蹄山
+    id: 'hokkaido-025', kind: 'dot', no: '001-25', name: '洞爺湖温泉', pref: '北海道', city: '洞爺湖町',
+    lat: 42.56417, lng: 140.81778, radius: 600, categories: ['温泉', '自然・絶景'],
+    scene: 'toyako', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '洞爺湖の南の岸の温泉街。湖に中島が浮かぶ',
+    welcome: 'ようこそ、洞爺湖温泉へ！',
+    item: { id: 'hokkaido-025-omiyage', name: '湖の花火うちわ' },
+    alt: '湖畔の遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ
