@@ -223,6 +223,33 @@
     "ganbaru"
    ],
    "browMask": true
+  },
+  {
+   "id": "neko",
+   "name": "ねこ目",
+   "dir": "eyes/neko",
+   "faces": [
+    "normal",
+    "egao",
+    "smile",
+    "close",
+    "wink",
+    "surprise",
+    "trouble",
+    "shy",
+    "angry",
+    "jito",
+    "oishii",
+    "kirakira",
+    "kanpai",
+    "uttori",
+    "nishishi",
+    "hokkori",
+    "samui",
+    "doya",
+    "ganbaru"
+   ],
+   "browMask": true
   }
  ],
  "eyesHidden": [
