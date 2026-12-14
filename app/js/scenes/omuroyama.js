@@ -1,0 +1,4 @@
+// 大室山（2026-12-15、静岡）：おわんをふせたような、まるい草の山の大室山とリフト。絵は Codex（昼・夜・雪の3枚。夜と雪は昼の絵と同じ位置。実物の写真を形の見本にした）
+// 動き・季節：草の山のまるい面を、雲の影がゆっくり流れる。山は春と夏は緑、秋と冬は茶色にかわる。春はふもとの桜が咲いて花びらが舞う。春と夏はつばめ。とび・木のゆれ・雲
+import { buildDot } from './dotscene.js';
+export const build = () => buildDot({ base: 'assets/omuroyama/', ground: { base: 1.02, top: 0.82, hz: 0.55, s: 2, x: 0.24 }, gulls: [40, 70], sway: true, clouds: true, petals: { seasons: ['spring'], cols: ['#f6c6d6', '#fbe4ec', '#eaa3bd'], n: 16, x: [0, 228], y: 200 }, leaves: true, movers: [{ sprites: ['tsubame'], from: [-20, 226], to: [248, 226], s: [1, 1], dur: 60, gap: 680, t0: 0, day: true, fr: 2, seasons: ['spring', 'summer'] }, { sprites: ['tsubame'], from: [248, 226], to: [-20, 226], s: [1, 1], dur: 60, gap: 680, t0: 340, day: true, fr: 2, seasons: ['spring', 'summer'] }] });

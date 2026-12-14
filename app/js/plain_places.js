@@ -11516,7 +11516,7 @@ export const PLAIN_PLACES = [
 {
  "id": "shizuoka-015",
  "no": "022-15",
- "name": "三島スカイウォーク",
+ "name": "三島の長いつり橋",
  "pref": "静岡県",
  "city": "三島市",
  "lat": 35.15228,
@@ -11715,7 +11715,7 @@ export const PLAIN_PLACES = [
 {
  "id": "shizuoka-029",
  "no": "022-29",
- "name": "大井川鐵道（新金谷駅）",
+ "name": "大井川のSLの駅（新金谷駅）",
  "pref": "静岡県",
  "city": "島田市",
  "lat": 34.82618,
@@ -11724,7 +11724,7 @@ export const PLAIN_PLACES = [
  "categories": [
   "テーマパーク・施設"
  ],
- "blurb": "SLが走る大井川鐵道の、SLの始発の駅"
+ "blurb": "昔の客車の列車が走る、大井川ぞいのローカル線の駅"
 },
 {
  "id": "shizuoka-030",
@@ -11758,7 +11758,7 @@ export const PLAIN_PLACES = [
 {
  "id": "shizuoka-032",
  "no": "022-32",
- "name": "焼津さかなセンター",
+ "name": "焼津の魚の市場",
  "pref": "静岡県",
  "city": "焼津市",
  "lat": 34.88036,

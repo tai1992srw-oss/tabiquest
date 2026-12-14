@@ -4842,6 +4842,356 @@ const DOT = [
     item: { id: 'okinawa-030-omiyage', name: '飛行機のサングラス' },
     alt: '海ぞいの白い道に分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。黒い砂の浜に松がつづく三保の松原と、海ごしの富士山
+    id: 'shizuoka-001', kind: 'dot', no: '022-01', name: '三保の松原', pref: '静岡県', city: '静岡市清水区',
+    lat: 34.995, lng: 138.522778, radius: 500, categories: ['自然・絶景'],
+    scene: 'miho', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '松林と海ごしの富士山。世界遺産「富士山」の一部',
+    welcome: 'ようこそ、三保の松原へ！',
+    item: { id: 'shizuoka-001-omiyage', name: '天女の羽衣' },
+    alt: '砂利の浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。朱色の二階づくりの富士山本宮浅間大社の本殿と、わき水の湧玉池
+    id: 'shizuoka-002', kind: 'dot', no: '022-02', name: '富士山本宮浅間大社', pref: '静岡県', city: '富士宮市',
+    lat: 35.227395, lng: 138.610167, radius: 300, categories: ['神社・寺'],
+    scene: 'sengentaisha', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '全国の浅間神社の総本宮。境内に湧玉池',
+    welcome: 'ようこそ、富士山本宮浅間大社へ！',
+    item: { id: 'shizuoka-002-omiyage', name: '湧玉池の水玉ヘアゴム' },
+    alt: '湧玉池のほとりに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。ヤシの並木と砂浜、山の斜面にホテルがならぶ熱海の海
+    id: 'shizuoka-003', kind: 'dot', no: '022-03', name: '熱海温泉（熱海サンビーチ）', pref: '静岡県', city: '熱海市',
+    lat: 35.098083, lng: 139.076694, radius: 500, categories: ['温泉', '街並み・港', '夜景'],
+    scene: 'atami', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海ぞいの温泉の町。砂浜は夜にライトアップされる',
+    welcome: 'ようこそ、熱海温泉（熱海サンビーチ）へ！',
+    item: { id: 'shizuoka-003-omiyage', name: '花火もようの浮き輪' },
+    alt: 'ヤシの並木の遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。桂川の中の独鈷の湯と、赤い橋、竹の林の修善寺温泉
+    id: 'shizuoka-004', kind: 'dot', no: '022-04', name: '修善寺温泉', pref: '静岡県', city: '伊豆市',
+    lat: 34.970472, lng: 138.927528, radius: 400, categories: ['温泉', '神社・寺'],
+    scene: 'shuzenji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '桂川ぞいの温泉街。竹林の小径と修禅寺',
+    welcome: 'ようこそ、修善寺温泉へ！',
+    item: { id: 'shizuoka-004-omiyage', name: '竹の葉の扇子' },
+    alt: '川ぞいの石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。エメラルド色の湖にかかる、寸又峡の細い夢の吊橋
+    id: 'shizuoka-005', kind: 'dot', no: '022-05', name: '寸又峡（夢の吊橋）', pref: '静岡県', city: '川根本町',
+    lat: 35.181028, lng: 138.112278, radius: 300, categories: ['自然・絶景'],
+    scene: 'sumatakyo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'エメラルド色の湖にかかる細いつり橋',
+    welcome: 'ようこそ、寸又峡（夢の吊橋）へ！',
+    item: { id: 'shizuoka-005-omiyage', name: '吊橋のハートのステッキ' },
+    alt: '谷の山道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。黒うるしと朱色に、金と色とりどりの彫り物がかがやく久能山東照宮の社殿
+    id: 'shizuoka-006', kind: 'dot', no: '022-06', name: '久能山東照宮', pref: '静岡県', city: '静岡市駿河区',
+    lat: 34.96474, lng: 138.46764, radius: 300, categories: ['神社・寺'],
+    scene: 'kunozan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '徳川家康が最初にまつられた神社。社殿は国宝',
+    welcome: 'ようこそ、久能山東照宮へ！',
+    item: { id: 'shizuoka-006-omiyage', name: '石垣いちごのかご' },
+    alt: '石段の下の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。木組みの八角形の展望台と回廊、清水港ごしの富士山
+    id: 'shizuoka-007', kind: 'dot', no: '022-07', name: '日本平夢テラス', pref: '静岡県', city: '静岡市清水区',
+    lat: 34.97431, lng: 138.4655, radius: 300, categories: ['自然・絶景', '夜景'],
+    scene: 'nihondaira', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '日本平の山頂の展望施設。富士山と清水港が見える',
+    welcome: 'ようこそ、日本平夢テラスへ！',
+    item: { id: 'shizuoka-007-omiyage', name: '富士と港のスカーフ' },
+    alt: '芝生の庭に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。まぐろや桜えびがならぶ清水港の市場と、港のむこうの富士山
+    id: 'shizuoka-008', kind: 'dot', no: '022-08', name: '清水港（河岸の市）', pref: '静岡県', city: '静岡市清水区',
+    lat: 35.00917, lng: 138.49611, radius: 300, categories: ['食・市場', '街並み・港'],
+    scene: 'shimizuko', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '清水港の魚市場。マグロの店や食事処が並ぶ',
+    welcome: 'ようこそ、清水港（河岸の市）へ！',
+    item: { id: 'shizuoka-008-omiyage', name: 'マグロのかぶり物' },
+    alt: '岸ぺきの市場の前に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。お堀の石垣の上に白い巽櫓と東御門がならぶ駿府城公園
+    id: 'shizuoka-009', kind: 'dot', no: '022-09', name: '駿府城公園', pref: '静岡県', city: '静岡市葵区',
+    lat: 34.97917, lng: 138.38333, radius: 500, categories: ['城・史跡'],
+    scene: 'sunpujo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '徳川家康が晩年を過ごした城の跡。巽櫓と東御門が復元されている',
+    welcome: 'ようこそ、駿府城公園へ！',
+    item: { id: 'shizuoka-009-omiyage', name: '鷹狩りの鷹のぬいぐるみ' },
+    alt: 'お堀ばたの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。赤いちょうちんと黒いおでんの鍋がならぶ、青葉おでん街の横丁
+    id: 'shizuoka-010', kind: 'dot', no: '022-10', name: '青葉おでん街', pref: '静岡県', city: '静岡市葵区',
+    lat: 34.97357, lng: 138.38036, radius: 150, categories: ['食・市場'],
+    scene: 'aobaoden', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '静岡おでんの小さな店が並ぶ横丁',
+    welcome: 'ようこそ、青葉おでん街へ！',
+    item: { id: 'shizuoka-010-omiyage', name: '黒いおでんの串' },
+    alt: '横丁の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。がけ一面から白い糸のような水がおちる、富士宮の白糸の滝
+    id: 'shizuoka-011', kind: 'dot', no: '022-11', name: '白糸の滝（富士宮）', pref: '静岡県', city: '富士宮市',
+    lat: 35.3125, lng: 138.58889, radius: 300, categories: ['自然・絶景'],
+    scene: 'fujishiraito', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '溶岩の崖から富士山のわき水が幅150mにわたって落ちる滝',
+    welcome: 'ようこそ、白糸の滝（富士宮）へ！',
+    item: { id: 'shizuoka-011-omiyage', name: '白糸の滝のマント' },
+    alt: '滝つぼのほとりに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。田貫湖のしずかな水面にうつる、さかさ富士
+    id: 'shizuoka-012', kind: 'dot', no: '022-12', name: '田貫湖', pref: '静岡県', city: '富士宮市',
+    lat: 35.34361, lng: 138.56056, radius: 500, categories: ['自然・絶景'],
+    scene: 'tanukiko', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '湖ごしに富士山を見る湖。ダイヤモンド富士で知られる',
+    welcome: 'ようこそ、田貫湖へ！',
+    item: { id: 'shizuoka-012-omiyage', name: 'ダイヤ富士のティアラ' },
+    alt: '湖畔の木のデッキに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。高い通路でつながった2本の塔の水門「びゅうお」と、ひものの店がならぶ沼津港
+    id: 'shizuoka-013', kind: 'dot', no: '022-13', name: '沼津港', pref: '静岡県', city: '沼津市',
+    lat: 35.08394, lng: 138.85607, radius: 300, categories: ['食・市場', '街並み・港'],
+    scene: 'numazuko', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '干物や海鮮の店が並ぶ港。深海魚の水族館がある',
+    welcome: 'ようこそ、沼津港へ！',
+    item: { id: 'shizuoka-013-omiyage', name: 'あんこうのちょうちん' },
+    alt: '内港の岸ぺきに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。ほりものの美しい三嶋大社の社殿と、金木犀の大きな木
+    id: 'shizuoka-014', kind: 'dot', no: '022-14', name: '三嶋大社', pref: '静岡県', city: '三島市',
+    lat: 35.12266, lng: 138.9187, radius: 300, categories: ['神社・寺'],
+    scene: 'mishimataisha', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '伊豆国一宮。源頼朝が祈ったといわれる。境内にキンモクセイの大木',
+    welcome: 'ようこそ、三嶋大社へ！',
+    item: { id: 'shizuoka-014-omiyage', name: '金木犀の小枝' },
+    alt: '参道の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。谷をまたぐ空色の長いつり橋と、富士山と駿河湾
+    id: 'shizuoka-015', kind: 'dot', no: '022-15', name: '三島の長いつり橋', pref: '静岡県', city: '三島市',
+    lat: 35.15228, lng: 138.98064, radius: 300, categories: ['テーマパーク・施設', '自然・絶景'],
+    scene: 'mishimatsuri', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '長さ400mの歩行者用のつり橋。富士山と駿河湾が見える',
+    welcome: 'ようこそ、三島の長いつり橋へ！',
+    item: { id: 'shizuoka-015-omiyage', name: '空の散歩のふうせん' },
+    alt: '展望のデッキに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。鉄の枠を組んだ韮山反射炉の煙突と、茶畑
+    id: 'shizuoka-016', kind: 'dot', no: '022-16', name: '韮山反射炉', pref: '静岡県', city: '伊豆の国市',
+    lat: 35.03936, lng: 138.96203, radius: 200, categories: ['城・史跡'],
+    scene: 'nirayama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '幕末に大砲をつくるために建った炉。世界遺産',
+    welcome: 'ようこそ、韮山反射炉へ！',
+    item: { id: 'shizuoka-016-omiyage', name: '煙突のれんが帽子' },
+    alt: '茶畑のあいだの草の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。樹齢二千年をこえる、來宮神社のとても大きなくすの木
+    id: 'shizuoka-017', kind: 'dot', no: '022-17', name: '來宮神社', pref: '静岡県', city: '熱海市',
+    lat: 35.1001, lng: 139.06788, radius: 200, categories: ['神社・寺'],
+    scene: 'kinomiya', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '樹齢2000年をこえるといわれる大楠がある神社',
+    welcome: 'ようこそ、來宮神社へ！',
+    item: { id: 'shizuoka-017-omiyage', name: '大楠の葉の首かざり' },
+    alt: '木のデッキに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。黒い溶岩のがけのあいだにかかる、城ヶ崎海岸の門脇つり橋と灯台
+    id: 'shizuoka-018', kind: 'dot', no: '022-18', name: '城ヶ崎海岸（門脇吊橋）', pref: '静岡県', city: '伊東市',
+    lat: 34.876, lng: 139.12571, radius: 300, categories: ['自然・絶景'],
+    scene: 'jogasaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '溶岩の断崖の海岸。高さ23mのつり橋がかかる',
+    welcome: 'ようこそ、城ヶ崎海岸（門脇吊橋）へ！',
+    item: { id: 'shizuoka-018-omiyage', name: '荒波の巻き貝' },
+    alt: '溶岩のがけの上に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。おわんをふせたような、まるい草の山の大室山とリフト
+    id: 'shizuoka-019', kind: 'dot', no: '022-19', name: '大室山', pref: '静岡県', city: '伊東市',
+    lat: 34.90314, lng: 139.09476, radius: 400, categories: ['自然・絶景'],
+    scene: 'omuroyama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'お椀をふせたような形の山。リフトで登り、火口のまわりを歩ける',
+    welcome: 'ようこそ、大室山へ！',
+    item: { id: 'shizuoka-019-omiyage', name: '大室山の形のぼうし' },
+    alt: '芝生の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。松川ぞいに立つ、木造三階建ての古い温泉宿の東海館
+    id: 'shizuoka-020', kind: 'dot', no: '022-20', name: '伊東温泉（東海館）', pref: '静岡県', city: '伊東市',
+    lat: 34.9904, lng: 139.08402, radius: 500, categories: ['温泉', '街並み・港'],
+    scene: 'tokaikan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '松川ぞいの温泉街。木造3階建ての元旅館・東海館',
+    welcome: 'ようこそ、伊東温泉（東海館）へ！',
+    item: { id: 'shizuoka-020-omiyage', name: 'たらいの舟' },
+    alt: '川ぞいの遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。河津川ぞいにつづく、河津桜の並木
+    id: 'shizuoka-021', kind: 'dot', no: '022-21', name: '河津桜並木（河津川）', pref: '静岡県', city: '河津町',
+    lat: 34.7852, lng: 138.94521, radius: 500, categories: ['自然・絶景'],
+    scene: 'kawazu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '河津川ぞいに、早咲きの河津桜が並ぶ',
+    welcome: 'ようこそ、河津桜並木（河津川）へ！',
+    item: { id: 'shizuoka-021-omiyage', name: '河津桜とめじろの髪どめ' },
+    alt: '川ぞいの桜並木の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。石の柱がならぶ岩のあいだから落ちる、河津七滝の釜滝
+    id: 'shizuoka-022', kind: 'dot', no: '022-22', name: '河津七滝', pref: '静岡県', city: '河津町',
+    lat: 34.79354, lng: 138.93447, radius: 500, categories: ['自然・絶景'],
+    scene: 'nanadaru', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '河津川の上流の7つの滝をめぐる遊歩道',
+    welcome: 'ようこそ、河津七滝へ！',
+    item: { id: 'shizuoka-022-omiyage', name: '踊子の小太鼓' },
+    alt: '滝の前の木のデッキに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。しだのたれるがけをまっすぐ落ちる浄蓮の滝と、わさび田
+    id: 'shizuoka-023', kind: 'dot', no: '022-23', name: '浄蓮の滝', pref: '静岡県', city: '伊豆市',
+    lat: 34.87181, lng: 138.92214, radius: 200, categories: ['自然・絶景'],
+    scene: 'joren', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '天城の山の中の高さ25mの滝。そばにわさび田がある',
+    welcome: 'ようこそ、浄蓮の滝へ！',
+    item: { id: 'shizuoka-023-omiyage', name: 'わさびのおろし板' },
+    alt: '滝の前の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。柳のゆれる小さな川と、なまこ壁の家がならぶ下田のペリーロード
+    id: 'shizuoka-024', kind: 'dot', no: '022-24', name: '下田 ペリーロード', pref: '静岡県', city: '下田市',
+    lat: 34.66902, lng: 138.94164, radius: 300, categories: ['街並み・港', '城・史跡'],
+    scene: 'perryroad', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'なまこ壁の家と柳が並ぶ小川ぞいの道。黒船のペリーが歩いた',
+    welcome: 'ようこそ、下田 ペリーロードへ！',
+    item: { id: 'shizuoka-024-omiyage', name: '黒船の帽子' },
+    alt: '石だたみの小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。伊豆のいちばん南の石廊崎の岩の岬と、白い灯台、がけの小さなお社
+    id: 'shizuoka-025', kind: 'dot', no: '022-25', name: '石廊崎', pref: '静岡県', city: '南伊豆町',
+    lat: 34.60195, lng: 138.84605, radius: 400, categories: ['自然・絶景'],
+    scene: 'irozaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '伊豆半島の南のはしの岬。岩の間に石室神社が立つ',
+    welcome: 'ようこそ、石廊崎へ！',
+    item: { id: 'shizuoka-025-omiyage', name: '岬の風車' },
+    alt: '岬の石だたみの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。天井の大きな穴から光がさしこむ、堂ヶ島の天窓洞
+    id: 'shizuoka-026', kind: 'dot', no: '022-26', name: '堂ヶ島（天窓洞）', pref: '静岡県', city: '西伊豆町',
+    lat: 34.78271, lng: 138.76609, radius: 400, categories: ['自然・絶景'],
+    scene: 'dogashima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '天井に穴があいた海の洞窟。遊覧船で中に入る',
+    welcome: 'ようこそ、堂ヶ島（天窓洞）へ！',
+    item: { id: 'shizuoka-026-omiyage', name: '天窓の光のペンダント' },
+    alt: '洞くつの中の岩に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。山とホテルにかこまれた、舘山寺温泉の浜名湖
+    id: 'shizuoka-027', kind: 'dot', no: '022-27', name: '舘山寺温泉', pref: '静岡県', city: '浜松市中央区',
+    lat: 34.76161, lng: 137.61592, radius: 600, categories: ['温泉'],
+    scene: 'kanzanji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '浜名湖に面した温泉街',
+    welcome: 'ようこそ、舘山寺温泉へ！',
+    item: { id: 'shizuoka-027-omiyage', name: 'うなぎ巻きの帽子' },
+    alt: '湖ぞいの遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。自然の石を積んだ石垣の上に立つ、浜松城の天守と天守門
+    id: 'shizuoka-028', kind: 'dot', no: '022-28', name: '浜松城', pref: '静岡県', city: '浜松市中央区',
+    lat: 34.7118, lng: 137.72496, radius: 300, categories: ['城・史跡'],
+    scene: 'hamamatsujo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '徳川家康が若いころ住んだ城。「出世城」と呼ばれる',
+    welcome: 'ようこそ、浜松城へ！',
+    item: { id: 'shizuoka-028-omiyage', name: '出世城の凧' },
+    alt: '石垣の下の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大井川ぞいのローカル線の、木の駅舎の新金谷駅と茶畑の丘
+    id: 'shizuoka-029', kind: 'dot', no: '022-29', name: '大井川のSLの駅（新金谷駅）', pref: '静岡県', city: '島田市',
+    lat: 34.82618, lng: 138.137, radius: 300, categories: ['テーマパーク・施設'],
+    scene: 'shinkanaya', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '昔の客車の列車が走る、大井川ぞいのローカル線の駅',
+    welcome: 'ようこそ、大井川のSLの駅（新金谷駅）へ！',
+    item: { id: 'shizuoka-029-omiyage', name: 'SLの機関士帽' },
+    alt: '古いホームに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大井川をまっすぐわたる、世界一長い木の歩道橋の蓬莱橋
+    id: 'shizuoka-030', kind: 'dot', no: '022-30', name: '蓬莱橋', pref: '静岡県', city: '島田市',
+    lat: 34.82158, lng: 138.18615, radius: 300, categories: ['自然・絶景', '城・史跡'],
+    scene: 'horaibashi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '大井川にかかる長さ約900mの木の歩道橋',
+    welcome: 'ようこそ、蓬莱橋へ！',
+    item: { id: 'shizuoka-030-omiyage', name: '長い木の橋のマフラー' },
+    alt: '橋の上に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。みどり色の湖をわたる赤い鉄橋と、森の中の奥大井湖上駅
+    id: 'shizuoka-031', kind: 'dot', no: '022-31', name: '奥大井湖上駅', pref: '静岡県', city: '川根本町',
+    lat: 35.16792, lng: 138.18094, radius: 300, categories: ['自然・絶景'],
+    scene: 'okuoikojo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ダム湖に突き出た半島の上の駅。赤い鉄橋で湖を渡る',
+    welcome: 'ようこそ、奥大井湖上駅へ！',
+    item: { id: 'shizuoka-031-omiyage', name: 'トロッコ列車のリュック' },
+    alt: '湖を見おろす山道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。まぐろ・かつお・桜えびがならぶ、焼津の魚の市場の中
+    id: 'shizuoka-032', kind: 'dot', no: '022-32', name: '焼津の魚の市場', pref: '静岡県', city: '焼津市',
+    lat: 34.88036, lng: 138.30333, radius: 300, categories: ['食・市場'],
+    scene: 'yaizu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'マグロやカツオなど海産物の店が並ぶ大きな市場',
+    welcome: 'ようこそ、焼津の魚の市場へ！',
+    item: { id: 'shizuoka-032-omiyage', name: 'かつお節けずり箱' },
+    alt: '市場の中の通路に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。太平洋をのぞむ岬に立つ、白い御前崎灯台
+    id: 'shizuoka-033', kind: 'dot', no: '022-33', name: '御前崎灯台', pref: '静岡県', city: '御前崎市',
+    lat: 34.59583, lng: 138.22572, radius: 300, categories: ['自然・絶景'],
+    scene: 'omaezaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '遠州灘と駿河湾の境の岬に立つ、上れる白い灯台',
+    welcome: 'ようこそ、御前崎灯台へ！',
+    item: { id: 'shizuoka-033-omiyage', name: '白い灯台のペンライト' },
+    alt: '岬の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。丘の上に立つ白い掛川城の天守と、逆川
+    id: 'shizuoka-034', kind: 'dot', no: '022-34', name: '掛川城', pref: '静岡県', city: '掛川市',
+    lat: 34.77542, lng: 138.01473, radius: 300, categories: ['城・史跡'],
+    scene: 'kakegawajo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山内一豊が整えた城。木で復元した天守がある',
+    welcome: 'ようこそ、掛川城へ！',
+    item: { id: 'shizuoka-034-omiyage', name: '深むし茶の湯のみ' },
+    alt: '川ぞいの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。宮川にかかる赤い橋と、杉の森の小國神社
+    id: 'shizuoka-035', kind: 'dot', no: '022-35', name: '小國神社', pref: '静岡県', city: '森町',
+    lat: 34.8475, lng: 137.89917, radius: 400, categories: ['神社・寺'],
+    scene: 'okunijinja', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '遠江国一宮。川ぞいのもみじと杉の森の神社',
+    welcome: 'ようこそ、小國神社へ！',
+    item: { id: 'shizuoka-035-omiyage', name: '花しょうぶの髪かざり' },
+    alt: '川のほとりの道に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ
