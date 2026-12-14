@@ -2848,7 +2848,7 @@ export const PLAIN_PLACES = [
  {
   "id": "mie-003",
   "no": "024-03",
-  "name": "なばなの里",
+  "name": "長島の花と光の庭",
   "pref": "三重県",
   "city": "桑名市",
   "lat": 35.081111,
@@ -12173,7 +12173,7 @@ export const PLAIN_PLACES = [
 {
  "id": "mie-006",
  "no": "024-06",
- "name": "おはらい町（おかげ横丁）",
+ "name": "おはらい町（内宮の門前町）",
  "pref": "三重県",
  "city": "伊勢市",
  "lat": 34.46319,
@@ -12216,7 +12216,7 @@ export const PLAIN_PLACES = [
 {
  "id": "mie-009",
  "no": "024-09",
- "name": "鳥羽水族館",
+ "name": "鳥羽の水族館",
  "pref": "三重県",
  "city": "鳥羽市",
  "lat": 34.48201,
@@ -12230,7 +12230,7 @@ export const PLAIN_PLACES = [
 {
  "id": "mie-010",
  "no": "024-10",
- "name": "ミキモト真珠島",
+ "name": "鳥羽の真珠の島",
  "pref": "三重県",
  "city": "鳥羽市",
  "lat": 34.48333,
@@ -12240,7 +12240,7 @@ export const PLAIN_PLACES = [
   "テーマパーク・施設",
   "自然・絶景"
  ],
- "blurb": "真珠の養殖を始めた御木本幸吉の島。海女の実演がある"
+ "blurb": "真珠の養殖が始まった島。海女の実演がある"
 },
 {
  "id": "mie-011",
@@ -12275,7 +12275,7 @@ export const PLAIN_PLACES = [
 {
  "id": "mie-013",
  "no": "024-13",
- "name": "志摩スペイン村",
+ "name": "志摩のスペインの町のテーマパーク",
  "pref": "三重県",
  "city": "志摩市",
  "lat": 34.36181,
@@ -12404,7 +12404,7 @@ export const PLAIN_PLACES = [
 {
  "id": "mie-022",
  "no": "024-22",
- "name": "鈴鹿サーキット",
+ "name": "鈴鹿の国際レースコース",
  "pref": "三重県",
  "city": "鈴鹿市",
  "lat": 34.84167,
@@ -12413,7 +12413,7 @@ export const PLAIN_PLACES = [
  "categories": [
   "テーマパーク・施設"
  ],
- "blurb": "F1日本グランプリが開かれるサーキット。遊園地もある"
+ "blurb": "世界のレースが開かれるコース。遊園地もある"
 },
 {
  "id": "mie-023",
@@ -12432,7 +12432,7 @@ export const PLAIN_PLACES = [
 {
  "id": "mie-024",
  "no": "024-24",
- "name": "御在所ロープウエイ（湯の山温泉）",
+ "name": "湯の山温泉のロープウエイ（御在所岳）",
  "pref": "三重県",
  "city": "菰野町",
  "lat": 35.01825,
@@ -12447,7 +12447,7 @@ export const PLAIN_PLACES = [
 {
  "id": "mie-025",
  "no": "024-25",
- "name": "ナガシマスパーランド",
+ "name": "長島の大きな遊園地",
  "pref": "三重県",
  "city": "桑名市",
  "lat": 35.0297,
@@ -12519,7 +12519,7 @@ export const PLAIN_PLACES = [
 {
  "id": "mie-030",
  "no": "024-30",
- "name": "VISON",
+ "name": "多気の食と温泉の村",
  "pref": "三重県",
  "city": "多気町",
  "lat": 34.45883,

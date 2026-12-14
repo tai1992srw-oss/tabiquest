@@ -5492,6 +5492,306 @@ const DOT = [
     item: { id: 'aichi-030-omiyage', name: '芝桜のポンポン' },
     alt: '山の上の小道に分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex。五十鈴川の岸から横に見る、内宮の白木の宇治橋と鳥居
+    id: 'mie-001', kind: 'dot', no: '024-01', name: '伊勢神宮 内宮', pref: '三重県', city: '伊勢市',
+    lat: 34.454982, lng: 136.725163, radius: 500, categories: ['神社・寺'],
+    scene: 'isenaiku', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '天照大御神をまつる。五十鈴川にかかる宇治橋を渡って参拝する',
+    welcome: 'ようこそ、伊勢神宮 内宮へ！',
+    item: { id: 'mie-001-omiyage', name: '宇治橋の髪どめ' },
+    alt: '五十鈴川の岸に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。内堀から見上げる、高い石垣の上の白い伊賀上野城
+    id: 'mie-002', kind: 'dot', no: '024-02', name: '伊賀上野城', pref: '三重県', city: '伊賀市',
+    lat: 34.770091, lng: 136.127194, radius: 300, categories: ['城・史跡'],
+    scene: 'igaueno', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '高い石垣で知られる城。忍者の里・伊賀にある',
+    welcome: 'ようこそ、伊賀上野城へ！',
+    item: { id: 'mie-002-omiyage', name: '忍者のずきん' },
+    alt: '内堀のほとりの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。池のほとりの2つの白いチャペルと、広い花畑
+    id: 'mie-003', kind: 'dot', no: '024-03', name: '長島の花と光の庭', pref: '三重県', city: '桑名市',
+    lat: 35.081111, lng: 136.703556, radius: 400, categories: ['テーマパーク・施設', '夜景'],
+    scene: 'nabana', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '花の公園。冬のイルミネーションで知られる',
+    welcome: 'ようこそ、長島の花と光の庭へ！',
+    item: { id: 'mie-003-omiyage', name: '光の花のランタン' },
+    alt: '花ひろばの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。太いしめなわで結ばれた大小2つの夫婦岩と、伊勢湾
+    id: 'mie-004', kind: 'dot', no: '024-04', name: '夫婦岩（二見興玉神社）', pref: '三重県', city: '伊勢市',
+    lat: 34.50895, lng: 136.78782, radius: 250, categories: ['神社・寺', '自然・絶景'],
+    scene: 'meotoiwa', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'しめ縄で結ばれた、海の中の2つの岩',
+    welcome: 'ようこそ、夫婦岩（二見興玉神社）へ！',
+    item: { id: 'mie-004-omiyage', name: '夫婦岩と朝日のヘアピン' },
+    alt: '岩の前の岸に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。横山展望台から見下ろす、島と真珠いかだの英虞湾
+    id: 'mie-005', kind: 'dot', no: '024-05', name: '横山展望台（英虞湾）', pref: '三重県', city: '志摩市',
+    lat: 34.324417, lng: 136.788028, radius: 300, categories: ['自然・絶景'],
+    scene: 'yokoyama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '入り組んだ英虞湾と島々を見下ろす展望台',
+    welcome: 'ようこそ、横山展望台（英虞湾）へ！',
+    item: { id: 'mie-005-omiyage', name: '英虞湾の島の地図' },
+    alt: '展望台の木のテラスに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。切妻の木の家がならぶ、内宮の門前町おはらい町
+    id: 'mie-006', kind: 'dot', no: '024-06', name: 'おはらい町（内宮の門前町）', pref: '三重県', city: '伊勢市',
+    lat: 34.46319, lng: 136.72309, radius: 400, categories: ['食・市場', '街並み・港'],
+    scene: 'oharaimachi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '内宮の前に続く通り。伊勢うどんや和菓子の店が並ぶ',
+    welcome: 'ようこそ、おはらい町（内宮の門前町）へ！',
+    item: { id: 'mie-006-omiyage', name: 'おかげ犬のポシェット' },
+    alt: '石だたみの通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。まがたま池と奉納舞台、うしろに外宮の森
+    id: 'mie-007', kind: 'dot', no: '024-07', name: '伊勢神宮 外宮', pref: '三重県', city: '伊勢市',
+    lat: 34.48722, lng: 136.70333, radius: 400, categories: ['神社・寺'],
+    scene: 'isegeku', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '衣食住の神・豊受大御神をまつる。外宮から先にお参りするのがならわし',
+    welcome: 'ようこそ、伊勢神宮 外宮へ！',
+    item: { id: 'mie-007-omiyage', name: 'まがたまの首かざり' },
+    alt: '池のほとりの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。朝熊山の山頂の赤いポストと足湯、見下ろす伊勢湾の島々
+    id: 'mie-008', kind: 'dot', no: '024-08', name: '朝熊山頂展望台（伊勢志摩スカイライン）', pref: '三重県', city: '伊勢市',
+    lat: 34.46111, lng: 136.78056, radius: 300, categories: ['自然・絶景'],
+    scene: 'asamayama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '伊勢湾を見下ろす山の上の展望台。足湯がある',
+    welcome: 'ようこそ、朝熊山頂展望台（伊勢志摩スカイライン）へ！',
+    item: { id: 'mie-008-omiyage', name: '天空のポストのかばん' },
+    alt: '山頂のテラスに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。海草の水そうを、ジュゴンが泳ぐ鳥羽の水族館
+    id: 'mie-009', kind: 'dot', no: '024-09', name: '鳥羽の水族館', pref: '三重県', city: '鳥羽市',
+    lat: 34.48201, lng: 136.84533, radius: 300, categories: ['テーマパーク・施設'],
+    scene: 'tobasuikan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ジュゴンなど約1200種の生き物がいる水族館',
+    welcome: 'ようこそ、鳥羽の水族館へ！',
+    item: { id: 'mie-009-omiyage', name: 'ジュゴンのだき枕' },
+    alt: '大きな水そうの前に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。鳥羽の海にうかぶ真珠の島と、島へわたる橋
+    id: 'mie-010', kind: 'dot', no: '024-10', name: '鳥羽の真珠の島', pref: '三重県', city: '鳥羽市',
+    lat: 34.48333, lng: 136.84694, radius: 300, categories: ['テーマパーク・施設', '自然・絶景'],
+    scene: 'shinjushima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '真珠の養殖が始まった島。海女の実演がある',
+    welcome: 'ようこそ、鳥羽の真珠の島へ！',
+    item: { id: 'mie-010-omiyage', name: '真珠の首かざり' },
+    alt: '海ぞいの遊歩道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。漁師の家がぎっしりならぶ、答志島の港
+    id: 'mie-011', kind: 'dot', no: '024-11', name: '答志島', pref: '三重県', city: '鳥羽市',
+    lat: 34.5203, lng: 136.878, radius: 800, categories: ['街並み・港', '食・市場'],
+    scene: 'toshijima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海女と漁師の島。路地の家の壁に「八」の字が書かれる',
+    welcome: 'ようこそ、答志島へ！',
+    item: { id: 'mie-011-omiyage', name: '「八」の字のバッジ' },
+    alt: '港の岸壁に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。海女の町・相差の、森の中の小さな石神さん
+    id: 'mie-012', kind: 'dot', no: '024-12', name: '相差（石神さん）', pref: '三重県', city: '鳥羽市',
+    lat: 34.38874, lng: 136.9018, radius: 300, categories: ['神社・寺', '街並み・港'],
+    scene: 'ishigami', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海女の町・相差の神社。女性の願いを一つかなえるといわれる石神さん',
+    welcome: 'ようこそ、相差（石神さん）へ！',
+    item: { id: 'mie-012-omiyage', name: '海女の磯頭巾' },
+    alt: '参道の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。だいだい色のかべの広場とふん水、丘の上の石の城
+    id: 'mie-013', kind: 'dot', no: '024-13', name: '志摩のスペインの町のテーマパーク', pref: '三重県', city: '志摩市',
+    lat: 34.36181, lng: 136.84428, radius: 700, categories: ['テーマパーク・施設'],
+    scene: 'shimaspain', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'スペインの町並みを再現したテーマパーク',
+    welcome: 'ようこそ、志摩のスペインの町のテーマパークへ！',
+    item: { id: 'mie-013-omiyage', name: 'フラメンコのカスタネット' },
+    alt: 'スペインの町の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。がけの上に白い大王埼灯台が立つ、波切の岬
+    id: 'mie-014', kind: 'dot', no: '024-14', name: '大王埼灯台', pref: '三重県', city: '志摩市',
+    lat: 34.27611, lng: 136.89944, radius: 300, categories: ['自然・絶景', '街並み・港'],
+    scene: 'daiozaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '波切の漁港の町の上に立つ、上れる白い灯台',
+    welcome: 'ようこそ、大王埼灯台へ！',
+    item: { id: 'mie-014-omiyage', name: '絵かきのベレー帽' },
+    alt: '向かいの岬の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。杉の大木の参道と、白木の鳥居の瀧原宮
+    id: 'mie-015', kind: 'dot', no: '024-15', name: '瀧原宮', pref: '三重県', city: '大紀町',
+    lat: 34.36605, lng: 136.42591, radius: 400, categories: ['神社・寺'],
+    scene: 'takihara', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '皇大神宮の別宮。杉の大木の参道が続く',
+    welcome: 'ようこそ、瀧原宮へ！',
+    item: { id: 'mie-015-omiyage', name: '杉の葉のケープ' },
+    alt: '参道の玉砂利に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。苔むした石だたみが、ひのきの森をのぼる馬越峠
+    id: 'mie-016', kind: 'dot', no: '024-16', name: '熊野古道 馬越峠', pref: '三重県', city: '紀北町',
+    lat: 34.09186, lng: 136.20164, radius: 400, categories: ['城・史跡', '自然・絶景'],
+    scene: 'magose', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'ヒノキの森の中に江戸時代の石畳が続く、熊野古道の峠道',
+    welcome: 'ようこそ、熊野古道 馬越峠へ！',
+    item: { id: 'mie-016-omiyage', name: 'めはりずし' },
+    alt: '石だたみの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。波と風がけずった大きな岩のくぼみの鬼ヶ城と、熊野の海
+    id: 'mie-017', kind: 'dot', no: '024-17', name: '鬼ヶ城', pref: '三重県', city: '熊野市',
+    lat: 33.89029, lng: 136.11636, radius: 400, categories: ['自然・絶景'],
+    scene: 'onigajo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '波と風がけずった岩のくぼみが続く海岸。世界遺産の一部',
+    welcome: 'ようこそ、鬼ヶ城へ！',
+    item: { id: 'mie-017-omiyage', name: '鬼のつのカチューシャ' },
+    alt: '岩の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。高さ45mの大きな岩をまつる、花の窟（社殿はない）
+    id: 'mie-018', kind: 'dot', no: '024-18', name: '花の窟神社', pref: '三重県', city: '熊野市',
+    lat: 33.87986, lng: 136.09333, radius: 200, categories: ['神社・寺'],
+    scene: 'hananoiwaya', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '高さ約45mの大きな岩をまつる神社。日本書紀にも出てくる',
+    welcome: 'ようこそ、花の窟神社へ！',
+    item: { id: 'mie-018-omiyage', name: '七里御浜の小石の首かざり' },
+    alt: '白い玉砂利の庭に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。山の斜面に1300枚をこえる田んぼがかさなる、丸山千枚田
+    id: 'mie-019', kind: 'dot', no: '024-19', name: '丸山千枚田', pref: '三重県', city: '熊野市',
+    lat: 33.875, lng: 135.95556, radius: 400, categories: ['自然・絶景'],
+    scene: 'maruyamasenmaida', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '山の斜面に1300枚をこえる小さな田んぼが重なる棚田',
+    welcome: 'ようこそ、丸山千枚田へ！',
+    item: { id: 'mie-019-omiyage', name: '千枚田の稲穂のたば' },
+    alt: '棚田を見下ろす道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。白い布のようにまっすぐ落ちる、赤目四十八滝の布曳滝
+    id: 'mie-020', kind: 'dot', no: '024-20', name: '赤目四十八滝', pref: '三重県', city: '名張市',
+    lat: 34.55917, lng: 136.09167, radius: 500, categories: ['自然・絶景'],
+    scene: 'akame', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '渓谷ぞいの遊歩道で次々に滝が見られる',
+    welcome: 'ようこそ、赤目四十八滝へ！',
+    item: { id: 'mie-020-omiyage', name: '忍者の巻物' },
+    alt: '滝つぼのほとりに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。格子窓と白いしっくいの町家がつづく関宿と、鈴鹿の山
+    id: 'mie-021', kind: 'dot', no: '024-21', name: '関宿', pref: '三重県', city: '亀山市',
+    lat: 34.85166, lng: 136.40035, radius: 500, categories: ['街並み・港', '城・史跡'],
+    scene: 'sekijuku', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '東海道の宿場町。約1.8kmにわたり古い家並みが残る',
+    welcome: 'ようこそ、関宿へ！',
+    item: { id: 'mie-021-omiyage', name: '東海道の道中笠' },
+    alt: '東海道の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。長い直線コースとピットの建物、うしろに白い観覧車
+    id: 'mie-022', kind: 'dot', no: '024-22', name: '鈴鹿の国際レースコース', pref: '三重県', city: '鈴鹿市',
+    lat: 34.84167, lng: 136.53889, radius: 800, categories: ['テーマパーク・施設'],
+    scene: 'suzukacircuit', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '世界のレースが開かれるコース。遊園地もある',
+    welcome: 'ようこそ、鈴鹿の国際レースコースへ！',
+    item: { id: 'mie-022-omiyage', name: 'チェッカーフラッグ' },
+    alt: '客席の前の通路に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。杉の大木の参道と、椿大神社の拝殿、小さな滝
+    id: 'mie-023', kind: 'dot', no: '024-23', name: '椿大神社', pref: '三重県', city: '鈴鹿市',
+    lat: 34.9643, lng: 136.45203, radius: 300, categories: ['神社・寺'],
+    scene: 'tsubaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '猿田彦大神をまつる、鈴鹿山脈のふもとの神社',
+    welcome: 'ようこそ、椿大神社へ！',
+    item: { id: 'mie-023-omiyage', name: '椿の花の髪かざり' },
+    alt: '参道の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。御在所岳の谷にそびえる、高さ61mの白い鉄塔
+    id: 'mie-024', kind: 'dot', no: '024-24', name: '湯の山温泉のロープウエイ（御在所岳）', pref: '三重県', city: '菰野町',
+    lat: 35.01825, lng: 136.43525, radius: 400, categories: ['自然・絶景', '温泉'],
+    scene: 'gozaisho', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '湯の山温泉から御在所岳の山上へ登るロープウエイ',
+    welcome: 'ようこそ、湯の山温泉のロープウエイ（御在所岳）へ！',
+    item: { id: 'mie-024-omiyage', name: '樹氷の耳あて' },
+    alt: '山の上の展望台に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。川ごしに見る、大きなコースターと観覧車の遊園地
+    id: 'mie-025', kind: 'dot', no: '024-25', name: '長島の大きな遊園地', pref: '三重県', city: '桑名市',
+    lat: 35.0297, lng: 136.73001, radius: 800, categories: ['テーマパーク・施設', '温泉'],
+    scene: 'nagashimapark', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '大きなジェットコースターのある遊園地。長島温泉のそば',
+    welcome: 'ようこそ、長島の大きな遊園地へ！',
+    item: { id: 'mie-025-omiyage', name: '観覧車のポシェット' },
+    alt: '川の堤防の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。展望室の大きな窓から見下ろす、四日市の港とコンビナート
+    id: 'mie-026', kind: 'dot', no: '024-26', name: '四日市港ポートビル（うみてらす14）', pref: '三重県', city: '四日市市',
+    lat: 34.9933, lng: 136.658, radius: 200, categories: ['夜景'],
+    scene: 'yokkaichiport', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '14階の展望台から、四日市のコンビナートの工場夜景が見える',
+    welcome: 'ようこそ、四日市港ポートビル（うみてらす14）へ！',
+    item: { id: 'mie-026-omiyage', name: '工場夜景のヘルメット' },
+    alt: '14階の展望室に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。しだれ梅がならぶ、結城神社の庭と拝殿
+    id: 'mie-027', kind: 'dot', no: '024-27', name: '結城神社', pref: '三重県', city: '津市',
+    lat: 34.6977, lng: 136.515, radius: 300, categories: ['神社・寺'],
+    scene: 'yukijinja', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'たくさんのしだれ梅で知られる神社',
+    welcome: 'ようこそ、結城神社へ！',
+    item: { id: 'mie-027-omiyage', name: 'しだれ梅の帯どめ' },
+    alt: 'しだれ梅の庭の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。大きな屋根の御影堂と如来堂がならぶ、専修寺の境内
+    id: 'mie-028', kind: 'dot', no: '024-28', name: '高田本山専修寺', pref: '三重県', city: '津市',
+    lat: 34.76211, lng: 136.50359, radius: 400, categories: ['神社・寺'],
+    scene: 'senjuji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '真宗高田派の本山。国宝の御影堂と如来堂',
+    welcome: 'ようこそ、高田本山専修寺へ！',
+    item: { id: 'mie-028-omiyage', name: '大屋根の瓦のポーチ' },
+    alt: '広い境内の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。槇垣と武士の長屋がつづく御城番屋敷と、松坂城跡の石垣
+    id: 'mie-029', kind: 'dot', no: '024-29', name: '松坂城跡（御城番屋敷）', pref: '三重県', city: '松阪市',
+    lat: 34.57449, lng: 136.52735, radius: 400, categories: ['城・史跡', '街並み・港'],
+    scene: 'matsusakajo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '蒲生氏郷が築いた城の石垣と、武士の長屋の御城番屋敷',
+    welcome: 'ようこそ、松坂城跡（御城番屋敷）へ！',
+    item: { id: 'mie-029-omiyage', name: '松阪もめんの手さげ' },
+    alt: '石だたみの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex。大きな木の屋根の市場がならぶ、丘の上の食と温泉の村
+    id: 'mie-030', kind: 'dot', no: '024-30', name: '多気の食と温泉の村', pref: '三重県', city: '多気町',
+    lat: 34.45883, lng: 136.51408, radius: 800, categories: ['食・市場', 'テーマパーク・施設'],
+    scene: 'takivillage', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '食の店や温泉が集まる大きな商業リゾート',
+    welcome: 'ようこそ、多気の食と温泉の村へ！',
+    item: { id: 'mie-030-omiyage', name: '薬草のブーケ' },
+    alt: 'まんなかの通りに分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ

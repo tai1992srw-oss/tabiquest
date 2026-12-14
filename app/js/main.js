@@ -16,7 +16,7 @@ import { renderHome } from './home.js';
 import { PERSONAS, charaPersona, setCharaPersona, loadSerifu, pick } from './serifu.js';
 import * as photo from './scenes/photo.js';
 
-export const VERSION = '0.10.642';
+export const VERSION = '0.10.643';
 // 記録（カード・撮影・お店・ポイント）を端末に保存できなかったときの知らせ（2026-12-14 くりた「保存のあやうい所」。前は、だまって失敗していた）
 const SAVE_FAIL = '保存できませんでした。スマホの中の置き場所が いっぱいのようです。設定の「ファイルに書き出す」で、記録を残してください';
 onSaveFail(() => toast(SAVE_FAIL, 6000));
@@ -568,6 +568,36 @@ engine.register('nonhoi', () => import('./scenes/nonhoi.js').then(m => m.build()
 engine.register('iragomisaki', () => import('./scenes/iragomisaki.js').then(m => m.build()));
 engine.register('horaiji', () => import('./scenes/horaiji.js').then(m => m.build()));
 engine.register('chausuyama', () => import('./scenes/chausuyama.js').then(m => m.build()));
+engine.register('isenaiku', () => import('./scenes/isenaiku.js').then(m => m.build()));
+engine.register('igaueno', () => import('./scenes/igaueno.js').then(m => m.build()));
+engine.register('nabana', () => import('./scenes/nabana.js').then(m => m.build()));
+engine.register('meotoiwa', () => import('./scenes/meotoiwa.js').then(m => m.build()));
+engine.register('yokoyama', () => import('./scenes/yokoyama.js').then(m => m.build()));
+engine.register('oharaimachi', () => import('./scenes/oharaimachi.js').then(m => m.build()));
+engine.register('isegeku', () => import('./scenes/isegeku.js').then(m => m.build()));
+engine.register('asamayama', () => import('./scenes/asamayama.js').then(m => m.build()));
+engine.register('tobasuikan', () => import('./scenes/tobasuikan.js').then(m => m.build()));
+engine.register('shinjushima', () => import('./scenes/shinjushima.js').then(m => m.build()));
+engine.register('toshijima', () => import('./scenes/toshijima.js').then(m => m.build()));
+engine.register('ishigami', () => import('./scenes/ishigami.js').then(m => m.build()));
+engine.register('shimaspain', () => import('./scenes/shimaspain.js').then(m => m.build()));
+engine.register('daiozaki', () => import('./scenes/daiozaki.js').then(m => m.build()));
+engine.register('takihara', () => import('./scenes/takihara.js').then(m => m.build()));
+engine.register('magose', () => import('./scenes/magose.js').then(m => m.build()));
+engine.register('onigajo', () => import('./scenes/onigajo.js').then(m => m.build()));
+engine.register('hananoiwaya', () => import('./scenes/hananoiwaya.js').then(m => m.build()));
+engine.register('maruyamasenmaida', () => import('./scenes/maruyamasenmaida.js').then(m => m.build()));
+engine.register('akame', () => import('./scenes/akame.js').then(m => m.build()));
+engine.register('sekijuku', () => import('./scenes/sekijuku.js').then(m => m.build()));
+engine.register('suzukacircuit', () => import('./scenes/suzukacircuit.js').then(m => m.build()));
+engine.register('tsubaki', () => import('./scenes/tsubaki.js').then(m => m.build()));
+engine.register('gozaisho', () => import('./scenes/gozaisho.js').then(m => m.build()));
+engine.register('nagashimapark', () => import('./scenes/nagashimapark.js').then(m => m.build()));
+engine.register('yokkaichiport', () => import('./scenes/yokkaichiport.js').then(m => m.build()));
+engine.register('yukijinja', () => import('./scenes/yukijinja.js').then(m => m.build()));
+engine.register('senjuji', () => import('./scenes/senjuji.js').then(m => m.build()));
+engine.register('matsusakajo', () => import('./scenes/matsusakajo.js').then(m => m.build()));
+engine.register('takivillage', () => import('./scenes/takivillage.js').then(m => m.build()));
 engine.register('kamakura', () => import('./scenes/kamakura.js').then(m => m.build()));
 for (const p of PLACES) if (p.kind === 'photo') engine.register(p.scene, () => photo.build(p));
 // 絵のない名所は、写真の名所のしくみに空の絵を渡して使う

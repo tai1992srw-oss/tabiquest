@@ -1,0 +1,4 @@
+// 関宿（2026-12-15、三重）：格子窓と白いしっくいの町家がつづく関宿と、鈴鹿の山。絵は Codex（昼・夜・雪の3枚。夜と雪は昼の絵と同じ位置。実物の写真を形の見本にした）
+// 動き・季節：のれんが風にゆれ、つばめが通りを真横に飛ぶ（春と夏）。鉢植えのゆれ・通りを流れる雲の影・鳩・雲。夕暮れから格子窓が灯る
+import { buildDot } from './dotscene.js';
+export const build = () => buildDot({ base: 'assets/sekijuku/', ground: { base: 1.02, top: 0.82, hz: 0.55, s: 2, x: 0.24 }, gulls: [52, 84], sway: true, clouds: true, movers: [{ sprites: ['tsubame'], from: [-30, 96], to: [258, 96], s: [1, 1], dur: 110, gap: 1060, t0: 40, day: true, fr: 3, seasons: ['spring', 'summer'] }, { sprites: ['tsubame'], from: [258, 96], to: [-30, 96], s: [1, 1], dur: 110, gap: 1060, t0: 570, day: true, fr: 3, seasons: ['spring', 'summer'] }, { sprites: ['tsubame'], from: [-30, 118], to: [258, 118], s: [1, 1], dur: 110, gap: 1060, t0: 300, day: true, fr: 3, seasons: ['spring', 'summer'] }, { sprites: ['tsubame'], from: [258, 118], to: [-30, 118], s: [1, 1], dur: 110, gap: 1060, t0: 830, day: true, fr: 3, seasons: ['spring', 'summer'] }] });
