@@ -1,0 +1,4 @@
+// 半田運河（2026-12-15、愛知）：黒い板壁の蔵がならぶ半田運河。絵は Codex（昼・夜・雪の3枚。夜と雪は昼の絵と同じ位置。実物の写真を形の見本にした）
+// 動き・季節：かるがもが運河を真横に泳ぐ。黒い蔵の映りこみが水面でゆれる。岸の道を雲の影が流れる。木のゆれ・カモメ・雲。春は運河の上にこいのぼりが泳ぐ
+import { buildDot } from './dotscene.js';
+export const build = () => buildDot({ base: 'assets/handaunga/', ground: { base: 1.02, top: 0.82, hz: 0.55, s: 2, x: 0.24 }, gulls: [40, 70], sway: true, clouds: true, movers: [{ sprites: ['kamo'], from: [-50, 296], to: [280, 296], s: [1, 1], dur: 2400, gap: 5800, t0: 700, day: true, clip: 'water', fr: 16 }, { sprites: ['kamo'], from: [280, 296], to: [-50, 296], s: [1, 1], dur: 2400, gap: 5800, t0: 3600, day: true, clip: 'water', fr: 16 }, { sprites: ['koinobori'], from: [114, 270], to: [114, 270], s: [1, 1], dur: 99999, gap: 100000, t0: 0, day: true, fr: 14, seq: [0, 1], seasons: ['spring'] }] });

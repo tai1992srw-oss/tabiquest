@@ -2805,7 +2805,7 @@ export const PLAIN_PLACES = [
  {
   "id": "aichi-005",
   "no": "023-05",
-  "name": "中部電力 MIRAI TOWER（名古屋テレビ塔）",
+  "name": "名古屋のテレビ塔",
   "pref": "愛知県",
   "city": "名古屋市中区",
   "lat": 35.172381,
@@ -11829,7 +11829,7 @@ export const PLAIN_PLACES = [
 {
  "id": "aichi-007",
  "no": "023-07",
- "name": "ミッドランドスクエア スカイプロムナード",
+ "name": "名古屋駅前の屋上の展望台",
  "pref": "愛知県",
  "city": "名古屋市中村区",
  "lat": 35.17056,
@@ -11857,7 +11857,7 @@ export const PLAIN_PLACES = [
 {
  "id": "aichi-009",
  "no": "023-09",
- "name": "トヨタ産業技術記念館",
+ "name": "赤レンガの織機と車の博物館",
  "pref": "愛知県",
  "city": "名古屋市西区",
  "lat": 35.1832,
@@ -12057,7 +12057,7 @@ export const PLAIN_PLACES = [
 {
  "id": "aichi-023",
  "no": "023-23",
- "name": "八丁味噌の郷（八帖町）",
+ "name": "八丁味噌の蔵の町（八帖町）",
  "pref": "愛知県",
  "city": "岡崎市",
  "lat": 34.95825,

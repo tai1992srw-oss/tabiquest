@@ -5192,6 +5192,306 @@ const DOT = [
     item: { id: 'shizuoka-035-omiyage', name: '花しょうぶの髪かざり' },
     alt: '川のほとりの道に分身キャラが立つ、動くドット絵カード',
   },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。金のしゃちほこがかがやく、緑の銅の屋根の名古屋城
+    id: 'aichi-001', kind: 'dot', no: '023-01', name: '名古屋城', pref: '愛知県', city: '名古屋市中区',
+    lat: 35.185556, lng: 136.898611, radius: 400, categories: ['城・史跡'],
+    scene: 'nagoyajo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '金のしゃちほこで知られる城。本丸御殿が復元されている',
+    welcome: 'ようこそ、名古屋城へ！',
+    item: { id: 'aichi-001-omiyage', name: '金のしゃちほこ帽子' },
+    alt: '天守の前の砂利の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。深い森にかこまれた、白木づくりの熱田神宮の本宮と大きな楠
+    id: 'aichi-002', kind: 'dot', no: '023-02', name: '熱田神宮', pref: '愛知県', city: '名古屋市熱田区',
+    lat: 35.126509, lng: 136.908698, radius: 400, categories: ['神社・寺'],
+    scene: 'atsuta', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '草薙剣をまつる神社。大きな森に囲まれる',
+    welcome: 'ようこそ、熱田神宮へ！',
+    item: { id: 'aichi-002-omiyage', name: 'きしめんのどんぶり' },
+    alt: '本宮の前の玉砂利に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。もみじの山と巴川にかかる、赤い待月橋
+    id: 'aichi-003', kind: 'dot', no: '023-03', name: '香嵐渓', pref: '愛知県', city: '豊田市',
+    lat: 35.131842, lng: 137.313369, radius: 400, categories: ['自然・絶景'],
+    scene: 'korankei', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '巴川ぞいの紅葉の名所。赤い待月橋',
+    welcome: 'ようこそ、香嵐渓へ！',
+    item: { id: 'aichi-003-omiyage', name: 'もみじのかんむり' },
+    alt: '巴川の河原に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。木曽川のがけの上に小さくたつ、国宝の犬山城
+    id: 'aichi-004', kind: 'dot', no: '023-04', name: '犬山城', pref: '愛知県', city: '犬山市',
+    lat: 35.388333, lng: 136.939167, radius: 300, categories: ['城・史跡'],
+    scene: 'inuyamajo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '木曽川ぞいの丘の上の国宝の天守',
+    welcome: 'ようこそ、犬山城へ！',
+    item: { id: 'aichi-004-omiyage', name: '国宝天守のリュック' },
+    alt: '木曽川の岸の草の上に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。久屋大通公園の水に映る、銀色の鉄骨の塔
+    id: 'aichi-005', kind: 'dot', no: '023-05', name: '名古屋のテレビ塔', pref: '愛知県', city: '名古屋市中区',
+    lat: 35.172381, lng: 136.908403, radius: 250, categories: ['夜景', '街並み・港'],
+    scene: 'miraitower', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '久屋大通公園にたつ、1954年生まれの鉄の塔',
+    welcome: 'ようこそ、名古屋のテレビ塔へ！',
+    item: { id: 'aichi-005-omiyage', name: '電波塔のカチューシャ' },
+    alt: '公園の水ぎわに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。朱色の柱と大きな赤いちょうちんの大須観音
+    id: 'aichi-006', kind: 'dot', no: '023-06', name: '大須観音（大須商店街）', pref: '愛知県', city: '名古屋市中区',
+    lat: 35.1598, lng: 136.9, radius: 300, categories: ['神社・寺', '食・市場'],
+    scene: 'osukannon', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '朱色の本堂の寺。門前に食べ歩きの店が多い大須商店街',
+    welcome: 'ようこそ、大須観音（大須商店街）へ！',
+    item: { id: 'aichi-006-omiyage', name: '大きなからあげカップ' },
+    alt: '本堂の前の広場に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。高いビルの屋上の回廊から見下ろす名古屋の街
+    id: 'aichi-007', kind: 'dot', no: '023-07', name: '名古屋駅前の屋上の展望台', pref: '愛知県', city: '名古屋市中村区',
+    lat: 35.17056, lng: 136.885, radius: 200, categories: ['夜景'],
+    scene: 'midland', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '高さ220mをこえる、空にひらいた屋上の回廊',
+    welcome: 'ようこそ、名古屋駅前の屋上の展望台へ！',
+    item: { id: 'aichi-007-omiyage', name: 'ほおの星のペイント' },
+    alt: '屋上の回廊に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。うしろに高いビルがそびえる、駅前の魚の市場
+    id: 'aichi-008', kind: 'dot', no: '023-08', name: '柳橋中央市場', pref: '愛知県', city: '名古屋市中村区',
+    lat: 35.16994, lng: 136.88786, radius: 200, categories: ['食・市場'],
+    scene: 'meiekiichiba', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '名古屋駅の近くの、海鮮の店が集まる市場',
+    welcome: 'ようこそ、柳橋中央市場へ！',
+    item: { id: 'aichi-008-omiyage', name: '市場の前かけ' },
+    alt: '市場の通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼だけ。屋内）。赤レンガの紡績工場のあとにならぶ、木と鉄の古い織機
+    id: 'aichi-009', kind: 'dot', no: '023-09', name: '赤レンガの織機と車の博物館', pref: '愛知県', city: '名古屋市西区',
+    lat: 35.1832, lng: 136.876, radius: 250, categories: ['テーマパーク・施設'],
+    scene: 'sangyokan', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'もとの紡績工場で、古い織機がいまも動く',
+    welcome: 'ようこそ、赤レンガの織機と車の博物館へ！',
+    item: { id: 'aichi-009-omiyage', name: '織機のシャトル' },
+    alt: '工場のあとの大広間に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大きな池と岩と滝の、尾張徳川家の庭・徳川園
+    id: 'aichi-010', kind: 'dot', no: '023-10', name: '徳川園（徳川美術館）', pref: '愛知県', city: '名古屋市東区',
+    lat: 35.18444, lng: 136.93258, radius: 300, categories: ['城・史跡', '自然・絶景'],
+    scene: 'tokugawaen', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '尾張徳川家の屋敷の跡の日本庭園。となりに国宝の源氏物語絵巻を持つ美術館',
+    welcome: 'ようこそ、徳川園（徳川美術館）へ！',
+    item: { id: 'aichi-010-omiyage', name: '初音の蒔絵の小箱' },
+    alt: '池のほとりの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。コアラと、丘の上のスカイタワー、植物園の古い温室
+    id: 'aichi-011', kind: 'dot', no: '023-11', name: '東山動植物園', pref: '愛知県', city: '名古屋市千種区',
+    lat: 35.15833, lng: 136.97778, radius: 600, categories: ['テーマパーク・施設'],
+    scene: 'higashiyamazoo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '動物園と植物園と東山スカイタワーがある大きな公園',
+    welcome: 'ようこそ、東山動植物園へ！',
+    item: { id: 'aichi-011-omiyage', name: 'コアラの耳あて' },
+    alt: 'コアラのいる所の前の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。大きなプールと港をのぞむ、名古屋港水族館
+    id: 'aichi-012', kind: 'dot', no: '023-12', name: '名古屋港水族館', pref: '愛知県', city: '名古屋市港区',
+    lat: 35.0906, lng: 136.8782, radius: 300, categories: ['テーマパーク・施設'],
+    scene: 'nagoyaminato', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'シャチやイルカがいる、名古屋港の大きな水族館',
+    welcome: 'ようこそ、名古屋港水族館へ！',
+    item: { id: 'aichi-012-omiyage', name: 'シャチのぬいぐるみ' },
+    alt: 'プールの見える客席に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。白いしっくいと格子の商家がならぶ、絞り染めの町・有松
+    id: 'aichi-013', kind: 'dot', no: '023-13', name: '有松の町並み', pref: '愛知県', city: '名古屋市緑区',
+    lat: 35.06731, lng: 136.97168, radius: 400, categories: ['街並み・港'],
+    scene: 'arimatsu', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '東海道の、有松絞の商家が並ぶ町並み',
+    welcome: 'ようこそ、有松の町並みへ！',
+    item: { id: 'aichi-013-omiyage', name: '有松絞りの巾着' },
+    alt: '東海道の古い通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。池に映る、帝国ホテルの中央玄関（明治村）
+    id: 'aichi-014', kind: 'dot', no: '023-14', name: '博物館明治村', pref: '愛知県', city: '犬山市',
+    lat: 35.34191, lng: 136.98927, radius: 700, categories: ['テーマパーク・施設', '城・史跡'],
+    scene: 'meijimura', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '明治時代の建物を移した野外博物館。帝国ホテルの玄関がある',
+    welcome: 'ようこそ、博物館明治村へ！',
+    item: { id: 'aichi-014-omiyage', name: 'ハイカラリボン' },
+    alt: '線路のそばに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。古い窯の道具を積みあげたもようの壁がつづく、瀬戸の小道
+    id: 'aichi-015', kind: 'dot', no: '023-15', name: '瀬戸 窯垣の小径', pref: '愛知県', city: '瀬戸市',
+    lat: 35.22539, lng: 137.11181, radius: 300, categories: ['街並み・港'],
+    scene: 'kamagaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '焼き物の窯道具を積んだ壁が続く小道',
+    welcome: 'ようこそ、瀬戸 窯垣の小径へ！',
+    item: { id: 'aichi-015-omiyage', name: '染付のブローチ' },
+    alt: '窯垣の小径に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。土管と焼酎びんの壁にはさまれた、常滑の坂とれんがの煙突
+    id: 'aichi-016', kind: 'dot', no: '023-16', name: '常滑やきもの散歩道', pref: '愛知県', city: '常滑市',
+    lat: 34.89049, lng: 136.83903, radius: 400, categories: ['街並み・港'],
+    scene: 'tokoname', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '土管や焼酎びんを埋めた坂道が続く焼き物の町',
+    welcome: 'ようこそ、常滑やきもの散歩道へ！',
+    item: { id: 'aichi-016-omiyage', name: '招き猫のお面' },
+    alt: '土管坂の下に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。海の上のまっすぐな滑走路と、伊勢湾のむこうの山なみ
+    id: 'aichi-017', kind: 'dot', no: '023-17', name: '中部国際空港 セントレア', pref: '愛知県', city: '常滑市',
+    lat: 34.85833, lng: 136.80528, radius: 500, categories: ['テーマパーク・施設'],
+    scene: 'centrair', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '海の上の空港。展望デッキと飛行機の展示館がある',
+    welcome: 'ようこそ、中部国際空港 セントレアへ！',
+    item: { id: 'aichi-017-omiyage', name: '飛行機のつばさ' },
+    alt: '空港の展望デッキに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。黒い板壁の蔵がならぶ半田運河
+    id: 'aichi-018', kind: 'dot', no: '023-18', name: '半田運河', pref: '愛知県', city: '半田市',
+    lat: 34.89403, lng: 136.93353, radius: 300, categories: ['街並み・港'],
+    scene: 'handaunga', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '黒い板壁の蔵が並ぶ運河。酢の博物館がある',
+    welcome: 'ようこそ、半田運河へ！',
+    item: { id: 'aichi-018-omiyage', name: 'すし桶のにぎりずし' },
+    alt: '運河ぞいの石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。伊勢湾の岸にたつ、白い野間埼灯台
+    id: 'aichi-019', kind: 'dot', no: '023-19', name: '野間埼灯台', pref: '愛知県', city: '美浜町',
+    lat: 34.75778, lng: 136.84453, radius: 200, categories: ['自然・絶景'],
+    scene: 'nomasaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '伊勢湾に沈む夕日を見られる白い灯台',
+    welcome: 'ようこそ、野間埼灯台へ！',
+    item: { id: 'aichi-019-omiyage', name: '南京錠のペンダント' },
+    alt: '灯台の前の浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。たこのモニュメントと干しだこの、日間賀島の港
+    id: 'aichi-020', kind: 'dot', no: '023-20', name: '日間賀島', pref: '愛知県', city: '南知多町',
+    lat: 34.705, lng: 137.005, radius: 800, categories: ['自然・絶景', '食・市場'],
+    scene: 'himakajima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'タコとフグで知られる三河湾の小さな島',
+    welcome: 'ようこそ、日間賀島へ！',
+    item: { id: 'aichi-020-omiyage', name: 'たこの足のマフラー' },
+    alt: '港の岸壁に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。黒い板壁の家がならぶ佐久島の道と、その先の海
+    id: 'aichi-021', kind: 'dot', no: '023-21', name: '佐久島', pref: '愛知県', city: '西尾市',
+    lat: 34.72944, lng: 137.0425, radius: 800, categories: ['自然・絶景', '街並み・港'],
+    scene: 'sakushima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '黒壁の集落と、島じゅうに置かれた現代アートの島',
+    welcome: 'ようこそ、佐久島へ！',
+    item: { id: 'aichi-021-omiyage', name: 'アートのパレット' },
+    alt: '黒壁の集落の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。赤い神橋とお堀の上にたつ岡崎城
+    id: 'aichi-022', kind: 'dot', no: '023-22', name: '岡崎城', pref: '愛知県', city: '岡崎市',
+    lat: 34.95639, lng: 137.15889, radius: 400, categories: ['城・史跡'],
+    scene: 'okazakijo', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '徳川家康が生まれた城。岡崎公園の中にある',
+    welcome: 'ようこそ、岡崎城へ！',
+    item: { id: 'aichi-022-omiyage', name: '三つ葉葵の印籠' },
+    alt: 'お堀のほとりの道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。木おけに石を積んだ、八丁味噌の蔵がならぶ道
+    id: 'aichi-023', kind: 'dot', no: '023-23', name: '八丁味噌の蔵の町（八帖町）', pref: '愛知県', city: '岡崎市',
+    lat: 34.95825, lng: 137.15268, radius: 200, categories: ['食・市場', '街並み・港'],
+    scene: 'hatcho', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '木おけに石を積んで、二夏二冬ねかせる味噌の蔵',
+    welcome: 'ようこそ、八丁味噌の蔵の町（八帖町）へ！',
+    item: { id: 'aichi-023-omiyage', name: 'みそ田楽の串' },
+    alt: '蔵通りに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。秋に咲く四季桜と、もみじの里・小原
+    id: 'aichi-024', kind: 'dot', no: '023-24', name: '小原の四季桜', pref: '愛知県', city: '豊田市',
+    lat: 35.2331, lng: 137.28776, radius: 500, categories: ['自然・絶景'],
+    scene: 'shikizakura', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '春と秋の2回咲く桜。秋は紅葉といっしょに見られる',
+    welcome: 'ようこそ、小原の四季桜へ！',
+    item: { id: 'aichi-024-omiyage', name: '四季桜ともみじの花輪' },
+    alt: '里山の小道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。長い橋でつながる、緑の森の竹島
+    id: 'aichi-025', kind: 'dot', no: '023-25', name: '竹島', pref: '愛知県', city: '蒲郡市',
+    lat: 34.81111, lng: 137.23167, radius: 400, categories: ['自然・絶景', '神社・寺'],
+    scene: 'takeshima', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '長い橋で渡る小さな島。八百富神社がある',
+    welcome: 'ようこそ、竹島へ！',
+    item: { id: 'aichi-025-omiyage', name: '竹島の竹のよこぶえ' },
+    alt: '竹島海岸の浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。赤い前かけの石のきつねが、数百もならぶ豊川稲荷の霊狐塚
+    id: 'aichi-026', kind: 'dot', no: '023-26', name: '豊川稲荷', pref: '愛知県', city: '豊川市',
+    lat: 34.82452, lng: 137.39201, radius: 400, categories: ['神社・寺', '食・市場'],
+    scene: 'toyokawainari', times: ['day', 'morning', 'evening', 'night'],
+    blurb: 'キツネの像がたくさん並ぶ霊狐塚がある寺。門前に稲荷寿司の店',
+    welcome: 'ようこそ、豊川稲荷へ！',
+    item: { id: 'aichi-026-omiyage', name: 'きつねのしっぽチャーム' },
+    alt: '霊狐塚の石だたみに分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。広いアジアゾウの広場と、観覧車と展望塔
+    id: 'aichi-027', kind: 'dot', no: '023-27', name: 'のんほいパーク', pref: '愛知県', city: '豊橋市',
+    lat: 34.72111, lng: 137.43194, radius: 600, categories: ['テーマパーク・施設'],
+    scene: 'nonhoi', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '動物園・植物園・自然史博物館がまとまった公園',
+    welcome: 'ようこそ、のんほいパークへ！',
+    item: { id: 'aichi-027-omiyage', name: 'ゾウのじょうろ' },
+    alt: 'ゾウの広場の前の道に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。波うちぎわの白い伊良湖岬灯台と、長い恋路ヶ浜、沖の神島
+    id: 'aichi-028', kind: 'dot', no: '023-28', name: '伊良湖岬（恋路ヶ浜）', pref: '愛知県', city: '田原市',
+    lat: 34.58119, lng: 137.01538, radius: 500, categories: ['自然・絶景'],
+    scene: 'iragomisaki', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '渥美半島の先の岬。白い砂浜の恋路ヶ浜と灯台',
+    welcome: 'ようこそ、伊良湖岬（恋路ヶ浜）へ！',
+    item: { id: 'aichi-028-omiyage', name: '椰子の実のポシェット' },
+    alt: '恋路ヶ浜に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。杉の大木にかこまれた鳳来寺山の石段と仁王門、うしろの鏡岩
+    id: 'aichi-029', kind: 'dot', no: '023-29', name: '鳳来寺（鳳来寺山）', pref: '愛知県', city: '新城市',
+    lat: 34.97874, lng: 137.58619, radius: 400, categories: ['神社・寺', '自然・絶景'],
+    scene: 'horaiji', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '1425段の石段の先にある山の寺。近くに東照宮',
+    welcome: 'ようこそ、鳳来寺（鳳来寺山）へ！',
+    item: { id: 'aichi-029-omiyage', name: 'コノハズクの帽子' },
+    alt: '長い石段の下に分身キャラが立つ、動くドット絵カード',
+  },
+  {
+    // 絵は Codex（昼・夜・雪の3枚）。愛知でいちばん高い茶臼山高原と、かさなる山なみ
+    id: 'aichi-030', kind: 'dot', no: '023-30', name: '茶臼山高原', pref: '愛知県', city: '豊根村',
+    lat: 35.225, lng: 137.66111, radius: 500, categories: ['自然・絶景'],
+    scene: 'chausuyama', times: ['day', 'morning', 'evening', 'night'],
+    blurb: '愛知県でいちばん高い所の高原。芝桜の丘がある',
+    welcome: 'ようこそ、茶臼山高原へ！',
+    item: { id: 'aichi-030-omiyage', name: '芝桜のポンポン' },
+    alt: '山の上の小道に分身キャラが立つ、動くドット絵カード',
+  },
 ];
 
 // 写真の名所は、時間帯の色づけをコードで行う（形は変えない）ので4つの時間帯すべてを持つ

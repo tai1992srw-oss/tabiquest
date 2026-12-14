@@ -1,0 +1,4 @@
+// 佐久島（2026-12-15、愛知）：黒い板壁の家がならぶ佐久島の道と、その先の海。絵は Codex（昼・夜・雪の3枚。夜と雪は昼の絵と同じ位置。実物の写真を形の見本にした）
+// 動き・季節：道の先の海を、船が真横に進む。道を雲の影が流れる。塀のそばで、ねこがしっぽをゆらす。木のゆれ・とび・雲。晴れた夜は満天の星
+import { buildDot } from './dotscene.js';
+export const build = () => buildDot({ base: 'assets/sakushima/', ground: { base: 1.02, top: 0.82, hz: 0.55, s: 2, x: 0.24 }, gulls: [40, 70], sway: true, clouds: true, stars: true, movers: [{ sprites: ['gyosen'], from: [100, 190], to: [190, 190], s: [1, 1], dur: 1500, gap: 4000, t0: 500, day: true, clip: 'water' }, { sprites: ['gyosen'], from: [190, 190], to: [100, 190], s: [1, 1], dur: 1500, gap: 4000, t0: 2500, day: true, clip: 'water' }, { sprites: ['neko'], from: [112, 290], to: [112, 290], s: [1, 1], dur: 99999, gap: 100000, t0: 0, fr: 18, seq: [0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0] }], hazeY: 95 });
