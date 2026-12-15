@@ -278,6 +278,34 @@
    ],
    "browMask": true,
    "head": true
+  },
+  {
+   "id": "tanuki",
+   "name": "たぬき目",
+   "dir": "eyes/tanuki",
+   "faces": [
+    "normal",
+    "egao",
+    "smile",
+    "close",
+    "wink",
+    "surprise",
+    "trouble",
+    "shy",
+    "angry",
+    "jito",
+    "oishii",
+    "kirakira",
+    "kanpai",
+    "uttori",
+    "nishishi",
+    "hokkori",
+    "samui",
+    "doya",
+    "ganbaru"
+   ],
+   "browMask": true,
+   "head": true
   }
  ],
  "eyesHidden": [
