@@ -924,7 +924,8 @@ function composeD2(P, L) {
     if (a === 'banzai') { const zb = AZ.banzai ?? T?.bareArmsZ?.banzai ?? D2Z.hand; put(zb, ac(`arm_banzai_${s}_upper`, 'banzai')); put(zb, ac(`arm_banzai_${s}_fore`, 'banzai')); put(zb, D[`${SD}/hand_banzai_${s}_${h}`]); }   // bareArmsZ（3-2）：そでのない水着のバンザイのうでは胴の下 7.9
     else if (a === 'down') { const zd = AZ.down ?? D2Z.arm; put(zd, ac(`arm_down_${s}_upper`, 'down')); put(zd, ac(`arm_down_${s}_fore`, 'down')); put(zd, D[`${SD}/hand_down_${s}_${h}`]); }
     else if (a !== 'back') { put(zUp(AZ.upper ?? D2Z.head - .1), ac(`arm_${a}_${s}_upper`, a)); put(AZ.fore ?? D2Z.hand, ac(`arm_${a}_${s}_fore`, a)); put(AZ.fore ?? D2Z.hand, hIm(a, s, h)); } }
-  hput(D2Z.head, D[`${dir}/head_nokubi`]);
+  const hdir = (() => { const E = L.eyes && (G.eyes || []).find(q => q.id === L.eyes && q.dir && q.head); return E && D[`${dir}/${E.dir}/head_nokubi`] ? `${dir}/${E.dir}` : dir; })();   // 目の種類が頭（輪郭）とほおも持つとき（manifest の eyes の head: true。2026-12-14 きつね顔 J「輪郭もつくりたい」）：その頭とほおにさしかえる
+  hput(D2Z.head, D[`${hdir}/head_nokubi`]);
   const CW = Co?.coatWin && D[`${Co.dir}/coat_window`], cw = im => { if (!CW || !im) return im; const k = `${Co.dir}|win|${d2Key(im)}`; if (!D[k]) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(CW, 0, 0, im.width, im.height); D[k] = c; } return D[k]; };   // アウターの前あき（coat_window）：中の服の胴は、前あき＋すそより下の所だけ（アウターの外へはみ出さない）
   if (T?.dress && !FPD && (LEG || UPD)) put((T.zOuter ?? D2Z.outer) - .01, LEG ? DW[`${T.dir}/dress_l${LEG}`] : rows(DW[`${T.dir}/outer`], false));   // ワンピースのスカート：下半身のポーズの絵（dress_l<n>）。上半身だけポーズのときは、立ちの胴のこしから下
   if (T && !FPU) { const DR = T.dress && LEG, tput = (z, im, o) => put(z, cw(DR ? rows(im, true) : im), o), td = T.dir, tuck = T.zTuck != null && (L.w15 === 'design' ? T.tuckDefault : !!L.tuck15);   // 上の服。インナー・アウターに分かれた子（1-1）は、それぞれの z（シャツを入れるときは zTuck）
@@ -944,7 +945,7 @@ function composeD2(P, L) {
       // アウター：胴（9.5）→ 胴の足し → そで（10.5、上げる・むねの前のひじから先は 16.5）
     if (CoS) { for (const a of [...new Set([side.R[0], side.L[0]])].sort()) if (a !== 'down') put(Co.zCoatExtra ?? Co.zCoat, D[`${cd}/torso_extra_${a}`]);
       for (const s of 'RL') { const a = side[s][0]; put(a === 'up' || a === 'front' ? zUp(Co.zCoatArm) : Co.zCoatArm, D[`${cd}/arm_${a}_${s}`]); if (a === 'up' || a === 'front') put(Co.zCoatFore, D[`${cd}/arm_${a}_${s}_fore`]); } } }
-  const chk = D[`${dir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')], skHex = L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT;
+  const chk = D[`${hdir}/` + ((G.shyFor || ['shy', 'moji']).includes(e) ? 'cheek_shy' : 'cheek_normal')], skHex = L.colors?.skin || G.skinDefault || D2_SKIN_DEFAULT;
   const CK = L.cheekSkin !== false && chk && /^#[0-9a-f]{6}$/i.test(skHex || '') && skHex.toUpperCase() !== '#FCD9C9' ? d2Tint(D, chk, skHex) : chk; hput(D2Z.cheek, CK); hput(D2Z.hairFront, HFT); { let bi = 0; d2FaceZ(D, G, L, faceImg, (z, im, o) => { if (im !== faceImg) ROLE.set(im, { k: 'face', band: bi }); bi++; hput(z, im, o); }, HG); }   // 帯に切ったときは、帯の番号（0 まゆ・1 目・2 鼻と口）を覚えておく（頭の向きで、その帯の部品を出す。目かくれの髪で顔が動かなかった 2026-12-09）   // ほおも肌と同じ割合で色をかえる（2026-12-01 くりた「頬の色も一緒に変わるといいのかな？」→「この案で入れる」。cheekSkin: false で前のピンクのまま）：ほおも肌と同じ割合で色をかえる put(D2Z.hairFront, HFT); put(D2Z.face, faceImg);   // ほおは前髪の下（照れ・もじもじは照れのほお）
   const WOI = WO ? new Set((L.w15 === 'parts' && P.big.wears.sets.find(s => s.items?.length && WEAR15_PARTS.every(([k]) => (L.p15?.[k] || '') === (s.parts[k] || '')))?.items) || []) : null;   // 服だけの絵（お着替えの一覧）：セットの絵には、そのセットの装飾品（setItems）だけ出す（2026-12-12 くりた「書き換えたいな」）。部品ごとの絵・自分で着けた小物は出さない
   if (!WO || WOI.size) for (const it of itemsOn15(P, L).map(q => P.big.J.items.find(x => x.id === q)).filter(q => q?.d2 && !q.d2.hold && (!WOI || WOI.has(q.id)))) {   // 小物（look.items15。ないときはその子のふだんの小物）
@@ -960,10 +961,10 @@ function composeD2(P, L) {
   const LKV = Array.isArray(L.look) ? L.look.map(v => Math.max(-1, Math.min(1, +v || 0))) : null, LKC = !WO && LKV && (LKV[0] || LKV[1]) && LOOK_CFG[dir];
   let LKW = null;
   if (LKC) {
-    ROLE.set(HB, { k: 'hb' }); ROLE.set(D[`${dir}/head_nokubi`], { k: 'head' }); ROLE.set(CK, { k: 'ck' }); ROLE.set(faceImg, { k: 'face' }); if (!ROLE.has(HFT)) ROLE.set(HFT, { k: 'hf' });
+    ROLE.set(HB, { k: 'hb' }); ROLE.set(D[`${hdir}/head_nokubi`], { k: 'head' }); ROLE.set(CK, { k: 'ck' }); ROLE.set(faceImg, { k: 'face' }); if (!ROLE.has(HFT)) ROLE.set(HFT, { k: 'hf' });
     const pk = im => im ? d2Key(im) : 0, P32 = im => { if (!im) return new Uint32Array(512 * 768); const k = `px32|${d2Key(im)}`; return D[k] || (D[k] = px32(im)); };
-    const S = { head: P32(D[`${dir}/head_nokubi`]), hf: P32(HF), hb: P32(HB), face: P32(faceImg), ck: P32(CK) };
-    const rk = `lookR|${pk(D[`${dir}/head_nokubi`])}|${pk(HF)}|${pk(HB)}`, R = D[rk] || (D[rk] = prepLook(LKC, S)), O = lookPose(LKC, R, S, LKV[0], LKV[1]), done = new Map();
+    const S = { head: P32(D[`${hdir}/head_nokubi`]), hf: P32(HF), hb: P32(HB), face: P32(faceImg), ck: P32(CK) };
+    const rk = `lookR|${pk(D[`${hdir}/head_nokubi`])}|${pk(HF)}|${pk(HB)}`, R = D[rk] || (D[rk] = prepLook(LKC, S)), O = lookPose(LKC, R, S, LKV[0], LKV[1]), done = new Map();
     LKW = (r, im) => {
       const k = r.k + '|' + (r.y0 ?? '') + '|' + (r.y1 ?? '') + '|' + (r.band ?? '') + '|' + d2Key(im); if (done.has(k)) return done.get(k);
       let a = r.k === 'hb' ? O.hb : r.k === 'head' ? O.head : r.k === 'ck' ? O.ck : r.k === 'face' ? (r.band != null ? O.band(r.band) : O.parts) : r.k === 'hf' ? O.hf : r.k === 'item' ? O.item(P32(im)) : null, c;
@@ -1156,7 +1157,7 @@ async function loadBig() {
           partNames: { top: [W.outer?.name, W.inner?.name].filter(Boolean).join('・'), bottom: (W.skirt || W.pants)?.name, socks: W.socks?.name, shoes: (W.legwear || W.shoes)?.name } });
       }
       const d = G.dir, add = n => names.add(`${d}/${n}`);
-      for (const E of G.eyes || []) if (E.dir) for (const f of E.faces || []) { add(`${E.dir}/face_${f}`); if (E.browMask) { add(`${E.dir}/brow_${f}`); add(`${E.dir}/lash_${f}`); } }   // 目の種類（たれ目など）の顔の絵
+      for (const E of G.eyes || []) if (E.dir) for (const f of E.faces || []) { add(`${E.dir}/face_${f}`); if (E.browMask) { add(`${E.dir}/brow_${f}`); add(`${E.dir}/lash_${f}`); } } for (const E of G.eyes || []) if (E.dir && E.head) for (const n of ['head_nokubi', 'cheek_normal', 'cheek_shy']) add(`${E.dir}/${n}`);   // 目の種類（たれ目など）の顔の絵
       for (const E of G.brows || []) if (E.dir) for (const f of E.faces || []) add(`${E.dir}/brow_${f}`);   // 眉の種類の眉の絵
       if (G.browMask) for (const f of G.faces || []) { add(`brow_${f}`); add(`lash_${f}`); }   // まゆの形（まゆの色を塗る所。2026-12-14 層の版の顔）
       if (G.sotaiDir) for (const n of [...names].filter(n => n.startsWith('sotai/'))) names.add(G.sotaiDir + n.slice(5));   // その子の素体の写し（3-2）

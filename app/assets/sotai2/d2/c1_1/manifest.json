@@ -250,6 +250,34 @@
     "ganbaru"
    ],
    "browMask": true
+  },
+  {
+   "id": "kitsune",
+   "name": "きつね目",
+   "dir": "eyes/kitsune",
+   "faces": [
+    "normal",
+    "egao",
+    "smile",
+    "close",
+    "wink",
+    "surprise",
+    "trouble",
+    "shy",
+    "angry",
+    "jito",
+    "oishii",
+    "kirakira",
+    "kanpai",
+    "uttori",
+    "nishishi",
+    "hokkori",
+    "samui",
+    "doya",
+    "ganbaru"
+   ],
+   "browMask": true,
+   "head": true
   }
  ],
  "eyesHidden": [
